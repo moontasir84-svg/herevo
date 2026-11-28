@@ -172,3 +172,44 @@ entries:
           wanaotoza ada kubwa sana.
     source: "Central Bank of Kenya, licensed digital credit providers (centralbank.go.ke)"
     source_url: https://www.centralbank.go.ke/
+  # ---------------- FARM ----------------
+  - id: ke-farm-maize-yellowing
+    module: farm
+    topic: maize
+    gap: null
+    title: Maize leaves turning yellow
+    text: >-
+      When the older, lower maize leaves turn yellow first, starting at the tip and running down the middle
+      of the leaf, the most common cause is a lack of nitrogen. Yellow streaks, or leaves that dry from the
+      edges, can also come from maize lethal necrosis disease or waterlogging, so before adding fertilizer she
+      should show the field to the ward agricultural extension officer. HerEvo never gives fertilizer or
+      pesticide doses.
+    keywords: mahindi majani manjano mbolea ugonjwa shamba maize leaves yellow fertilizer crop
+    local:
+      sw:
+        title: "Majani ya mahindi yanageuka manjano"
+        text: >-
+          Majani ya chini ya mahindi yanapoanza kugeuka manjano kwanza, kuanzia ncha na kushuka katikati ya
+          jani, chanzo cha kawaida zaidi ni upungufu wa naitrojeni. Mistari ya manjano, au majani yanayokauka
+          kuanzia kingo, yanaweza pia kutokana na ugonjwa wa mahindi (MLN) au maji kutuama shambani, kwa hivyo
+          kabla ya kuweka mbolea anapaswa kumwonyesha shamba afisa wa ugani wa kilimo wa wadi. HerEvo haitoi
+          kamwe vipimo vya mbolea au dawa.
+    source: "Kenya Agricultural and Livestock Research Organization (kalro.org); county agricultural extension"
+    source_url: https://www.kalro.org/
+  - id: ke-farm-extension
+    module: farm
+    topic: extension
+    gap: null
+    title: Free farm advice from the county
+    text: >-
+      Every ward has a county agricultural extension officer who gives free advice and can visit her farm.
+      She can ask for them at the ward or sub-county agriculture office.
+    keywords: ugani afisa kilimo ushauri bure shamba extension officer farm advice
+    local:
+      sw:
+        title: "Ushauri wa kilimo bure kutoka kaunti"
+        text: >-
+          Kila wadi ina afisa wa ugani wa kilimo wa kaunti anayetoa ushauri bure na anaweza kutembelea shamba
+          lake. Anaweza kumuulizia katika ofisi ya kilimo ya wadi au kaunti ndogo.
+    source: "County Governments Act 2012 (agriculture is a devolved function); Ministry of Agriculture, Kenya"
+    source_url: https://kilimo.go.ke/

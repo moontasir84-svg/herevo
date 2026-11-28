@@ -106,7 +106,10 @@ def test_gemini_switches_model_when_overloaded(monkeypatch):
     monkeypatch.setattr(httpx, "post", fake_post)
     g = GeminiLLM("k", "main", 100, ("gone", "backup"))
     assert g.respond("bn", [], "x") == {"ok": 2} and g.last_model == "backup"
-    assert urls == ["main", "main", "gone", "backup"]
+    assert urls == ["main", "gone", "backup"]  # a busy model is skipped at once, not retried while she waits
+    urls.clear()
+    assert g.respond("bn", [], "x") == {"ok": 2}
+    assert urls[0] == "gone" and urls[-1] == "backup" and "main" not in urls[:-1]  # the busy one now waits its turn
 
 
 def test_gemini_bad_key_stops_without_trying_other_models(monkeypatch):

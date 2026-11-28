@@ -292,6 +292,7 @@ class GeminiLLM:
         self.key = api_key.strip()  # a stray space or newline from copy-paste makes Google reject the key
         self.model = model
         self.models = [model] + [m for m in backups if m and m != model]
+        self._sick: dict[str, float] = {}  # model -> time until which it is tried last (timed out, busy, no quota)
         self.max_tokens = max_tokens
         self.last_model = model
 
@@ -320,23 +321,31 @@ class GeminiLLM:
         (answers in a few seconds and has a much larger free quota)."""
         data, notes = None, []
         deadline = time.monotonic() + seconds  # she is waiting: give up and use the checked fallback after 25 s
-        models = sorted(self.models, key=lambda m: 0 if "lite" in m else 1) if prefer_lite else self.models
-        for model in models:
+        models = sorted(self.models, key=lambda m: 0 if "lite" in m else 1) if prefer_lite else list(self.models)
+        # A model that just timed out or said "overloaded" is tried last for a while, so one busy model at
+        # Google does not make every answer wait for its timeout first.
+        now = time.monotonic()
+        sick = self.__dict__.setdefault("_sick", {})
+        models.sort(key=lambda m: 1 if sick.get(m, 0) > now else 0)
+        for i, model in enumerate(models):
             fast = self._fast(body, model)
+            last = i == len(models) - 1
             attempt = 0
-            while attempt < 2:  # an overloaded model often answers on the second try
+            while attempt < (2 if last else 1):  # move straight on to the next model; retry only the last one
                 attempt += 1
                 left = deadline - time.monotonic()
                 if left < 3:
                     break
                 try:
-                    r = self._post(httpx, model, fast, timeout=min(20.0, left))
+                    r = self._post(httpx, model, fast, timeout=min(12.0 if not last else 20.0, left))
                 except httpx.HTTPError as exc:  # network trouble: class name only, never the URL (it may hold the key)
                     notes.append(f"{model} network {type(exc).__name__}")
+                    sick[model] = time.monotonic() + 120
                     continue
                 if r.status_code == 200:
                     data = r.json()
                     self.last_model = model
+                    sick.pop(model, None)
                     break
                 try:
                     err = r.json().get("error", {})
@@ -355,7 +364,9 @@ class GeminiLLM:
                     raise ValueError(f"Gemini HTTP {r.status_code} ({model}): {status}: {detail}")
                 if r.status_code == 400 or r.status_code == 404:
                     break  # this model can't take the request (unknown or retired): try the next one
-                time.sleep(min(1.5, max(0.0, deadline - time.monotonic())))  # 429 / 5xx: wait a moment, then retry or move on
+                sick[model] = time.monotonic() + (300 if r.status_code == 429 else 120)  # busy or out of quota
+                if last:
+                    time.sleep(min(1.5, max(0.0, deadline - time.monotonic())))
             if data is not None:
                 break
         if data is None:

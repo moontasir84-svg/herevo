@@ -1,0 +1,15 @@
+name: keep-warm
+
+# Render's free plan puts the server to sleep after 15 idle minutes, and the first visitor then waits ~30-50 s.
+# Pinging /health every 10 minutes keeps it awake (GitHub may delay scheduled runs by a few minutes).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -s --max-time 90 -o /dev/null -w "health HTTP %{http_code} in %{time_total}s\n" https://herevo.onrender.com/health

@@ -174,3 +174,27 @@ entries:
           grandes ganancias.
     source: "CONDUSEF (gob.mx/condusef)"
     source_url: https://www.gob.mx/condusef
+  # ---------------- FARM ----------------
+  - id: mx-farm-maize-yellowing
+    module: farm
+    topic: maize
+    gap: null
+    title: Maize leaves turning yellow
+    text: >-
+      When the older, lower maize leaves turn yellow first, starting at the tip and running down the middle
+      of the leaf, the most common cause is a lack of nitrogen. Yellow streaks, or leaves that dry from the
+      edges, can also come from disease, pests or waterlogging, so before adding fertilizer she should ask
+      the agricultural technician of her municipality or the nearest INIFAP office. HerEvo never gives
+      fertilizer or pesticide doses.
+    keywords: maíz maiz hojas amarillas fertilizante abono milpa plaga maize leaves yellow
+    local:
+      es:
+        title: "Hojas de maíz que se ponen amarillas"
+        text: >-
+          Cuando las hojas viejas de abajo del maíz se ponen amarillas primero, empezando por la punta y
+          bajando por el centro de la hoja, la causa más común es la falta de nitrógeno. Las rayas amarillas o
+          las hojas que se secan desde la orilla también pueden venir de enfermedades, plagas o encharcamiento,
+          así que antes de poner fertilizante conviene consultar al técnico agrícola de su municipio o a la
+          oficina más cercana del INIFAP. HerEvo nunca da dosis de fertilizantes ni de plaguicidas.
+    source: "INIFAP (gob.mx/inifap); Secretaría de Agricultura y Desarrollo Rural"
+    source_url: https://www.gob.mx/inifap
