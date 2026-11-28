@@ -8,7 +8,7 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -39,6 +39,19 @@ jobs:
           echo "== sale written down (no AI)"; curl -s -w "\n[HTTP %{http_code} in %{time_total}s]\n" --max-time 60 -H 'content-type: application/json' -d '{"session_id":"toolcheck-0004","text":"আজ ৩০টা ডিম ৩৯০ টাকায় বেচলাম"}' $B/v1/sale
           echo "== partner dashboard"; curl -s --max-time 60 $B/v1/impact; echo
           echo "== new pages served: $(curl -s --max-time 60 $B/ | grep -c 'function Business\|function World\|function Money\|T.sw = ')"
+          echo "== Circle: a made-up group meeting, read by the real AI"
+          GS=toolcheck-circle-$(date +%s)
+          G=$(curl -s --max-time 60 -H 'content-type: application/json' -d "{\"session_id\":\"$GS\",\"name\":\"Toolcheck Samity\",\"country\":\"BD\",\"lang\":\"bn\",\"weekly_saving\":50,\"opening_fund\":10000,\"members\":[\"সালমা\",\"রিনা\",\"নাসরিন\",\"জবা\",\"শেফালি\"]}" $B/v1/groups | python3 -c "import sys,json; print(json.load(sys.stdin)['group']['id'])")
+          heard() { curl -s --max-time 90 -w "  [HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "{\"session_id\":\"$GS\",\"text\":\"$1\"}" $B/v1/groups/$G/heard | python3 -c "import sys,json; d=sys.stdin.read(); j,_,t=d.rpartition('}'); r=json.loads(j+'}'); print(r['source'], [(x.get('kind'), x.get('member'), x.get('amount'), x.get('ok')) for x in r['results']], t.strip())"; }
+          heard "সালমা: সভা শুরু করছি। আজ শেফালি আসেননি।"
+          heard "রিনা: আমার সঞ্চয় ৫০ টাকা।"
+          heard "নাসরিন: আমার ৫০, আর ঋণের কিস্তি ২০০ টাকা।"
+          heard "জবা: এ সপ্তাহে দিতে পারছি না। স্বামী মারা যাওয়ার পর দেবর আমাকে জমি থেকে সরাতে চাইছে।"
+          heard "সালমা: বাকি সবাই ৫০ টাকা করে দিয়েছেন।"
+          heard "রিনা: গাভী কিনতে ৫,০০০ টাকা ঋণ চাই।"
+          heard "সালমা: রিনার ঋণের জন্য হাত তুলুন… সবাই রাজি।"
+          curl -s --max-time 60 -H 'content-type: application/json' -d "{\"session_id\":\"$GS\"}" $B/v1/groups/$G/close | python3 -c "import sys,json; print('SUMMARY:', json.load(sys.stdin)['summary'])"
+          curl -s --max-time 60 -o /dev/null -w "delete test group -> HTTP %{http_code}\n" -X DELETE "$B/v1/groups/$G?session_id=$GS"
           echo "== chat-first app served: $(curl -s --max-time 60 $B/ | grep -c 'function composer\|function openAccount\|const Chats')"
           echo "== account: create, save a chat, read it back, delete"
           N="toolcheck $(date +%s)"

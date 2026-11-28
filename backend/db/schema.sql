@@ -159,3 +159,83 @@ CREATE TABLE IF NOT EXISTS chat_messages (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS chat_messages_chat ON chat_messages (chat_id, id);
+
+-- HerEvo Circle: women's savings groups. HerEvo listens to the weekly meeting and keeps the group's books.
+-- `owner` is the device or account that runs the group (the champion). Members are names only.
+CREATE TABLE IF NOT EXISTS groups (
+    id             TEXT PRIMARY KEY,
+    owner          TEXT NOT NULL,
+    name           TEXT NOT NULL,
+    place          TEXT,
+    country        TEXT NOT NULL DEFAULT 'BD',
+    lang           TEXT NOT NULL DEFAULT 'bn',
+    weekly_saving  INTEGER NOT NULL DEFAULT 50,
+    service_pct    NUMERIC NOT NULL DEFAULT 5,     -- the group's own charge on loans
+    instalments    INTEGER NOT NULL DEFAULT 10,    -- weekly instalments for a loan, unless the meeting says otherwise
+    opening_fund   INTEGER NOT NULL DEFAULT 0,
+    consent_agreed INTEGER NOT NULL DEFAULT 0,     -- members who voted to share the credit profile with a lender
+    sample         BOOLEAN NOT NULL DEFAULT false, -- made-up demo group
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS groups_owner ON groups (owner);
+CREATE TABLE IF NOT EXISTS group_members (
+    id          BIGSERIAL PRIMARY KEY,
+    group_id    TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    name        TEXT NOT NULL,
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS group_members_group ON group_members (group_id);
+CREATE TABLE IF NOT EXISTS meetings (
+    id          BIGSERIAL PRIMARY KEY,
+    group_id    TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    held_on     DATE NOT NULL DEFAULT current_date,
+    status      TEXT NOT NULL DEFAULT 'open',     -- open | closed
+    transcript  JSONB NOT NULL DEFAULT '[]',
+    summary     TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    closed_at   TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS meetings_group ON meetings (group_id, held_on);
+CREATE TABLE IF NOT EXISTS group_loans (
+    id           BIGSERIAL PRIMARY KEY,
+    group_id     TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    member_id    BIGINT REFERENCES group_members(id) ON DELETE SET NULL,
+    meeting_id   BIGINT REFERENCES meetings(id) ON DELETE CASCADE,
+    principal    INTEGER NOT NULL,
+    total        INTEGER NOT NULL DEFAULT 0,
+    instalment   INTEGER NOT NULL DEFAULT 0,
+    instalments  INTEGER NOT NULL DEFAULT 10,
+    purpose      TEXT,
+    status       TEXT NOT NULL DEFAULT 'asked',   -- asked | approved | declined
+    votes_for    INTEGER,
+    votes_against INTEGER,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS group_events (
+    id          BIGSERIAL PRIMARY KEY,
+    group_id    TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    meeting_id  BIGINT REFERENCES meetings(id) ON DELETE CASCADE,
+    member_id   BIGINT REFERENCES group_members(id) ON DELETE SET NULL,
+    loan_id     BIGINT REFERENCES group_loans(id) ON DELETE CASCADE,
+    kind        TEXT NOT NULL,                    -- saving | repayment | fine | loan_out | absent | excused
+    amount      INTEGER NOT NULL DEFAULT 0,
+    said        TEXT,                             -- the words it came from
+    source      TEXT NOT NULL DEFAULT 'ai',       -- ai | rules | hand
+    undone      BOOLEAN NOT NULL DEFAULT false,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS group_events_group ON group_events (group_id, meeting_id);
+CREATE TABLE IF NOT EXISTS group_cases (
+    id          BIGSERIAL PRIMARY KEY,
+    group_id    TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    member_id   BIGINT REFERENCES group_members(id) ON DELETE SET NULL,
+    meeting_id  BIGINT REFERENCES meetings(id) ON DELETE SET NULL,
+    kind        TEXT NOT NULL,                    -- land | violence | bribe | money | health | other
+    place       TEXT,                             -- for a bribe: which office
+    detail      TEXT,
+    plan        JSONB,                            -- HerEvo's first steps
+    status      TEXT NOT NULL DEFAULT 'open',     -- open | rights | papers | office | resolved
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

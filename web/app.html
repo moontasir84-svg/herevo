@@ -548,6 +548,118 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 }
 @media (min-width:900px){.shell{grid-template-columns:280px minmax(0,1fr)}.view-home main,.chatpage{padding-bottom:0}}
 
+/* ---- HerEvo Circle: the group's meeting ---- */
+.circle{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.circle.narrow{max-width:620px}
+.circle .chip{min-height:0;padding:4px 10px;border:0;font-size:13px;line-height:1.35;border-radius:99px;font-weight:600}
+.chip.save{background:var(--good-2);color:#17663A}.chip.repay{background:var(--lens-2);color:#1A4FAD}.chip.loan{background:var(--warn-2);color:#7A4E00}
+.chip.case{background:var(--rehearse-2);color:#9E1D5F}.chip.alert{background:var(--danger-2);color:#A82A14}.chip.info{background:#EFEAF6;color:#4A4366}.chip.warn{background:#FFF1D2;color:#8A5200}
+.ch1{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0}
+.ch2{font-family:var(--f-display);font-weight:800;font-size:22px;margin:8px 0 0}
+.circle h2{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0 0 8px}
+.tag{font-size:12.5px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:2px 10px;opacity:.8;white-space:nowrap}
+.chero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:22px;border-radius:28px;background:var(--ink);color:#fff}
+.chero>div:last-child{flex:1 1 300px;min-width:0}
+.chero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5.4vw,34px);line-height:1.2;margin:0 0 8px}
+.chero p{color:#D9D4EE;font-size:16.5px;margin:0 0 16px}
+.chero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.chero .btn:not(.ghost){background:var(--shapla)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+.calone{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#FFD36B;font-weight:700;text-decoration:none;min-height:44px}
+.calone svg{width:20px;height:20px}
+.cphone{position:relative;flex:none;width:150px;height:150px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.cphone .ring{position:absolute;inset:6px;border-radius:50%;border:2px solid var(--shapla);animation:ring 2.4s ease-out infinite}
+.cphone .ring.r2{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+.cmic{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7DB2,#E5307A 60%,#9E1D5F);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(229,48,122,.45)}
+.cmic svg{width:46px;height:46px;color:#fff}
+.cgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cgroup{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.cgroup:hover{border-color:var(--shapla)}
+.cgroup .gi{flex:none;width:46px;height:46px;border-radius:14px;background:#245A40;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:800;font-size:22px}
+.cgroup .gt{flex:1;min-width:0;display:grid}.cgroup .gt small{color:var(--muted)}
+.cgroup>svg{width:20px;height:20px;color:var(--muted)}
+.cform{display:grid;gap:12px}.cform textarea{min-height:180px;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bhead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.bhead .sub{margin:4px 0 0}
+.mstatus{position:sticky;top:64px;z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:22px;background:var(--ink);color:#fff;box-shadow:0 10px 30px rgba(29,26,58,.18)}
+.mstatus .sp{flex:1}
+.mstatus .btn{min-height:46px;font-size:15px;padding:0 16px}
+.btn.shapla{background:var(--shapla)}.btn.her{background:var(--her);color:var(--ink)}
+.btn.ghost.light{color:#fff;border-color:rgba(255,255,255,.35)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.mdot{width:12px;height:12px;border-radius:50%;background:#8F89B3;flex:none}
+.mdot.on{background:#FF6B4F;animation:pulse2 1s infinite}
+.mstatus .lv{display:flex;align-items:center;gap:3px;height:30px;width:110px}
+.mstatus .lv i{flex:1;height:4px;border-radius:2px;background:var(--her);transition:height .1s}
+.ckpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.kpi small{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.6vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.kpi.good b{color:var(--good)}.kpi.warn b{color:var(--warn)}.kpi.pink b{color:var(--rehearse)}
+.bcols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.bcols>*{flex:1 1 360px;min-width:0}
+.bright{flex:1.4 1 460px;display:flex;flex-direction:column;gap:16px}
+.circle .card{border-radius:22px;padding:16px 18px;border-width:1.5px}
+.ctitle{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.ctitle h2{margin:0}.ctitle small{color:var(--muted);font-size:13px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.mem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:96px;transition:background .25s,border-color .25s}
+.mem .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:800;font-size:19px;background:#F4ECDC;color:var(--muted)}
+.mem b{font-size:14px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.mem small{font-size:12px;font-weight:700;color:var(--muted)}
+.mem.paid{background:#F1FAF4;border-color:#9ED3B0}.mem.paid .av{background:var(--good);color:#fff}.mem.paid small{color:#17663A}
+.mem.excused{background:#FFF8E8;border-color:#F3C77A}.mem.excused .av{background:var(--counter);color:#fff}.mem.excused small{color:#8A5200}
+.mem.absent{opacity:.5}
+.mem[disabled]{cursor:default}
+.feedcard{position:sticky;top:150px}
+.feed{max-height:min(62vh,640px);overflow:auto;display:flex;flex-direction:column}
+.fline{padding:10px 0;border-bottom:1px dashed var(--line)}
+.fline.new{animation:rise .4s both}
+.fline p{margin:0 0 6px;font-size:16px;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.lineform{display:flex;gap:8px;margin-top:10px}
+.lineform input{flex:1;min-width:0;min-height:46px;border-radius:99px;border:1.5px solid var(--line);padding:0 16px;font-size:16px;background:var(--paper)}
+.mini-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--ink);min-height:36px}
+.undo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.undo .mini-btn{font-size:12.5px;color:var(--muted)}
+.loan{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F4ECDC}
+.loan>div{display:grid;min-width:0}.loan small{color:var(--muted)}
+.ccases{display:flex;flex-direction:column;gap:10px}
+.case{border-radius:18px;border:1.5px solid #F1B6CF;background:#FFF7FA;padding:12px 14px;display:grid;gap:8px}
+.case.bribe,.case.violence{border-color:#F4B9AC;background:#FFF6F3}
+.case p{margin:0;font-size:15px}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.csteps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.csteps a{color:var(--rehearse);font-weight:600}
+.stages{display:flex;flex-wrap:wrap;gap:4px}
+.stages span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#F4ECDC;color:var(--muted)}
+.stages span.on{background:var(--rehearse);color:#fff}
+.ccredit{border-radius:22px;padding:16px 18px;background:#245A40;color:#fff;display:grid;gap:10px}
+.ccredit h2{color:#fff}
+.ccredit .kpi{background:rgba(255,255,255,.1);border-color:transparent}
+.ccredit .kpi small{color:#BFE6CF}.ccredit .kpi b{color:#fff;font-size:22px}
+.ccredit .sub{color:#CFE8D9;margin:0;font-size:14.5px}
+.ccredit .btn{min-height:46px;font-size:15px}.ccredit .btn:not(.ghost){background:var(--her);color:var(--ink)}.ccredit .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stepper{display:flex;align-items:center;gap:8px}.stepper .mini{width:34px;height:34px;font-weight:800;background:rgba(255,255,255,.15);color:#fff;border:0}
+.cval{font-size:20px!important}
+.phead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tscroll{overflow-x:auto}
+.ptable{width:100%;border-collapse:collapse;min-width:760px}
+.ptable th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.ptable td{padding:10px;border-bottom:1px solid #F4ECDC;font-size:15px;white-space:nowrap}
+.ptable td a{color:var(--ink);font-weight:700}
+.barrow{margin:10px 0}.bl{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:4px}
+.track{height:12px;border-radius:6px;background:#F4ECDC;overflow:hidden}.track i{display:block;height:100%;border-radius:6px}
+.payrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F4ECDC}
+.payrow>div{flex:1;min-width:0;display:grid}.payrow small{color:var(--muted)}
+.pn{flex:none;width:34px;height:34px;border-radius:12px;background:var(--lens-2);color:var(--lens);display:flex;align-items:center;justify-content:center;font-weight:800}
+.price{white-space:nowrap;color:var(--muted)}
+.sumtools{display:flex;justify-content:center;margin-top:14px}
+@media (max-width:899px){.feedcard{position:static}.mstatus{top:60px}.feed{max-height:none}}
+
 /* ---- the big mic: the one thing she needs to find ---- */
 .micwrap{position:relative;width:min(54vw,200px);height:min(54vw,200px);margin:30px 0 18px;--lvl:0}
 .micwrap::before,.micwrap::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:5px solid var(--her);opacity:0;animation:callme 2.4s ease-out infinite;pointer-events:none}
@@ -1143,6 +1255,7 @@ const ICONS = {
   sprout:'<path d="M12 21V10M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zM12 12c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor"/>',
   scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h7M9 12h7M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   chart:'<path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="11" width="3.5" height="7" rx="1" fill="currentColor"/><rect x="10.3" y="7" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="15.6" y="4" width="3.5" height="14" rx="1" fill="currentColor"/>',
+  play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   mute:'<path d="M4 9.5v5h4l5 4.2V5.3L8 9.5z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
@@ -1293,7 +1406,7 @@ const canHear = () => canRecord() || !!SR;
 const inAppBrowser = () => /FBAN|FBAV|Instagram|Line\/|Telegram|WebView|; wv\)/i.test(navigator.userAgent);
 
 // Records until she stops talking. continuous=true keeps going and hands over each spoken piece (listen mode).
-function recorder({continuous = false, onSegment, onLevel, onStart, onError, maxSilentStart = 9000}){
+function recorder({continuous = false, onSegment, onLevel, onStart, onError, maxSilentStart = 9000, pauseMs = 900, minSegMs = 0, maxSegMs = 28000}){
   let stream, ctx, src, proc, stopped = false;
   const chunks = []; let speaking = false, lastLoud = 0, began = 0, floor = 0.004, noiseN = 0, segStart = 0;
   async function start(){
@@ -1321,8 +1434,8 @@ function recorder({continuous = false, onSegment, onLevel, onStart, onError, max
         if (!continuous && now - began > maxSilentStart){ finish(false); onSegment && onSegment(null); }
         return;
       }
-      const pause = now - lastLoud, long = now - segStart > 28000;
-      if (pause > 900 || long){
+      const pause = now - lastLoud, long = now - segStart > maxSegMs;
+      if ((pause > pauseMs && now - segStart > minSegMs) || long){
         const wav = encodeWav(chunks.splice(0), ctx.sampleRate);
         speaking = false; segStart = now;
         onSegment && onSegment(wav);
@@ -1393,7 +1506,7 @@ function hearBrowser(btn, onText, onEnd){
 }
 
 /* ============================================================== shell */
-const TITLES = {chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
+const TITLES = {newgroup:'newGroup', group:'myGroups', programme:'myGroups', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
 function bar(name){
   const b = $('#bar'); fill(b);
   b.append(h('button', {class:'menubtn', type:'button', 'aria-label': t('menu'), onclick: openDrawer}, icon('menu')));
@@ -1439,6 +1552,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
+const CIRCLE_NAV = [['home','person','#245A40','myGroups'], ['programme','chart','#0E7C86','programmeT'], ['chat','chat','var(--shapla)','cAlone']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
 function navs(key){
@@ -1446,8 +1560,11 @@ function navs(key){
   const item = (n) => h('a', {class:'it' + (n[0] === key ? ' on' : ''), href:'#' + n[0], style:`--c:${n[2]}`, onclick: closeDrawer}, h('i', null, icon(n[1])), t(n[3]));
   const hist = h('div', {class:'hist'});
   fill(rail, h('div', {class:'railtop'}, h('a', {class:'logo', href:'#home', onclick: closeDrawer}, logo(), wordmark()), h('button', {class:'closedrawer', type:'button', 'aria-label':'Close', onclick: closeDrawer}, icon('x'))),
+    h('div', {class:'grp'}, t('circleT')),
+    CIRCLE_NAV.map(item),
+    h('div', {class:'grp'}, t('history')),
     h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')),
-    h('div', {class:'grp'}, t('history')), hist,
+    hist,
     h('details', {class:'navgrp', open: true}, h('summary', {class:'grp'}, t('tools')), TOOLS_NAV.map(item)),
     h('details', {class:'navgrp', open: ABOUT_NAV.some((n) => n[0] === key) || null}, h('summary', {class:'grp'}, t('aboutH')), ABOUT_NAV.map(item)),
     h('span', {class:'sp'}),
@@ -1458,7 +1575,7 @@ function navs(key){
 }
 async function loadHistory(box, key){
   const list = await Chats.list();
-  const cur = (key === 'home' || key === 'chat') && Chats.cur ? Chats.cur.id : null;
+  const cur = key === 'chat' && Chats.cur ? Chats.cur.id : null;
   fill(box, list.length ? list.slice(0, 30).map((c) => h('div', {class:'hrow' + (c.id === cur ? ' on' : '')},
     h('a', {href:'#chat/' + c.id, onclick: closeDrawer}, c.title),
     h('button', {type:'button', 'aria-label': t('delChat'), title: t('delChat'), onclick: async () => { await Chats.remove(c.id); if (Chats.cur && Chats.cur.id === c.id) Chats.cur = null; route(); }}, icon('trash'))))
@@ -1490,9 +1607,10 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: Home, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: CircleHub, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
+  if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
   fill($('#layer'));
   document.documentElement.lang = S.lang;
   const [name, arg] = (location.hash.slice(1) || 'home').split('/');
@@ -1536,7 +1654,7 @@ const Chats = {
     this.saveLocal([]);
   },
 };
-function startNewChat(){ Chats.cur = null; if (location.hash === '#home' || location.hash === '') route(); else location.hash = '#home'; }
+function startNewChat(){ Chats.cur = null; if (location.hash === '#chat') route(); else location.hash = '#chat'; }
 
 /* ============================================================== home */
 function More(){
@@ -1783,7 +1901,7 @@ function Home(id){
       wait.replaceWith(bubble(msg)); scrollDown();
       await Chats.add([her, msg]);
       if (S.voice) speak([r.reply, ...(r.steps || []).map((st, i) => (i + 1) + '. ' + st)].join(' '), log.lastElementChild.querySelector('.listen, .mini'));
-      if (Chats.cur.messages.length === 2) navs('home');  // the new chat appears in the history list
+      if (Chats.cur.messages.length === 2) navs('chat');  // the new chat appears in the history list
     }catch(e){ wait.remove(); }
   }
   const bar0 = composer(send, (pendingText) => { if (log.querySelector('.welcome')) fill(log); const b = h('div', {class:'msg her'}, h('div', {class:'bub pending'}, h('span', {class:'spinner'}), ' ', pendingText)); log.append(b); scrollDown(); return b; });
@@ -2652,6 +2770,420 @@ async function makeStatement(entries){
 try{ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('/sw.js'); }catch(e){}
 try{ const a = localStorage.getItem('herevo.active'); if (a && profiles().some((p) => p.id === a)) PROFILE = a; }catch(e){}
 try{ speechSynthesis.getVoices(); }catch(e){}
+/* ============================================================== HerEvo Circle: the group's meeting keeps its own books */
+const CT = {
+  bn: {
+    circleT:'দলের সভা', programmeT:'প্রোগ্রাম', myGroups:'আমার দল', newGroup:'নতুন দল',
+    cWelcomeH:'ফোনটা সভার মাঝখানে রাখুন। সমিতির হিসাব HerEvo রাখবে।',
+    cWelcomeP:'স্বাভাবিকভাবে কথা বলুন। কে কত সঞ্চয় দিল, কে ঋণ চাইল, কার কী সমস্যা: HerEvo শুনে লিখে রাখে, শেষে সবাইকে পড়ে শোনায়। কাউকে কিছু লিখতে হয় না।',
+    cNew:'নতুন দল খুলুন', cSample:'নমুনা দল দেখুন', cAlone:'একা HerEvo-কে জিজ্ঞেস করুন', cProgramme:'প্রোগ্রাম ও ঋণদাতা',
+    cName:'দলের নাম', cPlace:'গ্রাম / এলাকা', cWeekly:'প্রতি সপ্তাহে জনপ্রতি সঞ্চয়', cOpening:'তহবিলে আগে থেকে যত টাকা আছে', cMembers:'সদস্যদের নাম (প্রতি লাইনে একজন)', cCreate:'দল খুলুন', cNeed2:'অন্তত ২ জন সদস্যের নাম দিন',
+    cStart:'সভা শুরু করুন', cOpenIdle:'সভা চলছে · শুনতে চাপ দিন', cListen:'শোনা শুরু করুন', cListening:'সভা শুনছি…', cIdle:'সভা শুরু করতে চাপ দিন', cStop:'থামান', cResume:'আবার শুনুন', cEnd:'সভা শেষ · সবাইকে শুনিয়ে দিন', cTypeLine:'বা যা বলা হলো, লিখুন…', cPlay:'নমুনা সভা চালান', cWorking:'লিখে রাখছি…', cClosed:'সভা শেষ হয়েছে', cNextMeeting:'পরের সভা শুরু করুন',
+    cCame:'এসেছেন', cSaved:'আজ সঞ্চয়', cFund:'দলের তহবিল', cLent:'ঋণে আছে', cProblems:'সমস্যা',
+    cMembersH:'সদস্য', cTapHint:'নামে চাপ দিলে বদলায়: দিয়েছেন → আসেননি → এ সপ্তাহে ছাড় → বাকি', cPaid:'দিয়েছেন', cAbsent:'আসেননি', cExcused:'ছাড়', cWait:'বাকি',
+    cHeardH:'HerEvo যা শুনল', cNothing:'এখনো কিছু নেই। সভা শুরু করে স্বাভাবিকভাবে কথা বলুন।', cNotHeard:'কথাটা ঠিক শোনা যায়নি',
+    cLoansH:'ঋণ', cCasesH:'যে সমস্যাগুলো উঠল · HerEvo কাজ শুরু করেছে', cUndo:'বাদ দিন', cNoCases:'এখনো কোনো সমস্যা ওঠেনি।',
+    k_saving:'সঞ্চয়', k_repayment:'কিস্তি', k_fine:'জরিমানা', k_loan_out:'ঋণ দেওয়া হলো', k_absent:'আসেননি', k_excused:'ছাড়', k_loan_request:'ঋণ চাইলেন', k_loan_declined:'ঋণ নামঞ্জুর', k_case:'বিষয় খোলা হলো', k_bribe:'ঘুষ · সতর্ক-মানচিত্রে', k_fail:'লেখা হয়নি',
+    why_fund:'তহবিলে এত টাকা নেই', why_amount:'টাকার অঙ্ক বোঝা যায়নি', why_which_loan:'কোন ঋণ, বোঝা যায়নি', fundOk:'তহবিলে আছে ✓',
+    loanAsked:'দল ভোট দিচ্ছে…', loanApproved:'পাস', loanDeclined:'নামঞ্জুর', perWeek:'সপ্তাহে {a} × {n}',
+    kind_land:'জমি', kind_violence:'নিরাপত্তা', kind_money:'টাকা', kind_health:'স্বাস্থ্য', kind_bribe:'ঘুষ', kind_other:'অন্যান্য',
+    st_open:'উঠেছে', st_rights:'অধিকার বোঝা হয়েছে', st_papers:'কাগজ পড়া হয়েছে', st_office:'অফিসের ধাপ ঠিক', st_resolved:'সমাধান', nextStage:'পরের ধাপ',
+    summaryH:'সবাইকে পড়ে শোনানো হলো',
+    creditH:'দলের ঋণযোগ্যতা', weeksL:'সপ্তাহের হিসাব', onTimeL:'সময়মতো কিস্তি', consentL:'শেয়ার করতে রাজি', creditReady:'ঋণের জন্য তৈরি', creditBuilding:'হিসাব জমছে', creditVisit:'একবার দেখতে যান', consentVote:'ভোট লিখুন', sendLender:'ঋণদাতাকে পাঠান', lenderSees:'ঋণদাতা শুধু মোট হিসাব আর সময়মতো কিস্তির হার দেখবে। কারও নাম বা সমস্যা নয়।', lenderSent:'প্রোফাইল তৈরি। শুধু মোট হিসাব, কোনো নাম নেই।', needConsent:'আগে সভায় বেশির ভাগ সদস্যের সম্মতি লাগবে',
+    kGroups:'সক্রিয় দল', kMembers:'সদস্য', kSavedMonth:'এ মাসে সঞ্চয়', kOnTime:'সময়মতো কিস্তি', kReady:'ঋণের জন্য তৈরি দল', kOpen:'খোলা বিষয়',
+    pipeH:'সভায় ওঠা সমস্যা, কতদূর এগোল', officesH:'কোথায় আইন কাজ করছে না', officesP:'সভায় নারীরা যা বলেছেন, তা থেকে গোনা। কোনো নাম দলের বাইরে যায় না।',
+    whoPays:'HerEvo-র খরচ কে দেয় · নারী বা দল কখনো না', pay1:'যে প্রোগ্রাম দল চালায়', pay1d:'প্রতি সক্রিয় দল, প্রতি মাস। কাগজের খাতা আর তদারকি-সফরের বদলে।', pay2:'ব্যাংক ও ক্ষুদ্রঋণ প্রতিষ্ঠান', pay2d:'দলের সম্মতিতে পাঠানো প্রোফাইল থেকে প্রতিটি ঋণে।', pay3:'সরকার ও দাতা সংস্থা', pay3d:'"কোথায় আইন কাজ করছে না" তথ্যের লাইসেন্স।', price:'[দাম ঠিক হবে]',
+    colGroup:'দল', colPlace:'এলাকা', colLast:'শেষ সভা', colCame:'এসেছেন', colSaved:'এ মাসে সঞ্চয়', colOnTime:'সময়মতো', colCredit:'ঋণ', colOpen:'খোলা বিষয়',
+    sampleTag:'নমুনা তথ্য', noGroupsProg:'এখনো কোনো দল নেই। নমুনা দল দিয়ে দেখুন।', loadingT:'আনছি…', groupsH:'দলগুলো · নিজেদের সভা থেকেই পূরণ হয়েছে', deleteGroup:'দল মুছুন',
+  },
+  en: {
+    circleT:'Group meeting', programmeT:'Programme', myGroups:'My groups', newGroup:'New group',
+    cWelcomeH:'Put the phone in the middle of the meeting. HerEvo keeps the group’s books.',
+    cWelcomeP:'Talk normally. Who saved how much, who asked for a loan, who has a problem: HerEvo listens, writes it down and reads the summary to everyone at the end. Nobody types.',
+    cNew:'Start a group', cSample:'See sample groups', cAlone:'Ask HerEvo on my own', cProgramme:'Programme & lenders',
+    cName:'Group name', cPlace:'Village / area', cWeekly:'Weekly saving per member', cOpening:'Money already in the fund', cMembers:'Members (one name per line)', cCreate:'Create the group', cNeed2:'Add at least 2 members',
+    cStart:'Start the meeting', cOpenIdle:'Meeting open · tap to listen', cListen:'Start listening', cListening:'Listening to the meeting…', cIdle:'Tap to start the meeting', cStop:'Pause', cResume:'Listen again', cEnd:'End meeting · read the summary', cTypeLine:'Or type what was said…', cPlay:'Play a sample meeting', cWorking:'Writing it down…', cClosed:'The meeting is closed', cNextMeeting:'Start the next meeting',
+    cCame:'Came today', cSaved:'Saved today', cFund:'Group fund', cLent:'Lent out', cProblems:'Problems raised',
+    cMembersH:'Members', cTapHint:'Tap a name to change it: paid → absent → excused → waiting', cPaid:'Paid', cAbsent:'Absent', cExcused:'Excused', cWait:'Waiting',
+    cHeardH:'What HerEvo heard', cNothing:'Nothing yet. Start the meeting and talk normally.', cNotHeard:'That wasn’t clear enough to write down',
+    cLoansH:'Loans', cCasesH:'Problems raised · HerEvo has started on them', cUndo:'Undo', cNoCases:'No problems raised yet.',
+    k_saving:'Saving', k_repayment:'Repaid', k_fine:'Fine', k_loan_out:'Loan given', k_absent:'Absent', k_excused:'Excused', k_loan_request:'Loan asked', k_loan_declined:'Loan declined', k_case:'Case opened', k_bribe:'Bribe · added to warning map', k_fail:'Not written down',
+    why_fund:'not enough in the fund', why_amount:'amount unclear', why_which_loan:'which loan was unclear', fundOk:'fund has it ✓',
+    loanAsked:'Group is voting…', loanApproved:'Approved', loanDeclined:'Declined', perWeek:'{a} a week × {n}',
+    kind_land:'Land', kind_violence:'Safety', kind_money:'Money', kind_health:'Health', kind_bribe:'Bribe', kind_other:'Other',
+    st_open:'Raised', st_rights:'Rights worked out', st_papers:'Papers read', st_office:'Office step booked', st_resolved:'Resolved', nextStage:'Next step done',
+    summaryH:'Read aloud to the group',
+    creditH:'Group credit profile', weeksL:'Weeks of records', onTimeL:'On-time repayment', consentL:'Members agreed to share', creditReady:'Credit-ready', creditBuilding:'Building records', creditVisit:'Needs a visit', consentVote:'Record the vote', sendLender:'Send to a lender', lenderSees:'The lender sees totals and the on-time record only. No names, no problems raised.', lenderSent:'Profile prepared: totals only, no names.', needConsent:'Most members must agree in a meeting first',
+    kGroups:'Active groups', kMembers:'Members', kSavedMonth:'Saved this month', kOnTime:'On-time repayment', kReady:'Credit-ready groups', kOpen:'Open cases',
+    pipeH:'Problems raised in meetings, and how far they got', officesH:'Where the law fails in practice', officesP:'Counted from what women said in meetings. No names leave the group.',
+    whoPays:'Who pays for HerEvo · women and groups never do', pay1:'Programmes that run groups', pay1d:'Per active group, per month. Replaces paper ledgers and monitoring visits.', pay2:'Banks and microfinance lenders', pay2d:'Per group loan made through a shared credit profile.', pay3:'Governments and donors', pay3d:'Licence for the “where the law fails” data.', price:'[price to be set]',
+    colGroup:'Group', colPlace:'Place', colLast:'Last meeting', colCame:'Came', colSaved:'Saved this month', colOnTime:'On time', colCredit:'Credit', colOpen:'Open cases',
+    sampleTag:'Sample data', noGroupsProg:'No groups yet. Try the sample groups.', loadingT:'Loading…', groupsH:'Groups · filled in by their own meetings', deleteGroup:'Delete group',
+  },
+  sw: {
+    circleT:'Mkutano wa kikundi', programmeT:'Programu', myGroups:'Vikundi vyangu', newGroup:'Kikundi kipya',
+    cWelcomeH:'Weka simu katikati ya mkutano. HerEvo itatunza hesabu za kikundi.',
+    cWelcomeP:'Ongeeni kama kawaida. Nani ameweka akiba kiasi gani, nani ameomba mkopo, nani ana tatizo: HerEvo inasikiliza, inaandika na mwishoni inawasomea wote muhtasari. Hakuna anayeandika.',
+    cNew:'Anzisha kikundi', cSample:'Ona vikundi vya mfano', cAlone:'Uliza HerEvo peke yangu', cProgramme:'Programu na wakopeshaji',
+    cName:'Jina la kikundi', cPlace:'Kijiji / eneo', cWeekly:'Akiba ya kila wiki kwa mwanachama', cOpening:'Pesa iliyopo tayari kwenye mfuko', cMembers:'Wanachama (jina moja kila mstari)', cCreate:'Anzisha kikundi', cNeed2:'Weka angalau wanachama 2',
+    cStart:'Anza mkutano', cOpenIdle:'Mkutano unaendelea · bonyeza kusikiliza', cListen:'Anza kusikiliza', cListening:'Ninasikiliza mkutano…', cIdle:'Bonyeza kuanza mkutano', cStop:'Simamisha', cResume:'Sikiliza tena', cEnd:'Maliza mkutano · soma muhtasari', cTypeLine:'Au andika kilichosemwa…', cPlay:'Cheza mkutano wa mfano', cWorking:'Ninaandika…', cClosed:'Mkutano umefungwa', cNextMeeting:'Anza mkutano ujao',
+    cCame:'Waliokuja', cSaved:'Akiba leo', cFund:'Mfuko wa kikundi', cLent:'Mikopo nje', cProblems:'Matatizo',
+    cMembersH:'Wanachama', cTapHint:'Bonyeza jina kubadilisha: amelipa → hayupo → ameruhusiwa → anasubiri', cPaid:'Amelipa', cAbsent:'Hayupo', cExcused:'Ameruhusiwa', cWait:'Anasubiri',
+    cHeardH:'HerEvo ilichosikia', cNothing:'Bado hakuna kitu. Anza mkutano na ongeeni kama kawaida.', cNotHeard:'Haikusikika vizuri',
+    cLoansH:'Mikopo', cCasesH:'Matatizo yaliyotajwa · HerEvo imeanza', cUndo:'Ondoa', cNoCases:'Bado hakuna tatizo.',
+    k_saving:'Akiba', k_repayment:'Marejesho', k_fine:'Faini', k_loan_out:'Mkopo umetolewa', k_absent:'Hayupo', k_excused:'Ameruhusiwa', k_loan_request:'Ameomba mkopo', k_loan_declined:'Mkopo umekataliwa', k_case:'Kesi imefunguliwa', k_bribe:'Hongo · kwenye ramani ya tahadhari', k_fail:'Haikuandikwa',
+    why_fund:'mfuko hauna pesa ya kutosha', why_amount:'kiasi hakiko wazi', why_which_loan:'mkopo upi haujulikani', fundOk:'mfuko unatosha ✓',
+    loanAsked:'Kikundi kinapiga kura…', loanApproved:'Umekubaliwa', loanDeclined:'Umekataliwa', perWeek:'{a} kila wiki × {n}',
+    kind_land:'Ardhi', kind_violence:'Usalama', kind_money:'Pesa', kind_health:'Afya', kind_bribe:'Hongo', kind_other:'Mengine',
+    st_open:'Limetajwa', st_rights:'Haki zimeelezwa', st_papers:'Karatasi zimesomwa', st_office:'Hatua ya ofisi imepangwa', st_resolved:'Limetatuliwa', nextStage:'Hatua inayofuata',
+    summaryH:'Imesomwa kwa kikundi',
+    creditH:'Wasifu wa mkopo wa kikundi', weeksL:'Wiki za kumbukumbu', onTimeL:'Marejesho kwa wakati', consentL:'Waliokubali kushiriki', creditReady:'Tayari kwa mkopo', creditBuilding:'Kumbukumbu zinajengwa', creditVisit:'Kinahitaji kutembelewa', consentVote:'Andika kura', sendLender:'Tuma kwa mkopeshaji', lenderSees:'Mkopeshaji anaona jumla na rekodi ya marejesho tu. Hakuna majina wala matatizo.', lenderSent:'Wasifu umeandaliwa: jumla tu, hakuna majina.', needConsent:'Wanachama wengi lazima wakubali kwanza mkutanoni',
+    kGroups:'Vikundi hai', kMembers:'Wanachama', kSavedMonth:'Akiba mwezi huu', kOnTime:'Marejesho kwa wakati', kReady:'Vikundi tayari kwa mkopo', kOpen:'Kesi wazi',
+    pipeH:'Matatizo yaliyotajwa mikutanoni, na yalipofika', officesH:'Mahali sheria haifanyi kazi', officesP:'Kutoka kwa yale wanawake walisema mikutanoni. Hakuna jina linalotoka nje ya kikundi.',
+    whoPays:'Nani analipia HerEvo · si wanawake wala vikundi', pay1:'Programu zinazoendesha vikundi', pay1d:'Kwa kila kikundi hai, kila mwezi. Badala ya madaftari na ziara za ufuatiliaji.', pay2:'Benki na taasisi za mikopo midogo', pay2d:'Kwa kila mkopo wa kikundi kupitia wasifu ulioshirikiwa.', pay3:'Serikali na wafadhili', pay3d:'Leseni ya data ya "mahali sheria haifanyi kazi".', price:'[bei itapangwa]',
+    colGroup:'Kikundi', colPlace:'Eneo', colLast:'Mkutano wa mwisho', colCame:'Waliokuja', colSaved:'Akiba mwezi huu', colOnTime:'Kwa wakati', colCredit:'Mkopo', colOpen:'Kesi wazi',
+    sampleTag:'Data ya mfano', noGroupsProg:'Bado hakuna vikundi. Jaribu vikundi vya mfano.', loadingT:'Inapakia…', groupsH:'Vikundi · vimejazwa na mikutano yao wenyewe', deleteGroup:'Futa kikundi',
+  },
+  es: {
+    circleT:'Reunión del grupo', programmeT:'Programa', myGroups:'Mis grupos', newGroup:'Nuevo grupo',
+    cWelcomeH:'Pon el teléfono en medio de la reunión. HerEvo lleva las cuentas del grupo.',
+    cWelcomeP:'Hablen como siempre. Quién ahorró cuánto, quién pidió un préstamo, quién tiene un problema: HerEvo escucha, lo anota y al final les lee el resumen a todas. Nadie escribe.',
+    cNew:'Crear un grupo', cSample:'Ver grupos de ejemplo', cAlone:'Preguntar a HerEvo a solas', cProgramme:'Programa y prestamistas',
+    cName:'Nombre del grupo', cPlace:'Pueblo / zona', cWeekly:'Ahorro semanal por socia', cOpening:'Dinero que ya hay en el fondo', cMembers:'Socias (un nombre por línea)', cCreate:'Crear el grupo', cNeed2:'Agrega al menos 2 socias',
+    cStart:'Empezar la reunión', cOpenIdle:'Reunión abierta · toca para escuchar', cListen:'Empezar a escuchar', cListening:'Escuchando la reunión…', cIdle:'Toca para empezar la reunión', cStop:'Pausa', cResume:'Escuchar otra vez', cEnd:'Terminar · leer el resumen', cTypeLine:'O escribe lo que se dijo…', cPlay:'Reproducir una reunión de ejemplo', cWorking:'Anotando…', cClosed:'La reunión terminó', cNextMeeting:'Empezar la próxima reunión',
+    cCame:'Vinieron hoy', cSaved:'Ahorro de hoy', cFund:'Fondo del grupo', cLent:'Prestado', cProblems:'Problemas',
+    cMembersH:'Socias', cTapHint:'Toca un nombre para cambiarlo: pagó → faltó → disculpada → pendiente', cPaid:'Pagó', cAbsent:'Faltó', cExcused:'Disculpada', cWait:'Pendiente',
+    cHeardH:'Lo que HerEvo escuchó', cNothing:'Nada todavía. Empiecen la reunión y hablen como siempre.', cNotHeard:'No se escuchó bien',
+    cLoansH:'Préstamos', cCasesH:'Problemas planteados · HerEvo ya empezó', cUndo:'Deshacer', cNoCases:'Todavía no hay problemas.',
+    k_saving:'Ahorro', k_repayment:'Abono', k_fine:'Multa', k_loan_out:'Préstamo entregado', k_absent:'Faltó', k_excused:'Disculpada', k_loan_request:'Pidió préstamo', k_loan_declined:'Préstamo rechazado', k_case:'Caso abierto', k_bribe:'Mordida · al mapa de alertas', k_fail:'No se anotó',
+    why_fund:'el fondo no alcanza', why_amount:'la cantidad no quedó clara', why_which_loan:'no quedó claro qué préstamo', fundOk:'el fondo alcanza ✓',
+    loanAsked:'El grupo está votando…', loanApproved:'Aprobado', loanDeclined:'Rechazado', perWeek:'{a} por semana × {n}',
+    kind_land:'Tierra', kind_violence:'Seguridad', kind_money:'Dinero', kind_health:'Salud', kind_bribe:'Mordida', kind_other:'Otro',
+    st_open:'Planteado', st_rights:'Derechos aclarados', st_papers:'Papeles leídos', st_office:'Trámite agendado', st_resolved:'Resuelto', nextStage:'Siguiente paso hecho',
+    summaryH:'Leído en voz alta al grupo',
+    creditH:'Perfil de crédito del grupo', weeksL:'Semanas de registros', onTimeL:'Pagos a tiempo', consentL:'Socias que aceptan compartir', creditReady:'Listo para crédito', creditBuilding:'Juntando registros', creditVisit:'Necesita una visita', consentVote:'Anotar la votación', sendLender:'Enviar a un prestamista', lenderSees:'El prestamista solo ve totales y pagos a tiempo. Ni nombres ni problemas.', lenderSent:'Perfil preparado: solo totales, sin nombres.', needConsent:'Primero la mayoría debe aceptar en una reunión',
+    kGroups:'Grupos activos', kMembers:'Socias', kSavedMonth:'Ahorrado este mes', kOnTime:'Pagos a tiempo', kReady:'Grupos listos para crédito', kOpen:'Casos abiertos',
+    pipeH:'Problemas planteados en reuniones y hasta dónde llegaron', officesH:'Dónde la ley no se cumple', officesP:'Contado de lo que las mujeres dijeron en las reuniones. Ningún nombre sale del grupo.',
+    whoPays:'Quién paga HerEvo · nunca las mujeres ni los grupos', pay1:'Programas que acompañan grupos', pay1d:'Por grupo activo, por mes. Sustituye libretas y visitas de seguimiento.', pay2:'Bancos y microfinancieras', pay2d:'Por cada préstamo a un grupo con perfil compartido.', pay3:'Gobiernos y donantes', pay3d:'Licencia de los datos de "dónde la ley no se cumple".', price:'[precio por definir]',
+    colGroup:'Grupo', colPlace:'Lugar', colLast:'Última reunión', colCame:'Vinieron', colSaved:'Ahorro del mes', colOnTime:'A tiempo', colCredit:'Crédito', colOpen:'Casos abiertos',
+    sampleTag:'Datos de ejemplo', noGroupsProg:'Todavía no hay grupos. Prueba los grupos de ejemplo.', loadingT:'Cargando…', groupsH:'Grupos · llenados por sus propias reuniones', deleteGroup:'Borrar grupo',
+  },
+};
+for (const k of Object.keys(CT)) Object.assign(T[k], CT[k]);
+
+const CUR = {BD:'Tk', KE:'KSh', MX:'$'};
+const bnDigits = (s) => String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+function cMoney(n, country){
+  n = Math.round(n || 0);
+  if (S.lang === 'bn') return bnDigits(n.toLocaleString('en-IN')) + ' টাকা';
+  if (country === 'BD') return 'Tk ' + n.toLocaleString('en-IN');
+  if (country === 'MX') return '$' + n.toLocaleString('en-US');
+  return (CUR[country] || '') + ' ' + n.toLocaleString('en-US');
+}
+const cNum = (n) => S.lang === 'bn' ? bnDigits(n) : String(n);
+async function cApi(method, path, body, timeout = 60000){
+  const sep = path.includes('?') ? '&' : '?';
+  const url = method === 'GET' || method === 'DELETE' ? path + sep + 'session_id=' + encodeURIComponent(S.sid) : path;
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), timeout);
+  try{
+    const r = await fetch(url, {method, signal: ctl.signal, headers: Object.assign({'content-type':'application/json'}, ACCOUNT ? {authorization:'Bearer ' + ACCOUNT.token} : {}),
+      body: method === 'GET' || method === 'DELETE' ? undefined : JSON.stringify(Object.assign({session_id:S.sid}, body || {}))});
+    if (!r.ok){ const d = await r.json().catch(() => ({})); throw Object.assign(new Error(d.detail || ('http ' + r.status)), {status:r.status}); }
+    return r.json();
+  } finally { clearTimeout(tm); }
+}
+
+// ---------------------------------------------------------------- home: the groups
+function CircleHub(){
+  const root = h('div', {class:'circle'});
+  const list = h('div', {class:'cgroups'}, h('p', {class:'sub'}, t('loadingT')));
+  fill(root,
+    h('section', {class:'chero'},
+      h('div', {class:'cphone', 'aria-hidden':'true'}, h('span', {class:'ring'}), h('span', {class:'ring r2'}), h('span', {class:'cmic'}, icon('mic'))),
+      h('div', null, h('h1', null, t('cWelcomeH')), h('p', null, t('cWelcomeP')),
+        h('div', {class:'cbtns'},
+          h('a', {class:'btn', href:'#newgroup'}, icon('plus'), t('cNew')),
+          h('button', {class:'btn ghost', type:'button', onclick: loadSamples}, icon('person'), t('cSample')),
+          h('a', {class:'btn ghost', href:'#programme'}, icon('chart'), t('cProgramme'))),
+        h('a', {class:'calone', href:'#chat'}, icon('chat'), t('cAlone')))),
+    h('h2', {class:'ch2'}, t('myGroups')), list);
+  async function loadSamples(e){
+    const b = e.currentTarget; b.disabled = true;
+    try{ await cApi('POST', '/v1/groups/sample', {country: S.lang === 'sw' || S.country === 'KE' ? 'KE' : 'BD'}); }catch(err){ toast(t('busy')); }
+    b.disabled = false; draw();
+  }
+  async function draw(){
+    let gs = [];
+    try{ gs = (await cApi('GET', '/v1/groups')).groups; }catch(e){ fill(list, h('p', {class:'sub'}, t('busy'))); return; }
+    if (!gs.length){ fill(list, h('p', {class:'sub'}, t('noGroupsProg'))); return; }
+    fill(list, gs.map((g) => h('a', {class:'cgroup', href:'#group/' + g.id},
+      h('span', {class:'gi'}, initial(g.name)),
+      h('span', {class:'gt'}, h('b', null, g.name), h('small', null, [g.place, g.sample ? t('sampleTag') : null].filter(Boolean).join(' · '))),
+      icon('arrow'))));
+  }
+  draw();
+  return root;
+}
+
+// ---------------------------------------------------------------- a new group
+function NewGroup(){
+  const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+  const name = h('input', {type:'text', maxlength:'60', required:true});
+  const place = h('input', {type:'text', maxlength:'60'});
+  const weekly = h('input', {type:'number', min:'1', value: cc === 'KE' ? '250' : cc === 'MX' ? '50' : '50', inputmode:'numeric'});
+  const opening = h('input', {type:'number', min:'0', value:'0', inputmode:'numeric'});
+  const mems = h('textarea', {rows:'8', placeholder: S.lang === 'bn' ? 'সালমা\nরিনা\nনাসরিন' : S.lang === 'sw' ? 'Akinyi\nAtieno\nWanjiru' : S.lang === 'es' ? 'Lucía\nRosa\nMaría' : 'Salma\nRina\nNasrin'});
+  const err = h('p', {class:'err', role:'alert'});
+  const go = h('button', {class:'btn block', type:'submit'}, t('cCreate'));
+  const form = h('form', {class:'cform', onsubmit: async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const members = mems.value.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
+    if (members.length < 2){ err.textContent = t('cNeed2'); return; }
+    go.disabled = true;
+    try{
+      const b = await cApi('POST', '/v1/groups', {name:name.value, place:place.value || null, country:cc, lang:S.lang, weekly_saving: +weekly.value || 50, opening_fund: +opening.value || 0, members});
+      location.hash = '#group/' + b.group.id;
+    }catch(ex){ err.textContent = ex.message || t('busy'); go.disabled = false; }
+  }},
+    h('label', {class:'inp'}, t('cName'), name), h('label', {class:'inp'}, t('cPlace'), place),
+    h('div', {class:'two'}, h('label', {class:'inp'}, t('cWeekly') + ' (' + CUR[cc] + ')', weekly), h('label', {class:'inp'}, t('cOpening'), opening)),
+    h('label', {class:'inp'}, t('cMembers'), mems), err, go);
+  return h('div', {class:'circle narrow'}, h('h1', {class:'ch1'}, t('newGroup')), form);
+}
+
+// ---------------------------------------------------------------- the meeting board
+const SAMPLE_MEETING = {
+  bn: (m, W, R, L) => [`${m[0]}: সভা শুরু করছি। আজ ${m.at(-1)} আসেননি।`, `${m[1]}: আমার সঞ্চয় ${bnDigits(W)} টাকা।`, `${m[2]}: আমার ${bnDigits(W)}, আর ঋণের কিস্তি ${bnDigits(R)} টাকা।`,
+    `${m[3]}: এ সপ্তাহে দিতে পারছি না। স্বামী মারা যাওয়ার পর দেবর আমাকে জমি থেকে সরাতে চাইছে।`, `${m[4]}: গাভী কিনতে ${bnDigits(L)} টাকা ঋণ চাই।`,
+    `${m[0]}: বাকি সবাই ${bnDigits(W)} টাকা করে দিয়েছেন।`, `${m[0]}: ${m[4]}-র ঋণের জন্য হাত তুলুন… সবাই রাজি।`,
+    `${m[5]}: জন্ম নিবন্ধনের জন্য ইউনিয়ন অফিসে বাড়তি ৫০০ টাকা চাইছে।`, `${m[0]}: আগামী সপ্তাহে আবার বসব।`],
+  en: (m, W, R, L) => [`${m[0]}: Let's start. ${m.at(-1)} has not come today.`, `${m[1]}: Here is my saving, ${W}.`, `${m[2]}: My ${W}, and ${R} for my loan instalment.`,
+    `${m[3]}: I can't pay this week. Since my husband died, my brother-in-law wants me off the land.`, `${m[4]}: I'd like a loan of ${L} to buy a cow.`,
+    `${m[0]}: Everyone else has paid ${W} each.`, `${m[0]}: Hands up for ${m[4]}'s loan… everyone agrees.`,
+    `${m[5]}: At the union office they asked 500 extra for a birth certificate.`, `${m[0]}: We meet again next week.`],
+  sw: (m, W, R, L) => [`${m[0]}: Tuanze mkutano. ${m.at(-1)} hajaja leo.`, `${m[1]}: Hii ni akiba yangu, shilingi ${W}.`, `${m[2]}: Akiba yangu ${W}, na marejesho ya mkopo ${R}.`,
+    `${m[3]}: Siwezi kulipa wiki hii. Tangu mume wangu afariki, shemeji zangu wanataka kunifukuza kwenye shamba.`, `${m[4]}: Naomba mkopo wa shilingi ${L} kununua ng'ombe.`,
+    `${m[0]}: Wengine wote wamelipa ${W} kila mmoja.`, `${m[0]}: Inueni mikono kwa mkopo wa ${m[4]}… wote wamekubali.`,
+    `${m[5]}: Ofisi ya chifu wanataka shilingi 500 za ziada kwa barua ya ardhi.`, `${m[0]}: Tutakutana tena wiki ijayo.`],
+  es: (m, W, R, L) => [`${m[0]}: Empezamos. Hoy no vino ${m.at(-1)}.`, `${m[1]}: Aquí está mi ahorro, ${W} pesos.`, `${m[2]}: Mis ${W} y ${R} del abono de mi préstamo.`,
+    `${m[3]}: Esta semana no puedo pagar. Desde que murió mi esposo, mi cuñado quiere sacarme de la parcela.`, `${m[4]}: Quiero un préstamo de ${L} pesos para comprar una vaca.`,
+    `${m[0]}: Todas las demás pagaron ${W} cada una.`, `${m[0]}: Levanten la mano por el préstamo de ${m[4]}… todas de acuerdo.`,
+    `${m[5]}: En la presidencia municipal me pidieron 500 pesos extra por el acta.`, `${m[0]}: Nos vemos la próxima semana.`],
+};
+const TOOL_LINK = {share:'#share', lens:'#lens', rehearse:'#rehearse', counter:'#counter', witness:'#witness', chat:'#chat'};
+let meetRec = null;
+function GroupBoard(gid){
+  const root = h('div', {class:'circle board'});
+  let B = null, listening = false, queue = Promise.resolve(), busyN = 0, playing = false;
+  const status = h('div', {class:'mstatus'});
+  const kpis = h('section', {class:'ckpis', 'aria-label': t('circleT')});
+  const memGrid = h('div', {class:'mgrid'});
+  const feed = h('div', {class:'feed', 'aria-live':'polite'});
+  const loansBox = h('div', {class:'loans'});
+  const casesBox = h('div', {class:'ccases'});
+  const creditBox = h('section', {class:'ccredit'});
+  const lv = h('span', {class:'lv'}, Array.from({length:14}, () => h('i')));
+  const line = h('input', {type:'text', placeholder: t('cTypeLine'), 'aria-label': t('cTypeLine'), onkeydown: (e) => { if (e.key === 'Enter'){ e.preventDefault(); sendLine(); } }});
+  const head = h('header', {class:'bhead'});
+  fill(root, head, status, kpis,
+    h('div', {class:'bcols'},
+      h('section', {class:'card feedcard'}, h('h2', null, t('cHeardH')), feed,
+        h('div', {class:'lineform'}, line, h('button', {class:'mini', type:'button', 'aria-label': t('recSend'), onclick: sendLine}, icon('send')))),
+      h('div', {class:'bright'},
+        h('section', {class:'card'}, h('div', {class:'ctitle'}, h('h2', null, t('cMembersH')), h('small', null, t('cTapHint'))), memGrid),
+        h('section', {class:'card'}, h('h2', null, t('cLoansH')), loansBox),
+        h('section', {class:'card'}, h('h2', null, t('cCasesH')), casesBox),
+        creditBox)));
+  function sendLine(){ const v = line.value.trim(); if (!v) return; line.value = ''; push({text: v}); }
+  function push(payload){
+    busyN++; drawStatus();
+    queue = queue.then(async () => {
+      try{
+        const r = await cApi('POST', '/v1/groups/' + gid + '/heard', payload, 70000);
+        if (r.source === 'not_heard'){ toast(t('cNotHeard')); }
+        B = r.board; draw(r.results);
+      }catch(e){ toast(e.status === 429 ? e.message : t('busy')); }
+      busyN--; drawStatus();
+    });
+    return queue;
+  }
+  function startListening(){
+    stopSpeech();
+    if (!canRecord()){ toast(t('noMic')); return; }
+    listening = true; drawStatus();
+    cApi('POST', '/v1/groups/' + gid + '/meeting', {}).then((b) => { B = b; draw(); }).catch(() => {});
+    let k = 0;
+    meetRec = recorder({continuous:true, pauseMs:1300, minSegMs:7000, maxSegMs:25000,
+      onLevel: (v) => { const bars = lv.children; bars[k % bars.length].style.height = (4 + v * 28) + 'px'; k++; },
+      onError: (kind) => { micError(kind); listening = false; meetRec = null; drawStatus(); },
+      onSegment: async (wav) => { if (!wav) return; const audio = await toB64(wav); push({audio, mime:'audio/wav'}); }});
+  }
+  function stopListening(){ if (meetRec){ meetRec.stop(); meetRec = null; } listening = false; drawStatus(); }
+  async function playSample(){
+    if (!B || playing) return;
+    playing = true; drawStatus();
+    const names = B.members.map((m) => m.name);
+    while (names.length < 7) names.push(names[names.length % Math.max(1, names.length)]);
+    const W = B.group.weekly_saving;
+    const lines = (SAMPLE_MEETING[B.group.lang] || SAMPLE_MEETING.en)(names, W, W * 4, W * 100);
+    await cApi('POST', '/v1/groups/' + gid + '/meeting', {}).catch(() => {});
+    for (const l of lines){ if (!document.body.contains(root)) break; await push({text: l}); }
+    playing = false; drawStatus();
+  }
+  async function endMeeting(){
+    stopListening();
+    await queue;
+    try{
+      const r = await cApi('POST', '/v1/groups/' + gid + '/close', {});
+      B = r.board; draw();
+      if (r.summary){
+        const say = () => r.summary;
+        sheet(h('h2', null, t('summaryH')), h('p', {class:'summary'}, r.summary), h('div', {class:'sumtools'}, listenBtn(say, 'listen')));
+        speak(r.summary);
+      }
+    }catch(e){ toast(t('busy')); }
+  }
+  function drawStatus(){
+    const open = B && B.meeting && B.meeting.status === 'open';
+    const closed = B && B.meeting && B.meeting.status === 'closed';
+    const working = busyN > 0;
+    fill(status,
+      h('span', {class:'mdot' + (listening ? ' on' : '')}),
+      h('b', null, listening ? t('cListening') : working ? t('cWorking') : closed ? t('cClosed') : open ? t('cOpenIdle') : t('cIdle')),
+      listening ? lv : null,
+      h('span', {class:'sp'}),
+      listening ? h('button', {class:'btn ghost light', type:'button', onclick: stopListening}, t('cStop'))
+        : h('button', {class:'btn shapla', type:'button', onclick: startListening}, icon('mic'), closed ? t('cNextMeeting') : open ? t('cListen') : t('cStart')),
+      h('button', {class:'btn ghost light', type:'button', disabled: playing || listening || null, onclick: playSample}, icon('play'), t('cPlay')),
+      open ? h('button', {class:'btn her', type:'button', disabled: (working && !listening) || null, onclick: endMeeting}, icon('speaker'), t('cEnd')) : null,
+      B && B.group.sample ? h('span', {class:'tag'}, t('sampleTag')) : null);
+  }
+  const kpi = (label, val, cls) => h('div', {class:'kpi ' + (cls || '')}, h('small', null, label), h('b', null, val));
+  function chipFor(r){
+    const kind = r.ok === false ? 'fail' : r.kind;
+    const cls = {saving:'save', repayment:'repay', fine:'repay', loan_out:'loan', loan_request:'loan', loan_declined:'info', absent:'info', excused:'warn', case:'case', bribe:'alert', fail:'alert'}[kind] || 'info';
+    let txt = t('k_' + kind);
+    if (r.member) txt += ' · ' + r.member;
+    if (r.amount) txt += ' · ' + cMoney(r.amount, B.group.country);
+    if (r.case_kind && r.kind === 'case') txt += ' · ' + t('kind_' + r.case_kind);
+    if (r.ok === false && r.why) txt += ' (' + t('why_' + r.why) + ')';
+    if (r.kind === 'loan_request' && r.fund_ok === false) txt += ' (' + t('why_fund') + ')';
+    return h('span', {class:'chip ' + cls}, txt);
+  }
+  function draw(fresh){
+    if (!B) return;
+    const g = B.group, c = g.country, td = B.today;
+    fill(head, h('div', null, h('h1', {class:'ch1'}, g.name), h('p', {class:'sub'}, [g.place, B.meeting ? B.meeting.held_on : null].filter(Boolean).join(' · '))),
+      h('a', {class:'btn ghost', href:'#programme'}, icon('chart'), t('programmeT')));
+    fill(kpis, kpi(t('cCame'), td.present == null ? '—' : cNum(td.present) + ' / ' + cNum(td.total)), kpi(t('cSaved'), cMoney(td.saved, c), 'good'),
+      kpi(t('cFund'), cMoney(B.totals.fund, c)), kpi(t('cLent'), cMoney(B.totals.lent_out, c), 'warn'),
+      kpi(t('cProblems'), cNum(B.cases.filter((x) => x.this_meeting).length), 'pink'));
+    const open = B.meeting && B.meeting.status === 'open';
+    fill(memGrid, B.members.map((m) => h('button', {type:'button', class:'mem ' + m.status, disabled: !open || null,
+      'aria-label': m.name + ': ' + t({paid:'cPaid', absent:'cAbsent', excused:'cExcused', wait:'cWait'}[m.status]),
+      onclick: () => cycle(m)}, h('span', {class:'av'}, initial(m.name)), h('b', null, m.name),
+      h('small', null, m.status === 'paid' ? cMoney(m.paid, c) : t({absent:'cAbsent', excused:'cExcused', wait:'cWait', paid:'cPaid'}[m.status])))));
+    const lines = (B.meeting && B.meeting.lines) || [];
+    fill(feed, lines.length ? lines.map((l, i) => h('div', {class:'fline' + (fresh && i === lines.length - 1 ? ' new' : '')},
+      h('p', null, l.text), h('div', {class:'chips'}, (l.results || []).map(chipFor)))) : h('p', {class:'sub'}, t('cNothing')));
+    feed.scrollTop = feed.scrollHeight;
+    const loans = B.loans;
+    fill(loansBox, loans.length ? loans.map((ln) => h('div', {class:'loan'},
+      h('div', null, h('b', null, (ln.member || '') + ' · ' + cMoney(ln.principal, c)), h('small', null, [ln.purpose, ln.status === 'approved' ? t('perWeek').replace('{a}', cMoney(ln.instalment, c)).replace('{n}', cNum(ln.instalments)) : null].filter(Boolean).join(' · '))),
+      h('span', {class:'chip ' + (ln.status === 'approved' ? 'save' : ln.status === 'declined' ? 'info' : 'loan')}, t(ln.status === 'approved' ? 'loanApproved' : ln.status === 'declined' ? 'loanDeclined' : 'loanAsked'))))
+      : h('p', {class:'sub'}, '—'));
+    const cs = B.cases.slice().sort((a, b) => (b.this_meeting - a.this_meeting) || (b.id - a.id)).slice(0, 6);
+    fill(casesBox, cs.length ? cs.map(caseCard) : h('p', {class:'sub'}, t('cNoCases')));
+    drawCredit();
+    drawStatus();
+    // the newest events: let the champion take back a wrong one
+    if (fresh && fresh.length && B.events.length){
+      const last = B.events.slice(-Math.min(fresh.length, B.events.length));
+      const undo = h('div', {class:'undo'}, last.filter((e) => e.kind !== 'loan_out' || true).map((e) => h('button', {type:'button', class:'mini-btn', onclick: async () => {
+        try{ B = await cApi('DELETE', '/v1/groups/' + gid + '/events/' + e.id); draw(); }catch(err){ toast(t('busy')); } }}, '↺ ' + t('cUndo') + ': ' + t('k_' + e.kind) + (e.member ? ' · ' + e.member : ''))));
+      if (feed.lastElementChild) feed.lastElementChild.append(undo);
+    }
+  }
+  function caseCard(x){
+    const steps = (x.plan && x.plan.steps) || [];
+    const idx = Math.max(0, ['open', 'rights', 'papers', 'office', 'resolved'].indexOf(x.status));
+    const next = ['open', 'rights', 'papers', 'office', 'resolved'][Math.min(4, idx + 1)];
+    return h('article', {class:'case ' + x.kind},
+      h('div', {class:'chead'}, h('b', null, (x.member ? x.member + ' · ' : '') + t('kind_' + x.kind)), h('span', {class:'chip ' + (x.kind === 'bribe' || x.kind === 'violence' ? 'alert' : 'case')}, t('st_' + x.status))),
+      x.detail ? h('p', null, x.detail) : null,
+      steps.length && x.kind !== 'bribe' ? h('ol', {class:'csteps'}, steps.map((st) => h('li', null, TOOL_LINK[st.tool] ? h('a', {href: TOOL_LINK[st.tool] + (st.scenario ? '/' + st.scenario : st.place ? '/' + st.place : '')}, st.title) : st.title))) : null,
+      h('div', {class:'stages'}, ['open', 'rights', 'papers', 'office', 'resolved'].map((s, i) => h('span', {class: i <= idx ? 'on' : ''}, t('st_' + s)))),
+      x.status !== 'resolved' ? h('button', {class:'mini-btn', type:'button', onclick: async () => {
+        try{ B = await cApi('POST', '/v1/groups/' + gid + '/cases/' + x.id, {status: next}); draw(); }catch(e){ toast(t('busy')); } }}, '✓ ' + t('nextStage') + ': ' + t('st_' + next)) : null);
+  }
+  function drawCredit(){
+    const cr = B.credit, c = B.group.country;
+    let agreed = cr.consent;
+    const val = h('b', {class:'cval'}, cNum(agreed) + ' / ' + cNum(cr.members));
+    const state = {ready:'creditReady', building:'creditBuilding', visit:'creditVisit'}[cr.state];
+    fill(creditBox, h('div', {class:'ctitle'}, h('h2', null, t('creditH')), h('span', {class:'chip ' + (cr.state === 'ready' ? 'save' : cr.state === 'visit' ? 'alert' : 'loan')}, t(state))),
+      h('div', {class:'cgrid'}, kpi(t('weeksL'), cNum(cr.weeks)), kpi(t('onTimeL'), cNum(cr.on_time) + '%'), kpi(t('cFund'), cMoney(cr.fund, c)),
+        h('div', {class:'kpi'}, h('small', null, t('consentL')), h('div', {class:'stepper'},
+          h('button', {type:'button', class:'mini', 'aria-label':'−', onclick: () => { agreed = Math.max(0, agreed - 1); val.textContent = cNum(agreed) + ' / ' + cNum(cr.members); }}, '−'), val,
+          h('button', {type:'button', class:'mini', 'aria-label':'+', onclick: () => { agreed = Math.min(cr.members, agreed + 1); val.textContent = cNum(agreed) + ' / ' + cNum(cr.members); }}, '+')))),
+      h('p', {class:'sub'}, t('lenderSees')),
+      h('div', {class:'cbtns'},
+        h('button', {class:'btn ghost', type:'button', onclick: async () => { try{ B = await cApi('POST', '/v1/groups/' + gid + '/consent', {agreed}); draw(); }catch(e){ toast(t('busy')); } }}, t('consentVote')),
+        h('button', {class:'btn', type:'button', onclick: () => toast(cr.shareable ? t('lenderSent') : cr.state !== 'ready' ? t(state) : t('needConsent'))}, t('sendLender'))));
+  }
+  async function cycle(m){
+    const nextKind = {wait:'saving', paid:'absent', absent:'excused', excused:null}[m.status];
+    try{
+      if (nextKind) B = await cApi('POST', '/v1/groups/' + gid + '/events', {kind: nextKind, member_id: m.id});
+      else { const e = B.events.filter((x) => x.member_id === m.id && ['saving', 'absent', 'excused'].includes(x.kind)).pop(); if (e) B = await cApi('DELETE', '/v1/groups/' + gid + '/events/' + e.id); }
+      draw();
+    }catch(e){ toast(t('busy')); }
+  }
+  cApi('GET', '/v1/groups/' + gid).then((b) => { B = b; draw(); }).catch((e) => { fill(root, h('p', {class:'sub'}, e.status === 404 ? '404' : t('busy'))); });
+  drawStatus();
+  return root;
+}
+
+// ---------------------------------------------------------------- the programme and lender view
+function Programme(){
+  const root = h('div', {class:'circle prog'}, h('p', {class:'sub'}, t('loadingT')));
+  async function draw(){
+    let p;
+    try{ p = await cApi('GET', '/v1/programme'); }catch(e){ fill(root, h('p', {class:'sub'}, t('busy'))); return; }
+    const c = p.countries.length === 1 ? p.countries[0] : (S.country || 'BD');
+    if (!p.groups.length){
+      fill(root, h('h1', {class:'ch1'}, t('programmeT')), h('p', {class:'sub'}, t('noGroupsProg')),
+        h('button', {class:'btn', type:'button', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/groups/sample', {country: S.lang === 'sw' || S.country === 'KE' ? 'KE' : 'BD'}); }catch(err){} draw(); }}, t('cSample')));
+      return;
+    }
+    const k = p.kpis;
+    const kpi = (label, val) => h('div', {class:'kpi'}, h('small', null, label), h('b', null, val));
+    const maxPipe = Math.max(1, ...p.pipeline.map((x) => x.n));
+    const maxOff = Math.max(1, ...p.offices.map((x) => x.n));
+    const credit = (s) => h('span', {class:'chip ' + (s === 'ready' ? 'save' : s === 'visit' ? 'alert' : 'loan')}, t({ready:'creditReady', building:'creditBuilding', visit:'creditVisit'}[s]));
+    const kinds = Object.entries(p.case_kinds).map(([kk, n]) => t('kind_' + kk) + ' ' + cNum(n)).join(' · ');
+    const pname = (pl) => ({land_office:{bn:'ভূমি অফিস', en:'Land office', sw:'Ofisi ya ardhi', es:'Oficina de tierras'}, union_parishad:{bn:'ইউনিয়ন পরিষদ', en:'Union / local office', sw:'Ofisi ya chifu', es:'Presidencia municipal'}, police:{bn:'থানা', en:'Police', sw:'Polisi', es:'Policía'}, clinic:{bn:'হাসপাতাল', en:'Hospital', sw:'Hospitali', es:'Centro de salud'}, bank:{bn:'ব্যাংক', en:'Bank', sw:'Benki', es:'Banco'}}[pl] || {})[S.lang] || pl;
+    fill(root,
+      h('div', {class:'phead'}, h('h1', {class:'ch1'}, t('programmeT')), p.groups.some((g) => g.sample) ? h('span', {class:'tag'}, t('sampleTag')) : null),
+      h('section', {class:'ckpis six'}, kpi(t('kGroups'), cNum(k.groups)), kpi(t('kMembers'), cNum(k.members)), kpi(t('kSavedMonth'), cMoney(k.saved_month, c)),
+        kpi(t('kOnTime'), k.on_time == null ? '—' : cNum(k.on_time) + '%'), kpi(t('kReady'), cNum(k.credit_ready)), kpi(t('kOpen'), cNum(k.open_cases))),
+      h('section', {class:'card'}, h('h2', null, t('groupsH')),
+        h('div', {class:'tscroll'}, h('table', {class:'ptable'},
+          h('thead', null, h('tr', null, ['colGroup', 'colPlace', 'colLast', 'colCame', 'colSaved', 'colOnTime', 'colCredit', 'colOpen'].map((x) => h('th', {scope:'col'}, t(x))))),
+          h('tbody', null, p.groups.map((g) => h('tr', null, h('td', null, h('a', {href:'#group/' + g.id}, g.name)), h('td', null, g.place || ''), h('td', null, g.last || '—'),
+            h('td', null, g.came), h('td', null, cMoney(g.saved_month, g.country)), h('td', null, cNum(g.on_time) + '%'), h('td', null, credit(g.credit)), h('td', null, cNum(g.open_cases)))))))),
+      h('div', {class:'bcols'},
+        h('section', {class:'card'}, h('h2', null, t('pipeH')), h('p', {class:'sub'}, kinds),
+          p.pipeline.map((x) => h('div', {class:'barrow'}, h('div', {class:'bl'}, h('span', null, t('st_' + x.stage)), h('b', null, cNum(x.n))), h('div', {class:'track'}, h('i', {style:`width:${Math.round(x.n / maxPipe * 100)}%;background:var(--rehearse)`}))))),
+        h('section', {class:'card'}, h('h2', null, t('officesH')), h('p', {class:'sub'}, t('officesP')),
+          p.offices.length ? p.offices.map((x) => h('div', {class:'barrow'}, h('div', {class:'bl'}, h('span', null, pname(x.place) + ' · ' + t('kind_bribe')), h('b', null, cNum(x.n))), h('div', {class:'track'}, h('i', {style:`width:${Math.round(x.n / maxOff * 100)}%;background:var(--danger)`})))) : h('p', {class:'sub'}, '—'))),
+      h('section', {class:'card pays'}, h('h2', null, t('whoPays')),
+        [['pay1', 'pay1d'], ['pay2', 'pay2d'], ['pay3', 'pay3d']].map(([a, b], i) => h('div', {class:'payrow'}, h('span', {class:'pn'}, cNum(i + 1)), h('div', null, h('b', null, t(a)), h('small', null, t(b))), h('b', {class:'price'}, t('price'))))));
+  }
+  draw();
+  return root;
+}
+
 route();
 firstVisitLanguage();
 </script>

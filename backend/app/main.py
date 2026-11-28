@@ -690,6 +690,190 @@ def telegram_webhook(secret: str, update: dict):
     return {"ok": True}
 
 
+# ------------------------------------------------------------------------------------------------------------
+# HerEvo Circle: women's savings groups. The phone in the middle of the meeting keeps the books.
+
+def _owner(session_id: str, authorization: str | None) -> str:
+    """A group belongs to the device or account that runs it. An account's groups need its login."""
+    if session_id.startswith("acct-"):
+        acc = _account(authorization)
+        if _sid(acc) != session_id:
+            raise HTTPException(403, "Not your groups")
+    return session_id
+
+
+def _group(gid: str, session_id: str, authorization: str | None) -> dict:
+    from . import groups
+    g = groups.group_row(_owner(session_id, authorization), gid)
+    if not g:
+        raise HTTPException(404, "No such group")
+    return g
+
+
+class GroupIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    name: str = Field(min_length=2, max_length=60)
+    place: str | None = Field(default=None, max_length=60)
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+    lang: str = Field(default="bn", pattern="^(bn|en|sw|es)$")
+    weekly_saving: int = Field(default=50, ge=1, le=100000)
+    opening_fund: int = Field(default=0, ge=0, le=100000000)
+    members: list[str] = Field(min_length=2, max_length=60)
+
+
+class SessionIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+
+
+class HeardIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    text: str | None = Field(default=None, max_length=4000)
+    audio: str | None = Field(default=None, max_length=8_000_000)
+    mime: str = Field(default="audio/wav", max_length=40)
+
+
+class HandEventIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    kind: str = Field(pattern="^(saving|repayment|fine|absent|excused)$")
+    member_id: int
+    amount: int = Field(default=0, ge=0, le=10000000)
+
+
+class CaseStatusIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    status: str = Field(pattern="^(open|rights|papers|office|resolved)$")
+
+
+class ConsentIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    agreed: int = Field(ge=0, le=100)
+
+
+class SampleIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    country: str = Field(default="BD", pattern="^(BD|KE)$")
+
+
+@app.post("/v1/groups")
+def group_create(body: GroupIn, authorization: str | None = Header(default=None)):
+    from . import groups
+    owner = _owner(body.session_id, authorization)
+    if rate_limited("groups:" + owner, 20):
+        raise HTTPException(429, "Too many new groups. Please wait a few minutes.")
+    gid = groups.create_group(owner, " ".join(body.name.split()), body.members, body.place, body.country, body.lang,
+                              body.weekly_saving, body.opening_fund)
+    return groups.board(groups.group_row(owner, gid))
+
+
+@app.get("/v1/groups")
+def group_list(session_id: str, authorization: str | None = Header(default=None)):
+    from . import groups
+    owner = _owner(session_id, authorization)
+    return {"groups": [{"id": g["id"], "name": g["name"], "place": g["place"], "country": g["country"],
+                        "lang": g["lang"], "sample": g["sample"]} for g in groups.owner_groups(owner)]}
+
+
+@app.post("/v1/groups/sample")
+def group_samples(body: SampleIn, authorization: str | None = Header(default=None)):
+    """Made-up groups with months of made-up meetings, to show the programme view. Marked as samples."""
+    from . import groups
+    owner = _owner(body.session_id, authorization)
+    if any(g["sample"] and g["country"] == body.country for g in groups.owner_groups(owner)):
+        return {"created": []}
+    return {"created": groups.make_samples(owner, body.country)}
+
+
+@app.get("/v1/groups/{gid}")
+def group_board(gid: str, session_id: str, authorization: str | None = Header(default=None)):
+    from . import groups
+    return groups.board(_group(gid, session_id, authorization))
+
+
+@app.delete("/v1/groups/{gid}")
+def group_delete(gid: str, session_id: str, authorization: str | None = Header(default=None)):
+    from . import groups
+    g = _group(gid, session_id, authorization)
+    groups.delete_group(g["owner"], gid)
+    return {"ok": True}
+
+
+@app.post("/v1/groups/{gid}/meeting")
+def group_meeting_start(gid: str, body: SessionIn, authorization: str | None = Header(default=None)):
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    m = groups.start_meeting(gid)
+    return groups.board(g, m["id"])
+
+
+@app.post("/v1/groups/{gid}/heard")
+def group_heard(gid: str, body: HeardIn, authorization: str | None = Header(default=None)):
+    """One stretch of the meeting (a recording or text): written into the group's books after plain-code checks."""
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    if not (body.text or body.audio):
+        raise HTTPException(422, "Send text or audio")
+    if rate_limited("meet:" + g["owner"], 240):
+        raise HTTPException(429, "Too many requests. Please wait a few minutes.")
+    return groups.heard(g, body.text, body.audio, body.mime)
+
+
+@app.post("/v1/groups/{gid}/events")
+def group_hand_event(gid: str, body: HandEventIn, authorization: str | None = Header(default=None)):
+    """The champion taps a member: paid, absent, excused (no AI)."""
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    if body.member_id not in {m["id"] for m in groups.members(gid)}:
+        raise HTTPException(404, "No such member")
+    m = groups.start_meeting(gid)
+    amount = body.amount or (g["weekly_saving"] if body.kind == "saving" else 0)
+    if body.kind in ("saving", "absent", "excused"):  # a member has one status per meeting: replace the old one
+        for e in groups.events(gid, m["id"]):
+            if e["member_id"] == body.member_id and e["kind"] in ("saving", "absent", "excused"):
+                groups.undo_event(gid, e["id"])
+    groups.add_event(gid, m["id"], body.kind, body.member_id, amount, None, "hand")
+    return groups.board(g, m["id"])
+
+
+@app.delete("/v1/groups/{gid}/events/{eid}")
+def group_undo(gid: str, eid: int, session_id: str, authorization: str | None = Header(default=None)):
+    from . import groups
+    g = _group(gid, session_id, authorization)
+    if not groups.undo_event(gid, eid):
+        raise HTTPException(404, "No such entry")
+    return groups.board(g)
+
+
+@app.post("/v1/groups/{gid}/close")
+def group_close(gid: str, body: SessionIn, authorization: str | None = Header(default=None)):
+    from . import groups
+    return groups.close_meeting(_group(gid, body.session_id, authorization))
+
+
+@app.post("/v1/groups/{gid}/cases/{cid}")
+def group_case_status(gid: str, cid: int, body: CaseStatusIn, authorization: str | None = Header(default=None)):
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    if not groups.set_case_status(gid, cid, body.status):
+        raise HTTPException(404, "No such case")
+    return groups.board(g)
+
+
+@app.post("/v1/groups/{gid}/consent")
+def group_consent(gid: str, body: ConsentIn, authorization: str | None = Header(default=None)):
+    """How many members voted, in a meeting, to share the group's credit profile with a lender."""
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    groups.set_consent(gid, min(body.agreed, len(groups.members(gid))))
+    return groups.board(groups.group_row(g["owner"], gid))
+
+
+@app.get("/v1/programme")
+def programme_view(session_id: str, authorization: str | None = Header(default=None)):
+    """All of this owner's groups: numbers only, no member names."""
+    from . import groups
+    return groups.programme(_owner(session_id, authorization))
+
+
 # The web app is served last, so API routes always take priority.
 if WEB_DIR.is_dir():
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
