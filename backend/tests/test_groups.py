@@ -167,6 +167,22 @@ def test_violence_case_is_never_named_aloud():
         llm.set_llm(None)
 
 
+def test_meeting_schema_has_no_empty_enum_values():
+    def walk(x):
+        if isinstance(x, dict):
+            assert "" not in x.get("enum", []), x  # Gemini refuses an empty enum value
+            for v in x.values():
+                walk(v)
+    walk(groups.MEET_SCHEMA)
+
+
+def test_rules_reading_knows_the_speaker():
+    mems = [{"id": 1, "name": "Salma"}, {"id": 2, "name": "Rina"}, {"id": 3, "name": "Shefali"}]
+    assert groups.rules_events("Salma: let's start. Shefali has not come today, she is absent.", mems, 50) == [
+        {"type": "absent", "members": ["Shefali"], "said": " let's start. Shefali has not come today, she is absent."}]
+    assert groups.rules_events("Rina: here is my saving, 50.", mems, 50)[0]["members"] == ["Rina"]
+
+
 def test_money_formats():
     assert groups.money(116800, "BD", "en") == "Tk 1,16,800"
     assert groups.money(116800, "BD", "bn") == "১,১৬,৮০০ টাকা"

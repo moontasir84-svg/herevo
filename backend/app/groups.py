@@ -24,6 +24,7 @@ from .llm import get_llm
 from .safety import screen
 
 log = logging.getLogger("herevo.groups")
+_last_error: dict = {}
 
 CURRENCY = {"BD": ("Tk", "টাকা"), "KE": ("KSh", "KSh"), "MX": ("$", "$")}
 KINDS = ("land", "violence", "money", "health", "bribe", "other")
@@ -306,7 +307,7 @@ MEET_SCHEMA = {
                        "instalments": {"type": "integer", "description": "loan: number of weekly instalments if said, else 0"},
                        "purpose": {"type": "string", "description": "loan: what the money is for, short, in the group's language"},
                        "kind": {"type": "string", "enum": list(KINDS), "description": "problem: what it is about"},
-                       "place": {"type": "string", "enum": list(PLACE_NAMES) + [""], "description": "bribe: which office"},
+                       "place": {"type": "string", "enum": list(PLACE_NAMES), "description": "bribe only: which office"},
                        "detail": {"type": "string", "description": "problem or bribe: one short sentence in the group's language, her own facts only"},
                        "said": {"type": "string", "description": "the words this came from"}},
                        "required": ["type", "members"]}},
@@ -350,6 +351,12 @@ def _numbers(text: str) -> list[int]:
 
 def rules_events(text: str, mems: list[dict], weekly: int) -> list[dict]:
     """A simple reading for when the AI is not available: one member named, and a few clear words."""
+    speaker = None
+    head, sep, rest = text.partition(":")
+    if sep and len(head) <= 40:
+        speaker = next((m for m in mems if m["name"].casefold() == head.strip().casefold()), None)
+        if speaker:
+            text = rest
     t = text.casefold()
     named = [m for m in mems if m["name"].casefold() in t or m["name"].casefold().split()[0] in t]
     nums = _numbers(text)
@@ -357,6 +364,8 @@ def rules_events(text: str, mems: list[dict], weekly: int) -> list[dict]:
     out: list[dict] = []
     if has("আসেনি", "আসেননি", "অনুপস্থিত", "absent", "didn't come", "hayupo", "hakuja", "no vino", "faltó"):
         return [{"type": "absent", "members": [m["name"] for m in named], "said": text}] if named else []
+    if not named and speaker:
+        named = [speaker]  # "Rina: here is my saving" is about Rina
     if len(named) != 1:
         return []
     who = [named[0]["name"]]
@@ -408,6 +417,7 @@ def understand(g: dict, b: dict, text: str | None, audio: str | None, mime: str)
             return heard[:2000], evs[:30], "ai"
         except Exception as exc:  # noqa: BLE001
             log.warning("meeting AI failed: %s", exc)
+            _last_error["meeting"] = f"{type(exc).__name__}: {str(exc)[:300]}"
             if audio:
                 from .tools import _transcribe
                 text = _transcribe(audio, mime, g["lang"])
@@ -534,7 +544,10 @@ def heard(g: dict, text: str | None, audio: str | None, mime: str = "audio/wav")
     _append_transcript(m["id"], {"text": words, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                                  "results": [{k: v for k, v in r.items() if k in ("kind", "member", "amount", "ok", "case_kind", "place")}
                                              for r in results]})
-    return {"heard": words, "results": results, "source": source, "board": board(g, m["id"])}
+    out = {"heard": words, "results": results, "source": source, "board": board(g, m["id"])}
+    if source == "rules" and _last_error.get("meeting"):
+        out["note"] = _last_error["meeting"]  # why the AI was not used (no key or URL is ever in it)
+    return out
 
 
 # ------------------------------------------------------------------------------------------------- summary

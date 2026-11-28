@@ -42,7 +42,7 @@ jobs:
           echo "== Circle: a made-up group meeting, read by the real AI"
           GS=toolcheck-circle-$(date +%s)
           G=$(curl -s --max-time 60 -H 'content-type: application/json' -d "{\"session_id\":\"$GS\",\"name\":\"Toolcheck Samity\",\"country\":\"BD\",\"lang\":\"bn\",\"weekly_saving\":50,\"opening_fund\":10000,\"members\":[\"সালমা\",\"রিনা\",\"নাসরিন\",\"জবা\",\"শেফালি\"]}" $B/v1/groups | python3 -c "import sys,json; print(json.load(sys.stdin)['group']['id'])")
-          heard() { curl -s --max-time 90 -w "  [HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "{\"session_id\":\"$GS\",\"text\":\"$1\"}" $B/v1/groups/$G/heard | python3 -c "import sys,json; d=sys.stdin.read(); j,_,t=d.rpartition('}'); r=json.loads(j+'}'); print(r['source'], [(x.get('kind'), x.get('member'), x.get('amount'), x.get('ok')) for x in r['results']], t.strip())"; }
+          heard() { curl -s --max-time 90 -w "  [HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "{\"session_id\":\"$GS\",\"text\":\"$1\"}" $B/v1/groups/$G/heard | python3 -c "import sys,json; d=sys.stdin.read(); j,_,t=d.rpartition('}'); r=json.loads(j+'}'); print(r['source'], r.get('note', ''), [(x.get('kind'), x.get('member'), x.get('amount'), x.get('ok')) for x in r['results']], t.strip())"; }
           heard "সালমা: সভা শুরু করছি। আজ শেফালি আসেননি।"
           heard "রিনা: আমার সঞ্চয় ৫০ টাকা।"
           heard "নাসরিন: আমার ৫০, আর ঋণের কিস্তি ২০০ টাকা।"
