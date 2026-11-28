@@ -1,0 +1,20 @@
+name: ai-check
+
+# Asks the live server a few made-up questions, in each language, and prints exactly what came back and how long it took.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          B=https://herevo.onrender.com
+          curl -s --max-time 120 -w "\n[HTTP %{http_code} in %{time_total}s]\n" $B/health
+          echo "== AI self-test"; curl -s --max-time 120 -w "\n[HTTP %{http_code} in %{time_total}s]\n" $B/health/ai
+          ask() { curl -s --max-time 120 -w "\n[HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "$1" $B/v1/ask | cut -c1-700; }
+          echo "== ask bn"; ask '{"session_id":"aicheck-bn-0001","country":"BD","text":"ধানের পাতা হলুদ হয়ে যাচ্ছে, কী করব?"}'
+          echo "== ask en"; ask '{"session_id":"aicheck-en-0001","country":"BD","text":"My husband died. What is my share of the land?"}'
+          echo "== ask sw"; ask '{"session_id":"aicheck-sw-0001","country":"KE","text":"Majani ya mahindi yanageuka manjano, nifanye nini?"}'
+          echo "== ask es"; ask '{"session_id":"aicheck-es-0001","country":"MX","text":"Mi esposo murió. ¿Cuál es mi parte de la parcela?"}'
