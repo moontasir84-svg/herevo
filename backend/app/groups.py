@@ -549,7 +549,8 @@ def summary(g: dict, b: dict) -> str:
     present = t["present"] if t["present"] is not None else t["total"]
     s: list[str] = []
     loans_ok = [ln for ln in b["loans"] if ln["this_meeting"] and ln["status"] == "approved"]
-    new_cases = [x for x in b["cases"] if x["this_meeting"]]
+    # A member's violence case is never named aloud: the group may include people close to the one hurting her.
+    new_cases = [x for x in b["cases"] if x["this_meeting"] and x["kind"] != "violence"]
     pname = lambda p: PLACE_NAMES.get(p or "union_parishad", PLACE_NAMES["union_parishad"]).get(L, p)  # noqa: E731
     kname = lambda k: KIND_NAMES.get(k, KIND_NAMES["other"]).get(L, k)  # noqa: E731
     if L == "bn":

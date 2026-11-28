@@ -154,6 +154,19 @@ def test_sample_groups_fill_the_programme_view_without_names():
     assert b["credit"]["shareable"] is True and b["credit"]["weeks"] >= 26
 
 
+def test_violence_case_is_never_named_aloud():
+    fake = MeetLLM()
+    try:
+        gid = _make(fake)["group"]["id"]
+        fake.next = [{"type": "problem", "members": ["Nasrin"], "kind": "violence", "detail": "Her husband beats her."}]
+        b = _heard(gid, "Nasrin: my husband beats me")["board"]
+        assert any(c["kind"] == "violence" for c in b["cases"])  # the case exists for her and the champion
+        s = client.post(f"/v1/groups/{gid}/close", json={"session_id": SID}).json()["summary"]
+        assert "Nasrin" not in s and "safety" not in s
+    finally:
+        llm.set_llm(None)
+
+
 def test_money_formats():
     assert groups.money(116800, "BD", "en") == "Tk 1,16,800"
     assert groups.money(116800, "BD", "bn") == "১,১৬,৮০০ টাকা"
