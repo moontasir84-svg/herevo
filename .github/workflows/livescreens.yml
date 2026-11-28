@@ -1,0 +1,23 @@
+name: live-screens
+
+# Opens the live site in a fresh browser and saves screenshots (downloadable from the run), to show exactly
+# what a new visitor sees. Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          mkdir -p shots && cd .github/scripts && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cd ../.. && node .github/scripts/live_screens.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-screens
+          path: shots/
