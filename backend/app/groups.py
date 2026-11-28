@@ -739,12 +739,21 @@ def make_samples(owner: str, country: str = "BD") -> list[str]:
                     active.append({"member_id": mem["id"], "instalment": inst, "left": 10})
             if w in (weeks - 9, weeks - 3):
                 kind, detail = spec["problems"][(gi + w) % len(spec["problems"])]
-                c = open_case(g, mid, rnd.choice(mems), kind, detail, None, radar=False)
+                c = open_case(g, mid, mems[(w * 7 + gi) % len(mems)], kind, detail, None, radar=False)
+                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (dt.datetime.combine(held, dt.time(9), dt.timezone.utc), c["case_id"]))
                 st = "resolved" if w == weeks - 9 and gi == 0 else ("office" if gi == 1 else "rights")
                 set_case_status(gid, c["case_id"], st)
+                who = {"land": "Legal aid (sample)", "violence": "Trained helper (sample)", "money": "Money mentor (sample)"}.get(kind)
+                note = {"en": "Called her; papers requested.", "bn": "ফোন করা হয়েছে; কাগজ চাওয়া হয়েছে।",
+                        "sw": "Tumempigia simu; tumeomba karatasi.", "es": "Se le llamó; se pidieron los papeles."}[spec["lang"]]
+                at = dt.datetime.combine(held, dt.time(10), dt.timezone.utc) + dt.timedelta(hours=rnd.choice([6, 20, 30, 52]))
+                _q("UPDATE group_cases SET assigned = %s, notes = %s, next_date = %s WHERE id = %s",
+                   (who, Jsonb([{"at": at.isoformat(timespec="seconds"), "text": note}]),
+                    None if st == "resolved" else today + dt.timedelta(days=rnd.choice([2, 5, 9])), c["case_id"]))
             if w in (weeks - 6, weeks - 2):
                 place, detail = spec["bribes"][(gi + w) % len(spec["bribes"])]
-                open_case(g, mid, None, "bribe", detail, place, radar=False)
+                b = open_case(g, mid, None, "bribe", detail, place, radar=False)
+                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (dt.datetime.combine(held, dt.time(9), dt.timezone.utc), b["case_id"]))
         set_consent(gid, len(mems) - 1 if gi < 2 else 0)
         ids.append(gid)
     return ids

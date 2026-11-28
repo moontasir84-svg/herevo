@@ -874,6 +874,92 @@ def programme_view(session_id: str, authorization: str | None = Header(default=N
     return groups.programme(_owner(session_id, authorization))
 
 
+# ------------------------------------------------------------------------------------------------------------
+# The Journey Engine (her goals), the expert & partner portal and the command center (from the HerEvo blueprint).
+
+class GoalIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    text: str | None = Field(default=None, max_length=2000)
+    audio: str | None = Field(default=None, max_length=8_000_000)
+    mime: str = Field(default="audio/wav", max_length=40)
+    lang: str = Field(default="bn", pattern="^(bn|en|sw|es)$")
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+
+
+class StepIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    index: int = Field(ge=0, le=20)
+    done: bool = True
+
+
+class CaseNoteIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    text: str | None = Field(default=None, max_length=600)
+    next_date: str | None = Field(default=None, pattern="^\\d{4}-\\d{2}-\\d{2}$")
+    assigned: str | None = Field(default=None, max_length=60)
+    status: str | None = Field(default=None, pattern="^(open|rights|papers|office|resolved)$")
+
+
+@app.post("/v1/goals")
+def goal_make(body: GoalIn, authorization: str | None = Header(default=None)):
+    """She says a goal; the Navigator turns it into steps from Discover to Grow, each through a HerEvo tool."""
+    from . import journey
+    owner = _owner(body.session_id, authorization)
+    if not (body.text or body.audio):
+        raise HTTPException(422, "Send text or audio")
+    if rate_limited("goals:" + owner, 20):
+        raise HTTPException(429, "Too many new goals. Please wait a few minutes.")
+    return journey.make_goal(owner, body.text, body.lang, body.country, body.audio, body.mime)
+
+
+@app.get("/v1/goals")
+def goal_list(session_id: str, authorization: str | None = Header(default=None)):
+    from . import journey
+    return {"goals": journey.goals(_owner(session_id, authorization))}
+
+
+@app.post("/v1/goals/{gid}/step")
+def goal_step(gid: int, body: StepIn, authorization: str | None = Header(default=None)):
+    from . import journey
+    g = journey.set_step(_owner(body.session_id, authorization), gid, body.index, body.done)
+    if not g:
+        raise HTTPException(404, "No such goal or step")
+    return g
+
+
+@app.delete("/v1/goals/{gid}")
+def goal_drop(gid: int, session_id: str, authorization: str | None = Header(default=None)):
+    from . import journey
+    journey.drop_goal(_owner(session_id, authorization), gid)
+    return {"ok": True}
+
+
+@app.get("/v1/portal")
+def portal_view(session_id: str, authorization: str | None = Header(default=None)):
+    """The expert & partner portal: cases raised in this programme's group meetings."""
+    from . import journey
+    return journey.portal(_owner(session_id, authorization))
+
+
+@app.post("/v1/portal/cases/{cid}")
+def portal_note(cid: int, body: CaseNoteIn, authorization: str | None = Header(default=None)):
+    import datetime as _dt
+
+    from . import journey
+    owner = _owner(body.session_id, authorization)
+    nd = _dt.date.fromisoformat(body.next_date) if body.next_date else None
+    if not journey.case_note(owner, cid, body.text, nd, body.assigned, body.status):
+        raise HTTPException(404, "No such case")
+    return journey.portal(owner)
+
+
+@app.get("/v1/command")
+def command_center():
+    """The command center: health, AI operations, knowledge packs and impact. Counts only, no personal data."""
+    from . import journey
+    return journey.command()
+
+
 # The web app is served last, so API routes always take priority.
 if WEB_DIR.is_dir():
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

@@ -660,6 +660,115 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .sumtools{display:flex;justify-content:center;margin-top:14px}
 @media (max-width:899px){.feedcard{position:static}.mstatus{top:60px}.feed{max-height:none}}
 
+/* ---- blueprint: her dashboard, journey, business, learning, portal, command center ---- */
+#bnav{display:none}
+@media (max-width:899px){
+  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  #bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:700;border-radius:12px}
+  #bnav a svg{width:23px;height:23px}
+  #bnav a.on{color:var(--shapla)}
+  body:not(.nobnav) main{padding-bottom:90px!important}
+  body.nobnav #bnav{display:none}
+}
+.hh{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hhero{border-radius:28px;padding:22px 20px;background:linear-gradient(160deg,#1D1A3A,#2C2657);color:#fff;display:grid;gap:10px}
+.hhero .wb{font-size:12px;letter-spacing:.14em;font-weight:700;color:#C9C3E0}
+.hhero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0}
+.hhero p{margin:0;color:#E4E0F5;font-size:17px}
+.hmic{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:22px;padding:14px 16px;background:rgba(255,255,255,.1);color:#fff;margin-top:6px;transition:background .2s}
+.hmic .mi{flex:none;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8CBC,#E5307A 60%,#B0175C);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(229,48,122,.5)}
+.hmic .mi svg{width:30px;height:30px}
+.hmic .mt{display:grid;gap:2px}.hmic .mt b{font-size:20px;font-family:var(--f-display)}.hmic .mt small{color:#D9D4EE;font-size:14px}
+.hmic.on{background:rgba(229,80,143,.25)}.hmic.on .mi{animation:pulse2 1s infinite}
+.hmic.small{background:var(--ink)}
+.htype{display:grid;gap:6px}.htype small{color:#C9C3E0}
+.htype input,.gtype{width:100%;min-height:48px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 16px;font-size:16px}
+.gtype{border-color:var(--line);background:var(--paper);color:var(--ink);margin-top:10px}
+.htype input::placeholder{color:#A9A3C8}
+.hstat{margin:0;min-height:1.3em;display:flex;align-items:center;gap:8px;font-weight:600}
+.gcard{display:grid;gap:8px;padding:16px 18px;border-radius:22px;background:var(--surface);border:1.5px solid var(--line)}
+.gtop{display:flex;justify-content:space-between;gap:8px}.gtop small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.gtop b{color:var(--good)}
+.gcard h3{margin:0;font-family:var(--f-display);font-size:21px;line-height:1.25}
+.pbar{height:10px;border-radius:5px;background:#F4ECDC;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#6CC58F);border-radius:5px}
+.stagebar{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.stagebar li{display:grid;justify-items:center;gap:3px;text-align:center}
+.stagebar span{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;background:#F4ECDC;color:var(--muted)}
+.stagebar small{font-size:11px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.stagebar li.past span{background:var(--good);color:#fff}.stagebar li.now span{background:var(--shapla);color:#fff;box-shadow:0 0 0 4px rgba(229,80,143,.2)}.stagebar li.now small{color:var(--shapla)}
+.gnext{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--rehearse-2);text-decoration:none;color:var(--ink)}
+.gnext small{font-size:12px;font-weight:700;color:var(--rehearse);text-transform:uppercase;letter-spacing:.05em;flex:none}
+.gnext b{flex:1;min-width:0;font-size:15.5px}.gnext svg{width:18px;height:18px;flex:none}
+.gdone{margin:0;font-weight:700;color:var(--good)}
+.nogoal{display:flex;gap:12px;align-items:center;padding:16px;border-radius:20px;border:1.5px dashed var(--line);color:var(--muted)}.nogoal svg{width:26px;height:26px;flex:none}.nogoal p{margin:0}
+.jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jtile{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 22%,transparent);text-decoration:none;color:var(--ink);min-height:76px;transition:transform .15s}
+.jtile:hover{transform:translateY(-2px)}
+.jtile>span:last-child{display:grid;gap:2px;min-width:0}.jtile b{font-size:15.5px;line-height:1.25}.jtile small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.ji{flex:none;width:44px;height:44px;border-radius:14px;background:var(--c,var(--ink));color:#fff;display:flex;align-items:center;justify-content:center}.ji svg{width:23px;height:23px}
+.ji.big{width:64px;height:64px;border-radius:20px}.ji.big svg{width:34px;height:34px}
+.sugs{display:grid;gap:8px}
+.sug{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.sug>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}.sug small{color:var(--muted);font-size:13px}.sug>svg{width:18px;height:18px;color:var(--muted)}
+.si{flex:none;width:38px;height:38px;border-radius:12px;background:var(--her);color:var(--ink);display:flex;align-items:center;justify-content:center}.si svg{width:20px;height:20px}
+.circle.narrow2{max-width:760px}
+.glist{display:grid;gap:10px}
+.gfull{display:grid;gap:12px}.gfull .gcard{border:0;padding:0}
+.said{margin:0;color:var(--muted);font-style:italic}
+.gask{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:14px;background:var(--warn-2)}.gask svg{width:18px;height:18px;flex:none;margin-top:3px}
+.gsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gsteps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper)}
+.gsteps li.done{opacity:.6}.gsteps li.done b{text-decoration:line-through}
+.gchk{position:relative;flex:none;width:30px;height:30px}.gchk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.gchk .box{display:block;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:#fff}
+.gchk input:checked+.box{background:var(--good);border-color:var(--good)}
+.gchk input:checked+.box::after{content:"✓";color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;height:100%}
+.gchk input:focus-visible+.box{outline:3px solid var(--her);outline-offset:2px}
+.gst{flex:1;min-width:0;display:grid;gap:1px}.gst small{font-size:11.5px;font-weight:700;color:var(--shapla);text-transform:uppercase;letter-spacing:.05em}.gst span{font-size:13.5px;color:var(--muted)}
+.gfoot{display:flex;justify-content:space-between;align-items:center}
+.newg{display:grid;gap:4px}
+.blabel{display:block;font-size:14.5px;color:var(--muted);margin-bottom:6px}
+.bitems{display:grid;gap:8px;margin-bottom:8px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 130px 40px;gap:8px;align-items:center}
+.brow input{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:0 12px;font-size:16px;width:100%}
+.bizres{display:grid;gap:10px}
+.bizres h2{font-family:var(--f-display);font-weight:800;font-size:22px;margin:0}
+.kpi.bad b{color:var(--danger)}
+.bwarn{display:flex;gap:8px;align-items:center;margin:0;padding:10px 12px;border-radius:14px;background:var(--danger-2);color:#A82A14;font-weight:600}.bwarn svg{width:20px;height:20px;flex:none}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ltile{display:grid;gap:8px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 22%,transparent);text-decoration:none;color:var(--ink)}
+.ltile .ji{background:var(--c)}.ltile b{font-size:16.5px;line-height:1.3}.ldone{color:var(--good);font-weight:700}
+.lesson{display:grid;gap:12px;padding:20px;border-radius:24px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 24%,transparent)}
+.lesson .ji{background:var(--c)}.lesson p{margin:0;font-size:18px;line-height:1.7}
+.back2{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;text-decoration:none;min-height:40px}.back2 svg{width:18px;height:18px}
+.quiz{display:grid;gap:14px}.quiz h2{font-family:var(--f-display);margin:0}
+.qq{display:grid;gap:8px}.qq>b{font-size:16.5px}
+.qopts{display:grid;gap:8px}
+.qopts button{min-height:50px;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;color:var(--ink)}
+.qopts button.ok{background:var(--good-2);border-color:var(--good);font-weight:700}.qopts button.no{background:var(--danger-2);border-color:var(--danger)}
+.opps{display:grid;gap:10px}
+.opp{display:grid;gap:4px;padding:14px 16px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line)}
+.ohead{display:flex;gap:6px;flex-wrap:wrap}.opp>b{font-size:16.5px}.opp small{color:var(--muted)}.osrc{font-size:12px}
+.ocall{justify-self:start;margin-top:6px;min-height:46px;font-size:15px;background:var(--good)}
+.sosbig{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--danger);color:#fff;text-decoration:none}
+.sosbig svg{width:30px;height:30px}.sosbig b{font-family:var(--f-display);font-size:28px;display:block;line-height:1}.sosbig small{color:#FFE3DC}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #F4ECDC}.prow:last-child{border:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters .mini-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pcases{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+@media (max-width:420px){.pcases{grid-template-columns:minmax(0,1fr)}}
+.pcase{display:grid;gap:8px;padding:14px 16px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--rehearse)}
+.pcase.bribe,.pcase.violence{border-left-color:var(--danger)}.pcase.money{border-left-color:var(--warn)}
+.pcase p{margin:0;font-size:15px}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 14px}.pmeta small{color:var(--muted)}.pmeta .due{color:var(--rehearse);font-weight:700}
+.pnotes{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}.pnotes small{color:var(--muted)}
+.pedit summary{cursor:pointer;font-weight:700;color:var(--rehearse);min-height:36px;display:flex;align-items:center}
+.pform{display:grid;gap:8px;margin-top:6px}.pform>input,.pform select{min-height:46px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font-size:15.5px;background:var(--paper);width:100%}
+.pform .inp input{min-height:46px;font-size:15.5px}
+.cmd .card{border-radius:22px}
+.cmapcard .wmap{height:240px;border-radius:16px;background:#1D1A3A;overflow:hidden;margin-bottom:10px}
+.okline{display:flex;gap:8px;align-items:center;font-weight:700;margin:0 0 10px}.mdot.ok{background:var(--good);animation:none}
+.priv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.priv li{display:flex;gap:8px;align-items:center}.priv svg{width:18px;height:18px;color:var(--good)}
+
 /* ---- the big mic: the one thing she needs to find ---- */
 .micwrap{position:relative;width:min(54vw,200px);height:min(54vw,200px);margin:30px 0 18px;--lvl:0}
 .micwrap::before,.micwrap::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:5px solid var(--her);opacity:0;animation:callme 2.4s ease-out infinite;pointer-events:none}
@@ -1506,7 +1615,7 @@ function hearBrowser(btn, onText, onEnd){
 }
 
 /* ============================================================== shell */
-const TITLES = {newgroup:'newGroup', group:'myGroups', programme:'myGroups', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
+const TITLES = {groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
 function bar(name){
   const b = $('#bar'); fill(b);
   b.append(h('button', {class:'menubtn', type:'button', 'aria-label': t('menu'), onclick: openDrawer}, icon('menu')));
@@ -1552,7 +1661,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const CIRCLE_NAV = [['home','person','#245A40','myGroups'], ['programme','chart','#0E7C86','programmeT'], ['chat','chat','var(--shapla)','cAlone']];
+const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#1D1A3A','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
 function navs(key){
@@ -1560,7 +1669,7 @@ function navs(key){
   const item = (n) => h('a', {class:'it' + (n[0] === key ? ' on' : ''), href:'#' + n[0], style:`--c:${n[2]}`, onclick: closeDrawer}, h('i', null, icon(n[1])), t(n[3]));
   const hist = h('div', {class:'hist'});
   fill(rail, h('div', {class:'railtop'}, h('a', {class:'logo', href:'#home', onclick: closeDrawer}, logo(), wordmark()), h('button', {class:'closedrawer', type:'button', 'aria-label':'Close', onclick: closeDrawer}, icon('x'))),
-    h('div', {class:'grp'}, t('circleT')),
+    h('div', {class:'grp'}, 'HerEvo'),
     CIRCLE_NAV.map(item),
     h('div', {class:'grp'}, t('history')),
     h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')),
@@ -1607,7 +1716,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: CircleHub, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -1616,6 +1725,8 @@ function route(){
   const [name, arg] = (location.hash.slice(1) || 'home').split('/');
   const key = VIEWS[name] ? name : 'home';
   bar(key); navs(key); closeDrawer();
+  bottomNav({home:'home', goals:'goals', chat:'chat', safety:'safety', profile:'profile'}[key] || '');
+  document.body.classList.toggle('nobnav', key === 'chat' || key === 'group');
   const v = h('div', {class:'view view-' + key}); v.append(VIEWS[key](arg));
   fill($('#view'), v);
   const app = $('#app'); if (app.scrollTop) app.scrollTop = 0; window.scrollTo(0, 0);
@@ -3181,6 +3292,440 @@ function Programme(){
         [['pay1', 'pay1d'], ['pay2', 'pay2d'], ['pay3', 'pay3d']].map(([a, b], i) => h('div', {class:'payrow'}, h('span', {class:'pn'}, cNum(i + 1)), h('div', null, h('b', null, t(a)), h('small', null, t(b))), h('b', {class:'price'}, t('price'))))));
   }
   draw();
+  return root;
+}
+
+/* ============================================================== the HerEvo blueprint: her dashboard, journey, business, learning, portal, command center */
+const BT = {
+  en: {
+    welcomeBack:'WELCOME BACK', helloName:'Hello, {n}!', hello:'Hello!', achieve:'What would you like to achieve today?',
+    talkBig:'Talk to HerEvo', talkSub:'Say your goal or your problem. HerEvo makes you a plan.', ownLang:'You can speak in your own language.', typeGoal:'or type it', goalPh:'e.g. I have 5,000 taka and want to start a business from home', makingPlan:'Making your plan…', listeningGoal:'Listening… tap again when you finish',
+    yourJourney:'Your journey', tFin:'My finances', tFinD:'Income, expenses & savings', tBiz:'My business', tBizD:'Start, manage & grow', tLearn:'Learn & grow', tLearnD:'Skills and education', tRights:'My rights', tRightsD:'Legal information & support', tFarm:'My farming', tFarmD:'Crops, livestock, markets', tOpp:'Find opportunities', tOppD:'Services, training, support', tGroup:'My group', tGroupD:'Savings group meeting',
+    currentGoal:'Your current goal', nextStep:'Next step', openStep:'Open', noGoal:'No goal yet. Tap the mic and say what you want to achieve.',
+    suggH:'Suggested for you', whyL:'Why', sug1:'Tell HerEvo one goal', sug1d:'A goal becomes a step-by-step plan you can tick off.', sug2:'Join or start a savings group', sug2d:'Women who save together can borrow fairly and build a credit record.', sug3:'Write down today’s sales', sug3d:'Your income record helps you get a loan later.', sug4:'Learn: {x}', sug4d:'It is the next step in your plan.',
+    nHome:'Home', nGoals:'My goals', nAsk:'Ask AI', nSafety:'Safety', nProfile:'Profile',
+    sg_discover:'Discover', sg_plan:'Plan', sg_learn:'Learn', sg_act:'Act', sg_earn:'Earn', sg_grow:'Grow',
+    tl_business:'Work out costs and profit with your own prices', tl_money:'Write down each sale and expense', tl_learn:'Short lesson', tl_group:'Save every week in a group', tl_share:'See your share of the land', tl_lens:'Have your papers read to you', tl_rehearse:'Practise the hard conversation', tl_counter:'Get help at the office', tl_witness:'Keep a private diary', tl_opportunities:'See checked services near you', tl_chat:'Tell HerEvo your skills, time and money', tl_call:'Call for help now',
+    goalsH:'My goals', newGoal:'New goal', doneL:'done', askNext:'HerEvo asks', dropGoal:'Remove', goalDone:'Goal reached!', heardYou:'You said',
+    bizH:'My business', bizSub:'Your own numbers. HerEvo never guesses prices: the calculator does the sums.', bizIdea:'What will you sell?', bizIdeaPh:'e.g. eggs', bizStart:'Things to buy to start', bizItem:'Item', bizCost:'Cost', bizAdd:'Add item', bizUnit:'You pay for one', bizPrice:'You sell one for', bizWeek:'You sell this many a week', bizOther:'Other costs a week (transport, rent)', bizRes:'Your numbers', rStart:'Money to start', rUnit:'Profit on each one', rMargin:'Margin', rWeek:'Profit a week', rBack:'Weeks to earn back the start money', rNever:'You lose money on each one: raise the price or lower the cost.', rNoSales:'Add how many you sell a week.', bizSaved:'Saved on this phone', weeksW:'weeks', readNumbers:'Read my numbers aloud',
+    learnH:'Learn & grow', learnSub:'Short lessons, read aloud. Tap one.', lessonDone:'Learned', checkH:'Quick check', rightA:'Right!', wrongA:'Not quite. Listen again.', backLessons:'All lessons',
+    oppH:'Find opportunities', oppSub:'Checked services that help women in your country. Job, buyer and training listings appear here when partner organisations join; HerEvo never makes them up.', freeL:'Free', kd_emergency:'Emergency', kd_helpline:'Helpline', kd_legal_aid:'Legal aid', kd_other:'Service', callL:'Call', oppGroup:'Savings groups', oppGroupD:'Start a group, or see how a group meeting works.',
+    rightsH:'My rights', rightsSub:'Know your rights and get them, step by step.',
+    safetyH:'Safety', safetySub:'If you are in danger now, call first.', safeDiary:'Private diary', safeOffice:'Help at an office', safeHelper:'Talk to a trained helper',
+    profileH:'Profile', langL:'Language', voiceL:'Read answers aloud', accountL:'Account', forTeams:'For teams and partners',
+    portalH:'Expert & Partner Portal', portalSub:'Cases raised in group meetings, for lawyers, legal aid and trained helpers.', pOpen:'Open cases', pUnassigned:'Not assigned', pDue:'Due this week', pResp:'Median first response', pResolved:'Resolved this month', hoursL:'hours', allL:'All', assignedTo:'Handled by', nextDate:'Next appointment', addNote:'Add a note', saveL:'Save', assignPh:'e.g. Legal aid lawyer', notePh:'What happened, what is next', openedL:'Opened', noPortal:'No cases yet. Cases appear here when problems are raised in group meetings.',
+    cmdH:'Command Center', cmdSub:'HerEvo at a glance: health, AI, knowledge and impact. Numbers only, no personal data.', cHealth:'System health', allOk:'All systems working', testMode:'Test mode: made-up data only', cAI:'AI operations', readyL:'ready', restingL:'resting', answers30:'Answers (30 days)', fallback30:'Saved answers used', medianL:'Median answer time', p90L:'9 in 10 answered within', cPacks:'Knowledge packs', entriesL:'checked entries', needsReview:'Needs lawyer review', reviewedL:'Reviewed', cImpact:'Impact (30 days)', womenL:'Women', helpersL:'Helper cases', salesL:'Sales recorded', warnL:'Warnings', cCircle:'Groups and goals', goalsL:'Goals', goalsDoneL:'Goals reached', accountsL:'Accounts', groupsL:'Groups', meetingsL:'Meetings (30 days)', cPrivacy:'Privacy', pr1:'No phone numbers stored', pr2:'PINs hashed (PBKDF2-SHA256)', pr3:'Warning map names an area only after 3 reports', pr4:'Free AI used for made-up data only', liveC:'Countries live', secs:'s',
+  },
+  bn: {
+    welcomeBack:'আবার স্বাগতম', helloName:'আসসালামু আলাইকুম, {n}!', hello:'আসসালামু আলাইকুম!', achieve:'আজ আপনি কী করতে চান?',
+    talkBig:'HerEvo-কে বলুন', talkSub:'আপনার লক্ষ্য বা সমস্যা বলুন। HerEvo ধাপে ধাপে পরিকল্পনা করে দেবে।', ownLang:'নিজের ভাষায় বলুন।', typeGoal:'বা লিখুন', goalPh:'যেমন: আমার ৫,০০০ টাকা আছে, বাড়ি থেকে ব্যবসা করতে চাই', makingPlan:'পরিকল্পনা তৈরি হচ্ছে…', listeningGoal:'শুনছি… শেষ হলে আবার চাপ দিন',
+    yourJourney:'আপনার পথচলা', tFin:'আমার টাকা', tFinD:'আয়, খরচ ও সঞ্চয়', tBiz:'আমার ব্যবসা', tBizD:'শুরু, চালানো ও বড় করা', tLearn:'শিখুন ও এগোন', tLearnD:'দক্ষতা ও শিক্ষা', tRights:'আমার অধিকার', tRightsD:'আইনি তথ্য ও সহায়তা', tFarm:'আমার চাষাবাদ', tFarmD:'ফসল, গবাদিপশু, বাজার', tOpp:'সুযোগ খুঁজুন', tOppD:'সেবা, প্রশিক্ষণ, সহায়তা', tGroup:'আমার সমিতি', tGroupD:'সঞ্চয় দলের সভা',
+    currentGoal:'আপনার এখনকার লক্ষ্য', nextStep:'পরের ধাপ', openStep:'খুলুন', noGoal:'এখনো কোনো লক্ষ্য নেই। মাইকে চাপ দিয়ে বলুন আপনি কী করতে চান।',
+    suggH:'আপনার জন্য', whyL:'কেন', sug1:'HerEvo-কে একটি লক্ষ্য বলুন', sug1d:'লক্ষ্যটি ধাপে ধাপে পরিকল্পনা হয়ে যাবে, একটা একটা করে টিক দিতে পারবেন।', sug2:'সঞ্চয় দলে যোগ দিন বা দল খুলুন', sug2d:'একসাথে সঞ্চয় করলে ন্যায্য ঋণ পাওয়া যায়, ঋণের রেকর্ডও তৈরি হয়।', sug3:'আজকের বিক্রি লিখে রাখুন', sug3d:'আয়ের হিসাব পরে ঋণ পেতে কাজে লাগবে।', sug4:'শিখুন: {x}', sug4d:'এটাই আপনার পরিকল্পনার পরের ধাপ।',
+    nHome:'হোম', nGoals:'লক্ষ্য', nAsk:'জিজ্ঞাসা', nSafety:'নিরাপত্তা', nProfile:'প্রোফাইল',
+    sg_discover:'বোঝা', sg_plan:'পরিকল্পনা', sg_learn:'শেখা', sg_act:'করা', sg_earn:'আয়', sg_grow:'বড় হওয়া',
+    tl_business:'নিজের দাম দিয়ে খরচ আর লাভ হিসাব করুন', tl_money:'প্রতিটি বিক্রি আর খরচ লিখে রাখুন', tl_learn:'ছোট পাঠ', tl_group:'প্রতি সপ্তাহে দলে সঞ্চয় করুন', tl_share:'জমিতে আপনার ভাগ দেখুন', tl_lens:'কাগজ পড়িয়ে নিন', tl_rehearse:'কঠিন কথাটার মহড়া দিন', tl_counter:'অফিসে সাহায্য নিন', tl_witness:'গোপন ডায়েরি রাখুন', tl_opportunities:'কাছের যাচাই করা সেবা দেখুন', tl_chat:'আপনার দক্ষতা, সময় আর টাকার কথা HerEvo-কে বলুন', tl_call:'এখনই সাহায্যের জন্য ফোন করুন',
+    goalsH:'আমার লক্ষ্য', newGoal:'নতুন লক্ষ্য', doneL:'শেষ', askNext:'HerEvo জানতে চায়', dropGoal:'মুছুন', goalDone:'লক্ষ্য পূরণ হয়েছে!', heardYou:'আপনি বলেছেন',
+    bizH:'আমার ব্যবসা', bizSub:'আপনার নিজের সংখ্যা। HerEvo কখনো দাম আন্দাজ করে না: হিসাব করে ক্যালকুলেটর।', bizIdea:'কী বিক্রি করবেন?', bizIdeaPh:'যেমন: ডিম', bizStart:'শুরু করতে যা কিনতে হবে', bizItem:'জিনিস', bizCost:'দাম', bizAdd:'জিনিস যোগ করুন', bizUnit:'একটার কেনা দাম', bizPrice:'একটার বিক্রির দাম', bizWeek:'সপ্তাহে কয়টা বিক্রি করেন', bizOther:'সপ্তাহে অন্য খরচ (যাতায়াত, ভাড়া)', bizRes:'আপনার হিসাব', rStart:'শুরু করতে লাগবে', rUnit:'প্রতিটিতে লাভ', rMargin:'লাভের হার', rWeek:'সপ্তাহে লাভ', rBack:'শুরুর টাকা উঠতে কত সপ্তাহ', rNever:'প্রতিটিতে লোকসান হচ্ছে: দাম বাড়ান বা খরচ কমান।', rNoSales:'সপ্তাহে কয়টা বিক্রি করেন, লিখুন।', bizSaved:'এই ফোনে রাখা আছে', weeksW:'সপ্তাহ', readNumbers:'হিসাব শুনিয়ে দিন',
+    learnH:'শিখুন ও এগোন', learnSub:'ছোট পাঠ, পড়ে শোনানো হয়। একটিতে চাপ দিন।', lessonDone:'শেখা হয়েছে', checkH:'একটু যাচাই', rightA:'ঠিক!', wrongA:'হয়নি। আবার শুনুন।', backLessons:'সব পাঠ',
+    oppH:'সুযোগ খুঁজুন', oppSub:'আপনার দেশে নারীদের জন্য যাচাই করা সেবা। কাজ, ক্রেতা আর প্রশিক্ষণের খবর সহযোগী প্রতিষ্ঠান যুক্ত হলে এখানে আসবে; HerEvo কখনো বানিয়ে বলে না।', freeL:'বিনামূল্যে', kd_emergency:'জরুরি', kd_helpline:'হেল্পলাইন', kd_legal_aid:'আইনি সহায়তা', kd_other:'সেবা', callL:'ফোন', oppGroup:'সঞ্চয় দল', oppGroupD:'দল খুলুন, বা দলের সভা কীভাবে চলে দেখুন।',
+    rightsH:'আমার অধিকার', rightsSub:'নিজের অধিকার জানুন, ধাপে ধাপে আদায় করুন।',
+    safetyH:'নিরাপত্তা', safetySub:'এখন বিপদে থাকলে আগে ফোন করুন।', safeDiary:'গোপন ডায়েরি', safeOffice:'অফিসে সাহায্য', safeHelper:'প্রশিক্ষিত সহায়তাকর্মীর সঙ্গে কথা',
+    profileH:'প্রোফাইল', langL:'ভাষা', voiceL:'উত্তর শুনিয়ে দেবে', accountL:'অ্যাকাউন্ট', forTeams:'দল ও সহযোগীদের জন্য',
+    portalH:'বিশেষজ্ঞ ও সহযোগী পোর্টাল', portalSub:'সমিতির সভায় ওঠা বিষয়, আইনজীবী, আইনি সহায়তা ও সহায়তাকর্মীদের জন্য।', pOpen:'খোলা বিষয়', pUnassigned:'দায়িত্ব দেওয়া হয়নি', pDue:'এ সপ্তাহে তারিখ', pResp:'প্রথম সাড়া (মাঝামাঝি)', pResolved:'এ মাসে সমাধান', hoursL:'ঘণ্টা', allL:'সব', assignedTo:'দায়িত্বে', nextDate:'পরের তারিখ', addNote:'নোট লিখুন', saveL:'সংরক্ষণ', assignPh:'যেমন: আইনি সহায়তার আইনজীবী', notePh:'কী হলো, এরপর কী', openedL:'খোলা হয়েছে', noPortal:'এখনো কোনো বিষয় নেই। সমিতির সভায় সমস্যা উঠলে এখানে আসবে।',
+    cmdH:'কমান্ড সেন্টার', cmdSub:'এক নজরে HerEvo: সিস্টেম, AI, জ্ঞানভাণ্ডার আর প্রভাব। শুধু সংখ্যা, কারও ব্যক্তিগত তথ্য নয়।', cHealth:'সিস্টেমের অবস্থা', allOk:'সব ঠিকমতো চলছে', testMode:'পরীক্ষামূলক: শুধু বানানো তথ্য', cAI:'AI কার্যক্রম', readyL:'প্রস্তুত', restingL:'বিশ্রামে', answers30:'উত্তর (৩০ দিন)', fallback30:'সংরক্ষিত উত্তর', medianL:'উত্তরের মাঝামাঝি সময়', p90L:'১০টির ৯টি উত্তর এর মধ্যে', cPacks:'জ্ঞানভাণ্ডার', entriesL:'যাচাই করা তথ্য', needsReview:'আইনজীবীর যাচাই বাকি', reviewedL:'যাচাই হয়েছে', cImpact:'প্রভাব (৩০ দিন)', womenL:'নারী', helpersL:'সহায়তাকর্মীর কাছে', salesL:'বিক্রি লেখা', warnL:'সতর্কবার্তা', cCircle:'দল ও লক্ষ্য', goalsL:'লক্ষ্য', goalsDoneL:'পূরণ হওয়া লক্ষ্য', accountsL:'অ্যাকাউন্ট', groupsL:'দল', meetingsL:'সভা (৩০ দিন)', cPrivacy:'গোপনীয়তা', pr1:'ফোন নম্বর রাখা হয় না', pr2:'গোপন সংখ্যা হ্যাশ করা (PBKDF2-SHA256)', pr3:'৩টি রিপোর্টের আগে কোনো এলাকার নাম দেখানো হয় না', pr4:'বিনামূল্যের AI শুধু বানানো তথ্যে', liveC:'চালু দেশ', secs:' সে.',
+  },
+  sw: {
+    welcomeBack:'KARIBU TENA', helloName:'Habari, {n}!', hello:'Habari!', achieve:'Ungependa kufanikisha nini leo?',
+    talkBig:'Ongea na HerEvo', talkSub:'Sema lengo lako au tatizo lako. HerEvo itakupangia hatua.', ownLang:'Unaweza kuongea kwa lugha yako.', typeGoal:'au andika', goalPh:'mfano: Nina shilingi 5,000 na nataka kuanza biashara nyumbani', makingPlan:'Ninaandaa mpango wako…', listeningGoal:'Ninasikiliza… bonyeza tena ukimaliza',
+    yourJourney:'Safari yako', tFin:'Pesa zangu', tFinD:'Mapato, matumizi na akiba', tBiz:'Biashara yangu', tBizD:'Anza, endesha na kuza', tLearn:'Jifunze na ukue', tLearnD:'Ujuzi na elimu', tRights:'Haki zangu', tRightsD:'Taarifa za kisheria na msaada', tFarm:'Kilimo changu', tFarmD:'Mazao, mifugo, masoko', tOpp:'Tafuta fursa', tOppD:'Huduma, mafunzo, msaada', tGroup:'Kikundi changu', tGroupD:'Mkutano wa kikundi cha akiba',
+    currentGoal:'Lengo lako la sasa', nextStep:'Hatua inayofuata', openStep:'Fungua', noGoal:'Bado hakuna lengo. Bonyeza kipaza sauti na useme unachotaka kufanikisha.',
+    suggH:'Tunapendekeza', whyL:'Kwa nini', sug1:'Iambie HerEvo lengo moja', sug1d:'Lengo linakuwa mpango wa hatua unazoweza kuweka alama.', sug2:'Jiunge au anzisha kikundi cha akiba', sug2d:'Wanawake wanaoweka akiba pamoja hukopa kwa haki na hujenga rekodi ya mkopo.', sug3:'Andika mauzo ya leo', sug3d:'Rekodi ya mapato inakusaidia kupata mkopo baadaye.', sug4:'Jifunze: {x}', sug4d:'Ni hatua inayofuata katika mpango wako.',
+    nHome:'Nyumbani', nGoals:'Malengo', nAsk:'Uliza AI', nSafety:'Usalama', nProfile:'Wasifu',
+    sg_discover:'Gundua', sg_plan:'Panga', sg_learn:'Jifunze', sg_act:'Tenda', sg_earn:'Pata', sg_grow:'Kua',
+    tl_business:'Hesabu gharama na faida kwa bei zako mwenyewe', tl_money:'Andika kila mauzo na matumizi', tl_learn:'Somo fupi', tl_group:'Weka akiba kila wiki kwenye kikundi', tl_share:'Ona sehemu yako ya ardhi', tl_lens:'Somewa karatasi zako', tl_rehearse:'Fanya mazoezi ya mazungumzo magumu', tl_counter:'Pata msaada ofisini', tl_witness:'Weka shajara ya siri', tl_opportunities:'Ona huduma zilizohakikiwa karibu nawe', tl_chat:'Iambie HerEvo ujuzi, muda na pesa yako', tl_call:'Piga simu kwa msaada sasa',
+    goalsH:'Malengo yangu', newGoal:'Lengo jipya', doneL:'imekamilika', askNext:'HerEvo inauliza', dropGoal:'Ondoa', goalDone:'Lengo limefikiwa!', heardYou:'Ulisema',
+    bizH:'Biashara yangu', bizSub:'Namba zako mwenyewe. HerEvo haibuni bei: kikokotoo kinafanya hesabu.', bizIdea:'Utauza nini?', bizIdeaPh:'mfano: mayai', bizStart:'Vitu vya kununua kuanza', bizItem:'Kitu', bizCost:'Gharama', bizAdd:'Ongeza kitu', bizUnit:'Unanunua kimoja kwa', bizPrice:'Unauza kimoja kwa', bizWeek:'Unauza vingapi kwa wiki', bizOther:'Gharama nyingine kwa wiki (usafiri, kodi)', bizRes:'Namba zako', rStart:'Pesa ya kuanza', rUnit:'Faida kwa kila kimoja', rMargin:'Kiwango cha faida', rWeek:'Faida kwa wiki', rBack:'Wiki za kurudisha pesa ya kuanza', rNever:'Unapata hasara kwa kila kimoja: panda bei au punguza gharama.', rNoSales:'Ongeza unauza vingapi kwa wiki.', bizSaved:'Imehifadhiwa kwenye simu hii', weeksW:'wiki', readNumbers:'Nisomee namba zangu',
+    learnH:'Jifunze na ukue', learnSub:'Masomo mafupi, yanasomwa kwa sauti. Bonyeza moja.', lessonDone:'Umejifunza', checkH:'Jaribio fupi', rightA:'Sahihi!', wrongA:'Sivyo. Sikiliza tena.', backLessons:'Masomo yote',
+    oppH:'Tafuta fursa', oppSub:'Huduma zilizohakikiwa zinazowasaidia wanawake nchini mwako. Kazi, wanunuzi na mafunzo yataonekana hapa mashirika washirika yakijiunga; HerEvo haibuni.', freeL:'Bure', kd_emergency:'Dharura', kd_helpline:'Simu ya msaada', kd_legal_aid:'Msaada wa kisheria', kd_other:'Huduma', callL:'Piga', oppGroup:'Vikundi vya akiba', oppGroupD:'Anzisha kikundi, au ona mkutano wa kikundi unavyofanya kazi.',
+    rightsH:'Haki zangu', rightsSub:'Jua haki zako na uzipate, hatua kwa hatua.',
+    safetyH:'Usalama', safetySub:'Ukiwa hatarini sasa, piga simu kwanza.', safeDiary:'Shajara ya siri', safeOffice:'Msaada ofisini', safeHelper:'Ongea na msaidizi aliyefunzwa',
+    profileH:'Wasifu', langL:'Lugha', voiceL:'Majibu kwa sauti', accountL:'Akaunti', forTeams:'Kwa timu na washirika',
+    portalH:'Lango la Wataalamu na Washirika', portalSub:'Kesi zilizotajwa mikutanoni mwa vikundi, kwa mawakili, msaada wa kisheria na wasaidizi.', pOpen:'Kesi wazi', pUnassigned:'Hazijapewa mtu', pDue:'Za wiki hii', pResp:'Jibu la kwanza (wastani)', pResolved:'Zilizotatuliwa mwezi huu', hoursL:'saa', allL:'Zote', assignedTo:'Anashughulikia', nextDate:'Miadi ijayo', addNote:'Ongeza maelezo', saveL:'Hifadhi', assignPh:'mfano: Wakili wa msaada wa kisheria', notePh:'Kilichotokea, kinachofuata', openedL:'Ilifunguliwa', noPortal:'Bado hakuna kesi. Kesi zitaonekana hapa matatizo yakitajwa mikutanoni.',
+    cmdH:'Kituo cha Amri', cmdSub:'HerEvo kwa mtazamo mmoja: mfumo, AI, maarifa na matokeo. Namba tu, hakuna data binafsi.', cHealth:'Hali ya mfumo', allOk:'Mifumo yote inafanya kazi', testMode:'Hali ya majaribio: data ya mfano tu', cAI:'Shughuli za AI', readyL:'tayari', restingL:'inapumzika', answers30:'Majibu (siku 30)', fallback30:'Majibu yaliyohifadhiwa', medianL:'Muda wa kawaida wa jibu', p90L:'Majibu 9 kati ya 10 ndani ya', cPacks:'Vifurushi vya maarifa', entriesL:'taarifa zilizohakikiwa', needsReview:'Inasubiri wakili', reviewedL:'Imehakikiwa', cImpact:'Matokeo (siku 30)', womenL:'Wanawake', helpersL:'Kesi za wasaidizi', salesL:'Mauzo yaliyoandikwa', warnL:'Tahadhari', cCircle:'Vikundi na malengo', goalsL:'Malengo', goalsDoneL:'Malengo yaliyofikiwa', accountsL:'Akaunti', groupsL:'Vikundi', meetingsL:'Mikutano (siku 30)', cPrivacy:'Faragha', pr1:'Hakuna namba za simu zinazohifadhiwa', pr2:'PIN zimefichwa (PBKDF2-SHA256)', pr3:'Ramani inataja eneo baada ya ripoti 3 tu', pr4:'AI ya bure kwa data ya mfano tu', liveC:'Nchi zilizo hai', secs:'s',
+  },
+  es: {
+    welcomeBack:'BIENVENIDA DE NUEVO', helloName:'¡Hola, {n}!', hello:'¡Hola!', achieve:'¿Qué te gustaría lograr hoy?',
+    talkBig:'Habla con HerEvo', talkSub:'Di tu meta o tu problema. HerEvo te arma un plan.', ownLang:'Puedes hablar en tu idioma.', typeGoal:'o escríbelo', goalPh:'p. ej. Tengo 5,000 pesos y quiero empezar un negocio desde casa', makingPlan:'Armando tu plan…', listeningGoal:'Escuchando… toca otra vez al terminar',
+    yourJourney:'Tu camino', tFin:'Mis finanzas', tFinD:'Ingresos, gastos y ahorro', tBiz:'Mi negocio', tBizD:'Empezar, manejar y crecer', tLearn:'Aprende y crece', tLearnD:'Habilidades y educación', tRights:'Mis derechos', tRightsD:'Información legal y apoyo', tFarm:'Mi campo', tFarmD:'Cultivos, animales, mercados', tOpp:'Buscar oportunidades', tOppD:'Servicios, capacitación, apoyo', tGroup:'Mi grupo', tGroupD:'Reunión del grupo de ahorro',
+    currentGoal:'Tu meta actual', nextStep:'Siguiente paso', openStep:'Abrir', noGoal:'Todavía no hay meta. Toca el micrófono y di lo que quieres lograr.',
+    suggH:'Sugerido para ti', whyL:'Por qué', sug1:'Dile a HerEvo una meta', sug1d:'La meta se vuelve un plan paso a paso que puedes ir marcando.', sug2:'Únete o crea un grupo de ahorro', sug2d:'Las mujeres que ahorran juntas piden prestado de forma justa y crean historial de crédito.', sug3:'Anota las ventas de hoy', sug3d:'Tu registro de ingresos te ayuda a conseguir un préstamo después.', sug4:'Aprende: {x}', sug4d:'Es el siguiente paso de tu plan.',
+    nHome:'Inicio', nGoals:'Mis metas', nAsk:'Pregunta', nSafety:'Seguridad', nProfile:'Perfil',
+    sg_discover:'Descubrir', sg_plan:'Planear', sg_learn:'Aprender', sg_act:'Actuar', sg_earn:'Ganar', sg_grow:'Crecer',
+    tl_business:'Calcula costos y ganancia con tus propios precios', tl_money:'Anota cada venta y gasto', tl_learn:'Lección corta', tl_group:'Ahorra cada semana en un grupo', tl_share:'Ve tu parte de la tierra', tl_lens:'Que te lean tus papeles', tl_rehearse:'Ensaya la conversación difícil', tl_counter:'Recibe ayuda en la oficina', tl_witness:'Lleva un diario privado', tl_opportunities:'Ve servicios verificados cerca de ti', tl_chat:'Cuéntale a HerEvo tus habilidades, tiempo y dinero', tl_call:'Llama para pedir ayuda ya',
+    goalsH:'Mis metas', newGoal:'Nueva meta', doneL:'hecho', askNext:'HerEvo pregunta', dropGoal:'Quitar', goalDone:'¡Meta lograda!', heardYou:'Dijiste',
+    bizH:'Mi negocio', bizSub:'Tus propios números. HerEvo nunca adivina precios: la calculadora hace las cuentas.', bizIdea:'¿Qué vas a vender?', bizIdeaPh:'p. ej. huevos', bizStart:'Lo que hay que comprar para empezar', bizItem:'Cosa', bizCost:'Costo', bizAdd:'Agregar', bizUnit:'Pagas por uno', bizPrice:'Vendes uno en', bizWeek:'Vendes tantos por semana', bizOther:'Otros gastos por semana (transporte, renta)', bizRes:'Tus números', rStart:'Dinero para empezar', rUnit:'Ganancia por cada uno', rMargin:'Margen', rWeek:'Ganancia por semana', rBack:'Semanas para recuperar lo invertido', rNever:'Pierdes dinero en cada uno: sube el precio o baja el costo.', rNoSales:'Agrega cuántos vendes por semana.', bizSaved:'Guardado en este teléfono', weeksW:'semanas', readNumbers:'Léeme mis números',
+    learnH:'Aprende y crece', learnSub:'Lecciones cortas, leídas en voz alta. Toca una.', lessonDone:'Aprendida', checkH:'Pregunta rápida', rightA:'¡Correcto!', wrongA:'No exactamente. Escucha otra vez.', backLessons:'Todas las lecciones',
+    oppH:'Buscar oportunidades', oppSub:'Servicios verificados que ayudan a las mujeres en tu país. Empleos, compradores y capacitaciones aparecerán aquí cuando se unan organizaciones aliadas; HerEvo nunca los inventa.', freeL:'Gratis', kd_emergency:'Emergencia', kd_helpline:'Línea de ayuda', kd_legal_aid:'Asesoría legal', kd_other:'Servicio', callL:'Llamar', oppGroup:'Grupos de ahorro', oppGroupD:'Crea un grupo o mira cómo funciona una reunión.',
+    rightsH:'Mis derechos', rightsSub:'Conoce tus derechos y hazlos valer, paso a paso.',
+    safetyH:'Seguridad', safetySub:'Si estás en peligro ahora, llama primero.', safeDiary:'Diario privado', safeOffice:'Ayuda en una oficina', safeHelper:'Hablar con una acompañante capacitada',
+    profileH:'Perfil', langL:'Idioma', voiceL:'Leer respuestas en voz alta', accountL:'Cuenta', forTeams:'Para equipos y aliados',
+    portalH:'Portal de Expertas y Aliados', portalSub:'Casos planteados en reuniones de grupo, para abogadas, asesoría legal y acompañantes.', pOpen:'Casos abiertos', pUnassigned:'Sin asignar', pDue:'Con cita esta semana', pResp:'Primera respuesta (mediana)', pResolved:'Resueltos este mes', hoursL:'horas', allL:'Todos', assignedTo:'A cargo', nextDate:'Próxima cita', addNote:'Agregar nota', saveL:'Guardar', assignPh:'p. ej. Abogada de asesoría legal', notePh:'Qué pasó, qué sigue', openedL:'Abierto', noPortal:'Todavía no hay casos. Aparecen aquí cuando se plantea un problema en una reunión.',
+    cmdH:'Centro de Mando', cmdSub:'HerEvo de un vistazo: sistema, IA, conocimiento e impacto. Solo números, sin datos personales.', cHealth:'Estado del sistema', allOk:'Todo funciona', testMode:'Modo de prueba: solo datos inventados', cAI:'Operaciones de IA', readyL:'lista', restingL:'en pausa', answers30:'Respuestas (30 días)', fallback30:'Respuestas guardadas usadas', medianL:'Tiempo típico de respuesta', p90L:'9 de 10 respondidas en', cPacks:'Paquetes de conocimiento', entriesL:'datos verificados', needsReview:'Falta revisión legal', reviewedL:'Revisado', cImpact:'Impacto (30 días)', womenL:'Mujeres', helpersL:'Casos con acompañante', salesL:'Ventas anotadas', warnL:'Alertas', cCircle:'Grupos y metas', goalsL:'Metas', goalsDoneL:'Metas logradas', accountsL:'Cuentas', groupsL:'Grupos', meetingsL:'Reuniones (30 días)', cPrivacy:'Privacidad', pr1:'No se guardan números de teléfono', pr2:'PIN cifrados (PBKDF2-SHA256)', pr3:'El mapa nombra una zona solo tras 3 reportes', pr4:'IA gratuita solo con datos inventados', liveC:'Países activos', secs:' s',
+  },
+};
+for (const k of Object.keys(BT)) Object.assign(T[k], BT[k]);
+
+const LESSONS = [
+  {id:'record', icon:'book', c:'#1F5FD0', en:['Keep a record of your money', 'Write down, or tell HerEvo, every sale and every cost on the same day. At the end of the week, add up the sales and take away the costs: what is left is your profit. A record shows a lender you can repay, and shows you which work pays best.', [['What is your profit?', ['All the money you received', 'Sales minus costs', 'What you spent'], 1], ['Why keep a record?', ['To show you can repay a loan', 'Nobody uses it', 'To pay more tax'], 0]]],
+    bn:['টাকার হিসাব রাখুন', 'প্রতিটি বিক্রি আর খরচ সেদিনই লিখে রাখুন, বা HerEvo-কে বলুন। সপ্তাহ শেষে বিক্রি যোগ করে খরচ বাদ দিন: যা থাকে, সেটাই লাভ। হিসাব থাকলে ঋণদাতা বোঝে আপনি শোধ করতে পারবেন, আর আপনিও বোঝেন কোন কাজে লাভ বেশি।', [['লাভ কোনটা?', ['যত টাকা হাতে এসেছে', 'বিক্রি থেকে খরচ বাদ দিয়ে যা থাকে', 'যত খরচ করেছেন'], 1], ['হিসাব রাখবেন কেন?', ['ঋণ শোধ করতে পারবেন, তা দেখাতে', 'কোনো কাজে লাগে না', 'বেশি কর দিতে'], 0]]],
+    sw:['Weka rekodi ya pesa zako', 'Andika, au iambie HerEvo, kila mauzo na kila gharama siku hiyo hiyo. Mwisho wa wiki, jumlisha mauzo na utoe gharama: kinachobaki ndiyo faida yako. Rekodi inamwonyesha mkopeshaji kwamba unaweza kulipa, na inakuonyesha kazi ipi inalipa zaidi.', [['Faida yako ni ipi?', ['Pesa yote uliyopokea', 'Mauzo ukitoa gharama', 'Ulichotumia'], 1], ['Kwa nini uweke rekodi?', ['Kuonyesha unaweza kulipa mkopo', 'Haina kazi', 'Kulipa kodi zaidi'], 0]]],
+    es:['Lleva la cuenta de tu dinero', 'Anota, o dile a HerEvo, cada venta y cada gasto el mismo día. Al final de la semana, suma las ventas y resta los gastos: lo que queda es tu ganancia. Un registro le muestra a un prestamista que puedes pagar, y a ti qué trabajo deja más.', [['¿Cuál es tu ganancia?', ['Todo el dinero que recibiste', 'Ventas menos gastos', 'Lo que gastaste'], 1], ['¿Para qué llevar un registro?', ['Para mostrar que puedes pagar un préstamo', 'No sirve', 'Para pagar más impuestos'], 0]]]},
+  {id:'price', icon:'coin', c:'#B57400', en:['Pricing what you sell', 'First add up what one item costs you: materials, transport and your time. Your price must be above that cost, or you lose money on each sale. Check what others nearby charge, then try your numbers in the business calculator.', [['One item costs you 10 and you sell it for 9. You…', ['Make money', 'Lose money', 'Break even'], 1], ['What should your price cover?', ['Only the materials', 'All your costs, plus some profit', 'Nothing'], 1]]],
+    bn:['বিক্রির দাম ঠিক করা', 'আগে হিসাব করুন একটা জিনিসে আপনার কত খরচ: কাঁচামাল, যাতায়াত আর আপনার সময়। দাম অবশ্যই সেই খরচের বেশি হতে হবে, নইলে প্রতিটি বিক্রিতে লোকসান। আশেপাশে অন্যরা কত নেয় দেখুন, তারপর ব্যবসার ক্যালকুলেটরে নিজের সংখ্যা দিয়ে দেখুন।', [['একটা জিনিসে খরচ ১০ টাকা, বিক্রি ৯ টাকায়। তাহলে…', ['লাভ', 'লোকসান', 'সমান সমান'], 1], ['দামে কী কী ধরতে হবে?', ['শুধু কাঁচামাল', 'সব খরচ, সঙ্গে কিছু লাভ', 'কিছুই না'], 1]]],
+    sw:['Kupanga bei ya unachouza', 'Kwanza jumlisha gharama ya kitu kimoja: malighafi, usafiri na muda wako. Bei yako lazima iwe juu ya gharama hiyo, la sivyo unapata hasara kila unapouza. Angalia wengine karibu wanauza kwa bei gani, kisha jaribu namba zako kwenye kikokotoo cha biashara.', [['Kitu kimoja kinakugharimu 10 na unakiuza kwa 9. Wewe…', ['Unapata faida', 'Unapata hasara', 'Hupati wala hupotezi'], 1], ['Bei yako inapaswa kulipia nini?', ['Malighafi tu', 'Gharama zote, pamoja na faida kidogo', 'Hakuna'], 1]]],
+    es:['Ponerle precio a lo que vendes', 'Primero suma lo que te cuesta una pieza: materiales, transporte y tu tiempo. Tu precio debe estar arriba de ese costo, o pierdes dinero en cada venta. Mira cuánto cobran otras cerca, y prueba tus números en la calculadora de negocio.', [['Una pieza te cuesta 10 y la vendes en 9. Tú…', ['Ganas', 'Pierdes', 'Quedas igual'], 1], ['¿Qué debe cubrir tu precio?', ['Solo los materiales', 'Todos tus costos, más algo de ganancia', 'Nada'], 1]]]},
+  {id:'save', icon:'heart', c:'#21894A', en:['Saving safely', 'Save a small amount every week, even when it is little: saving regularly matters more than saving a lot once. Keep savings in a savings group, a bank or a mobile account, not hidden at home where they can be lost or taken. Decide what the saving is for, so it is easier not to spend it.', [['What matters most?', ['Saving a big amount once', 'Saving a little every week', 'Never saving'], 1], ['The safest place for savings?', ['Hidden at home', 'A savings group, bank or mobile account', 'With a stranger who promises to double it'], 1]]],
+    bn:['নিরাপদে সঞ্চয়', 'প্রতি সপ্তাহে অল্প হলেও কিছু সঞ্চয় করুন: একবারে অনেক জমানোর চেয়ে নিয়মিত জমানো বেশি জরুরি। সঞ্চয় রাখুন সমিতিতে, ব্যাংকে বা মোবাইল অ্যাকাউন্টে, ঘরে লুকিয়ে নয়, সেখানে হারাতে বা কেউ নিয়ে নিতে পারে। সঞ্চয় কীসের জন্য, ঠিক করে রাখুন, তাহলে খরচ না করা সহজ হয়।', [['কোনটা বেশি জরুরি?', ['একবারে অনেক টাকা জমানো', 'প্রতি সপ্তাহে অল্প অল্প জমানো', 'কখনো না জমানো'], 1], ['সঞ্চয় রাখার সবচেয়ে নিরাপদ জায়গা?', ['ঘরে লুকিয়ে', 'সমিতি, ব্যাংক বা মোবাইল অ্যাকাউন্ট', 'যে অচেনা লোক দ্বিগুণ করে দেবে বলে'], 1]]],
+    sw:['Kuweka akiba kwa usalama', 'Weka kiasi kidogo kila wiki, hata kama ni kidogo: kuweka akiba mara kwa mara ni muhimu kuliko kuweka kingi mara moja. Weka akiba kwenye kikundi cha akiba, benki au akaunti ya simu, si kuificha nyumbani ambako inaweza kupotea au kuchukuliwa. Amua akiba ni ya nini, ili iwe rahisi kutoitumia.', [['Kipi ni muhimu zaidi?', ['Kuweka kingi mara moja', 'Kuweka kidogo kila wiki', 'Kutoweka kamwe'], 1], ['Mahali salama zaidi pa akiba?', ['Kuificha nyumbani', 'Kikundi cha akiba, benki au akaunti ya simu', 'Kwa mgeni anayeahidi kuizidisha mara mbili'], 1]]],
+    es:['Ahorrar de forma segura', 'Ahorra algo cada semana, aunque sea poco: ahorrar con constancia importa más que ahorrar mucho una vez. Guarda tus ahorros en un grupo de ahorro, un banco o una cuenta en el celular, no escondidos en casa donde se pueden perder o te los pueden quitar. Decide para qué es el ahorro, así cuesta menos gastarlo.', [['¿Qué importa más?', ['Ahorrar mucho una vez', 'Ahorrar poco cada semana', 'No ahorrar'], 1], ['¿El lugar más seguro para ahorrar?', ['Escondido en casa', 'Un grupo de ahorro, banco o cuenta en el celular', 'Con un desconocido que promete duplicarlo'], 1]]]},
+  {id:'loans', icon:'hand', c:'#C2267A', en:['Borrowing safely', 'Before you borrow, ask for the total amount you will pay back, in writing, not only the weekly payment. Borrow from your group, a licensed bank or a licensed microfinance lender. Borrow for something that earns money, and only as much as it can repay.', [['What must you ask before borrowing?', ['The total you will pay back', 'Nothing', 'Only the weekly payment'], 0], ['A good reason to borrow?', ['Something that earns the money to repay it', 'A celebration', 'To repay another loan'], 0]]],
+    bn:['নিরাপদে ঋণ নেওয়া', 'ঋণ নেওয়ার আগে লিখিতভাবে জেনে নিন মোট কত টাকা ফেরত দিতে হবে, শুধু সাপ্তাহিক কিস্তি নয়। ঋণ নিন নিজের সমিতি, অনুমোদিত ব্যাংক বা অনুমোদিত ক্ষুদ্রঋণ প্রতিষ্ঠান থেকে। এমন কাজে ঋণ নিন যা আয় করে, আর ততটুকুই নিন যা সেই আয় থেকে শোধ করা যায়।', [['ঋণ নেওয়ার আগে কী জানতে হবে?', ['মোট কত ফেরত দিতে হবে', 'কিছুই না', 'শুধু সাপ্তাহিক কিস্তি'], 0], ['ঋণ নেওয়ার ভালো কারণ কোনটা?', ['এমন কাজ যার আয় থেকে শোধ হবে', 'অনুষ্ঠান', 'অন্য ঋণ শোধ করা'], 0]]],
+    sw:['Kukopa kwa usalama', 'Kabla ya kukopa, uliza jumla utakayolipa, kwa maandishi, si malipo ya wiki tu. Kopa kutoka kikundi chako, benki yenye leseni au mkopeshaji wa mikopo midogo mwenye leseni. Kopa kwa kitu kinacholeta pesa, na kiasi tu ambacho kinaweza kulipa.', [['Lazima uulize nini kabla ya kukopa?', ['Jumla utakayolipa', 'Hakuna', 'Malipo ya wiki tu'], 0], ['Sababu nzuri ya kukopa?', ['Kitu kinacholeta pesa ya kulipa', 'Sherehe', 'Kulipa mkopo mwingine'], 0]]],
+    es:['Pedir prestado con seguridad', 'Antes de pedir prestado, pide por escrito el total que vas a devolver, no solo el pago semanal. Pide a tu grupo, a un banco autorizado o a una microfinanciera autorizada. Pide para algo que genere dinero, y solo lo que eso pueda pagar.', [['¿Qué debes preguntar antes de pedir prestado?', ['El total que vas a devolver', 'Nada', 'Solo el pago semanal'], 0], ['¿Una buena razón para pedir prestado?', ['Algo que genere el dinero para pagarlo', 'Una fiesta', 'Pagar otro préstamo'], 0]]]},
+  {id:'rights', icon:'scale', c:'#0E7C86', en:['Your rights to land and property', 'When a husband or father dies, the law gives his wife and daughters a share of his property; no one can take it by saying women get nothing. Never sign or thumbprint a paper that has not been read to you; HerEvo’s Paper Lens can read it. Free legal aid exists in your country, and HerEvo can show you where.', [['Someone says women get no land after a death. That is…', ['True', 'Not true: the law gives you a share', 'True only in villages'], 1], ['Before you sign a paper you cannot read…', ['Sign quickly', 'Have it read to you first', 'Trust the person who wrote it'], 1]]],
+    bn:['জমি ও সম্পত্তিতে আপনার অধিকার', 'স্বামী বা বাবা মারা গেলে আইন তাঁর স্ত্রী ও মেয়েদের সম্পত্তিতে ভাগ দেয়; “মেয়েরা কিছু পায় না” বলে কেউ তা নিয়ে নিতে পারে না। যে কাগজ আপনাকে পড়ে শোনানো হয়নি, তাতে কখনো সই বা টিপসই দেবেন না; HerEvo-র কাগজ পড়া (Paper Lens) পড়ে দিতে পারে। আপনার দেশে বিনামূল্যে আইনি সহায়তা আছে, HerEvo দেখিয়ে দেবে কোথায়।', [['কেউ বলছে মৃত্যুর পর মেয়েরা জমি পায় না। এটা…', ['সত্যি', 'সত্যি নয়: আইন আপনাকে ভাগ দেয়', 'শুধু গ্রামে সত্যি'], 1], ['যে কাগজ পড়তে পারেন না, তাতে সই করার আগে…', ['তাড়াতাড়ি সই', 'আগে পড়িয়ে নিন', 'যে লিখেছে তাকে বিশ্বাস করুন'], 1]]],
+    sw:['Haki zako za ardhi na mali', 'Mume au baba anapofariki, sheria inampa mke na binti zake sehemu ya mali yake; hakuna anayeweza kuichukua kwa kusema wanawake hawapati kitu. Usitie sahihi wala kidole kwenye karatasi ambayo hujasomewa; Paper Lens ya HerEvo inaweza kuisoma. Kuna msaada wa kisheria bure nchini mwako, na HerEvo inaweza kukuonyesha wapi.', [['Mtu anasema wanawake hawapati ardhi baada ya kifo. Hiyo ni…', ['Kweli', 'Si kweli: sheria inakupa sehemu', 'Kweli vijijini tu'], 1], ['Kabla ya kutia sahihi karatasi usiyoweza kusoma…', ['Tia sahihi haraka', 'Somewa kwanza', 'Mwamini aliyeiandika'], 1]]],
+    es:['Tus derechos a la tierra y los bienes', 'Cuando muere un esposo o un padre, la ley da a su esposa y a sus hijas una parte de sus bienes; nadie puede quitársela diciendo que las mujeres no reciben nada. Nunca firmes ni pongas tu huella en un papel que no te hayan leído; el Lector de Papeles de HerEvo puede leerlo. En tu país hay asesoría legal gratuita, y HerEvo te muestra dónde.', [['Alguien dice que las mujeres no heredan tierra. Eso es…', ['Cierto', 'Falso: la ley te da una parte', 'Cierto solo en los pueblos'], 1], ['Antes de firmar un papel que no puedes leer…', ['Firma rápido', 'Pide que te lo lean primero', 'Confía en quien lo escribió'], 1]]]},
+  {id:'scams', icon:'alert', c:'#DF3A1F', en:['Spotting loan and job scams', 'A real job or loan never asks you to pay a fee first to “release” it. Never tell anyone your PIN or the code sent to your phone, even someone who says they are from the bank. If an offer is very good and very urgent, stop and ask your group or HerEvo first.', [['A caller asks for the code sent to your phone. You…', ['Give it', 'Never give it', 'Give half of it'], 1], ['A job asks for a fee before you start. That is…', ['Normal', 'A warning sign', 'Good luck'], 1]]],
+    bn:['ঋণ ও চাকরির প্রতারণা চিনুন', 'আসল চাকরি বা ঋণ পেতে কখনো আগে টাকা দিতে হয় না। আপনার পিন বা ফোনে আসা কোড কাউকে বলবেন না, এমনকি কেউ নিজেকে ব্যাংকের লোক বললেও। কোনো প্রস্তাব খুব ভালো আর খুব তাড়াহুড়োর হলে থামুন, আগে সমিতি বা HerEvo-কে জিজ্ঞেস করুন।', [['ফোনে কেউ আপনার কাছে আসা কোডটা চাইছে। আপনি…', ['বলে দেবেন', 'কখনো বলবেন না', 'অর্ধেক বলবেন'], 1], ['কাজ শুরুর আগে চাকরিদাতা টাকা চাইছে। এটা…', ['স্বাভাবিক', 'সতর্ক হওয়ার লক্ষণ', 'ভাগ্য ভালো'], 1]]],
+    sw:['Kutambua utapeli wa mikopo na kazi', 'Kazi au mkopo halisi hauombi ulipe ada kwanza ili "kuutoa". Usimwambie mtu yeyote PIN yako au namba iliyotumwa kwenye simu yako, hata akisema ni wa benki. Ofa ikiwa nzuri sana na ya haraka sana, simama na uliza kikundi chako au HerEvo kwanza.', [['Mtu anapiga simu na kuomba namba iliyotumwa kwenye simu yako. Wewe…', ['Unampa', 'Humpi kamwe', 'Unampa nusu'], 1], ['Kazi inaomba ada kabla ya kuanza. Hiyo ni…', ['Kawaida', 'Ishara ya hatari', 'Bahati njema'], 1]]],
+    es:['Reconocer fraudes de préstamos y empleos', 'Un empleo o préstamo de verdad nunca te pide pagar primero para "liberarlo". Nunca le digas a nadie tu NIP ni el código que llega a tu teléfono, aunque diga que es del banco. Si una oferta es muy buena y muy urgente, detente y pregunta primero a tu grupo o a HerEvo.', [['Alguien llama y pide el código que te llegó. Tú…', ['Se lo das', 'Nunca se lo das', 'Le das la mitad'], 1], ['Un empleo pide una cuota antes de empezar. Eso es…', ['Normal', 'Una señal de alerta', 'Buena suerte'], 1]]]},
+];
+const lessonOf = (id) => LESSONS.find((l) => l.id === id) || LESSONS[0];
+const lessonText = (l) => l[S.lang] || l.en;
+const TOOL_HREF = {business:'#mybiz', money:'#money', group:'#groups', share:'#share', lens:'#lens', rehearse:'#rehearse', counter:'#counter', witness:'#witness', opportunities:'#opportunities', chat:'#chat', call:null};
+function stepHref(st){ return st.tool === 'learn' ? '#learn/' + (st.lesson || 'record') : TOOL_HREF[st.tool]; }
+function stepTitle(st){ return st.title || (st.tool === 'learn' ? t('tl_learn') + ': ' + lessonText(lessonOf(st.lesson))[0] : t('tl_' + st.tool)); }
+const STAGES = ['discover', 'plan', 'learn', 'act', 'earn', 'grow'];
+
+// ---------------------------------------------------------------- bottom navigation (phones), from the blueprint
+function bottomNav(key){
+  let nav = document.getElementById('bnav');
+  if (!nav){ nav = h('nav', {id:'bnav', 'aria-label':'Main'}); document.body.append(nav); }
+  const it = (k, ic, label, href) => h('a', {href, class: k === key ? 'on' : '', 'aria-current': k === key ? 'page' : null}, icon(ic), h('span', null, t(label)));
+  fill(nav, it('home', 'home', 'nHome', '#home'), it('goals', 'check', 'nGoals', '#goals'), it('chat', 'chat', 'nAsk', '#chat'), it('safety', 'shield', 'nSafety', '#safety'), it('profile', 'user', 'nProfile', '#profile'));
+}
+
+// ---------------------------------------------------------------- record her goal by voice
+function goalMic(btn, onText, onAudio){
+  let r = null;
+  btn.onclick = () => {
+    if (r){ r.stop(); return; }
+    stopSpeech();
+    if (!canRecord()){ toast(t('noMic')); return; }
+    btn.classList.add('on'); beep();
+    const label = btn.querySelector('.ml'); const old = label ? label.textContent : '';
+    if (label) label.textContent = t('listeningGoal');
+    r = recorder({pauseMs: 1600, maxSegMs: 40000, onError: (k) => { micError(k); btn.classList.remove('on'); r = null; if (label) label.textContent = old; },
+      onSegment: async (wav) => { btn.classList.remove('on'); r = null; if (label) label.textContent = old; if (!wav){ toast(t('heardNothing')); return; } onAudio(await toB64(wav)); }});
+  };
+}
+async function createGoal(payload, statusEl){
+  if (statusEl) fill(statusEl, h('span', {class:'spinner'}), ' ', t('makingPlan'));
+  try{
+    const g = await cApi('POST', '/v1/goals', Object.assign({lang: S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD'}, payload), 70000);
+    if (g.not_heard){ toast(t('heardNothing')); if (statusEl) fill(statusEl); return; }
+    location.hash = '#goals/' + g.id;
+  }catch(e){ toast(e.message || t('busy')); if (statusEl) fill(statusEl); }
+}
+
+// ---------------------------------------------------------------- her home dashboard
+function HerHome(){
+  const root = h('div', {class:'hh'});
+  const name = ACCOUNT ? ACCOUNT.name.split(' ')[0] : null;
+  const status = h('p', {class:'hstat', 'aria-live':'polite'});
+  const mic = h('button', {class:'hmic', type:'button', 'aria-label': t('talkBig')}, h('span', {class:'mi'}, icon('mic')), h('span', {class:'mt'}, h('b', {class:'ml'}, t('talkBig')), h('small', null, t('talkSub'))));
+  goalMic(mic, null, (audio) => createGoal({audio, mime:'audio/wav'}, status));
+  const typed = h('input', {type:'text', placeholder: t('goalPh'), 'aria-label': t('typeGoal'), onkeydown: (e) => { if (e.key === 'Enter' && typed.value.trim()){ createGoal({text: typed.value.trim()}, status); } }});
+  const goalBox = h('section', {class:'goalcard'}, h('p', {class:'sub'}, t('loadingT')));
+  const sugBox = h('div', {class:'sugs'});
+  const tile = (href, ic, c, title, desc) => h('a', {class:'jtile', href, style:`--c:${c}`}, h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, t(title)), h('small', null, t(desc))));
+  fill(root,
+    h('section', {class:'hhero'},
+      h('small', {class:'wb'}, t('welcomeBack')),
+      h('h1', null, name ? t('helloName').replace('{n}', name) : t('hello')),
+      h('p', null, t('achieve')), mic,
+      h('div', {class:'htype'}, h('small', null, t('ownLang') + ' · ' + t('typeGoal')), typed), status),
+    goalBox,
+    h('h2', {class:'ch2'}, t('yourJourney')),
+    h('div', {class:'jgrid'},
+      tile('#money', 'coin', '#B57400', 'tFin', 'tFinD'), tile('#mybiz', 'chart', '#21894A', 'tBiz', 'tBizD'),
+      tile('#learn', 'book', '#1F5FD0', 'tLearn', 'tLearnD'), tile('#rights', 'scale', '#0E7C86', 'tRights', 'tRightsD'),
+      tile('#ask/farm', 'sprout', '#2E7D32', 'tFarm', 'tFarmD'), tile('#opportunities', 'search', '#7A3FB8', 'tOpp', 'tOppD'),
+      tile('#groups', 'person', '#C2267A', 'tGroup', 'tGroupD')),
+    h('h2', {class:'ch2'}, t('suggH')), sugBox);
+  (async () => {
+    let gs = [];
+    try{ gs = (await cApi('GET', '/v1/goals')).goals; }catch(e){}
+    const g = gs.find((x) => x.status === 'active');
+    fill(goalBox, g ? goalCard(g, true) : h('div', {class:'nogoal'}, icon('check'), h('p', null, t('noGoal'))));
+    let groups = [];
+    try{ groups = (await cApi('GET', '/v1/groups')).groups; }catch(e){}
+    const sugs = [];
+    if (!g) sugs.push(['#home', 'mic', t('sug1'), t('sug1d')]);
+    const nx = g && g.next != null ? g.steps[g.next] : null;
+    if (nx && nx.tool === 'learn') sugs.push(['#learn/' + nx.lesson, 'book', t('sug4').replace('{x}', lessonText(lessonOf(nx.lesson))[0]), t('sug4d')]);
+    if (!groups.length) sugs.push(['#groups', 'person', t('sug2'), t('sug2d')]);
+    sugs.push(['#money', 'coin', t('sug3'), t('sug3d')]);
+    fill(sugBox, sugs.slice(0, 3).map(([href, ic, ti, why]) => h('a', {class:'sug', href}, h('span', {class:'si'}, icon(ic)), h('span', null, h('b', null, ti), h('small', null, t('whyL') + ': ' + why)), icon('arrow'))));
+  })();
+  return root;
+}
+function stageBar(cur){
+  const idx = STAGES.indexOf(cur);
+  return h('ol', {class:'stagebar'}, STAGES.map((s, i) => h('li', {class: i < idx ? 'past' : i === idx ? 'now' : ''}, h('span', null, cNum(i + 1)), h('small', null, t('sg_' + s)))));
+}
+function goalCard(g, compact){
+  const nx = g.next != null ? g.steps[g.next] : null;
+  return h('div', {class:'gcard'},
+    h('div', {class:'gtop'}, h('small', null, t('currentGoal')), h('b', null, cNum(g.progress) + '% ' + t('doneL'))),
+    h('h3', null, g.title), h('div', {class:'pbar'}, h('i', {style:`width:${g.progress}%`})), stageBar(g.stage),
+    nx ? h('a', {class:'gnext', href: compact ? '#goals/' + g.id : (stepHref(nx) || '#safety')}, h('small', null, t('nextStep')), h('b', null, stepTitle(nx)), icon('arrow')) : h('p', {class:'gdone'}, '🎉 ' + t('goalDone')));
+}
+
+// ---------------------------------------------------------------- my goals (the Journey Engine)
+function Goals(id){
+  const root = h('div', {class:'circle narrow2'});
+  const status = h('p', {class:'hstat'});
+  const mic = h('button', {class:'hmic small', type:'button'}, h('span', {class:'mi'}, icon('mic')), h('span', {class:'mt'}, h('b', {class:'ml'}, t('newGoal')), h('small', null, t('talkSub'))));
+  goalMic(mic, null, (audio) => createGoal({audio, mime:'audio/wav'}, status));
+  const typed = h('input', {type:'text', class:'gtype', placeholder: t('goalPh'), onkeydown: (e) => { if (e.key === 'Enter' && typed.value.trim()) createGoal({text: typed.value.trim()}, status); }});
+  const list = h('div', {class:'glist'}, h('p', {class:'sub'}, t('loadingT')));
+  fill(root, h('h1', {class:'ch1'}, t('goalsH')), list, h('section', {class:'card newg'}, mic, typed, status));
+  async function draw(){
+    let gs = [];
+    try{ gs = (await cApi('GET', '/v1/goals')).goals; }catch(e){ fill(list, h('p', {class:'sub'}, t('busy'))); return; }
+    if (!gs.length){ fill(list, h('div', {class:'nogoal'}, icon('check'), h('p', null, t('noGoal')))); return; }
+    const sel = gs.find((g) => String(g.id) === String(id)) || gs[0];
+    fill(list, full(sel), gs.filter((g) => g !== sel).map((g) => h('a', {class:'cgroup', href:'#goals/' + g.id}, h('span', {class:'gi', style:'background:var(--her);color:var(--ink)'}, cNum(g.progress) + '%'), h('span', {class:'gt'}, h('b', null, g.title), h('small', null, t('sg_' + g.stage))), icon('arrow'))));
+  }
+  function full(g){
+    return h('section', {class:'card gfull'},
+      goalCard(g, false),
+      g.said ? h('p', {class:'said'}, h('small', null, t('heardYou') + ': '), '“' + g.said + '”') : null,
+      g.ask ? h('p', {class:'gask'}, icon('info'), h('span', null, h('b', null, t('askNext') + ': '), g.ask)) : null,
+      h('ol', {class:'gsteps'}, g.steps.map((st, i) => {
+        const href = stepHref(st);
+        return h('li', {class: st.done ? 'done' : ''},
+          h('label', {class:'gchk'}, h('input', {type:'checkbox', checked: st.done || null, onchange: async (e) => {
+            try{ const ng = await cApi('POST', '/v1/goals/' + g.id + '/step', {index:i, done:e.target.checked}); fill(list.firstElementChild ? list : list, full(ng)); draw(); }catch(err){ toast(t('busy')); } }}), h('span', {class:'box'})),
+          h('div', {class:'gst'}, h('small', null, t('sg_' + st.stage)), h('b', null, stepTitle(st)), st.why ? h('span', null, st.why) : null),
+          st.tool === 'call' ? h('button', {class:'mini-btn', type:'button', onclick: openSOS}, t('callL')) : href ? h('a', {class:'mini-btn', href}, t('openStep')) : null);
+      })),
+      h('div', {class:'gfoot'}, listenBtn(() => [g.title, ...g.steps.map((s, i) => (i + 1) + '. ' + stepTitle(s))].join('. '), 'mini'),
+        h('button', {class:'danger-link', type:'button', onclick: async () => { try{ await cApi('DELETE', '/v1/goals/' + g.id); location.hash = '#goals'; draw(); }catch(e){} }}, t('dropGoal'))));
+  }
+  draw();
+  return root;
+}
+
+// ---------------------------------------------------------------- my business: her numbers, software does the sums
+function MyBiz(){
+  const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+  const saved = store.get('biz', {idea:'', items:[{name:'', cost:''}], unit:'', price:'', week:'', other:''});
+  const st = JSON.parse(JSON.stringify(saved));
+  const root = h('div', {class:'circle narrow2'});
+  const res = h('section', {class:'bizres'});
+  const itemsBox = h('div', {class:'bitems'});
+  const numIn = (key, label) => h('label', {class:'inp'}, label, h('input', {type:'number', min:'0', inputmode:'decimal', value: st[key], oninput: (e) => { st[key] = e.target.value; calc(); }}));
+  function drawItems(){
+    fill(itemsBox, st.items.map((it, i) => h('div', {class:'brow'},
+      h('input', {type:'text', placeholder: t('bizItem'), value: it.name, oninput: (e) => { it.name = e.target.value; calc(); }}),
+      h('input', {type:'number', min:'0', inputmode:'decimal', placeholder: t('bizCost'), value: it.cost, oninput: (e) => { it.cost = e.target.value; calc(); }}),
+      h('button', {type:'button', class:'mini', 'aria-label':'×', onclick: () => { st.items.splice(i, 1); if (!st.items.length) st.items.push({name:'', cost:''}); drawItems(); calc(); }}, icon('x')))));
+  }
+  let say = '';
+  function calc(){
+    store.set('biz', st);
+    const n = (v) => Math.max(0, parseFloat(v) || 0);
+    const start = st.items.reduce((a, it) => a + n(it.cost), 0);
+    const unit = n(st.unit), price = n(st.price), week = n(st.week), other = n(st.other);
+    const per = price - unit, margin = price > 0 ? Math.round(per / price * 100) : 0, weekly = per * week - other;
+    const back = weekly > 0 ? Math.ceil(start / weekly) : null;
+    const M = (x) => cMoney(x, cc);
+    const tiles = [['rStart', M(start)], ['rUnit', M(per)], ['rMargin', cNum(margin) + '%'], ['rWeek', M(weekly)], ['rBack', back == null ? '—' : cNum(back) + ' ' + t('weeksW')]];
+    const warn = price > 0 && per <= 0 ? t('rNever') : !week && price > 0 ? t('rNoSales') : null;
+    say = tiles.map(([k, v]) => t(k) + ': ' + v).join('. ') + (warn ? '. ' + warn : '');
+    fill(res, h('h2', null, t('bizRes')), h('div', {class:'ckpis'}, tiles.map(([k, v]) => h('div', {class:'kpi' + (k === 'rWeek' && weekly < 0 ? ' bad' : k === 'rWeek' ? ' good' : '')}, h('small', null, t(k)), h('b', null, v)))),
+      warn ? h('p', {class:'bwarn'}, icon('alert'), warn) : null,
+      h('div', {class:'cbtns'}, listenBtn(() => say, 'listen'), h('small', {class:'sub', style:'margin:0;align-self:center'}, t('bizSaved'))));
+  }
+  fill(root, h('h1', {class:'ch1'}, t('bizH')), h('p', {class:'sub'}, t('bizSub')),
+    h('section', {class:'card cform'},
+      h('label', {class:'inp'}, t('bizIdea'), h('input', {type:'text', placeholder: t('bizIdeaPh'), value: st.idea, oninput: (e) => { st.idea = e.target.value; calc(); }})),
+      h('div', null, h('b', {class:'blabel'}, t('bizStart') + ' (' + CUR[cc] + ')'), itemsBox,
+        h('button', {class:'mini-btn', type:'button', onclick: () => { st.items.push({name:'', cost:''}); drawItems(); }}, '+ ' + t('bizAdd'))),
+      h('div', {class:'two'}, numIn('unit', t('bizUnit')), numIn('price', t('bizPrice'))),
+      h('div', {class:'two'}, numIn('week', t('bizWeek')), numIn('other', t('bizOther')))),
+    res);
+  drawItems(); calc();
+  return root;
+}
+
+// ---------------------------------------------------------------- learn & grow
+function Learn(id){
+  const done = store.get('lessons', {});
+  const root = h('div', {class:'circle narrow2'});
+  if (!id){
+    fill(root, h('h1', {class:'ch1'}, t('learnH')), h('p', {class:'sub'}, t('learnSub')),
+      h('div', {class:'lgrid'}, LESSONS.map((l) => h('a', {class:'ltile', href:'#learn/' + l.id, style:`--c:${l.c}`}, h('span', {class:'ji'}, icon(l.icon)), h('b', null, lessonText(l)[0]), done[l.id] ? h('small', {class:'ldone'}, '✓ ' + t('lessonDone')) : null))));
+    return root;
+  }
+  const l = lessonOf(id), [title, body, qs] = lessonText(l);
+  const answered = {};
+  const qBox = h('div', {class:'quiz'});
+  function drawQ(){
+    fill(qBox, h('h2', null, t('checkH')), qs.map(([q, opts, right], qi) => h('div', {class:'qq'}, h('b', null, q),
+      h('div', {class:'qopts'}, opts.map((o, oi) => h('button', {type:'button', class: answered[qi] === oi ? (oi === right ? 'ok' : 'no') : '', onclick: () => {
+        answered[qi] = oi; drawQ(); toast(oi === right ? t('rightA') : t('wrongA'));
+        if (qs.every((qq, k) => answered[k] === qq[2])){ done[l.id] = true; store.set('lessons', done); }
+      }}, o))))));
+  }
+  fill(root, h('a', {class:'back2', href:'#learn'}, icon('back'), t('backLessons')),
+    h('section', {class:'lesson', style:`--c:${l.c}`}, h('span', {class:'ji big'}, icon(l.icon)), h('h1', {class:'ch1'}, title), h('p', null, body), h('div', {class:'cbtns'}, listenBtn(() => title + '. ' + body, 'listen'))),
+    qBox);
+  drawQ();
+  setTimeout(() => { if (S.voice && document.body.contains(root)) speak(title + '. ' + body); }, 400);
+  return root;
+}
+
+// ---------------------------------------------------------------- opportunities: checked services, never invented listings
+function Opportunities(){
+  const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+  const root = h('div', {class:'circle narrow2'});
+  const list = h('div', {class:'opps'}, h('p', {class:'sub'}, t('loadingT')));
+  fill(root, h('h1', {class:'ch1'}, t('oppH')), h('p', {class:'sub'}, t('oppSub')), list,
+    h('a', {class:'sug', href:'#groups'}, h('span', {class:'si'}, icon('person')), h('span', null, h('b', null, t('oppGroup')), h('small', null, t('oppGroupD'))), icon('arrow')));
+  fetch('/v1/contacts/' + cc).then((r) => r.json()).then((d) => {
+    const order = {emergency:0, helpline:1, legal_aid:2};
+    const cs = (d.contacts || []).slice().sort((a, b) => (order[a.kind] ?? 3) - (order[b.kind] ?? 3));
+    fill(list, cs.map((c) => h('article', {class:'opp'},
+      h('div', {class:'ohead'}, h('span', {class:'chip ' + (c.kind === 'emergency' ? 'alert' : c.kind === 'legal_aid' ? 'repay' : 'case')}, t('kd_' + c.kind) || c.kind), c.free ? h('span', {class:'chip save'}, t('freeL')) : null),
+      h('b', null, c.name), c.area ? h('small', null, c.area) : null, h('small', {class:'osrc'}, c.source || ''),
+      c.phone ? h('a', {class:'btn ocall', href:'tel:' + c.phone.split(' ')[0]}, icon('phone'), t('callL') + ' ' + c.phone) : null)));
+  }).catch(() => fill(list, h('p', {class:'sub'}, t('busy'))));
+  return root;
+}
+
+// ---------------------------------------------------------------- my rights, safety, profile
+function Rights(){
+  const item = (href, ic, c, a, b) => h('a', {class:'jtile', href, style:`--c:${c}`}, h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, a), h('small', null, b)));
+  return h('div', {class:'circle narrow2'}, h('h1', {class:'ch1'}, t('rightsH')), h('p', {class:'sub'}, t('rightsSub')),
+    h('div', {class:'jgrid'},
+      item('#path', 'arrow', 'var(--her)', t('yourPath'), t('tl_chat')), item('#share', 'land', 'var(--share)', t('pShare'), t('tl_share')),
+      item('#lens', 'camera', 'var(--lens)', t('pLens'), t('tl_lens')), item('#rehearse', 'chat', 'var(--rehearse)', t('pRehearse'), t('tl_rehearse')),
+      item('#counter', 'ear', 'var(--counter)', t('pCounter'), t('tl_counter')), item('#witness', 'lock', 'var(--witness)', t('pWitness'), t('tl_witness')),
+      item('#learn/rights', 'book', '#1F5FD0', t('tl_learn'), lessonText(lessonOf('rights'))[0])));
+}
+function Safety(){
+  const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+  const nums = h('div', {class:'opps'});
+  fetch('/v1/contacts/' + cc).then((r) => r.json()).then((d) => fill(nums, (d.contacts || []).filter((c) => c.phone && (c.kind === 'emergency' || c.kind === 'helpline')).map((c) =>
+    h('a', {class:'sosbig', href:'tel:' + c.phone.split(' ')[0]}, icon('phone'), h('span', null, h('b', null, c.phone), h('small', null, c.name)))))).catch(() => {});
+  const item = (href, ic, c, a) => h('a', {class:'jtile', href, style:`--c:${c}`}, h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, a)));
+  return h('div', {class:'circle narrow2'}, h('h1', {class:'ch1'}, t('safetyH')), h('p', {class:'sub'}, t('safetySub')), nums,
+    h('div', {class:'jgrid'}, item('#witness', 'lock', 'var(--witness)', t('safeDiary')), item('#counter', 'ear', 'var(--counter)', t('safeOffice')),
+      item('#chat', 'heart', 'var(--shapla)', t('safeHelper'))));
+}
+function Profile(){
+  const row = (label, ...kids) => h('div', {class:'prow'}, h('b', null, label), h('div', null, ...kids));
+  return h('div', {class:'circle narrow2'}, h('h1', {class:'ch1'}, t('profileH')),
+    h('section', {class:'card'},
+      row(t('accountL'), ACCOUNT ? h('span', null, ACCOUNT.name + ' ') : null, h('button', {class:'mini-btn', type:'button', onclick: openAccount}, ACCOUNT ? t('account') : t('login'))),
+      row(t('langL'), h('button', {class:'mini-btn', type:'button', onclick: openPicker}, icon('globe'), ' ' + LANGS.find((l) => l[0] === S.lang)[1])),
+      row(t('voiceL'), h('button', {class:'mini-btn', type:'button', onclick: (e) => { S.voice = !S.voice; store.set('voice', S.voice); e.currentTarget.textContent = S.voice ? '✓ ' + t('voiceOn') : t('voiceOff'); }}, S.voice ? '✓ ' + t('voiceOn') : t('voiceOff')))),
+    h('h2', {class:'ch2'}, t('forTeams')),
+    h('div', {class:'jgrid'},
+      h('a', {class:'jtile', href:'#programme', style:'--c:#0E7C86'}, h('span', {class:'ji'}, icon('chart')), h('span', null, h('b', null, t('programmeT')))),
+      h('a', {class:'jtile', href:'#portal', style:'--c:#C2267A'}, h('span', {class:'ji'}, icon('scale')), h('span', null, h('b', null, t('portalH')))),
+      h('a', {class:'jtile', href:'#command', style:'--c:#1D1A3A'}, h('span', {class:'ji'}, icon('grid')), h('span', null, h('b', null, t('cmdH')))),
+      h('a', {class:'jtile', href:'#business', style:'--c:#21894A'}, h('span', {class:'ji'}, icon('coin')), h('span', null, h('b', null, t('business')))),
+      h('a', {class:'jtile', href:'#world', style:'--c:#1F5FD0'}, h('span', {class:'ji'}, icon('globe')), h('span', null, h('b', null, t('world'))))));
+}
+
+// ---------------------------------------------------------------- expert & partner portal
+function Portal(){
+  const root = h('div', {class:'circle'});
+  let P = null, filter = 'all';
+  async function load(){ try{ P = await cApi('GET', '/v1/portal'); }catch(e){ fill(root, h('p', {class:'sub'}, t('busy'))); return; } draw(); }
+  function draw(){
+    const k = P.kpis;
+    const kpi = (label, val, cls) => h('div', {class:'kpi ' + (cls || '')}, h('small', null, label), h('b', null, val));
+    const kinds = ['all', 'land', 'violence', 'money', 'bribe'];
+    const cases = P.cases.filter((c) => filter === 'all' || c.kind === filter);
+    fill(root, h('div', {class:'phead'}, h('div', null, h('h1', {class:'ch1'}, t('portalH')), h('p', {class:'sub', style:'margin:4px 0 0'}, t('portalSub'))), P.cases.some((c) => c.sample) ? h('span', {class:'tag'}, t('sampleTag')) : null),
+      h('section', {class:'ckpis'}, kpi(t('pOpen'), cNum(k.open)), kpi(t('pUnassigned'), cNum(k.unassigned), k.unassigned ? 'warn' : ''), kpi(t('pDue'), cNum(k.due_week), 'pink'),
+        kpi(t('pResp'), k.response_hours == null ? '—' : cNum(k.response_hours) + ' ' + t('hoursL')), kpi(t('pResolved'), cNum(k.resolved_month), 'good')),
+      h('div', {class:'filters', role:'group'}, kinds.map((x) => h('button', {type:'button', class:'mini-btn' + (filter === x ? ' on' : ''), 'aria-pressed': String(filter === x), onclick: () => { filter = x; draw(); }}, x === 'all' ? t('allL') : t('kind_' + x)))),
+      cases.length ? h('div', {class:'pcases'}, cases.map(caseRow)) : h('p', {class:'sub'}, t('noPortal')));
+  }
+  function caseRow(c){
+    const note = h('input', {type:'text', placeholder: t('notePh')});
+    const who = h('input', {type:'text', placeholder: t('assignPh'), value: c.assigned || ''});
+    const date = h('input', {type:'date', value: c.next_date || ''});
+    const stages = ['open', 'rights', 'papers', 'office', 'resolved'];
+    const stSel = h('select', null, stages.map((s) => h('option', {value:s, selected: s === c.status || null}, t('st_' + s))));
+    return h('article', {class:'pcase ' + c.kind},
+      h('div', {class:'chead'}, h('b', null, (c.member ? c.member + ' · ' : '') + c.group), h('span', {class:'chip ' + (c.kind === 'bribe' || c.kind === 'violence' ? 'alert' : 'case')}, t('kind_' + c.kind)), h('span', {class:'chip info'}, t('st_' + c.status))),
+      c.detail ? h('p', null, c.detail) : null,
+      h('div', {class:'pmeta'}, h('small', null, t('openedL') + ': ' + c.opened), c.assigned ? h('small', null, t('assignedTo') + ': ' + c.assigned) : null, c.next_date ? h('small', {class:'due'}, t('nextDate') + ': ' + c.next_date) : null),
+      c.notes.length ? h('ul', {class:'pnotes'}, c.notes.map((n) => h('li', null, h('small', null, n.at.slice(0, 10)), ' ', n.text))) : null,
+      c.kind === 'bribe' ? null : h('details', {class:'pedit'}, h('summary', null, t('addNote')),
+        h('div', {class:'pform'}, note, h('div', {class:'two'}, h('label', {class:'inp'}, t('assignedTo'), who), h('label', {class:'inp'}, t('nextDate'), date)), stSel,
+          h('button', {class:'btn', type:'button', onclick: async () => {
+            try{ P = await cApi('POST', '/v1/portal/cases/' + c.id, {text: note.value.trim() || null, assigned: who.value.trim() || null, next_date: date.value || null, status: stSel.value}); draw(); }catch(e){ toast(t('busy')); } }}, t('saveL')))));
+  }
+  fill(root, h('p', {class:'sub'}, t('loadingT')));
+  load();
+  return root;
+}
+
+// ---------------------------------------------------------------- command center
+function Command(){
+  const root = h('div', {class:'circle cmd'}, h('p', {class:'sub'}, t('loadingT')));
+  cApi('GET', '/v1/command').then((d) => {
+    const kpi = (label, val, cls) => h('div', {class:'kpi ' + (cls || '')}, h('small', null, label), h('b', null, val));
+    const ms = (x) => x ? (x >= 1000 ? cNum((x / 1000).toFixed(1)) + t('secs') : cNum(x) + ' ms') : '—';
+    const mapBox = h('div', {id:'cmap', class:'wmap'});
+    fill(root,
+      h('div', {class:'phead'}, h('div', null, h('h1', {class:'ch1'}, t('cmdH')), h('p', {class:'sub', style:'margin:4px 0 0'}, t('cmdSub'))), h('span', {class:'tag'}, d.health.data_mode === 'test' ? t('testMode') : 'live')),
+      h('div', {class:'bcols'},
+        h('section', {class:'card cmapcard'}, h('h2', null, t('liveC') + ' · ' + cNum(d.packs.length)), mapBox,
+          h('div', {class:'chips'}, d.packs.map((p) => h('span', {class:'chip save'}, (FLAG[p.country] || '') + ' ' + p.name)))),
+        h('section', {class:'card'}, h('h2', null, t('cHealth')), h('p', {class:'okline'}, h('span', {class:'mdot on ok'}), t('allOk')),
+          h('div', {class:'ckpis'}, kpi('Database', '✓', 'good'), kpi('Telegram', d.health.telegram ? '✓' : '—', d.health.telegram ? 'good' : ''), kpi('Voice', d.health.speech ? '✓' : '—', d.health.speech ? 'good' : '')))),
+      h('section', {class:'card'}, h('h2', null, t('cAI') + (d.ai.provider ? ' · ' + d.ai.provider : '')),
+        h('div', {class:'chips', style:'margin-bottom:10px'}, d.ai.models.map((m) => h('span', {class:'chip ' + (m.status === 'ready' ? 'save' : 'loan')}, m.name + ' · ' + t(m.status === 'ready' ? 'readyL' : 'restingL')))),
+        h('div', {class:'ckpis'}, kpi(t('answers30'), cNum(d.ai.answers_30d)), kpi(t('fallback30'), cNum(d.ai.fallback_30d), 'warn'), kpi(t('medianL'), ms(d.ai.median_ms), 'good'), kpi(t('p90L'), ms(d.ai.p90_ms)))),
+      h('section', {class:'card'}, h('h2', null, t('cPacks')),
+        h('div', {class:'tscroll'}, h('table', {class:'ptable'}, h('tbody', null, d.packs.map((p) => h('tr', null, h('td', null, h('b', null, (FLAG[p.country] || '') + ' ' + p.name)), h('td', null, 'v' + p.version),
+          h('td', null, cNum(p.entries) + ' ' + t('entriesL')), h('td', null, (p.languages || []).join(', ')), h('td', null, h('span', {class:'chip ' + (p.reviewed_by ? 'save' : 'loan')}, p.reviewed_by ? t('reviewedL') : t('needsReview'))))))))),
+      h('div', {class:'bcols'},
+        h('section', {class:'card'}, h('h2', null, t('cImpact')), h('div', {class:'ckpis'}, kpi(t('womenL'), cNum(d.impact.women)), kpi(t('answers30'), cNum(d.impact.answers)), kpi(t('helpersL'), cNum(d.impact.helpers), 'pink'), kpi(t('salesL'), cNum(d.impact.sales), 'good'), kpi(t('warnL'), cNum(d.impact.radar), 'warn'))),
+        h('section', {class:'card'}, h('h2', null, t('cCircle')), h('div', {class:'ckpis'}, kpi(t('groupsL'), cNum(d.circle.groups)), kpi(t('meetingsL'), cNum(d.circle.meetings_30d)), kpi(t('goalsL'), cNum(d.circle.goals)), kpi(t('goalsDoneL'), cNum(d.circle.goals_done), 'good'), kpi(t('accountsL'), cNum(d.circle.accounts))))),
+      h('section', {class:'card'}, h('h2', null, t('cPrivacy')), h('ul', {class:'priv'}, ['pr1', 'pr2', 'pr3', 'pr4'].map((k) => h('li', null, icon('check'), t(k))))));
+    (async () => {
+      try{
+        await loadScript('https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js');
+        await loadScript('https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js');
+        if (!document.body.contains(mapBox)) return;
+        const values = {}; for (const p of d.packs) values[p.country] = 'live';
+        new jsVectorMap({selector:'#cmap', map:'world', zoomButtons:false, zoomOnScroll:false, draggable:false,
+          regionStyle:{initial:{fill:'#3A3566', stroke:'#1D1A3A', strokeWidth:.5}}, series:{regions:[{attribute:'fill', scale:{live:'#E5508F'}, values}]}});
+      }catch(e){ mapBox.hidden = true; }
+    })();
+  }).catch(() => fill(root, h('p', {class:'sub'}, t('busy'))));
   return root;
 }
 

@@ -239,3 +239,25 @@ CREATE TABLE IF NOT EXISTS group_cases (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Her goals (the Journey Engine): what she wants, broken into steps from Discover to Grow.
+CREATE TABLE IF NOT EXISTS goals (
+    id          BIGSERIAL PRIMARY KEY,
+    owner       TEXT NOT NULL,                    -- her device or account session id
+    title       TEXT NOT NULL,
+    kind        TEXT NOT NULL DEFAULT 'other',    -- business | job | savings | rights | farm | learn | other
+    said        TEXT,
+    steps       JSONB NOT NULL DEFAULT '[]',
+    ask         TEXT,
+    lang        TEXT NOT NULL DEFAULT 'bn',
+    country     TEXT NOT NULL DEFAULT 'BD',
+    status      TEXT NOT NULL DEFAULT 'active',   -- active | done | dropped
+    source      TEXT NOT NULL DEFAULT 'ai',
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS goals_owner ON goals (owner, updated_at DESC);
+-- The expert & partner portal: notes, the next appointment and who handles a case raised in a meeting.
+ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS notes JSONB NOT NULL DEFAULT '[]';
+ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS next_date DATE;
+ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS assigned TEXT;
