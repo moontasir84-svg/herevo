@@ -69,3 +69,14 @@ def test_portal_and_command_center():
     cc = client.get("/v1/command").json()
     assert {p["country"] for p in cc["packs"]} == {"BD", "KE", "MX"} and cc["circle"]["sample_groups"] == 3
     assert cc["circle"]["groups"] == 0 and "Salma" not in str(cc)
+
+
+def test_activity_log_keeps_tool_and_time_only():
+    from app import db
+    llm.set_llm(None)
+    client.post("/v1/goals", json={"session_id": SID, "text": "I want to save money", "lang": "en", "country": "BD"})
+    client.post("/v1/counter", json={"session_id": SID, "place": "land_office", "lang": "en", "heard": "Pay me five thousand"})
+    a = client.get("/v1/activity").json()
+    tools = [r["tool"] for r in a["recent"]]
+    assert tools[:2] == ["counter", "goal"] and a["recent"][1]["lang"] == "en" and a["recent"][0]["ms"] >= 0
+    assert "save money" not in str(a) and "five thousand" not in str(a)

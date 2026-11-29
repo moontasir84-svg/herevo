@@ -489,3 +489,23 @@ def add_chat_messages(account_id: str, chat_id: str, title: str, messages: list[
 def delete_chat(account_id: str, chat_id: str) -> None:
     with pool().connection() as conn:
         conn.execute("DELETE FROM chats WHERE id = %s AND account_id = %s", (chat_id, account_id))
+
+
+# --- The console's activity log: tool, language, model and time only ------------------------------------------
+
+def add_activity(tool: str, lang: str | None, country: str | None, model: str | None, source: str | None,
+                 ms: int, ok: bool) -> None:
+    with pool().connection() as conn:
+        conn.execute("INSERT INTO activity (tool, lang, country, model, source, ms, ok) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+                     (tool, lang, country, model, source, ms, ok))
+
+
+def recent_activity(limit: int = 12) -> dict:
+    with pool().connection() as conn:
+        rows = conn.execute("SELECT id, tool, lang, country, model, source, ms, ok, created_at FROM activity "
+                            "ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
+        tools = conn.execute("SELECT tool, count(*) AS n, coalesce(percentile_cont(0.5) WITHIN GROUP (ORDER BY ms), 0) AS med "
+                             "FROM activity WHERE created_at > now() - interval '30 days' GROUP BY tool").fetchall()
+    return {"recent": [{"id": r["id"], "tool": r["tool"], "lang": r["lang"], "country": r["country"], "model": r["model"],
+                        "source": r["source"], "ms": r["ms"], "ok": r["ok"], "at": r["created_at"].isoformat()} for r in rows],
+            "tools": {r["tool"]: {"n": int(r["n"]), "median_ms": int(r["med"])} for r in tools}}

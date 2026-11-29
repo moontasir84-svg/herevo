@@ -184,6 +184,29 @@ class AskIn(BaseModel):
     reply_to: int | None = None  # a helper message (inbox id) she is answering
 
 
+
+def _logged(tool: str, lang: str | None, country: str | None, fn):
+    """Runs one AI tool and notes, for the console, which model answered and how long it took (no content)."""
+    from .llm import get_llm
+    t0 = time.monotonic()
+    ok, out = True, None
+    try:
+        out = fn()
+        return out
+    except Exception:
+        ok = False
+        raise
+    finally:
+        try:
+            llm = get_llm()
+            src = out.get("source") if isinstance(out, dict) else None
+            if isinstance(out, dict) and out.get("answered_by"):
+                src = out.get("answered_by")
+            db.add_activity(tool, lang, (country or "").upper() or None, getattr(llm, "last_model", None) if llm else None,
+                            src, int((time.monotonic() - t0) * 1000), ok)
+        except Exception:  # noqa: BLE001  the log must never break her answer
+            log.debug("activity log failed", exc_info=True)
+
 @app.post("/v1/ask")
 def ask(body: AskIn):
     country = body.country.upper()
@@ -193,8 +216,8 @@ def ask(body: AskIn):
     if rate_limited(uid):
         raise HTTPException(429, "Too many messages. Please wait a few minutes.")
     db.upsert_user(uid, "web", country, "bn")
-    return handle(uid=uid, channel="web", text=body.text, country=country, district=body.district,
-                  reply_to=body.reply_to).to_dict()
+    return _logged("ask", None, country, lambda: handle(uid=uid, channel="web", text=body.text, country=country,
+                                                        district=body.district, reply_to=body.reply_to).to_dict())
 
 
 class SpeakIn(BaseModel):
@@ -503,7 +526,7 @@ def lens(body: LensIn):
     from . import tools
     lang = _tool_guard(body.session_id, body.lang)
     image = body.image.split(",", 1)[1] if body.image.startswith("data:") else body.image
-    return tools.read_paper(image, body.mime, lang, body.country.upper(), body.sample)
+    return _logged("lens", lang, body.country, lambda: tools.read_paper(image, body.mime, lang, body.country.upper(), body.sample))
 
 
 class Line(BaseModel):
@@ -527,8 +550,8 @@ def rehearse_turn(body: RehearseIn):
     lang = _tool_guard(body.session_id, body.lang)
     if body.scenario not in tools.SCENARIOS:
         raise HTTPException(404, "Unknown scenario")
-    return tools.rehearse(body.scenario, [h.model_dump() for h in body.history], body.said, lang, body.context,
-                          body.finish)
+    return _logged("rehearse", lang, None, lambda: tools.rehearse(body.scenario, [h.model_dump() for h in body.history], body.said, lang, body.context,
+                          body.finish))
 
 
 class CounterIn(BaseModel):
@@ -543,7 +566,7 @@ class CounterIn(BaseModel):
 def counter_whisper(body: CounterIn):
     from . import tools
     lang = _tool_guard(body.session_id, body.lang)
-    return tools.counter(body.place, body.heard, lang, body.country.upper())
+    return _logged("counter", lang, body.country, lambda: tools.counter(body.place, body.heard, lang, body.country.upper()))
 
 
 class Entry(BaseModel):
@@ -563,7 +586,7 @@ def witness_statement(body: StatementIn):
     """Her notes are used for this one answer and not kept on the server."""
     from . import tools
     lang = _tool_guard(body.session_id, body.lang)
-    return tools.statement([e.model_dump() for e in body.entries], lang, body.country.upper())
+    return _logged("statement", lang, body.country, lambda: tools.statement([e.model_dump() for e in body.entries], lang, body.country.upper()))
 
 
 class ShareIn(BaseModel):
@@ -611,8 +634,8 @@ def make_plan(body: PlanIn):
     lang = _tool_guard(body.session_id, body.lang)
     if not (body.text and len(body.text.strip()) >= 2) and not body.audio:
         raise HTTPException(422, "Say or type what is happening")
-    return tools.plan((body.text or "").strip(), lang, body.country.upper(),
-                      audio=body.audio.split(",", 1)[-1] if body.audio else None, mime=body.mime)
+    return _logged("plan", lang, body.country, lambda: tools.plan((body.text or "").strip(), lang, body.country.upper(),
+                      audio=body.audio.split(",", 1)[-1] if body.audio else None, mime=body.mime))
 
 
 class MinutesIn(BaseModel):
@@ -814,7 +837,7 @@ def group_heard(gid: str, body: HeardIn, authorization: str | None = Header(defa
         raise HTTPException(422, "Send text or audio")
     if rate_limited("meet:" + g["owner"], 240):
         raise HTTPException(429, "Too many requests. Please wait a few minutes.")
-    return groups.heard(g, body.text, body.audio, body.mime)
+    return _logged("meeting", g["lang"], g["country"], lambda: groups.heard(g, body.text, body.audio, body.mime))
 
 
 @app.post("/v1/groups/{gid}/events")
@@ -909,7 +932,7 @@ def goal_make(body: GoalIn, authorization: str | None = Header(default=None)):
         raise HTTPException(422, "Send text or audio")
     if rate_limited("goals:" + owner, 20):
         raise HTTPException(429, "Too many new goals. Please wait a few minutes.")
-    return journey.make_goal(owner, body.text, body.lang, body.country, body.audio, body.mime)
+    return _logged("goal", body.lang, body.country, lambda: journey.make_goal(owner, body.text, body.lang, body.country, body.audio, body.mime))
 
 
 @app.get("/v1/goals")
@@ -951,6 +974,12 @@ def portal_note(cid: int, body: CaseNoteIn, authorization: str | None = Header(d
     if not journey.case_note(owner, cid, body.text, nd, body.assigned, body.status):
         raise HTTPException(404, "No such case")
     return journey.portal(owner)
+
+
+@app.get("/v1/activity")
+def activity_feed():
+    """The console's table of recent AI sessions: tool, language, model and time. Never words, names or numbers."""
+    return db.recent_activity(12)
 
 
 @app.get("/v1/command")

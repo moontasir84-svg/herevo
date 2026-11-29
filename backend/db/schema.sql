@@ -261,3 +261,17 @@ CREATE INDEX IF NOT EXISTS goals_owner ON goals (owner, updated_at DESC);
 ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS notes JSONB NOT NULL DEFAULT '[]';
 ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS next_date DATE;
 ALTER TABLE group_cases ADD COLUMN IF NOT EXISTS assigned TEXT;
+
+-- What the AI did, for the console: which tool, language and model, how long it took. No words, names or numbers.
+CREATE TABLE IF NOT EXISTS activity (
+    id          BIGSERIAL PRIMARY KEY,
+    tool        TEXT NOT NULL,
+    lang        TEXT,
+    country     TEXT,
+    model       TEXT,
+    source      TEXT,
+    ms          INTEGER,
+    ok          BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS activity_time ON activity (created_at DESC);

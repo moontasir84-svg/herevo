@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FFF6E5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{
   --paper:#FFF6E5; --surface:#FFFFFF; --ink:#1D1A3A; --muted:#6E6680; --line:#EEDFC4; --night:#1D1A3A;
@@ -768,6 +768,112 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .cmapcard .wmap{height:240px;border-radius:16px;background:#1D1A3A;overflow:hidden;margin-bottom:10px}
 .okline{display:flex;gap:8px;align-items:center;font-weight:700;margin:0 0 10px}.mdot.ok{background:var(--good);animation:none}
 .priv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.priv li{display:flex;gap:8px;align-items:center}.priv svg{width:18px;height:18px;color:var(--good)}
+
+/* ---- HerEvo Console + Lens home: dark, one accent, mono labels ---- */
+:root{--k-bg:#0C0A16;--k-card:#15121F;--k-card2:#1B1728;--k-line:#2A2540;--k-text:#F3F0FA;--k-mute:#A39DBE;--k-pink:#E5508F;--k-pink2:#FF7DB2;--k-ok:#3DDC97;--k-warn:#FFC24B;--k-bad:#FF6B6B;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+.kmono{font-family:var(--f-mono)}
+body.darkpage{background:var(--k-bg)!important;background-image:radial-gradient(circle at 1px 1px,rgba(229,80,143,.08) 1.2px,transparent 0)!important;background-size:24px 24px!important;color:var(--k-text)}
+body.darkpage main{background:transparent}
+body.darkpage .bar{background:rgba(12,10,22,.82)!important;border-bottom:1px solid var(--k-line)}
+body.darkpage .bar .chip,body.darkpage .bar .iconbtn{background:var(--k-card);border-color:var(--k-line);color:var(--k-text)}
+body.darkpage .bar .brand .wm .her,body.darkpage .bar .menubtn{color:var(--k-text)}
+body.darkpage #bnav{background:rgba(12,10,22,.94);border-top-color:var(--k-line)}
+body.darkpage #bnav a{color:var(--k-mute)}body.darkpage #bnav a.on{color:var(--k-pink2)}
+/* sidebar */
+.rail{background:#0F0C1A!important;border-right:1px solid var(--k-line)}
+.rail .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brandtxt{display:grid;line-height:1.05}.brandtxt small{font-family:var(--f-mono);font-size:11px;color:var(--k-pink2);letter-spacing:.06em;margin-top:3px}
+.startbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 4px 10px;min-height:50px;border-radius:14px;border:0;background:linear-gradient(135deg,#E5508F,#B0175C);color:#fff;font-weight:800;font-size:15.5px;box-shadow:0 10px 28px rgba(229,80,143,.35)}
+.startbtn svg{width:20px;height:20px}
+.rail a.it{position:relative;border:1px solid transparent}
+.rail a.it .nl{flex:1;min-width:0}
+.rail a.it.on{background:rgba(229,80,143,.12)!important;color:#fff!important;border-color:rgba(229,80,143,.45)}
+.rail a.it .nb{font-style:normal;font-family:var(--f-mono);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(61,220,151,.14);color:var(--k-ok)}
+.rail .grp{color:#7E78A0!important}
+@media (min-width:900px){
+  .rail a.it{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:#D9D4EE;font-weight:600;font-size:15px}
+  .rail a.it i{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff}
+  .rail a.it i svg{width:18px;height:18px}
+}
+/* console */
+.kon{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:18px;color:var(--k-text)}
+.khead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.kcrumb{font-family:var(--f-mono);font-size:13px;color:var(--k-pink2)}
+.khead h1{margin:2px 0 0;font-family:var(--f-display);font-weight:800;font-size:28px}
+.kchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kchip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:12px;background:var(--k-card);border:1px solid var(--k-line);font-family:var(--f-mono);font-size:13px;font-weight:700;color:var(--k-text)}
+.kchip svg{width:16px;height:16px;color:var(--k-pink2)}.kchip .dot{width:8px;height:8px;border-radius:50%;background:var(--k-ok);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+.kbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:16px;border:1px solid var(--k-line);background:var(--k-card2);color:var(--k-text);font-weight:800;font-size:16px;text-decoration:none}
+.kbtn svg{width:20px;height:20px}.kbtn.primary{background:linear-gradient(135deg,#E5508F,#B0175C);border-color:transparent;box-shadow:0 12px 30px rgba(229,80,143,.35);color:#fff}
+.kbtn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:12px}
+.khero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:28px;border-radius:26px;background:linear-gradient(135deg,rgba(229,80,143,.10),rgba(21,18,31,.9) 45%),var(--k-card);border:1px solid var(--k-line)}
+.kherotext{flex:1 1 560px;min-width:0}
+.ktag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;border:1px solid rgba(229,80,143,.45);color:var(--k-pink2);font-family:var(--f-mono);font-size:12.5px;font-weight:700}
+.ktag i{width:8px;height:8px;border-radius:50%;background:var(--k-pink)}
+.khero h2{margin:14px 0 10px;font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.2vw,40px);line-height:1.15;text-wrap:balance}
+.khero p{margin:0;color:#CFC9E6;font-size:17px;line-height:1.6;max-width:62em}
+.kmeta{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-family:var(--f-mono);font-size:13px;color:var(--k-mute)}
+.kstatus{display:inline-flex;align-items:center;gap:8px;color:var(--k-ok)}.kstatus i{width:9px;height:9px;border-radius:50%;background:var(--k-ok)}.kstatus i.warn{background:var(--k-warn)}
+.kherobtns{display:flex;flex-direction:column;gap:10px;flex:0 1 300px}
+.kkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kkpi{padding:18px 20px;border-radius:20px;background:var(--k-card);border:1px solid var(--k-line);display:grid;gap:6px}
+.kkt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kkt span{font-size:11.5px;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:7px;background:rgba(229,80,143,.14);color:var(--k-pink2)}
+.kkt small{font-family:var(--f-mono);font-size:12px;color:var(--k-mute)}
+.kkpi b{font-family:var(--f-display);font-size:44px;font-weight:800;line-height:1.05}
+.kkpi>span{color:#CFC9E6;font-size:15px}
+.ksys,.kmoments{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:700px){.ksys,.kmoments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.ksys,.kmoments{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kcard{border-radius:20px;background:var(--k-card);border:1px solid var(--k-line);padding:18px 20px}
+.ksy{display:flex;gap:14px;align-items:flex-start}
+.ksi{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(61,220,151,.12);color:var(--k-ok)}.ksi.warn{background:rgba(255,194,75,.12);color:var(--k-warn)}.ksi svg{width:22px;height:22px}
+.ksy>div{display:grid;gap:3px;min-width:0}.ksy b{font-size:15.5px}.ksy small{color:var(--k-mute);font-size:12.5px}
+.kok{color:var(--k-ok);font-family:var(--f-mono);font-size:12.5px;font-weight:700;overflow-wrap:anywhere}.kwarn{color:var(--k-warn);font-family:var(--f-mono);font-size:12.5px;font-weight:700}.kbad{color:var(--k-bad)}
+.kmom{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:22px;background:var(--k-card);border:1px solid var(--k-line);color:var(--k-text);text-decoration:none;transition:transform .15s,border-color .15s}
+.kmom:hover{transform:translateY(-3px);border-color:var(--c)}
+.kmtop{display:flex;align-items:center;gap:10px}
+.kmi{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}.kmi svg{width:24px;height:24px}
+.kbadge{font-family:var(--f-mono);font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(61,220,151,.14);color:var(--k-ok)}
+.kgo{margin-left:auto;color:var(--k-pink2);font-weight:800;font-size:14px}
+.kmom h3{margin:4px 0 0;font-family:var(--f-display);font-size:21px;font-weight:800}
+.kmom p{margin:0;color:#CFC9E6;font-size:14.5px;line-height:1.55;flex:1}
+.kmom code{font-family:var(--f-mono);font-size:11.5px;color:var(--k-mute);background:rgba(255,255,255,.04);border:1px solid var(--k-line);border-radius:10px;padding:8px 10px;line-height:1.5}
+.ktitle{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ktitle h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--f-display);font-size:21px}.ktitle h3 svg{width:22px;height:22px;color:var(--k-pink2)}
+.ktitle p{margin:4px 0 0;color:var(--k-mute);font-size:13.5px}.ktitle a{color:var(--k-pink2);font-weight:800;text-decoration:none}
+.ktable table{width:100%;border-collapse:collapse;min-width:760px}
+.ktable th{text-align:left;font-size:13px;color:var(--k-mute);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--k-line)}
+.ktable td{padding:12px;border-bottom:1px solid rgba(42,37,64,.6);font-size:14.5px}
+.ktool{font-weight:700}
+.kres{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid}
+.kres.ai{color:var(--k-ok);border-color:rgba(61,220,151,.4)}.kres.saved{color:var(--k-warn);border-color:rgba(255,194,75,.4)}.kres.bad{color:var(--k-bad);border-color:rgba(255,107,107,.4)}
+.kempty{color:var(--k-mute);margin:6px 0}
+.kfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:16px 4px 6px;color:var(--k-mute);font-size:13px;border-top:1px solid var(--k-line)}
+.mpick{display:grid;gap:10px}
+.mp{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);background:var(--surface)}
+.mp .ji{background:var(--c)}.mp b{display:block;font-size:16.5px}.mp small{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+/* the Lens home (phones) */
+.lhome{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px;color:var(--k-text)}
+.lview{position:relative;height:min(46vh,400px);border-radius:28px;background:radial-gradient(120% 80% at 50% 30%,#2A2540,#121022);overflow:hidden;border:1px solid var(--k-line)}
+.lart{position:absolute;inset:20px 40px;display:flex;align-items:center;justify-content:center}.lart svg{width:100%;height:100%;max-height:330px}
+.lc{position:absolute;width:34px;height:34px;border-color:#fff;border-style:solid;border-width:0}
+.lc.c1{left:16px;top:16px;border-left-width:4px;border-top-width:4px;border-top-left-radius:10px}.lc.c2{right:16px;top:16px;border-right-width:4px;border-top-width:4px;border-top-right-radius:10px}
+.lc.c3{left:16px;bottom:16px;border-left-width:4px;border-bottom-width:4px;border-bottom-left-radius:10px}.lc.c4{right:16px;bottom:16px;border-right-width:4px;border-bottom-width:4px;border-bottom-right-radius:10px}
+.ltag{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;color:#fff;font-weight:700;font-size:12.5px}
+.ltag svg{width:14px;height:14px}.ltag.red{background:#FF5A5F;left:24%;top:42%;box-shadow:0 8px 20px rgba(255,90,95,.45)}.ltag.blue{background:#5B8CFF;right:12%;bottom:16%}
+.lsay{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.07);font-size:16.5px;font-weight:600;line-height:1.45}
+.lsi{flex:none;width:36px;height:36px;border-radius:50%;background:var(--k-pink);display:flex;align-items:center;justify-content:center}.lsi svg{width:18px;height:18px;color:#fff}
+.lcap{margin:0;text-align:center;color:var(--k-mute);font-size:14.5px}
+.ltabs{display:flex;justify-content:center;gap:6px}
+.ltabs button{border:0;background:none;color:var(--k-mute);font-weight:800;font-size:13.5px;letter-spacing:.04em;padding:8px 8px;min-height:40px;border-bottom:2.5px solid transparent}
+.ltabs button.on{color:var(--k-pink2);border-bottom-color:var(--k-pink2)}
+.lrow{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 6px}
+.lside{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--k-text);text-decoration:none}
+.lside svg{width:26px;height:26px;padding:13px;box-sizing:content-box;border-radius:16px;background:rgba(255,255,255,.08)}.lside small{font-size:11.5px;color:var(--k-mute);font-weight:700}
+.lshut{width:88px;height:88px;border-radius:50%;border:4px solid #fff;background:transparent;padding:6px}
+.lshut span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8CBC,#E5307A 60%,#B0175C);transition:transform .12s}
+.lshut:active span{transform:scale(.92)}
 
 /* ---- the big mic: the one thing she needs to find ---- */
 .micwrap{position:relative;width:min(54vw,200px);height:min(54vw,200px);margin:30px 0 18px;--lvl:0}
@@ -1615,7 +1721,7 @@ function hearBrowser(btn, onText, onEnd){
 }
 
 /* ============================================================== shell */
-const TITLES = {groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
+const TITLES = {console:'consoleT', journey:'nHome', groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
 function bar(name){
   const b = $('#bar'); fill(b);
   b.append(h('button', {class:'menubtn', type:'button', 'aria-label': t('menu'), onclick: openDrawer}, icon('menu')));
@@ -1661,27 +1767,31 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.11.29';
+const HEREVO_VERSION = '2026.11.29b';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
 function navs(key){
   const rail = $('#rail');
-  const item = (n) => h('a', {class:'it' + (n[0] === key ? ' on' : ''), href:'#' + n[0], style:`--c:${n[2]}`, onclick: closeDrawer}, h('i', null, icon(n[1])), t(n[3]));
+  const badge = (k) => k ? h('em', {class:'nb'}, t(k)) : null;
+  const item = ([k, ic, c, label, b], href) => h('a', {class:'it' + (k === key ? ' on' : ''), href: href || '#' + k, style:`--c:${c}`, onclick: closeDrawer}, h('i', null, icon(ic)), h('span', {class:'nl'}, t(label)), badge(b));
   const hist = h('div', {class:'hist'});
-  fill(rail, h('div', {class:'railtop'}, h('a', {class:'logo', href:'#home', onclick: closeDrawer}, logo(), wordmark()), h('button', {class:'closedrawer', type:'button', 'aria-label':'Close', onclick: closeDrawer}, icon('x'))),
-    h('div', {class:'grp'}, 'HerEvo'),
-    CIRCLE_NAV.map(item),
-    h('div', {class:'grp'}, t('history')),
-    h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')),
-    hist,
-    h('details', {class:'navgrp', open: true}, h('summary', {class:'grp'}, t('tools')), TOOLS_NAV.map(item)),
-    h('details', {class:'navgrp', open: ABOUT_NAV.some((n) => n[0] === key) || null}, h('summary', {class:'grp'}, t('aboutH')), ABOUT_NAV.map(item)),
+  const momentKeys = {lens:'lens', counter:'counter', rehearse:'rehearse', groups:'groups', group:'groups'};
+  fill(rail, h('div', {class:'railtop'}, h('a', {class:'logo', href:'#home', onclick: closeDrawer}, logo(), h('span', {class:'brandtxt'}, wordmark(), h('small', null, t('tagline')))), h('button', {class:'closedrawer', type:'button', 'aria-label':'Close', onclick: closeDrawer}, icon('x'))),
+    h('button', {class:'startbtn', type:'button', onclick: () => { closeDrawer(); isDesk() ? openMoments() : (location.hash = '#home'); }}, icon('mic'), t('startSession')),
+    h('div', {class:'grp'}, t('gMoments')),
+    [['lens', 'camera', '#2F6BFF', 'm_lens', 'bVision'], ['counter', 'ear', '#E8A200', 'm_office', 'bLive'], ['rehearse', 'chat', '#C2267A', 'm_talk', 'bVoice'], ['groups', 'person', '#16A05C', 'm_meet', 'bLive']]
+      .map((n) => item(n, n[0] === 'counter' ? '#counter/land_office' : null)),
+    h('div', {class:'grp'}, t('gHer')),
+    [['home', 'grid', '#E5508F', 'nConsole'], ['goals', 'check', '#B57400', 'nCases'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
+    h('details', {class:'navgrp', open: key === 'chat' || null}, h('summary', {class:'grp'}, t('nAskH')),
+      h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')), hist),
+    h('div', {class:'grp'}, t('gPartners')),
+    [['portal', 'scale', '#7A3FB8', 'portalH'], ['programme', 'chart', '#0E7C86', 'programmeT'], ['command', 'grid', '#5B5784', 'cmdH'], ['business', 'coin', '#21894A', 'nBiz'], ['world', 'globe', '#1F5FD0', 'nWorld']].map((n) => item(n)),
     h('span', {class:'sp'}),
     h('div', {class:'accbox'}, ACCOUNT ? [h('span', {class:'av'}, initial(ACCOUNT.name)), h('b', null, ACCOUNT.name), h('button', {type:'button', onclick: openAccount}, t('account'))]
       : [h('span', {class:'av'}, icon('user')), h('b', null, t('guest')), h('button', {type:'button', class:'loginbtn', onclick: openAccount}, t('login'))]),
-    h('p', {class:'about'}, t('testNote')),
-    h('p', {class:'about', style:'opacity:.7'}, 'HerEvo ' + HEREVO_VERSION));
+    h('p', {class:'about kmono'}, 'HerEvo v' + HEREVO_VERSION + ' · ' + (S.lang === 'bn' ? 'পরীক্ষামূলক' : 'test mode')));
   loadHistory(hist, key);
 }
 async function loadHistory(box, key){
@@ -1718,7 +1828,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -1729,6 +1839,7 @@ function route(){
   bar(key); navs(key); closeDrawer();
   bottomNav({home:'home', goals:'goals', chat:'chat', safety:'safety', profile:'profile'}[key] || '');
   document.body.classList.toggle('nobnav', key === 'chat' || key === 'group');
+  document.body.classList.toggle('darkpage', key === 'home' || key === 'console');
   const v = h('div', {class:'view view-' + key}); v.append(VIEWS[key](arg));
   fill($('#view'), v);
   const app = $('#app'); if (app.scrollTop) app.scrollTop = 0; window.scrollTo(0, 0);
@@ -2419,6 +2530,7 @@ function Lens(){
       h('p', {class:'fine'}, icon('lock'), t('privacy')));
   }
   async function fromFile(f){ if (!f) return; try{ const {b64, url, mime} = await shrink(f); run(url, b64, mime, null); }catch(e){ toast(t('busy')); } }
+  if (window.__pendingPaper){ const f = window.__pendingPaper; window.__pendingPaper = null; setTimeout(() => fromFile(f), 0); }
   async function fromSample(s){ const r = await fetch(`/samples/${s.id}.jpg`); const blob = await r.blob(); run(`/samples/${s.id}.jpg`, await toB64(blob), 'image/jpeg', s); }
   async function run(url, b64, mime, sample){
     const status = h('span', null, t('reading')[0]);
@@ -3736,6 +3848,220 @@ function Command(){
       }catch(e){ mapBox.hidden = true; }
     })();
   }).catch(() => fill(root, h('p', {class:'sub'}, t('busy'))));
+  return root;
+}
+
+/* ============================================================== HerEvo Console (laptops) and the Lens home (phones): the four moments */
+const KT = {
+  en: {
+    lensDanger:'Gives your land away', lensDate:'Date saved',
+    consoleT:'HerEvo Console', crumbs:'herevo / console', hTag:'International AI Builders Congress 2026 · Bangladesh · Kenya · Mexico',
+    hTitle:'AI beside her at the four moments her rights are decided',
+    hSub:'For women who cannot read: HerEvo reads the paper she is asked to sign, whispers the official fee at the office desk, rehearses the hard talk with her in-laws, and keeps her savings group’s books. By voice, in Bangla, Kiswahili, Spanish or English.',
+    startSession:'Start a live session', partnerConsole:'Partner console', allAI:'All AI subsystems working', someAI:'Main AI model resting · backups answering',
+    answerChip:'{s}s median answer', modelsChip:'{n}/{m} AI models ready', packsChip:'{n} checked law entries',
+    kt1:'WOMEN', k1:'Women helped', k1s:'last 30 days', kt2:'AI ANSWERS', k2:'AI answers', k2s:'median {s}s', kt3:'SAFETY', k3:'Handed to a human', k3s:'trained helpers', kt4:'WARNING MAP', k4:'Bribes reported', k4s:'anonymous · 30 days',
+    s1:'Gemini multimodal reader', s1d:'Voice, papers and meetings read in one step', s2:'Bangla voice in & out', s2d:'Speech to text and back · 4 languages', s3:'Checked law packs', s3d:'Laws and fees only from sources', s4:'Privacy by design', s4d:'No phone numbers · PINs hashed · counts only',
+    stActive:'Active', stReady:'Ready', stReview:'Lawyer review pending', stOn:'On',
+    m_lens:'Paper Lens', m_lensD:'She points the camera at a deed or notice. HerEvo marks the danger and reads it aloud before she signs.', m_lensP:'camera → Gemini vision → law-pack check → Bangla voice',
+    m_office:'Office Whisper', m_officeD:'At the land or union office, HerEvo listens and whispers the official fee the moment extra money is asked.', m_officeP:'microphone → speech → fee check → whisper',
+    m_talk:'Rehearsal', m_talkD:'HerEvo plays her brother-in-law. She practises claiming her share until she can say it clearly.', m_talkP:'her voice → role-play AI → coach → score',
+    m_meet:'Group Meeting', m_meetD:'The phone in the middle of her savings group keeps the books, opens cases and reads the summary aloud.', m_meetP:'meeting audio → events → plain-code checks → books',
+    bVision:'Vision', bLive:'Live', bVoice:'Voice', startL:'Start',
+    recentH:'Recent AI sessions', recentSub:'Anonymous: which tool, language and model, and how long it took. No words, names or numbers are kept.',
+    cSession:'Session', cTime:'Time', cMoment:'Moment', cLang:'Language', cEngine:'Engine', cTook:'Took', cResult:'Result', resAI:'AI answer', resSaved:'Checked saved answer', resFail:'Failed', noSessions:'No sessions yet. Start one above.', openCmd:'Open Command Center',
+    tn_ask:'Ask HerEvo', tn_lens:'Paper Lens', tn_counter:'Office Whisper', tn_rehearse:'Rehearsal', tn_meeting:'Group Meeting', tn_plan:'Her path', tn_goal:'Goal plan', tn_statement:'Witness statement',
+    footBuilt:'HerEvo · team Headless Chickens · International AI Builders Congress 2026',
+    gMoments:'Moments', gHer:'Her', gPartners:'Partners & system', nConsole:'Console', nCases:'Her cases', nAskH:'Ask HerEvo', nDiary:'Private diary', nShare:'Land share', nWorld:'Worldwide', nBiz:'Business model', tagline:'Rights AI',
+    mPaper:'PAPER', mOffice:'OFFICE', mMeet:'MEETING', mTalk:'PRACTISE',
+    lc_paper:'Point at any paper. HerEvo reads it aloud and warns you before you sign.', lc_office:'At an office desk, tap and HerEvo listens. If they ask for extra money, it whispers the official fee.', lc_meet:'Put the phone in the middle of your group. HerEvo keeps the books.', lc_talk:'Practise the hard talk first. HerEvo plays the other person.',
+    ls_paper:'“If you sign this, the land is gone for ever. Don’t sign.”', ls_office:'“Ask for the official fee list and a receipt. Pay nothing extra.”', ls_meet:'“Rina saved 50 · Nasrin repaid 200 · the fund is updated.”', ls_talk:'“The law gives me a share. I will not sign it away.”',
+    sh_paper:'Take a photo of the paper', sh_office:'Start listening at the desk', sh_meet:'Open my group', sh_talk:'Start practising', myCases:'My cases', askL:'Ask', pickMoment:'What is happening now?',
+  },
+  bn: {
+    lensDanger:'জমি চলে যায়', lensDate:'তারিখ রাখা হলো',
+    consoleT:'HerEvo কনসোল', crumbs:'herevo / console', hTag:'International AI Builders Congress 2026 · বাংলাদেশ · কেনিয়া · মেক্সিকো',
+    hTitle:'যে চার মুহূর্তে তাঁর অধিকার ঠিক হয়, সেখানে পাশে থাকা AI',
+    hSub:'যে নারী পড়তে পারেন না, তাঁর জন্য: সই করতে দেওয়া কাগজ HerEvo পড়ে শোনায়, অফিসের ডেস্কে কানে কানে সরকারি ফি বলে দেয়, শ্বশুরবাড়ির সঙ্গে কঠিন কথার মহড়া করায়, আর সমিতির হিসাব রাখে। কথায় কথায়, বাংলা, সোয়াহিলি, স্প্যানিশ বা ইংরেজিতে।',
+    startSession:'লাইভ সেশন শুরু করুন', partnerConsole:'সহযোগী কনসোল', allAI:'সব AI সাব-সিস্টেম সক্রিয়', someAI:'মূল AI মডেল বিশ্রামে · বিকল্প মডেল উত্তর দিচ্ছে',
+    answerChip:'উত্তরে {s} সে.', modelsChip:'{n}/{m} AI মডেল প্রস্তুত', packsChip:'{n}টি যাচাই করা আইনি তথ্য',
+    kt1:'নারী', k1:'সহায়তা পেয়েছেন', k1s:'গত ৩০ দিন', kt2:'AI উত্তর', k2:'AI উত্তর দিয়েছে', k2s:'মাঝামাঝি {s} সে.', kt3:'নিরাপত্তা', k3:'মানুষের কাছে পাঠানো', k3s:'প্রশিক্ষিত সহায়তাকর্মী', kt4:'সতর্ক-মানচিত্র', k4:'ঘুষের খবর', k4s:'নাম ছাড়া · ৩০ দিন',
+    s1:'Gemini মাল্টিমোডাল পাঠক', s1d:'কথা, কাগজ আর সভা এক ধাপে পড়ে', s2:'বাংলা কণ্ঠ শোনা ও বলা', s2d:'কথা থেকে লেখা, আবার কথায় · ৪ ভাষা', s3:'যাচাই করা আইনি তথ্য', s3d:'আইন ও ফি শুধু উৎস থেকে', s4:'গোপনীয়তা শুরু থেকেই', s4d:'ফোন নম্বর নয় · গোপন সংখ্যা হ্যাশ · শুধু গণনা',
+    stActive:'সক্রিয়', stReady:'প্রস্তুত', stReview:'আইনজীবীর যাচাই বাকি', stOn:'চালু',
+    m_lens:'কাগজ পড়া (Paper Lens)', m_lensD:'দলিল বা নোটিশের দিকে ক্যামেরা ধরলে HerEvo বিপদের লাইন চিহ্নিত করে, সই করার আগে পড়ে শোনায়।', m_lensP:'ক্যামেরা → Gemini ভিশন → আইনি তথ্য যাচাই → বাংলা কণ্ঠ',
+    m_office:'অফিসে কানে কানে', m_officeD:'ভূমি বা ইউনিয়ন অফিসে HerEvo শোনে; বাড়তি টাকা চাইলেই সরকারি ফি কানে কানে বলে দেয়।', m_officeP:'মাইক্রোফোন → কথা → ফি যাচাই → কানে কানে',
+    m_talk:'কথার মহড়া', m_talkD:'HerEvo দেবরের ভূমিকায় কথা বলে। পরিষ্কার করে ভাগ চাইতে পারা পর্যন্ত তিনি মহড়া দেন।', m_talkP:'তাঁর কণ্ঠ → রোল-প্লে AI → পরামর্শ → নম্বর',
+    m_meet:'সমিতির সভা', m_meetD:'সভার মাঝখানে রাখা ফোন হিসাব রাখে, সমস্যার বিষয় খোলে, শেষে সবাইকে পড়ে শোনায়।', m_meetP:'সভার কথা → ঘটনা → কোডে যাচাই → হিসাব',
+    bVision:'ভিশন', bLive:'লাইভ', bVoice:'কণ্ঠ', startL:'শুরু',
+    recentH:'সাম্প্রতিক AI সেশন', recentSub:'নাম ছাড়া: কোন সরঞ্জাম, কোন ভাষা, কোন মডেল, কত সময়। কোনো কথা, নাম বা সংখ্যা রাখা হয় না।',
+    cSession:'সেশন', cTime:'সময়', cMoment:'মুহূর্ত', cLang:'ভাষা', cEngine:'ইঞ্জিন', cTook:'সময় লেগেছে', cResult:'ফলাফল', resAI:'AI উত্তর', resSaved:'যাচাই করা সংরক্ষিত উত্তর', resFail:'ব্যর্থ', noSessions:'এখনো কোনো সেশন নেই। উপরে শুরু করুন।', openCmd:'কমান্ড সেন্টার খুলুন',
+    tn_ask:'HerEvo-কে জিজ্ঞাসা', tn_lens:'কাগজ পড়া', tn_counter:'অফিসে কানে কানে', tn_rehearse:'কথার মহড়া', tn_meeting:'সমিতির সভা', tn_plan:'তাঁর পথ', tn_goal:'লক্ষ্যের পরিকল্পনা', tn_statement:'সাক্ষ্য বিবৃতি',
+    footBuilt:'HerEvo · টিম Headless Chickens · International AI Builders Congress 2026',
+    gMoments:'মুহূর্ত', gHer:'তাঁর জন্য', gPartners:'সহযোগী ও সিস্টেম', nConsole:'কনসোল', nCases:'তাঁর বিষয়গুলো', nAskH:'HerEvo-কে জিজ্ঞাসা', nDiary:'গোপন ডায়েরি', nShare:'জমির ভাগ', nWorld:'বিশ্বজুড়ে', nBiz:'ব্যবসার মডেল', tagline:'অধিকার AI',
+    mPaper:'কাগজ', mOffice:'অফিস', mMeet:'সভা', mTalk:'মহড়া',
+    lc_paper:'যেকোনো কাগজের দিকে ধরুন। HerEvo পড়ে শোনাবে, সই করার আগে সাবধান করবে।', lc_office:'অফিসের ডেস্কে চাপ দিন, HerEvo শুনবে। বাড়তি টাকা চাইলে কানে কানে সরকারি ফি বলে দেবে।', lc_meet:'ফোনটা সমিতির মাঝখানে রাখুন। হিসাব HerEvo রাখবে।', lc_talk:'আগে কঠিন কথার মহড়া দিন। অন্যজনের ভূমিকায় HerEvo।',
+    ls_paper:'“এতে সই করলে জমি চিরতরে চলে যাবে। সই করবেন না।”', ls_office:'“সরকারি ফির তালিকা আর রসিদ চান। বাড়তি কিছু দেবেন না।”', ls_meet:'“রিনা ৫০ জমা দিলেন · নাসরিন ২০০ কিস্তি দিলেন · তহবিল লেখা হলো।”', ls_talk:'“আইন আমাকে ভাগ দেয়। আমি তা লিখে দেব না।”',
+    sh_paper:'কাগজের ছবি তুলুন', sh_office:'ডেস্কে শোনা শুরু করুন', sh_meet:'আমার সমিতি খুলুন', sh_talk:'মহড়া শুরু করুন', myCases:'আমার বিষয়', askL:'জিজ্ঞাসা', pickMoment:'এখন কী হচ্ছে?',
+  },
+  sw: {
+    lensDanger:'Inatoa ardhi yako', lensDate:'Tarehe imehifadhiwa',
+    consoleT:'Dashibodi ya HerEvo', crumbs:'herevo / console', hTag:'International AI Builders Congress 2026 · Bangladesh · Kenya · Mexico',
+    hTitle:'AI kando yake katika nyakati nne haki zake zinapoamuliwa',
+    hSub:'Kwa wanawake wasioweza kusoma: HerEvo inamsomea karatasi anayoambiwa atie sahihi, inamnong’oneza ada rasmi ofisini, inamfanyisha mazoezi ya mazungumzo magumu na wakwe, na inatunza hesabu za kikundi chake cha akiba. Kwa sauti, kwa Kibangla, Kiswahili, Kihispania au Kiingereza.',
+    startSession:'Anza kipindi hai', partnerConsole:'Dashibodi ya washirika', allAI:'Mifumo yote ya AI inafanya kazi', someAI:'Modeli kuu inapumzika · modeli mbadala zinajibu',
+    answerChip:'jibu kwa sekunde {s}', modelsChip:'modeli {n}/{m} tayari', packsChip:'taarifa {n} za kisheria zilizohakikiwa',
+    kt1:'WANAWAKE', k1:'Waliosaidiwa', k1s:'siku 30', kt2:'MAJIBU YA AI', k2:'Majibu ya AI', k2s:'wastani sek. {s}', kt3:'USALAMA', k3:'Waliopelekwa kwa mtu', k3s:'wasaidizi waliofunzwa', kt4:'RAMANI', k4:'Hongo zilizoripotiwa', k4s:'bila majina · siku 30',
+    s1:'Msomaji wa Gemini wa njia nyingi', s1d:'Sauti, karatasi na mikutano kwa hatua moja', s2:'Sauti ya kuingia na kutoka', s2d:'Sauti kwa maandishi na kurudi · lugha 4', s3:'Vifurushi vya sheria vilivyohakikiwa', s3d:'Sheria na ada kutoka vyanzo tu', s4:'Faragha tangu mwanzo', s4d:'Hakuna namba za simu · PIN zimefichwa · hesabu tu',
+    stActive:'Hai', stReady:'Tayari', stReview:'Inasubiri wakili', stOn:'Imewashwa',
+    m_lens:'Paper Lens', m_lensD:'Anaelekeza kamera kwenye hati au notisi. HerEvo inaonyesha hatari na kuisoma kwa sauti kabla hajatia sahihi.', m_lensP:'kamera → Gemini → ukaguzi wa sheria → sauti',
+    m_office:'Mnong’ono wa ofisini', m_officeD:'Ofisini HerEvo inasikiliza na kumnong’oneza ada rasmi pale pesa ya ziada inapoombwa.', m_officeP:'kipaza sauti → maneno → ukaguzi wa ada → mnong’ono',
+    m_talk:'Mazoezi', m_talkD:'HerEvo inacheza nafasi ya shemeji yake. Anafanya mazoezi ya kudai sehemu yake hadi aseme kwa uwazi.', m_talkP:'sauti yake → AI ya kuigiza → ushauri → alama',
+    m_meet:'Mkutano wa kikundi', m_meetD:'Simu katikati ya kikundi inatunza hesabu, inafungua kesi na kusoma muhtasari kwa sauti.', m_meetP:'sauti ya mkutano → matukio → ukaguzi wa msimbo → hesabu',
+    bVision:'Maono', bLive:'Hai', bVoice:'Sauti', startL:'Anza',
+    recentH:'Vipindi vya AI vya karibuni', recentSub:'Bila majina: zana ipi, lugha ipi, modeli ipi na muda gani. Hakuna maneno, majina wala namba zinazohifadhiwa.',
+    cSession:'Kipindi', cTime:'Saa', cMoment:'Wakati', cLang:'Lugha', cEngine:'Injini', cTook:'Muda', cResult:'Matokeo', resAI:'Jibu la AI', resSaved:'Jibu lililohifadhiwa', resFail:'Imeshindwa', noSessions:'Bado hakuna vipindi. Anza kimoja hapo juu.', openCmd:'Fungua Kituo cha Amri',
+    tn_ask:'Uliza HerEvo', tn_lens:'Paper Lens', tn_counter:'Mnong’ono ofisini', tn_rehearse:'Mazoezi', tn_meeting:'Mkutano wa kikundi', tn_plan:'Njia yake', tn_goal:'Mpango wa lengo', tn_statement:'Taarifa ya ushahidi',
+    footBuilt:'HerEvo · timu Headless Chickens · International AI Builders Congress 2026',
+    gMoments:'Nyakati', gHer:'Kwake', gPartners:'Washirika na mfumo', nConsole:'Dashibodi', nCases:'Kesi zake', nAskH:'Uliza HerEvo', nDiary:'Shajara ya siri', nShare:'Sehemu ya ardhi', nWorld:'Duniani', nBiz:'Mfumo wa biashara', tagline:'AI ya haki',
+    mPaper:'KARATASI', mOffice:'OFISI', mMeet:'MKUTANO', mTalk:'MAZOEZI',
+    lc_paper:'Elekeza kwenye karatasi yoyote. HerEvo inaisoma na kukuonya kabla hujatia sahihi.', lc_office:'Ukiwa ofisini, bonyeza na HerEvo isikilize. Wakiomba pesa ya ziada, inakunong’oneza ada rasmi.', lc_meet:'Weka simu katikati ya kikundi chako. HerEvo itatunza hesabu.', lc_talk:'Fanya mazoezi ya mazungumzo magumu kwanza. HerEvo itacheza nafasi ya mwingine.',
+    ls_paper:'“Ukitia sahihi hapa, ardhi imeenda milele. Usitie sahihi.”', ls_office:'“Omba orodha ya ada rasmi na risiti. Usilipe ziada.”', ls_meet:'“Akinyi ameweka 250 · Atieno amerejesha 1,000 · mfuko umeandikwa.”', ls_talk:'“Sheria inanipa sehemu. Sitaiandikia mtu.”',
+    sh_paper:'Piga picha ya karatasi', sh_office:'Anza kusikiliza ofisini', sh_meet:'Fungua kikundi changu', sh_talk:'Anza mazoezi', myCases:'Kesi zangu', askL:'Uliza', pickMoment:'Nini kinatokea sasa?',
+  },
+  es: {
+    lensDanger:'Regala tu tierra', lensDate:'Fecha guardada',
+    consoleT:'Consola HerEvo', crumbs:'herevo / console', hTag:'International AI Builders Congress 2026 · Bangladés · Kenia · México',
+    hTitle:'IA a su lado en los cuatro momentos en que se deciden sus derechos',
+    hSub:'Para mujeres que no saben leer: HerEvo le lee el papel que le piden firmar, le susurra la tarifa oficial en la ventanilla, ensaya con ella la conversación difícil con la familia y lleva las cuentas de su grupo de ahorro. Con la voz, en bengalí, suajili, español o inglés.',
+    startSession:'Iniciar sesión en vivo', partnerConsole:'Consola de aliados', allAI:'Todos los subsistemas de IA funcionan', someAI:'Modelo principal en pausa · respaldos respondiendo',
+    answerChip:'{s} s respuesta típica', modelsChip:'{n}/{m} modelos de IA listos', packsChip:'{n} datos legales verificados',
+    kt1:'MUJERES', k1:'Mujeres ayudadas', k1s:'últimos 30 días', kt2:'RESPUESTAS', k2:'Respuestas de IA', k2s:'típica {s} s', kt3:'SEGURIDAD', k3:'Pasadas a una persona', k3s:'acompañantes capacitadas', kt4:'MAPA DE ALERTAS', k4:'Mordidas reportadas', k4s:'anónimas · 30 días',
+    s1:'Lector multimodal Gemini', s1d:'Voz, papeles y reuniones en un paso', s2:'Voz de entrada y salida', s2d:'De voz a texto y de vuelta · 4 idiomas', s3:'Paquetes legales verificados', s3d:'Leyes y tarifas solo de fuentes', s4:'Privacidad desde el diseño', s4d:'Sin teléfonos · PIN cifrados · solo conteos',
+    stActive:'Activo', stReady:'Listo', stReview:'Falta revisión legal', stOn:'Encendido',
+    m_lens:'Lector de Papeles', m_lensD:'Apunta la cámara a una escritura o aviso. HerEvo marca el peligro y se lo lee antes de que firme.', m_lensP:'cámara → visión Gemini → revisión legal → voz',
+    m_office:'Susurro en la oficina', m_officeD:'En la oficina, HerEvo escucha y le susurra la tarifa oficial en cuanto le piden dinero de más.', m_officeP:'micrófono → voz → revisión de tarifa → susurro',
+    m_talk:'Ensayo', m_talkD:'HerEvo hace del cuñado. Ella ensaya cómo reclamar su parte hasta decirlo con claridad.', m_talkP:'su voz → IA que actúa → consejo → puntaje',
+    m_meet:'Reunión del grupo', m_meetD:'El teléfono en medio del grupo de ahorro lleva las cuentas, abre casos y lee el resumen en voz alta.', m_meetP:'audio de la reunión → eventos → revisión por código → cuentas',
+    bVision:'Visión', bLive:'En vivo', bVoice:'Voz', startL:'Iniciar',
+    recentH:'Sesiones de IA recientes', recentSub:'Anónimas: qué herramienta, idioma y modelo, y cuánto tardó. No se guardan palabras, nombres ni números.',
+    cSession:'Sesión', cTime:'Hora', cMoment:'Momento', cLang:'Idioma', cEngine:'Motor', cTook:'Tardó', cResult:'Resultado', resAI:'Respuesta de IA', resSaved:'Respuesta guardada verificada', resFail:'Falló', noSessions:'Aún no hay sesiones. Inicia una arriba.', openCmd:'Abrir Centro de Mando',
+    tn_ask:'Preguntar a HerEvo', tn_lens:'Lector de Papeles', tn_counter:'Susurro en oficina', tn_rehearse:'Ensayo', tn_meeting:'Reunión del grupo', tn_plan:'Su camino', tn_goal:'Plan de meta', tn_statement:'Declaración',
+    footBuilt:'HerEvo · equipo Headless Chickens · International AI Builders Congress 2026',
+    gMoments:'Momentos', gHer:'Para ella', gPartners:'Aliados y sistema', nConsole:'Consola', nCases:'Sus casos', nAskH:'Preguntar a HerEvo', nDiary:'Diario privado', nShare:'Parte de la tierra', nWorld:'En el mundo', nBiz:'Modelo de negocio', tagline:'IA de derechos',
+    mPaper:'PAPEL', mOffice:'OFICINA', mMeet:'REUNIÓN', mTalk:'ENSAYO',
+    lc_paper:'Apunta a cualquier papel. HerEvo te lo lee y te avisa antes de firmar.', lc_office:'En la ventanilla, toca y HerEvo escucha. Si piden dinero de más, te susurra la tarifa oficial.', lc_meet:'Pon el teléfono en medio de tu grupo. HerEvo lleva las cuentas.', lc_talk:'Ensaya primero la conversación difícil. HerEvo hace de la otra persona.',
+    ls_paper:'“Si firmas esto, la tierra se va para siempre. No firmes.”', ls_office:'“Pide la lista de tarifas oficiales y un recibo. No pagues de más.”', ls_meet:'“Lucía ahorró 50 · Rosa abonó 200 · el fondo quedó anotado.”', ls_talk:'“La ley me da una parte. No la voy a firmar.”',
+    sh_paper:'Tomar foto del papel', sh_office:'Empezar a escuchar', sh_meet:'Abrir mi grupo', sh_talk:'Empezar el ensayo', myCases:'Mis casos', askL:'Preguntar', pickMoment:'¿Qué está pasando ahora?',
+  },
+};
+for (const k of Object.keys(KT)) Object.assign(T[k], KT[k]);
+
+const MOMENTS = [
+  {id:'paper', key:'lens', href:'#lens', icon:'camera', c:'#2F6BFF', badge:'bVision'},
+  {id:'office', key:'office', href:'#counter/land_office', icon:'ear', c:'#FFB21E', badge:'bLive'},
+  {id:'talk', key:'talk', href:'#rehearse', icon:'chat', c:'#C2267A', badge:'bVoice'},
+  {id:'meet', key:'meet', href:'#groups', icon:'person', c:'#16A05C', badge:'bLive'},
+];
+const isDesk = () => window.matchMedia('(min-width: 900px)').matches;
+const fmtS = (ms) => S.lang === 'bn' ? bnDigits((ms / 1000).toFixed(1)) : (ms / 1000).toFixed(1);
+let lastDesk = null;
+window.addEventListener('resize', () => { const d = isDesk(); if (lastDesk !== null && d !== lastDesk && (location.hash === '#home' || location.hash === '' || location.hash === '#')) route(); lastDesk = d; });
+
+function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : LensHome(); }
+
+function openMoments(){
+  const close = sheet(h('h2', null, t('pickMoment')), h('div', {class:'mpick'}, MOMENTS.map((m) => h('a', {class:'mp', href: m.href, style:`--c:${m.c}`, onclick: () => close()},
+    h('span', {class:'ji'}, icon(m.icon)), h('span', null, h('b', null, t('m_' + m.key)), h('small', null, t('m_' + m.key + 'P')))))));
+}
+
+// ---------------------------------------------------------------- the console (laptops)
+function Console(){
+  const root = h('div', {class:'kon'});
+  const chips = h('div', {class:'kchips'});
+  const status = h('span', {class:'kstatus'});
+  const kpis = h('section', {class:'kkpis'});
+  const systems = h('section', {class:'ksys'});
+  const table = h('div', {class:'ktable'});
+  const ms = (x) => fmtS(x || 0);
+  fill(root,
+    h('header', {class:'khead'}, h('div', null, h('div', {class:'kcrumb'}, t('crumbs')), h('h1', null, t('consoleT'))), chips),
+    h('section', {class:'khero'},
+      h('div', {class:'kherotext'}, h('span', {class:'ktag'}, h('i'), t('hTag')), h('h2', null, t('hTitle')), h('p', null, t('hSub')),
+        h('div', {class:'kmeta'}, h('span', null, new Date().toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : S.lang === 'sw' ? 'sw-KE' : S.lang === 'es' ? 'es-MX' : 'en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'})), status)),
+      h('div', {class:'kherobtns'}, h('button', {class:'kbtn primary', type:'button', onclick: openMoments}, icon('mic'), t('startSession')), h('a', {class:'kbtn', href:'#portal'}, icon('scale'), t('partnerConsole')))),
+    kpis, systems,
+    h('section', {class:'kmoments'}, MOMENTS.map((m) => h('a', {class:'kmom', href: m.href, style:`--c:${m.c}`},
+      h('div', {class:'kmtop'}, h('span', {class:'kmi'}, icon(m.icon)), h('span', {class:'kbadge'}, t(m.badge)), h('span', {class:'kgo'}, t('startL') + ' ›')),
+      h('h3', null, t('m_' + m.key)), h('p', null, t('m_' + m.key + 'D')), h('code', null, t('m_' + m.key + 'P'))))),
+    h('section', {class:'kcard'}, h('div', {class:'ktitle'}, h('div', null, h('h3', null, icon('chart'), t('recentH')), h('p', null, t('recentSub'))), h('a', {href:'#command'}, t('openCmd') + ' ›')), table),
+    h('footer', {class:'kfoot'}, h('span', null, t('footBuilt')), h('span', {class:'kmono'}, 'v' + HEREVO_VERSION)));
+  const kpi = (tag, val, label, sub) => h('div', {class:'kkpi'}, h('div', {class:'kkt'}, h('span', null, t(tag)), h('small', null, sub)), h('b', null, val), h('span', null, t(label)));
+  const sys = (ic, title, desc, st, ok) => h('div', {class:'kcard ksy'}, h('span', {class:'ksi' + (ok ? ' ok' : ' warn')}, icon(ic)), h('div', null, h('b', null, t(title)), h('span', {class: ok ? 'kok' : 'kwarn'}, st), h('small', null, t(desc))));
+  Promise.all([cApi('GET', '/v1/command').catch(() => null), fetch('/v1/activity').then((r) => r.json()).catch(() => ({recent:[], tools:{}}))]).then(([d, a]) => {
+    if (d){
+      const ready = d.ai.models.filter((m) => m.status === 'ready').length, total = d.ai.models.length;
+      const entries = d.packs.reduce((s, p) => s + p.entries, 0);
+      fill(chips, h('span', {class:'kchip'}, h('i', {class:'dot'}), t('answerChip').replace('{s}', ms(d.ai.median_ms))), h('span', {class:'kchip'}, icon('grid'), t('modelsChip').replace('{n}', cNum(ready)).replace('{m}', cNum(total))),
+        h('span', {class:'kchip'}, icon('scale'), t('packsChip').replace('{n}', cNum(entries))));
+      fill(status, h('i', {class: ready === total ? 'ok' : 'warn'}), ready === total ? t('allAI') : t('someAI'));
+      fill(kpis, kpi('kt1', cNum(d.impact.women), 'k1', t('k1s')), kpi('kt2', cNum(d.impact.answers), 'k2', t('k2s').replace('{s}', ms(d.ai.median_ms))),
+        kpi('kt3', cNum(d.impact.helpers), 'k3', t('k3s')), kpi('kt4', cNum(d.impact.radar), 'k4', t('k4s')));
+      const reviewed = d.packs.every((p) => p.reviewed_by);
+      fill(systems, sys('camera', 's1', 's1d', (d.ai.last_model || d.ai.models.find((m) => m.status === 'ready')?.name || '—') + ' · ' + t('stActive'), ready > 0),
+        sys('speaker', 's2', 's2d', d.health.speech ? t('stReady') : '—', d.health.speech), sys('scale', 's3', 's3d', d.packs.map((p) => p.country + ' ' + p.entries).join(' · ') + ' · ' + (reviewed ? t('stReady') : t('stReview')), reviewed),
+        sys('lock', 's4', 's4d', t('stOn'), true));
+    }
+    const LN = {bn:'বাংলা', en:'English', sw:'Kiswahili', es:'Español'};
+    fill(table, a.recent.length ? h('div', {class:'tscroll'}, h('table', null,
+      h('thead', null, h('tr', null, ['cSession', 'cTime', 'cMoment', 'cLang', 'cEngine', 'cTook', 'cResult'].map((k) => h('th', {scope:'col'}, t(k))))),
+      h('tbody', null, a.recent.map((r) => h('tr', null,
+        h('td', {class:'kmono'}, 'HE-' + String(r.id).padStart(5, '0')), h('td', {class:'kmono'}, new Date(r.at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})),
+        h('td', null, h('span', {class:'ktool'}, t('tn_' + r.tool) || r.tool)), h('td', null, LN[r.lang] || ((FLAG[r.country] || '') + ' ' + (r.country || '—'))),
+        h('td', {class:'kmono'}, r.source === 'saved' || r.source === 'fallback' || r.source === 'rules' ? '—' : (r.model || '—')),
+        h('td', {class:'kmono ' + (r.ms < 4000 ? 'kok' : r.ms < 12000 ? 'kwarn' : 'kbad')}, fmtS(r.ms) + 's'),
+        h('td', null, h('span', {class:'kres ' + (!r.ok ? 'bad' : (r.source === 'saved' || r.source === 'fallback' || r.source === 'rules') ? 'saved' : 'ai')}, !r.ok ? t('resFail') : (r.source === 'saved' || r.source === 'fallback' || r.source === 'rules') ? t('resSaved') : t('resAI'))))))))
+      : h('p', {class:'kempty'}, t('noSessions')));
+  });
+  return root;
+}
+
+// ---------------------------------------------------------------- the Lens home (phones): a camera for her rights
+function LensHome(){
+  let mode = store.get('lensMode', 'paper');
+  const root = h('div', {class:'lhome'});
+  const cam = h('input', {type:'file', accept:'image/*', capture:'environment', hidden:true, onchange: (e) => { const f = e.target.files[0]; if (!f) return; window.__pendingPaper = f; location.hash = '#lens'; }});
+  const ART = {
+    paper: '<svg viewBox="0 0 300 300" aria-hidden="true"><g transform="rotate(-4 150 150)"><rect x="70" y="30" width="160" height="220" rx="8" fill="#FBF8F1"/><rect x="95" y="52" width="110" height="10" rx="5" fill="#2B2733"/><g fill="#D9D3C4"><rect x="90" y="80" width="120" height="6" rx="3"/><rect x="90" y="94" width="100" height="6" rx="3"/><rect x="90" y="108" width="112" height="6" rx="3"/><rect x="90" y="150" width="118" height="6" rx="3"/><rect x="90" y="164" width="90" height="6" rx="3"/><rect x="90" y="200" width="60" height="6" rx="3"/><rect x="160" y="200" width="50" height="6" rx="3"/></g></g><rect x="78" y="72" width="146" height="50" rx="8" fill="rgba(255,90,95,.14)" stroke="#FF5A5F" stroke-width="3"/><rect x="92" y="190" width="120" height="26" rx="8" fill="rgba(91,140,255,.16)" stroke="#5B8CFF" stroke-width="3"/></svg>',
+    office: '<svg viewBox="0 0 300 300" aria-hidden="true"><rect x="40" y="190" width="220" height="16" rx="6" fill="#3A3566"/><rect x="60" y="206" width="14" height="60" fill="#3A3566"/><rect x="226" y="206" width="14" height="60" fill="#3A3566"/><circle cx="150" cy="110" r="34" fill="#4A4478"/><rect x="110" y="146" width="80" height="44" rx="20" fill="#4A4478"/><rect x="120" y="170" width="60" height="22" rx="4" fill="#FBF8F1"/><g fill="none" stroke="#FFB21E" stroke-width="6" stroke-linecap="round"><path d="M215 92c10 10 10 28 0 38"/><path d="M232 78c18 18 18 48 0 66"/><path d="M85 92c-10 10-10 28 0 38"/><path d="M68 78c-18 18-18 48 0 66"/></g></svg>',
+    meet: '<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="92" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-dasharray="6 9"/><g fill="#BDF2D2"><circle cx="150" cy="58" r="20"/><circle cx="242" cy="150" r="20"/><circle cx="150" cy="242" r="20"/><circle cx="58" cy="150" r="20"/><circle cx="215" cy="85" r="17"/><circle cx="85" cy="215" r="17"/><circle cx="215" cy="215" r="17"/><circle cx="85" cy="85" r="17"/></g><rect x="128" y="118" width="44" height="66" rx="9" fill="#16A05C" stroke="#FFFFFF" stroke-width="4"/><circle cx="150" cy="170" r="4" fill="#FFFFFF"/></svg>',
+    talk: '<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M40 70a24 24 0 0 1 24-24h120a24 24 0 0 1 24 24v56a24 24 0 0 1-24 24H104l-40 32v-32a24 24 0 0 1-24-24z" fill="#FFFFFF"/><g stroke="#C2267A" stroke-width="9" stroke-linecap="round"><path d="M74 82h100M74 112h66"/></g><path d="M262 166a24 24 0 0 0-24-24h-96a24 24 0 0 0-24 24v48a24 24 0 0 0 24 24h64l36 30v-30a24 24 0 0 0 20-24z" fill="#FF9CC9"/><g stroke="#7A0F40" stroke-width="9" stroke-linecap="round"><path d="M150 178h80M150 206h48"/></g></svg>',
+  };
+  const viewfinder = h('div', {class:'lview'});
+  const caption = h('p', {class:'lcap'});
+  const say = h('div', {class:'lsay'});
+  const tabs = h('div', {class:'ltabs', role:'tablist'});
+  const shutter = h('button', {class:'lshut', type:'button'}, h('span', null));
+  async function go(){
+    if (mode === 'paper'){ cam.click(); return; }
+    if (mode === 'office'){ location.hash = '#counter/land_office'; return; }
+    if (mode === 'talk'){ location.hash = '#rehearse'; return; }
+    try{ const gs = (await cApi('GET', '/v1/groups')).groups; location.hash = gs.length ? '#group/' + gs[0].id : '#groups'; }catch(e){ location.hash = '#groups'; }
+  }
+  shutter.onclick = go;
+  function draw(){
+    viewfinder.innerHTML = '';
+    viewfinder.dataset.mode = mode;
+    const art = document.createElement('div'); art.className = 'lart'; art.innerHTML = ART[mode]; viewfinder.append(art);
+    ['c1', 'c2', 'c3', 'c4'].forEach((c) => viewfinder.append(h('i', {class:'lc ' + c})));
+    if (mode === 'paper') viewfinder.append(h('span', {class:'ltag red'}, icon('alert'), t('lensDanger') || '⚠'), h('span', {class:'ltag blue'}, icon('check'), t('lensDate') || '✓'));
+    caption.textContent = t('lc_' + mode);
+    fill(say, h('span', {class:'lsi'}, icon('speaker')), h('span', null, t('ls_' + mode)));
+    shutter.setAttribute('aria-label', t('sh_' + mode));
+    fill(tabs, [['paper', 'mPaper'], ['office', 'mOffice'], ['meet', 'mMeet'], ['talk', 'mTalk']].map(([m, k]) => h('button', {type:'button', role:'tab', 'aria-selected': String(m === mode), class: m === mode ? 'on' : '', onclick: () => { mode = m; store.set('lensMode', m); draw(); }}, t(k))));
+  }
+  fill(root, viewfinder, say, caption, tabs,
+    h('div', {class:'lrow'}, h('a', {class:'lside', href:'#goals', 'aria-label': t('myCases')}, icon('book'), h('small', null, t('myCases'))), shutter, h('a', {class:'lside', href:'#chat', 'aria-label': t('askL')}, icon('mic'), h('small', null, t('askL')))), cam);
+  draw();
   return root;
 }
 
