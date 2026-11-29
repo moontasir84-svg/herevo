@@ -1,0 +1,24 @@
+name: voice-check
+
+# How the live server voice copes with a burst: six different Bangla sentences at once (what one health card asks
+# for), then the same six again (should come from the cache). Made-up sentences only. Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          B=https://herevo.onrender.com
+          curl -s --max-time 90 $B/health; echo
+          say() { curl -s -o /dev/null -w "$1 [HTTP %{http_code} in %{time_total}s, %{size_download} bytes]\n" --max-time 120 -H 'content-type: application/json' -d "{\"text\":\"$2\",\"lang\":\"bn\",\"session_id\":\"voicecheck-000$1\"}" $B/v1/tts; }
+          S1="মাসিক সাধারণত একুশ থেকে পঁয়ত্রিশ দিন পরপর হয়। $RANDOM"
+          S2="প্যাড বা পরিষ্কার কাপড় ব্যবহার করুন। $RANDOM"
+          S3="দিনে কয়েকবার বদলান। $RANDOM"
+          S4="কাপড় সাবান দিয়ে ধুয়ে রোদে শুকান। $RANDOM"
+          S5="মাসিক স্বাভাবিক, অপবিত্র নয়। $RANDOM"
+          S6="খুব বেশি রক্ত গেলে স্বাস্থ্যকর্মীর কাছে যান। $RANDOM"
+          echo "== burst of 6"; for i in 1 2 3 4 5 6; do eval "say $i \"\$S$i\"" & done; wait
+          echo "== same 6 again"; for i in 1 2 3 4 5 6; do eval "say $i \"\$S$i\"" & done; wait
