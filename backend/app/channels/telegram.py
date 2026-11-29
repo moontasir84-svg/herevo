@@ -333,6 +333,14 @@ def _deliver(case_id: int, message: str, quote: str | None, sender, helper, mess
     if not case:
         sender.send(helper, f"Case {case_id} not found.")
         return
+    from ..safety import screen_helper
+    stop = screen_helper(message)
+    if stop:
+        # A helper's message is checked like hers: harmful words never reach a woman, whoever sends them.
+        log.warning("helper message to case %s stopped: %s", case_id, stop)
+        sender.send(helper, f"⛔ Not delivered to case {case_id}: HerEvo never passes on messages about {stop}. "
+                            "Write to her again: listen, ask if she is safe, and give a helpline if she needs one.")
+        return
     if not str(case["channel"]).startswith("telegram"):
         # She wrote on the website: her open page picks the reply up within seconds, shown under her message.
         db.add_inbox(case["user_id"], case["id"], message, quote, tg_message_id=message_id)

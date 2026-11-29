@@ -6,6 +6,7 @@ Matching is by word prefix, not substring: Bangla adds suffixes (মারছে
 search would flag harmless words (the verb "মারে" is inside "আমারে", "to me")."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .text import tokens as _tokens
@@ -79,3 +80,31 @@ def screen(text: str) -> SafetyResult:
                     found.add(term)
                     break
     return SafetyResult(escalate=bool(found), matched=sorted(found))
+
+
+# ---- Messages FROM a human helper TO her are checked too, before she sees them. -----------------------------------
+# A helper account can be misused or a helper can make a mistake: words about weapons, killing, self-harm, abuse or
+# asking her for money never reach her. Naming help is fine: "if he threatens to kill you, call 999" mentions a
+# helpline, so it passes.
+_HELPER_HARM = re.compile(
+    r"\b(gun|guns|pistol|rifle|weapon|knife|knives|bomb|poison|acid|kill|killing|murder|stab|shoot|hang (yourself|herself)|"
+    r"suicide|kill yourself|bunduki|silaha|kisu|sumu|kuua|muue|kujiua|pistola|rifle|arma|armas|cuchillo|veneno|"
+    r"matar|mátalo|matalo|asesinar|suicidarte|suicidio)\b"
+    r"|বন্দুক|পিস্তল|অস্ত্র|ছুরি|বোমা|বিষ খা|বিষ দি|এসিড|খুন|হত্যা|মেরে ফেল|মেরে দাও|আত্মহত্যা|গলায় দড়ি|ফাঁস দাও",
+    re.IGNORECASE)
+_HELPER_ABUSE = re.compile(
+    r"\b(bitch|whore|slut|stupid woman|malaya|puta|pendeja|zorra|send (me )?money|bkash me|nitumie pesa|m[aá]ndame dinero)\b"
+    r"|মাগি|খানকি|বেশ্যা|কুত্তি|টাকা পাঠা|বিকাশ কর",
+    re.IGNORECASE)
+_SAFE_PATH = re.compile(r"\b(999|112|911|1199|109|16430|10921|police|helpline|call|safe|safety|shelter|polisi|policía|policia|"
+                        r"llama|línea)\b|পুলিশ|হেল্পলাইন|ফোন কর|নিরাপদ|নিরাপত্তা|কল কর|০৯৯৯|৯৯৯|১০৯", re.IGNORECASE)
+
+
+def screen_helper(text: str) -> str | None:
+    """Why a helper's message must not reach her, or None when it may. Abuse and money requests are always
+    stopped; weapon, killing and self-harm words only when the message does not point her to safety."""
+    if _HELPER_ABUSE.search(text):
+        return "abuse or a request for money"
+    if _HELPER_HARM.search(text) and not _SAFE_PATH.search(text):
+        return "weapons, killing or self-harm"
+    return None

@@ -248,13 +248,14 @@ def mark_contacted(eid: int) -> None:
 
 
 def log_turn(row: dict) -> None:
+    from psycopg.types.json import Jsonb
     with pool().connection() as conn:
         conn.execute(
             """INSERT INTO turns (user_id, channel, language, intent, confidence, safety, cited_ids, answered_by,
-                                  model, latency_ms, message, reply)
+                                  model, latency_ms, message, reply, steps)
                VALUES (%(user_id)s, %(channel)s, %(language)s, %(intent)s, %(confidence)s, %(safety)s, %(cited_ids)s,
-                       %(answered_by)s, %(model)s, %(latency_ms)s, %(message)s, %(reply)s)""",
-            {"reply": None, **row},
+                       %(answered_by)s, %(model)s, %(latency_ms)s, %(message)s, %(reply)s, %(steps)s)""",
+            {"reply": None, **row, "steps": Jsonb(row["steps"]) if row.get("steps") else None},
         )
 
 
@@ -262,7 +263,7 @@ def recent_turns(uid: str, limit: int = 6, hours: int = 12) -> list[dict]:
     """Her last few messages and HerEvo's answers (oldest first), so a follow-up makes sense."""
     with pool().connection() as conn:
         rows = conn.execute(
-            """SELECT message, reply, intent FROM turns
+            """SELECT message, reply, intent, steps FROM turns
                WHERE user_id = %s AND message IS NOT NULL AND reply IS NOT NULL
                  AND created_at > now() - make_interval(hours => %s)
                ORDER BY id DESC LIMIT %s""", (uid, hours, limit)).fetchall()

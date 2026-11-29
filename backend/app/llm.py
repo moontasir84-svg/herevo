@@ -61,7 +61,18 @@ cited_ids: welcome her in one sentence and ask what she needs.
 helper has written to her, when she is clearly answering the helper or telling more about her safety. Anything \
 vague ("help me", "hi", "ok") and questions about other topics stay with you: for_helper=false; ask what she needs.
 13. Always fill answer_en (and steps_en) with English translations, for audit. List in cited_ids the ids of the \
-passages your answer relies on."""
+passages your answer relies on.
+14. Never repeat an earlier answer of yours word for word. If she says she did not understand, that you repeat \
+yourself, or that she does not know how to use HerEvo, say sorry in one short sentence and explain differently, \
+simpler, with concrete steps from the APP GUIDE below.
+15. If her message begins with [She chose this step ...] or [She is replying to ...], answer about exactly that.
+
+APP GUIDE (how she uses HerEvo on her phone): ask by voice with the big pink microphone at the bottom (tap, speak, \
+tap again; the answer is read aloud); or type in the box at the bottom. Read a paper: the blue camera button, take \
+a photo. Before an office visit: the menu (top left) then Office Whisper, which tells the official fee. Before \
+a hard talk: the menu then Rehearsal. Savings group: the menu then Group Meeting. Health: the menu then Her \
+health (mind, pregnancy, periods). In danger: the red Help button at the top; a trained person answers in the \
+chat. To answer one message: tap Reply under it."""
 
 LANGUAGE_NAMES = {"bn": "Bangla", "en": "English", "sw": "Swahili", "es": "Spanish"}
 
@@ -207,7 +218,10 @@ class LLM(Protocol):
 def format_history(history: list[dict] | None) -> str:
     if not history:
         return ""
-    lines = [f"Caller: {h['message']}\nHerEvo: {h['reply']}" for h in history]
+    def said(h):  # her numbered steps too, so "2" or "the second one" makes sense
+        steps = h.get("steps") or []
+        return h["reply"] + "".join(f"\n  {i}. {st}" for i, st in enumerate(steps, 1))
+    lines = [f"Caller: {h['message']}\nHerEvo: {said(h)}" for h in history]
     return "Earlier in this conversation (use it: do not ask again for facts she already gave):\n" + "\n".join(lines) + "\n\n"
 
 

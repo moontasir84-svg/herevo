@@ -186,9 +186,12 @@ def web_language(text: str, detected: str, ui_lang: str) -> str:
 
 
 def handle(*, uid: str, channel: str, text: str, country: str | None = None, district: str | None = None,
-           reply_to: int | None = None, ui_lang: str | None = None) -> TurnResult:
+           reply_to: int | None = None, ui_lang: str | None = None, quote: str | None = None,
+           picked: str | None = None) -> TurnResult:
     t0 = time.monotonic()
     text = text.strip()[:2000]
+    quote = " ".join((quote or "").split())[:400] or None
+    picked = " ".join((picked or "").split())[:300] or None
     pack = load_pack(country or "BD")
     cc = pack["country"]
     lang_in = detect_language(text)
@@ -211,8 +214,12 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         if relayed:
             return _finish(relayed, uid, channel, lang, text, t0, model=None)
 
+    # She tapped or typed the number of one of HerEvo's own steps: that is a choice for HerEvo, never for a helper.
+    if not picked and not item:
+        picked = picked_step(text, db.recent_turns(uid, limit=1))
+
     # 0. She asks for a person: a helper, not the AI.
-    if wants_a_person(text):
+    if wants_a_person(text) and not picked:
         relayed = _relay(case, uid, pack, lang, text) if case else None
         result = relayed or _escalate(uid, channel, cc, district, lang, pack, reason="asked_for_person",
                                       message=text, answered_by="rule", kind="person")
@@ -228,6 +235,13 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                            message=text, answered_by="safety_rule", kind=screen.kind)
         return _finish(result, uid, channel, lang, text, t0, model=None)
 
+    # "How do I use this?": the app, step by step, in her language, even when the AI is down.
+    if asks_how_to_use(text) and not picked and not quote:
+        g = APP_GUIDE.get(lang, APP_GUIDE["en"])
+        result = TurnResult(reply=g[0], reply_en=APP_GUIDE["en"][0], intent="ADVICE", confidence=None, safety="OK",
+                            answered_by="rule", steps=list(g[1]), steps_en=list(APP_GUIDE["en"][1]))
+        return _finish(result, uid, channel, lang, text, t0, model=None)
+
     # "What can you do?" has one right answer: HerEvo's own, not the AI's guess.
     if asks_what_herevo_does(text) and "capabilities" in pack["messages"]:
         result = TurnResult(reply=_msg(pack, "capabilities", lang), reply_en=_msg(pack, "capabilities", "en"),
@@ -238,6 +252,8 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     history = db.recent_turns(uid)
     # A short follow-up ("2 sons and a daughter") has no topic words of its own: search with her last message too.
     query = text if not history or len(text.split()) >= 8 else f"{history[-1]['message']} {text}"
+    if picked or quote:
+        query = f"{picked or quote} {text}"
     passages = retrieve(cc, query)
     for p in passages:  # the checked translation in her language, when the pack has one
         if lang != "en":
@@ -250,7 +266,12 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     failure: Exception | None = None
     if llm is not None:
         try:
-            parsed = parse(llm.respond(lang, passages, text, history=history, note=_case_note(case, uid)), set(by_id))
+            said = text
+            if picked:
+                said = f'[She chose this step from your last answer: "{picked}". Continue from it.] {text}'
+            elif quote:
+                said = f'[She is replying to this earlier message: "{quote}"] {text}'
+            parsed = parse(llm.respond(lang, passages, said, history=history, note=_case_note(case, uid)), set(by_id))
         except (ValidationError, ValueError, KeyError, TypeError) as exc:
             failure = exc
             log.warning("invalid model output, using fallback: %s", exc)
@@ -259,7 +280,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             log.error("model call failed, using fallback: %s", exc)
 
     # During an open case, only her answers to a helper who has actually written go there; anything vague stays here.
-    if case and _answering_helper(uid) and (parsed.for_helper if parsed is not None else True):
+    if case and not picked and not quote and _answering_helper(uid) and (parsed.for_helper if parsed is not None else True):
         # She is answering her helper or telling more about her situation: it goes to the person, not the AI.
         relayed = _relay(case, uid, pack, lang, text)
         if relayed:
@@ -350,6 +371,65 @@ _CAPABILITIES = re.compile(
     r"|আপনি কে|তুমি কে|কী কী তথ্য|কি কি তথ্য"
     r"|unaweza kunisaidia (nini|vipi)|unaweza kufanya nini|wewe ni nani"
     r"|qu[ée] puedes hacer|c[óo]mo (me )?puedes ayudar|en qu[ée] me puede(s)? ayudar|qui[ée]n eres", re.IGNORECASE)
+
+
+
+# "How do I use this?" has one right answer: how the app works, step by step. Not the list of topics.
+_HOW_TO_USE = re.compile(
+    r"\bhow (do|can|should|to) (i |we )?use\b|\bhow (does|do) (this|it|herevo|the app|the website) work|"
+    r"\bdon'?t know how to use\b|\bguide me\b|\bteach me how\b|"
+    r"(কিভাবে|কীভাবে|কেমনে) (এটা |এটি |এই )?(ওয়েবসাইট|ওয়েবসাইটটা|সাইট|এপ|এপটা|অ্যাপ|অ্যাপটা|app|HerEvo)?\s*(টা|টি)?\s*ব্যবহার|"
+    r"ব্যবহার (করতে|করব|করবো|করার নিয়ম)|ব্যবহার করতে হয়|গাইড (দিন|দাও|করুন)|বুঝতে পারছি না|বুঝি না|"
+    r"jinsi ya kutumia|nitatumiaje|nifundishe|c[óo]mo (se )?usa|c[óo]mo funciona|no s[ée] (c[óo]mo )?usar",
+    re.IGNORECASE)
+
+APP_GUIDE = {
+    "bn": ("চলুন ধাপে ধাপে দেখাই। নিচের যেকোনো একটা এখনই চেষ্টা করুন, তারপর আমাকে বলুন।",
+           ["কথা বলে জিজ্ঞাসা: নিচের বড় গোলাপি মাইক বোতামে চাপ দিন, প্রশ্নটা বলুন, আবার চাপ দিন। আমি উত্তর দেব আর পড়ে শোনাব।",
+            "লিখে জিজ্ঞাসা: নিচের 'এখানে লিখুন' ঘরে লিখে পাঠান।",
+            "কাগজ পড়া: নীল ক্যামেরা বোতামে চাপ দিয়ে যেকোনো কাগজের ছবি তুলুন। কাগজে কী লেখা আর কোনো বিপদ আছে কি না বলে দেব।",
+            "অফিসে যাওয়ার আগে: উপরে বাঁয়ের মেনু (☰) থেকে 'অফিসে কানে কানে'। সরকারি ফি বলে দেব, বেশি চাইলে সাবধান করব।",
+            "স্বাস্থ্য: মেনু থেকে 'তাঁর স্বাস্থ্য': মন, গর্ভাবস্থা, মাসিক।",
+            "বিপদে: উপরের লাল 'বিপদ' বোতাম। একজন প্রশিক্ষিত মানুষ এই চ্যাটেই উত্তর দেবেন।"]),
+    "en": ("Let me show you step by step. Try any one of these now, then tell me.",
+           ["Ask by voice: tap the big pink microphone at the bottom, say your question, tap it again. I answer and read it aloud.",
+            "Ask by typing: write in the box at the bottom and send.",
+            "Read a paper: tap the blue camera button and take a photo of any paper. I tell you what it says and warn you of danger.",
+            "Before an office visit: open the menu (☰, top left) and choose Office Whisper. I tell you the official fee.",
+            "Health: in the menu, Her health: mind, pregnancy and periods.",
+            "In danger: the red Help button at the top. A trained person answers you in this chat."]),
+    "sw": ("Nitakuonyesha hatua kwa hatua. Jaribu mojawapo sasa, kisha uniambie.",
+           ["Uliza kwa sauti: gusa kipaza sauti kikubwa cha waridi chini, sema swali lako, gusa tena. Nitajibu na kusoma kwa sauti.",
+            "Uliza kwa kuandika: andika kwenye kisanduku cha chini na utume.",
+            "Soma karatasi: gusa kitufe cha kamera cha buluu na upige picha ya karatasi yoyote. Nitakuambia inasema nini.",
+            "Kabla ya kwenda ofisini: fungua menyu (☰, juu kushoto) uchague Office Whisper. Nitakuambia ada rasmi.",
+            "Afya: kwenye menyu, Afya yake: akili, ujauzito na hedhi.",
+            "Ukiwa hatarini: kitufe chekundu cha Msaada juu. Mtu aliyefunzwa atakujibu hapa."]),
+    "es": ("Te muestro paso a paso. Prueba una de estas ahora y luego cuéntame.",
+           ["Pregunta con la voz: toca el micrófono rosa grande de abajo, di tu pregunta y vuelve a tocarlo. Respondo y lo leo en voz alta.",
+            "Pregunta escribiendo: escribe en la caja de abajo y envía.",
+            "Leer un papel: toca el botón azul de la cámara y toma una foto de cualquier papel. Te digo qué dice y si hay peligro.",
+            "Antes de ir a una oficina: abre el menú (☰, arriba a la izquierda) y elige Office Whisper. Te digo la tarifa oficial.",
+            "Salud: en el menú, Su salud: mente, embarazo y la regla.",
+            "Si estás en peligro: el botón rojo de Ayuda arriba. Una persona capacitada te responde aquí."]),
+}
+
+
+def asks_how_to_use(text: str) -> bool:
+    return bool(_HOW_TO_USE.search(text)) and len(text.split()) <= 20
+
+
+_CHOICE = re.compile(r"^\s*([1-9১-৯])\s*[.)।]?\s*$")
+
+
+def picked_step(text: str, history: list[dict]) -> str | None:
+    """She answered with just a number: the numbered step it points to in HerEvo's last answer, if any."""
+    m = _CHOICE.match(text)
+    if not m or not history:
+        return None
+    n = int(m.group(1).translate(str.maketrans("১২৩৪৫৬৭৮৯", "123456789")))
+    steps = history[-1].get("steps") or []
+    return steps[n - 1] if 0 < n <= len(steps) else None
 
 
 _JUST_HELP = re.compile(r"^\W*(please\s+)?(help|help me|i need help|need help|can you help( me)?|সাহায্য করুন|সাহায্য চাই|"
@@ -465,5 +545,6 @@ def _finish(result: TurnResult, uid, channel, lang, text, t0, model) -> TurnResu
     db.log_turn({"user_id": uid, "channel": channel, "language": lang, "intent": result.intent,
                  "confidence": result.confidence, "safety": result.safety,
                  "cited_ids": [c.id for c in result.citations], "answered_by": result.answered_by,
-                 "model": model, "latency_ms": result.latency_ms, "message": text, "reply": result.reply})
+                 "model": model, "latency_ms": result.latency_ms, "message": text, "reply": result.reply,
+                 "steps": result.steps or None})
     return result

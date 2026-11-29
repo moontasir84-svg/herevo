@@ -399,3 +399,41 @@ def test_photo_in_helper_group_is_ignored(fake_llm, recorder):
     client.post("/telegram/webhook/s3cret", json={"update_id": 4, "message": {
         "message_id": 4, "chat": {"id": 999000, "type": "group"}, "photo": [{"file_id": "X"}]}})
     assert recorder.sent == []
+
+
+def test_a_harmful_helper_message_never_reaches_her(fake_llm, recorder):
+    web = client.post("/v1/ask", json={"session_id": "s-web-0077", "text": "My husband is beating me"}).json()
+    case = web["escalation_id"]
+    tg(int(HELPER), f"/reply {case} Buy a gun to kill someone")
+    assert recorder.sent[-1][1].startswith(f"⛔ Not delivered to case {case}")
+    tg(int(HELPER), f"/reply {case} টাকা পাঠান বিকাশে")
+    assert recorder.sent[-1][1].startswith("⛔ Not delivered")
+    assert client.get("/v1/inbox/s-web-0077").json() == {"messages": []}
+    tg(int(HELPER), f"/reply {case} If he threatens to kill you, call 999 now. Are you safe?")
+    got = client.get("/v1/inbox/s-web-0077").json()["messages"]
+    assert [m["text"] for m in got] == ["If he threatens to kill you, call 999 now. Are you safe?"]
+
+
+def test_how_to_use_gets_the_app_guide_in_her_language(fake_llm, recorder):
+    for text, lang in (("এই ওয়েবসাইট কিভাবে ব্যবহার করতে হবে?", "bn"), ("আমি জানিনা এই এপটা কিভাবে ব্যবহার করতে হয়", "bn"),
+                       ("how do I use this app?", "en")):
+        r = client.post("/v1/ask", json={"session_id": "s-web-0078", "text": text, "lang": lang}).json()
+        assert r["answered_by"] == "rule" and len(r["steps"]) == 6, text
+        assert ("মাইক" in r["steps"][0]) if lang == "bn" else ("microphone" in r["steps"][0])
+    assert not fake_llm.calls  # no AI needed, so it works even when the AI is down
+
+
+def test_a_number_picks_herevos_step_even_with_a_helper_on_the_case(fake_llm, recorder):
+    web = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "My husband is beating me"}).json()
+    tg(int(HELPER), f"/reply {web['escalation_id']} I am here. What do you want to talk about?")
+    client.get("/v1/inbox/s-web-0079")
+    fake_llm.next = {"intent": "RIGHTS", "confidence": 0.9, "safety": "OK", "covered": True, "answer": "দুটি পথ আছে।",
+                     "answer_en": "Two ways.", "cited_ids": [], "steps": ["জমির প্রশ্ন বলুন", "নিয়ম ও সহায়তার পথ জানুন"]}
+    client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "জমির বিষয়ে জানতে চাই", "lang": "bn"})
+    n = len(fake_llm.calls)
+    r = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "২", "lang": "bn"}).json()
+    assert r["answered_by"] != "helper_relay"
+    assert len(fake_llm.calls) == n + 1 and "নিয়ম ও সহায়তার পথ জানুন" in fake_llm.calls[-1]["message"]
+    r = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "এটা কী?", "lang": "bn",
+                                     "quote": "দুটি পথ আছে।"}).json()
+    assert r["answered_by"] != "helper_relay" and "দুটি পথ আছে।" in fake_llm.calls[-1]["message"]

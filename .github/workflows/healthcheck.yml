@@ -20,3 +20,6 @@ jobs:
           for c in "BD bn" "KE sw" "MX es"; do set -- $c; echo "== cards $1"; curl -s --max-time 60 "$B/v1/health/$1?lang=$2" | python3 -c "import sys,json; d=json.load(sys.stdin); print({k:len(v) for k,v in d['topics'].items()}, [h['phone'] for h in d['helplines']])"; done
           echo "== Bangla voice (server)"; curl -s -o v.wav -w "[HTTP %{http_code} in %{time_total}s, %{size_download} bytes]\n" --max-time 90 -H 'content-type: application/json' -d '{"text":"জি, আপনার সাহায্যের জন্য সরকারি আইনি সহায়তা কেন্দ্র রয়েছে।","lang":"bn","session_id":"healthcheck-0009"}' $B/v1/tts
           echo "== English question with English picked"; post /v1/ask '{"session_id":"healthcheck-0010","text":"is there anyone to help ?","country":"BD","lang":"en"}'
+          echo "== how to use (Bangla)"; post /v1/ask '{"session_id":"healthcheck-0011","text":"আমি জানিনা এই এপটা কিভাবে ব্যবহার করতে হয়","country":"BD","lang":"bn"}'
+          echo "== she picks step 3 by number"; post /v1/ask '{"session_id":"healthcheck-0011","text":"৩","country":"BD","lang":"bn"}'
+          echo "== she replies to one message"; post /v1/ask '{"session_id":"healthcheck-0011","text":"এটা আরেকটু সহজ করে বলুন","country":"BD","lang":"bn","quote":"কাগজ পড়া: নীল ক্যামেরা বোতামে চাপ দিয়ে যেকোনো কাগজের ছবি তুলুন।"}'
