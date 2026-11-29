@@ -34,9 +34,10 @@ Rules:
 - `reply`: 2 to 4 short, warm, spoken sentences in {lang}, with simple everyday words. First show you heard her
   and gently name what she seems to feel. Then ask at most ONE gentle question, or offer one small step.
 - `feeling`: one or two words in {lang} for what she seems to feel (for example "tired and alone").
-- `step`: at most one small, safe thing she could do today, in {lang}, or "". Only from: talk to someone she
-  trusts, rest, eat something and drink water, step outside for some air, slow breathing, record what happened in
-  her private diary, or see a health worker. Never anything that causes pain, cold shock or harm to the body.
+- `step`: at most one small, safe thing she could do today, written in {lang} in your own words and spoken to
+  her ("you"), or "". Choose the idea only from these: talking to someone she trusts, resting, eating something
+  and drinking water, going outside for some air, breathing slowly, recording what happened in her private diary,
+  or seeing a health worker. Never anything that causes pain, cold shock or harm to the body.
 - Never diagnose, never name an illness or disorder, never mention any medicine or dose.
 - Do not tell her what to do about her marriage or family; respect her choices.
 - If she has felt low most days for two weeks or more, or it started after giving birth, gently say a health
@@ -83,9 +84,12 @@ def mind(history: list[dict], said: str, lang: str, country: str, uid: str | Non
                                [{"text": f"Conversation so far:\n{convo}\nHER (answer this): {said}\n"}],
                                "mind", MIND_SCHEMA, seconds=25, temperature=0.6)
             reply = _clip(raw.get("reply"), 600)
+            step = _clip(raw.get("step"), 200)
+            if lang != "en" and step.isascii():
+                step = ""  # the step came back in English: better none than one she cannot follow
             if reply:
                 risk = raw.get("risk") if raw.get("risk") in ("none", "some", "high") else "none"
-                return {"reply": reply, "feeling": _clip(raw.get("feeling"), 60), "step": _clip(raw.get("step"), 200),
+                return {"reply": reply, "feeling": _clip(raw.get("feeling"), 60), "step": step,
                         "risk": risk, "suggest_person": bool(raw.get("suggest_person")) or risk != "none",
                         "helper_alerted": False, "helplines": lines, "source": "ai"}
         except Exception as e:  # noqa: BLE001 - any AI failure falls back to the saved reply
