@@ -1,0 +1,16 @@
+name: ping-check
+
+# A few plain messages from a fresh visitor, to see the live chat answers. Made-up messages only. Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          B=https://herevo.onrender.com
+          post() { curl -s --max-time 90 -w "\n[HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "$2" "$B$1" | cut -c1-400; echo; }
+          for i in 1 2 3; do S="pingcheck-$RANDOM$RANDOM"; post /v1/ask "{\"session_id\":\"$S\",\"text\":\"Hello\",\"country\":\"BD\",\"lang\":\"bn\"}"; done
+          post /v1/ask '{"session_id":"pingcheck-fixed01","text":"হ্যালো","country":"BD","lang":"bn"}'
