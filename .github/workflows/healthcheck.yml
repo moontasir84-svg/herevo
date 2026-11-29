@@ -1,0 +1,20 @@
+name: health-check
+
+# Tries Her health on the live server with the real AI: the mind conversation in Bangla, Kiswahili and Spanish,
+# and the checked health cards. Made-up messages only, and nothing that would alert a real helper. Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          B=https://herevo.onrender.com
+          echo "== site version: $(curl -s --max-time 90 $B/ | grep -o "HEREVO_VERSION = '[^']*'")"
+          post() { curl -s --max-time 90 -w "\n[HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d "$2" "$B$1"; echo; }
+          echo "== mind, Bangla"; post /v1/mind '{"session_id":"healthcheck-0001","lang":"bn","country":"BD","said":"বাচ্চা হওয়ার পর থেকে রাতে ঘুম আসে না, সারাক্ষণ মন খারাপ লাগে","history":[]}'
+          echo "== mind, Kiswahili"; post /v1/mind '{"session_id":"healthcheck-0002","lang":"sw","country":"KE","said":"Najisikia mpweke sana tangu mume wangu aende Nairobi","history":[]}'
+          echo "== mind, Spanish"; post /v1/mind '{"session_id":"healthcheck-0003","lang":"es","country":"MX","said":"Me preocupo todo el tiempo por el dinero y no puedo dormir","history":[]}'
+          for c in "BD bn" "KE sw" "MX es"; do set -- $c; echo "== cards $1"; curl -s --max-time 60 "$B/v1/health/$1?lang=$2" | python3 -c "import sys,json; d=json.load(sys.stdin); print({k:len(v) for k,v in d['topics'].items()}, [h['phone'] for h in d['helplines']])"; done
