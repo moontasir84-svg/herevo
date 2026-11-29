@@ -71,3 +71,12 @@ def test_mind_without_ai_still_answers_kindly():
 
 def test_mind_schema_has_no_empty_enum_values():
     assert "" not in health.MIND_SCHEMA["properties"]["risk"]["enum"]
+
+
+def test_website_answers_in_the_language_she_picked_or_wrote():
+    from app.pipeline import detect_language, web_language
+    cases = [("is there anyone to help ?", "en", "en"), ("is there anyone to help ?", "bn", "en"),
+             ("আমার জমি কে নিল?", "en", "bn"), ("amar jomi pabo?", "bn", "bn"),
+             ("msaada tafadhali", "en", "sw"), ("hola", "es", "es"), ("ok", "sw", "sw")]
+    for text, ui, want in cases:
+        assert web_language(text, detect_language(text), ui) == want, (text, ui)

@@ -171,8 +171,22 @@ def why_fallback(exc: Exception | None, llm_configured: bool) -> str:
     return "the AI call failed"
 
 
+def web_language(text: str, detected: str, ui_lang: str) -> str:
+    """On the website she picked a language. Bangla script is answered in Bangla; Latin script in the language she
+    wrote, or the one she picked when the message is too short to tell. With Bangla picked, Latin text without
+    clear English words is romanised Bangla."""
+    if detected == "bn":
+        return "bn"
+    if detected != "en":
+        return detected
+    english = sum(w in _LATIN_WORDS["en"] for w in re.findall(r"[a-z]+", text.lower()))
+    if ui_lang == "bn":
+        return "en" if english >= 2 else "bn"
+    return "en" if english >= 2 or ui_lang not in ("sw", "es") else ui_lang
+
+
 def handle(*, uid: str, channel: str, text: str, country: str | None = None, district: str | None = None,
-           reply_to: int | None = None) -> TurnResult:
+           reply_to: int | None = None, ui_lang: str | None = None) -> TurnResult:
     t0 = time.monotonic()
     text = text.strip()[:2000]
     pack = load_pack(country or "BD")
@@ -182,6 +196,8 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     if asked:
         db.set_preferred_language(uid, channel, cc, asked)
     lang = asked or db.preferred_language(uid) or lang_in  # once she asks for a language, keep using it
+    if ui_lang in ("bn", "en", "sw", "es") and not asked:
+        lang = web_language(text, lang_in, ui_lang)  # the website: her language picker and her script decide
 
     case = db.active_case(uid)  # an open safety case: some of her messages belong with her trained helper
 

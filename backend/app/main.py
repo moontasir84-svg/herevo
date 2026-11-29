@@ -182,6 +182,7 @@ class AskIn(BaseModel):
     country: str = "BD"
     district: str | None = None
     reply_to: int | None = None  # a helper message (inbox id) she is answering
+    lang: str | None = Field(default=None, max_length=5)  # the language she picked on the website
 
 
 
@@ -217,7 +218,8 @@ def ask(body: AskIn):
         raise HTTPException(429, "Too many messages. Please wait a few minutes.")
     db.upsert_user(uid, "web", country, "bn")
     return _logged("ask", None, country, lambda: handle(uid=uid, channel="web", text=body.text, country=country,
-                                                        district=body.district, reply_to=body.reply_to).to_dict())
+                                                        district=body.district, reply_to=body.reply_to,
+                                                        ui_lang=body.lang).to_dict())
 
 
 class SpeakIn(BaseModel):
