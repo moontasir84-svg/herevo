@@ -554,6 +554,35 @@ def rehearse_turn(body: RehearseIn):
                           body.finish))
 
 
+class MindIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    history: list[Line] = Field(default_factory=list, max_length=40)
+    said: str = Field(min_length=1, max_length=1500)
+    lang: str = "bn"
+    country: str = "BD"
+
+
+@app.post("/v1/mind")
+def mind_turn(body: MindIn):
+    """Talk about how she feels. Danger or self-harm goes to a trained helper, never to the AI."""
+    from . import health
+    lang = _tool_guard(body.session_id, body.lang)
+    cc = body.country.upper()
+    uid = db.user_id_for("web", body.session_id)
+    db.upsert_user(uid, "web", cc if cc in available_countries() else "BD", lang)
+    return _logged("mind", lang, cc, lambda: health.mind([h.model_dump() for h in body.history], body.said, lang, cc, uid))
+
+
+@app.get("/v1/health/{country}")
+def health_topics(country: str, lang: str = "en"):
+    """Her health: checked cards for the mind, pregnancy and maternity, and periods, with the helplines."""
+    from . import health
+    cc = country.upper()
+    if cc not in available_countries():
+        raise HTTPException(404, f"No country pack for {cc}")
+    return health.topic_cards(cc, lang if lang in LANGS else "en")
+
+
 class CounterIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     place: str = Field(default="land_office", max_length=40)

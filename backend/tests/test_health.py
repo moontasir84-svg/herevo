@@ -1,0 +1,73 @@
+"""Her health: the mind conversation, and the checked cards for maternity and periods."""
+from fastapi.testclient import TestClient
+
+from app import health, llm
+from app.main import app
+
+client = TestClient(app)
+SID = "health-test-0001"
+
+
+class MindLLM:
+    model = "fake"
+
+    def __init__(self, out):
+        self.out = out
+        self.calls = 0
+
+    def generate(self, system, parts, tool, schema, seconds=25, temperature=0.4):
+        self.calls += 1
+        assert "Never diagnose" in system and "medicine" in system
+        return self.out
+
+
+def test_every_country_has_mind_maternity_and_period_cards_in_her_language():
+    for cc, lang in (("BD", "bn"), ("KE", "sw"), ("MX", "es")):
+        d = client.get(f"/v1/health/{cc}?lang={lang}").json()
+        for topic in ("mind", "maternity", "periods"):
+            assert d["topics"][topic], (cc, topic)
+            assert all(c["local"] for c in d["topics"][topic]), (cc, topic)
+        assert d["helplines"][0]["kind"] == "mental"  # someone to talk to comes first
+        assert any(c["topic"] == "maternity_leave" for c in d["topics"]["maternity"])
+
+
+def test_known_helpline_numbers():
+    phones = {cc: [h["phone"] for h in health.helplines(cc)] for cc in ("BD", "KE", "MX")}
+    assert "09612-119911" in phones["BD"] and "16263" in phones["BD"]
+    assert "+254 722 178 177" in phones["KE"] and "1199" in phones["KE"]
+    assert "800 911 2000" in phones["MX"]
+
+
+def test_mind_listens_with_the_ai():
+    fake = MindLLM({"reply": "That sounds heavy. You have carried a lot alone.", "feeling": "tired and alone",
+                    "step": "Talk to your sister today.", "risk": "some", "suggest_person": False})
+    llm.set_llm(fake)
+    try:
+        r = client.post("/v1/mind", json={"session_id": SID, "said": "I feel tired of everything since the baby came",
+                                          "lang": "en", "country": "KE"}).json()
+    finally:
+        llm.set_llm(None)
+    assert r["source"] == "ai" and r["feeling"] == "tired and alone"
+    assert r["suggest_person"] is True  # any risk means a person is offered
+    assert r["helplines"][0]["phone"] == "+254 722 178 177"
+
+
+def test_self_harm_goes_to_a_helper_not_to_the_ai(recorder):
+    fake = MindLLM({"reply": "should never be used", "risk": "none", "suggest_person": False})
+    llm.set_llm(fake)
+    try:
+        r = client.post("/v1/mind", json={"session_id": SID, "said": "I want to die", "lang": "en", "country": "BD"}).json()
+    finally:
+        llm.set_llm(None)
+    assert fake.calls == 0
+    assert r["source"] == "safety" and r["risk"] == "high" and r["helper_alerted"] is True
+    assert "should never be used" not in r["reply"]
+
+
+def test_mind_without_ai_still_answers_kindly():
+    r = client.post("/v1/mind", json={"session_id": SID, "said": "আমার খুব একা লাগে", "lang": "bn", "country": "BD"}).json()
+    assert r["source"] == "saved" and r["reply"] and r["suggest_person"] is True
+
+
+def test_mind_schema_has_no_empty_enum_values():
+    assert "" not in health.MIND_SCHEMA["properties"]["risk"]["enum"]

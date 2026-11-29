@@ -55,6 +55,7 @@ contacts:
   - {id: mx-defensoria, kind: legal_aid, name: Defensoría Pública del estado (e.g. Oaxaca), phone: null, area: every state, free: true, source: "State public defender offices"}
   - {id: mx-dif, kind: legal_aid, name: "DIF: Procuraduría de Protección de Niñas, Niños y Adolescentes", phone: null, free: true, source: "Sistema Nacional DIF (gob.mx/difnacional)"}
 
+  - {id: mx-lineavida, kind: mental, name: "Línea de la Vida (24 horas)", phone: "800 911 2000", free: true, source: "Línea de la Vida, Gobierno de México (lineadelavida.gob.mx)"}
 entries:
   - id: mx-rights-child-support
     module: rights
@@ -198,3 +199,146 @@ entries:
           oficina más cercana del INIFAP. HerEvo nunca da dosis de fertilizantes ni de plaguicidas.
     source: "INIFAP (gob.mx/inifap); Secretaría de Agricultura y Desarrollo Rural"
     source_url: https://www.gob.mx/inifap
+  # ---------------- HEALTH (v0, awaiting clinician review) ----------------
+  - id: mx-health-pregnancy-danger-signs
+    module: health
+    topic: pregnancy
+    gap: null
+    title: "Pregnancy danger signs: go to emergency care now"
+    text: >-
+      During pregnancy, go to the nearest hospital emergency room immediately for: bleeding from the
+      vagina, water breaking early, severe headache, blurred vision or ringing in the ears, fits, fever,
+      severe belly pain, swelling of the face and hands, or the baby moving less. In an emergency, public
+      hospitals (IMSS, ISSSTE, IMSS-Bienestar) attend you even if you are not affiliated. Call 911.
+      HerEvo does not diagnose.
+    keywords: embarazada embarazo sangrado dolor de cabeza convulsiones fiebre bebé no se mueve urgencias pregnant bleeding
+    local:
+      es:
+        title: "Señales de alarma en el embarazo: ve a urgencias ya"
+        text: >-
+          Durante el embarazo, ve de inmediato a urgencias del hospital más cercano si tienes: sangrado
+          vaginal, salida de líquido antes de tiempo, dolor de cabeza fuerte, visión borrosa o zumbido de
+          oídos, convulsiones, fiebre, dolor fuerte de vientre, hinchazón de cara y manos, o si el bebé se
+          mueve menos. En una urgencia, los hospitales públicos (IMSS, ISSSTE, IMSS-Bienestar) te atienden
+          aunque no seas derechohabiente. Llama al 911. HerEvo no hace diagnósticos.
+    source: "WHO antenatal care recommendations (2016); IMSS, comunicado 650/2025 (atención universal de urgencias)"
+    source_url: https://www.imss.gob.mx/prensa/archivo/202512/650
+
+  - id: mx-health-antenatal-care
+    module: health
+    topic: pregnancy
+    gap: null
+    title: Check-ups during pregnancy
+    text: >-
+      WHO recommends at least eight antenatal care contacts during pregnancy, the first in the first three
+      months. Check-ups find problems early and help plan a safe birth with trained staff. Go to the
+      nearest health centre (centro de salud, IMSS-Bienestar, IMSS or ISSSTE) as soon as you know you are
+      pregnant.
+    keywords: control prenatal consultas embarazo centro de salud cuántas veces ir al médico parto seguro
+    local:
+      es:
+        title: "Control prenatal durante el embarazo"
+        text: >-
+          La Organización Mundial de la Salud recomienda al menos ocho consultas prenatales durante el
+          embarazo, la primera en los tres primeros meses. Las consultas detectan problemas a tiempo y ayudan
+          a planear un parto seguro con personal capacitado. Acude al centro de salud más cercano (IMSS-
+          Bienestar, IMSS o ISSSTE) en cuanto sepas que estás embarazada.
+    source: "WHO recommendations on antenatal care for a positive pregnancy experience (2016)"
+    source_url: https://www.who.int/
+
+  - id: mx-health-postpartum-danger-signs
+    module: health
+    topic: after_birth
+    gap: null
+    title: "After giving birth: danger signs for mother and baby"
+    text: >-
+      Go to emergency care immediately if, after giving birth, the mother has heavy bleeding that soaks
+      a pad quickly, fever, fits, severe headache, foul-smelling discharge or difficult breathing; or if the
+      newborn stops feeding, has fits, breathes fast, is too hot or too cold, or has redness or pus around
+      the cord. Every mother and baby should have check-ups after birth even if they seem well. HerEvo does
+      not diagnose.
+    keywords: después del parto posparto sangrado fiebre recién nacido no come convulsiones ombligo pus
+    local:
+      es:
+        title: "Después del parto: señales de alarma para la mamá y el bebé"
+        text: >-
+          Ve de inmediato a urgencias si, después del parto, la mamá tiene sangrado abundante que empapa la
+          toalla rápido, fiebre, convulsiones, dolor de cabeza fuerte, flujo con mal olor o dificultad para
+          respirar; o si el recién nacido deja de comer, tiene convulsiones, respira rápido, está muy caliente
+          o muy frío, o tiene el ombligo rojo o con pus. Toda mamá y todo bebé deben tener revisión después del
+          parto aunque se vean bien. HerEvo no hace diagnósticos.
+    source: "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022)"
+    source_url: https://www.who.int/
+
+  - id: mx-health-menstrual
+    module: health
+    topic: menstruation
+    gap: null
+    title: "Periods: hygiene and when to see a health worker"
+    text: >-
+      A period usually comes every 21 to 35 days and lasts 2 to 7 days. She can use a pad, a menstrual cup
+      or a clean cloth; change it several times a day, and wash reusable cloths with soap and dry them in
+      the sun. Periods are normal and not dirty. See a health worker if bleeding is very heavy (soaking
+      a pad every hour for several hours), lasts more than seven days, comes with severe pain, or happens
+      between periods, after sex or after menopause. HerEvo does not diagnose.
+    keywords: regla menstruación periodo toallas sangrado abundante cólicos dolor
+    local:
+      es:
+        title: "La regla: higiene y cuándo ir al centro de salud"
+        text: >-
+          La regla suele llegar cada 21 a 35 días y dura de 2 a 7 días. Puedes usar toalla, copa menstrual o
+          un trapo limpio; cámbialo varias veces al día, y lava los trapos reutilizables con jabón y sécalos al
+          sol. La regla es normal y no es sucia. Ve al centro de salud si el sangrado es muy abundante (empapa
+          una toalla cada hora durante varias horas), dura más de siete días, viene con dolor muy fuerte, o
+          aparece entre reglas, después de tener relaciones o después de la menopausia. HerEvo no hace
+          diagnósticos.
+    source: "UNICEF Guidance on Menstrual Health and Hygiene (2019); WHO"
+    source_url: https://www.unicef.org/
+
+  - id: mx-health-mind
+    module: health
+    topic: mind
+    gap: null
+    title: "Feeling low, worried or alone: you can get help"
+    text: >-
+      Feeling sad, worried or empty most of the day, not sleeping or eating, or losing interest in
+      everything is common, and it can get better with help. Talking to someone she trusts helps. If it
+      lasts more than two weeks, or starts after giving birth, she can go to the nearest health centre.
+      Línea de la Vida listens 24 hours a day, free: 800 911 2000. If she might hurt herself, call 911 now.
+      HerEvo does not diagnose.
+    keywords: tristeza ansiedad soledad no duermo angustia depresión estrés quiero morir sad lonely
+    local:
+      es:
+        title: "Tristeza, angustia o soledad: hay ayuda"
+        text: >-
+          Sentir tristeza, angustia o vacío casi todo el día, no dormir o no comer, o perder el interés en todo
+          es común, y puede mejorar con ayuda. Hablar con alguien de confianza ayuda. Si dura más de dos
+          semanas, o empieza después del parto, puedes ir al centro de salud más cercano. La Línea de la Vida
+          escucha las 24 horas, sin costo: 800 911 2000. Si sientes que podrías hacerte daño, llama al 911 ya.
+          HerEvo no hace diagnósticos.
+    source: "WHO depression fact sheet; Línea de la Vida (lineadelavida.gob.mx)"
+    source_url: https://www.gob.mx/
+
+  - id: mx-rights-maternity-leave
+    module: rights
+    topic: maternity_leave
+    gap: null
+    title: "Paid maternity leave at work"
+    text: >-
+      Under article 170 of the Ley Federal del Trabajo, a working mother has six weeks of rest before and
+      six weeks after the birth, with her full salary. With medical approval, up to four of the weeks before
+      can be moved to after the birth. For up to six months while breastfeeding she has two extra
+      half-hour breaks a day. She has the right to return to her job. Free legal help: the Procuraduría
+      Federal de la Defensa del Trabajo (PROFEDET).
+    keywords: incapacidad por maternidad licencia de maternidad semanas salario íntegro lactancia trabajo embarazada
+    local:
+      es:
+        title: "Licencia de maternidad pagada en el trabajo"
+        text: >-
+          Según el artículo 170 de la Ley Federal del Trabajo, la madre trabajadora tiene seis semanas de
+          descanso antes y seis semanas después del parto, con su salario íntegro. Con autorización médica,
+          puede pasar hasta cuatro de las semanas de antes para después del parto. Durante la lactancia, hasta
+          por seis meses, tiene dos descansos extra de media hora al día. Tiene derecho a regresar a su
+          puesto. Ayuda legal gratuita: la Procuraduría Federal de la Defensa del Trabajo (PROFEDET).
+    source: "Ley Federal del Trabajo, artículo 170"
+    source_url: https://mley.mx/LFT/articulo/170/

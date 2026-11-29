@@ -1,0 +1,115 @@
+"""Her health: a place to talk about how she feels.
+
+The AI listens and answers in a few warm spoken sentences. It never diagnoses, never names a disorder and never
+suggests medicines. Anything that sounds like danger or self-harm skips the AI: the same safety pipeline as the
+rest of HerEvo alerts a trained helper, and the checked helplines for her country come back with the reply.
+"""
+from __future__ import annotations
+
+import logging
+
+from .llm import get_llm
+from .packs import load_pack
+from .safety import screen
+from .tools import _clip, lang_name
+
+log = logging.getLogger("herevo.health")
+
+MIND_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "reply": {"type": "string"},
+        "feeling": {"type": "string"},
+        "step": {"type": "string"},
+        "risk": {"type": "string", "enum": ["none", "some", "high"]},
+        "suggest_person": {"type": "boolean"},
+    },
+    "required": ["reply", "risk", "suggest_person"],
+}
+
+MIND_SYSTEM = """You are HerEvo's "talk about how you feel" companion for a woman in {country}. She may not read,
+so your reply is read aloud in {lang}. You are not a doctor or a therapist: you listen and you care.
+
+Rules:
+- `reply`: 2 to 4 short, warm, spoken sentences in {lang}, with simple everyday words. First show you heard her
+  and gently name what she seems to feel. Then ask at most ONE gentle question, or offer one small step.
+- `feeling`: one or two words in {lang} for what she seems to feel (for example "tired and alone").
+- `step`: at most one small, safe thing she could do today, in {lang}, or "". Only from: talk to someone she
+  trusts, rest, eat something and drink water, step outside for some air, slow breathing, record what happened in
+  her private diary, or see a health worker. Never anything that causes pain, cold shock or harm to the body.
+- Never diagnose, never name an illness or disorder, never mention any medicine or dose.
+- Do not tell her what to do about her marriage or family; respect her choices.
+- If she has felt low most days for two weeks or more, or it started after giving birth, gently say a health
+  worker can help, and set suggest_person=true.
+- risk="high" if she mentions wanting to die, hurting herself, not wanting to live, or being in danger from
+  someone. risk="some" if she sounds hopeless or very alone. Otherwise "none".
+- Never pretend to be a human. Never promise that what she says stays secret.
+"""
+
+FALLBACK = {
+    "bn": "আপনি যা বললেন, শুনলাম। এমন লাগাটা খুব কঠিন, আর আপনি একা নন। বিশ্বাসের কারও সঙ্গে আজ একটু কথা বলতে পারেন? চাইলে নিচের নম্বরে একজন মানুষ শুনবেন।",
+    "en": "I heard you. Feeling like this is hard, and you are not alone. Could you talk to someone you trust today? If you want, a person will listen on the numbers below.",
+    "sw": "Nimekusikia. Kuhisi hivi ni kugumu, na hauko peke yako. Je, unaweza kuzungumza na mtu unayemwamini leo? Ukipenda, mtu atakusikiliza kwa nambari zilizo hapa chini.",
+    "es": "Te escuché. Sentirse así es difícil, y no estás sola. ¿Podrías hablar hoy con alguien de confianza? Si quieres, una persona te escucha en los números de abajo.",
+}
+
+COUNTRY_NAMES = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
+
+
+def helplines(country: str) -> list[dict]:
+    """Checked numbers for her country: mental health first, then health, violence and emergency."""
+    order = {"mental": 0, "health": 1, "helpline": 2, "emergency": 3}
+    pack = load_pack(country)
+    rows = [c for c in pack["contacts"] if c.get("kind") in order and c.get("phone")]
+    rows.sort(key=lambda c: order[c["kind"]])
+    return [{"name": c["name"], "phone": c["phone"], "kind": c["kind"], "free": c.get("free")} for c in rows]
+
+
+def mind(history: list[dict], said: str, lang: str, country: str, uid: str | None = None) -> dict:
+    cc = country if country in COUNTRY_NAMES else "BD"
+    lines = helplines(cc)
+    danger = screen(said)
+    if danger.escalate:
+        # The same path as everywhere else in HerEvo: a trained helper is alerted, nothing goes to the AI.
+        from .pipeline import handle
+        r = handle(uid=uid or "mind-anon", channel="web", text=said, country=cc)
+        return {"reply": r.reply, "feeling": "", "step": "", "risk": "high", "suggest_person": True,
+                "helper_alerted": bool(r.helper_alerted), "helplines": lines, "source": "safety"}
+    llm = get_llm()
+    if llm is not None and hasattr(llm, "generate"):
+        convo = "\n".join(f"{'HER' if h.get('who') == 'her' else 'YOU'}: {_clip(h.get('text'), 400)}" for h in history[-10:])
+        try:
+            raw = llm.generate(MIND_SYSTEM.format(country=COUNTRY_NAMES[cc], lang=lang_name(lang)),
+                               [{"text": f"Conversation so far:\n{convo}\nHER (answer this): {said}\n"}],
+                               "mind", MIND_SCHEMA, seconds=25, temperature=0.6)
+            reply = _clip(raw.get("reply"), 600)
+            if reply:
+                risk = raw.get("risk") if raw.get("risk") in ("none", "some", "high") else "none"
+                return {"reply": reply, "feeling": _clip(raw.get("feeling"), 60), "step": _clip(raw.get("step"), 200),
+                        "risk": risk, "suggest_person": bool(raw.get("suggest_person")) or risk != "none",
+                        "helper_alerted": False, "helplines": lines, "source": "ai"}
+        except Exception as e:  # noqa: BLE001 - any AI failure falls back to the saved reply
+            log.warning("mind AI failed: %s", e)
+    return {"reply": FALLBACK.get(lang, FALLBACK["en"]), "feeling": "", "step": "", "risk": "some",
+            "suggest_person": True, "helper_alerted": False, "helplines": lines, "source": "saved"}
+
+
+TOPICS = {"mind": ("mind",), "maternity": ("pregnancy", "after_birth", "newborn", "maternity_leave"), "periods": ("menstruation",)}
+
+
+def topic_cards(country: str, lang: str) -> dict:
+    """The checked entries for each health topic, in her language when the pack has it."""
+    cc = country if country in COUNTRY_NAMES else "BD"
+    pack = load_pack(cc)
+    out = {k: [] for k in TOPICS}
+    for e in pack["entries"]:
+        for k, topics in TOPICS.items():
+            if e["topic"] in topics and (e["module"] == "health" or e["topic"] == "maternity_leave"):
+                loc = (e.get("local") or {}).get(lang)
+                out[k].append({"id": e["id"], "topic": e["topic"], "title": (loc or e)["title"],
+                               "text": " ".join((loc or e)["text"].split()), "source": e["source"],
+                               "local": bool(loc) or lang == "en"})
+    for k, topics in TOPICS.items():
+        out[k].sort(key=lambda c: topics.index(c["topic"]))
+    return {"country": cc, "review_status": "reviewed" if pack.get("reviewed_by") else "draft",
+            "topics": out, "helplines": helplines(cc)}

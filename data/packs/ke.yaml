@@ -56,6 +56,8 @@ contacts:
   - {id: ke-fida, kind: legal_aid, name: FIDA Kenya (Federation of Women Lawyers), phone: null, free: true, source: "fidakenya.org"}
   - {id: ke-labour, kind: legal_aid, name: County Labour Office, phone: null, area: every county, free: true, source: "Ministry of Labour and Social Protection, Kenya"}
 
+  - {id: ke-befrienders, kind: mental, name: "Befrienders Kenya (Mon to Fri, 9 am to 5 pm)", phone: "+254 722 178 177", free: true, source: "Befrienders Kenya (findahelpline.com)"}
+  - {id: ke-1199, kind: mental, name: Kenya Red Cross toll-free line, phone: "1199", free: true, source: "Kenya Red Cross Society"}
 entries:
   - id: ke-rights-wages-domestic
     module: rights
@@ -213,3 +215,144 @@ entries:
           lake. Anaweza kumuulizia katika ofisi ya kilimo ya wadi au kaunti ndogo.
     source: "County Governments Act 2012 (agriculture is a devolved function); Ministry of Agriculture, Kenya"
     source_url: https://kilimo.go.ke/
+  # ---------------- HEALTH (v0, awaiting clinician review) ----------------
+  - id: ke-health-pregnancy-danger-signs
+    module: health
+    topic: pregnancy
+    gap: null
+    title: "Pregnancy danger signs: go to a health facility now"
+    text: >-
+      During pregnancy, go to the nearest health facility immediately (dispensary, health centre or
+      hospital) for: bleeding from the vagina, water breaking early, severe headache or blurred vision,
+      fits, fever, severe belly pain, fast or difficult breathing, or the baby moving less. In an emergency
+      call 999 or 112. HerEvo does not diagnose.
+    keywords: mjamzito ujauzito damu kutoka maumivu makali kichwa degedege homa mtoto hachezi pregnant bleeding
+    local:
+      sw:
+        title: "Dalili za hatari wakati wa ujauzito: nenda kituo cha afya sasa"
+        text: >-
+          Wakati wa ujauzito, nenda mara moja kwenye kituo cha afya kilicho karibu (zahanati, kituo cha afya
+          au hospitali) ukiona: damu ikitoka ukeni, maji kupasuka mapema, maumivu makali ya kichwa au kuona
+          ukungu, degedege, homa, maumivu makali ya tumbo, kupumua haraka au kwa shida, au mtoto kucheza
+          kidogo kuliko kawaida. Kwa dharura piga 999 au 112. HerEvo haitambui magonjwa.
+    source: "WHO recommendations on antenatal care (2016); Ministry of Health Kenya"
+    source_url: https://www.who.int/
+
+  - id: ke-health-antenatal-care
+    module: health
+    topic: pregnancy
+    gap: null
+    title: Check-ups during pregnancy and a safe birth
+    text: >-
+      WHO recommends at least eight antenatal care contacts during pregnancy, the first in the first three
+      months. Check-ups find problems early and help plan a birth with a trained health worker. Under the
+      Social Health Authority (SHA), delivery services are free at public dispensaries and health centres
+      (Level 2 and 3). Giving birth in a health facility is safer than at home.
+    keywords: kliniki ya wajawazito ANC kujifungua hospitali bure SHA Linda Mama check-up antenatal delivery free
+    local:
+      sw:
+        title: "Kliniki wakati wa ujauzito na kujifungua salama"
+        text: >-
+          Shirika la Afya Duniani linapendekeza angalau mara nane za kliniki wakati wa ujauzito, ya kwanza
+          katika miezi mitatu ya kwanza. Kliniki husaidia kugundua matatizo mapema na kupanga kujifungua na
+          mhudumu wa afya aliyefunzwa. Chini ya Mamlaka ya Afya ya Jamii (SHA), huduma za kujifungua ni bure
+          katika zahanati na vituo vya afya vya umma (Ngazi ya 2 na 3). Kujifungua kituoni ni salama zaidi
+          kuliko nyumbani.
+    source: "WHO antenatal care recommendations (2016); Social Health Authority, as reported by The Standard (2025)"
+    source_url: https://www.standardmedia.co.ke/business/health-science/article/2001547588/sha-rolls-out-free-maternity-services-in-dispensaries-health-centres
+
+  - id: ke-health-postpartum-danger-signs
+    module: health
+    topic: after_birth
+    gap: null
+    title: "After giving birth: danger signs for mother and baby"
+    text: >-
+      Go to a health facility immediately if, after giving birth, the mother has heavy bleeding that soaks
+      a pad quickly, fever, fits, severe headache, foul-smelling discharge or difficult breathing; or if the
+      newborn stops feeding, has fits, breathes fast, is too hot or too cold, or has redness or pus around
+      the cord. Every mother and baby should have check-ups after birth even if they seem well. HerEvo does
+      not diagnose.
+    keywords: baada ya kujifungua damu nyingi homa mtoto mchanga hanyonyi degedege kitovu usaha postpartum newborn
+    local:
+      sw:
+        title: "Baada ya kujifungua: dalili za hatari kwa mama na mtoto"
+        text: >-
+          Nenda kituo cha afya mara moja ikiwa, baada ya kujifungua, mama anatokwa na damu nyingi inayolowesha
+          pedi haraka, ana homa, degedege, maumivu makali ya kichwa, uchafu wenye harufu mbaya au anapumua kwa
+          shida; au ikiwa mtoto mchanga ameacha kunyonya, ana degedege, anapumua haraka, ana joto sana au
+          baridi sana, au kitovu kina wekundu au usaha. Kila mama na mtoto wanapaswa kupimwa baada ya
+          kujifungua hata wakionekana wazima. HerEvo haitambui magonjwa.
+    source: "WHO recommendations on maternal and newborn care for a positive postnatal experience (2022)"
+    source_url: https://www.who.int/
+
+  - id: ke-health-menstrual
+    module: health
+    topic: menstruation
+    gap: null
+    title: "Periods: hygiene and when to see a health worker"
+    text: >-
+      A period usually comes every 21 to 35 days and lasts 2 to 7 days. She can use a sanitary pad,
+      a menstrual cup or a clean cloth; change it several times a day, and wash reusable cloths with soap
+      and dry them in the sun. Periods are normal and not dirty. See a health worker if bleeding is very
+      heavy (soaking a pad every hour for several hours), lasts more than seven days, comes with severe
+      pain, or happens between periods, after sex or after menopause. HerEvo does not diagnose.
+    keywords: hedhi siku za mwezi pedi damu nyingi maumivu period menstruation pads cramps
+    local:
+      sw:
+        title: "Hedhi: usafi na wakati wa kumwona mhudumu wa afya"
+        text: >-
+          Hedhi kwa kawaida huja kila siku 21 hadi 35 na hudumu siku 2 hadi 7. Anaweza kutumia pedi, kikombe
+          cha hedhi au kitambaa safi; abadilishe mara kadhaa kwa siku, na afue vitambaa kwa sabuni na
+          kuvikausha juani. Hedhi ni jambo la kawaida, si uchafu. Mwone mhudumu wa afya ikiwa damu ni nyingi
+          sana (kulowesha pedi kila saa kwa saa kadhaa), inadumu zaidi ya siku saba, ina maumivu makali, au
+          inatoka kati ya hedhi, baada ya tendo la ndoa au baada ya kukoma hedhi. HerEvo haitambui magonjwa.
+    source: "UNICEF Guidance on Menstrual Health and Hygiene (2019); WHO"
+    source_url: https://www.unicef.org/
+
+  - id: ke-health-mind
+    module: health
+    topic: mind
+    gap: null
+    title: "Feeling low, worried or alone: you can get help"
+    text: >-
+      Feeling sad, worried or empty most of the day, not sleeping or eating, or losing interest in
+      everything is common, and it can get better with help. Talking to someone she trusts helps. If it
+      lasts more than two weeks, or starts after giving birth, she can see a health worker at the nearest
+      health centre. Befrienders Kenya listens for free on +254 722 178 177 (Monday to Friday, 9 am to
+      5 pm). Kenya Red Cross toll-free line: 1199. If she might hurt herself, call 999 or 112 now. HerEvo
+      does not diagnose.
+    keywords: huzuni msongo wa mawazo upweke sina usingizi wasiwasi kujiua sad stress depression lonely anxiety
+    local:
+      sw:
+        title: "Huzuni, wasiwasi au upweke: msaada unapatikana"
+        text: >-
+          Kuhisi huzuni, wasiwasi au utupu siku nzima, kukosa usingizi au hamu ya kula, au kukosa hamu ya
+          chochote ni jambo la kawaida, na linaweza kupona kwa msaada. Kuzungumza na mtu unayemwamini husaidia.
+          Likidumu zaidi ya wiki mbili, au likianza baada ya kujifungua, anaweza kumwona mhudumu wa afya katika
+          kituo cha afya kilicho karibu. Befrienders Kenya wanasikiliza bure kwa +254 722 178 177 (Jumatatu
+          hadi Ijumaa, saa 3 asubuhi hadi saa 11 jioni). Nambari ya bure ya Kenya Red Cross: 1199. Ukiwa
+          katika hatari ya kujiumiza, piga 999 au 112 sasa. HerEvo haitambui magonjwa.
+    source: "WHO depression fact sheet; Befrienders Kenya (findahelpline.com); Kenya Red Cross"
+    source_url: https://findahelpline.com/countries/ke
+
+  - id: ke-rights-maternity-leave
+    module: rights
+    topic: maternity_leave
+    gap: null
+    title: "Paid maternity leave at work"
+    text: >-
+      Under section 29 of the Employment Act 2007, a woman employee has the right to three months of
+      maternity leave with full pay. After the leave she has the right to return to the job she held before,
+      or a reasonably suitable job on terms no less favourable. Free legal help: National Legal Aid Service
+      (NLAS), FIDA Kenya, or the County Labour Office.
+    keywords: likizo ya uzazi miezi mitatu mshahara kamili kazi maternity leave employment act three months
+    local:
+      sw:
+        title: "Likizo ya uzazi yenye malipo kazini"
+        text: >-
+          Chini ya kifungu cha 29 cha Sheria ya Ajira ya 2007, mfanyakazi mwanamke ana haki ya likizo ya uzazi
+          ya miezi mitatu yenye mshahara kamili. Baada ya likizo ana haki ya kurudi kwenye kazi aliyokuwa nayo,
+          au kazi inayofaa yenye masharti yasiyo duni. Msaada wa kisheria bila malipo: Huduma ya Kitaifa ya
+          Msaada wa Kisheria (NLAS), FIDA Kenya, au Ofisi ya Kazi ya Kaunti.
+    source: "Employment Act 2007, section 29 (kenyalaw.org)"
+    source_url: http://kenyalaw.org/

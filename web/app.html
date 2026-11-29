@@ -1017,6 +1017,42 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .lscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,62%);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .lscroll .kft{scroll-snap-align:start}
 
+
+/* ---- her health ---- */
+.hl{max-width:980px;margin:0 auto;display:grid;gap:16px;width:100%}
+.hlhead h1{margin:0;font-family:var(--f-display);font-size:28px}.hlhead p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:60em}
+.hlhead.tone{display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.hlhead .hi{flex:none;width:54px;height:54px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.hlhead .hi svg{width:28px;height:28px}
+.hltiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hlt{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:var(--c);color:#fff;text-decoration:none;min-height:180px;box-shadow:0 12px 28px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s}
+.hlt:hover{transform:translateY(-2px)}
+.hlt i{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}.hlt i svg{width:26px;height:26px}
+.hlt b{font-size:19px;line-height:1.25}.hlt p{margin:0;opacity:.93;font-size:14.5px;line-height:1.5}.hlt .go2{margin-top:auto;font-weight:800;font-size:14px}
+.h3i{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:18px}.h3i svg{width:20px;height:20px;color:var(--good)}
+.hlines{display:grid;gap:8px}
+.hline{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit}
+.hline .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.hline .ic svg{width:19px;height:19px}
+.hline b{display:block;font-size:15px}.hline small{color:var(--good);font-weight:700;font-size:12.5px}
+.hline .ph{margin-left:auto;font-family:var(--f-mono,monospace);font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
+.hcard{padding:18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:8px}
+.hcard .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.hcard h3{margin:0;font-size:18px;line-height:1.35}
+.hcard p{margin:0;font-size:16px;line-height:1.65}.hcard small{color:var(--muted);font-size:12.5px}
+.hnote{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px;margin:0}.hnote svg{width:16px;height:16px;flex:none}
+.mindpage{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 140px)}
+.mindhead{display:grid;gap:8px;padding:18px;border-radius:24px;background:var(--rehearse-2);border:1px solid color-mix(in srgb,var(--rehearse) 25%,transparent)}
+.mindhead h1{margin:0;font-family:var(--f-display);font-size:24px;display:flex;gap:10px;align-items:center}.mindhead h1 svg{width:26px;height:26px;color:var(--rehearse)}
+.mindhead p{margin:0;font-size:15px;line-height:1.5}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}
+.hchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:14px;text-decoration:none;color:inherit}.hchip svg{width:16px;height:16px;color:var(--good)}
+.starters{display:flex;flex-wrap:wrap;gap:8px;padding-left:44px}
+.starters button{border:1.5px dashed var(--rehearse);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px;min-height:42px}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mtag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rehearse-2);color:var(--rehearse)}.mtag.step{background:var(--good-2);color:var(--good)}
+.mperson{margin-top:10px;border-radius:16px;padding:12px 14px;background:var(--witness-2);display:grid;gap:8px;font-size:14.5px}.mperson.high{background:var(--danger-2)}.mperson b{font-size:15px}
+.knowbox summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.knowbox .hl{margin-top:6px}
+.ktype{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
+.ktype svg{width:20px;height:20px;color:var(--muted);flex:none}
+.ktype input{flex:1;min-width:0;border:0;background:none;font-size:16px;min-height:44px;outline:none;color:var(--ink)}
+.ktype button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--night);color:#fff;font-weight:800}
 /* ---- the big mic: the one thing she needs to find ---- */
 .micwrap{position:relative;width:min(54vw,200px);height:min(54vw,200px);margin:30px 0 18px;--lvl:0}
 .micwrap::before,.micwrap::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:5px solid var(--her);opacity:0;animation:callme 2.4s ease-out infinite;pointer-events:none}
@@ -1915,7 +1951,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.11.29c';
+const HEREVO_VERSION = '2026.11.29d';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -1932,6 +1968,9 @@ function navs(key){
       .map((n) => item(n, n[0] === 'counter' ? '#counter/land_office' : null)),
     h('div', {class:'grp'}, t('gHer')),
     [['home', 'grid', '#E5508F', 'nConsole'], ['goals', 'check', '#B57400', 'nCases'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
+    h('div', {class:'grp'}, t('gHealth')),
+    item(['mind', 'heart', '#C2267A', 'nMind']), item([key === 'health' && location.hash.includes('maternity') ? 'health' : 'h-mat', 'baby', '#E07A00', 'nMat'], '#health/maternity'),
+    item([key === 'health' && location.hash.includes('periods') ? 'health' : 'h-per', 'drop', '#D6336C', 'nPer'], '#health/periods'),
     h('details', {class:'navgrp', open: key === 'chat' || null}, h('summary', {class:'grp'}, t('nAskH')),
       h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')), hist),
     h('div', {class:'grp'}, t('gPartners')),
@@ -1976,7 +2015,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -2277,7 +2316,7 @@ function Home(id){
   }
   const bar0 = composer(send, (pendingText) => { if (log.querySelector('.welcome')) fill(log); const b = h('div', {class:'msg her'}, h('div', {class:'bub pending'}, h('span', {class:'spinner'}), ' ', pendingText)); log.append(b); scrollDown(); return b; });
   fill(root, log, bar0);
-  draw();
+  draw().then(() => { const x = window.__askText; if (x){ window.__askText = null; send(x); } });
   watchHelpers(log, bubble);
   return root;
 }
@@ -4283,8 +4322,11 @@ window.addEventListener('resize', () => { const d = isDesk(); if (lastDesk !== n
 function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : LensHome(); }
 
 function openMoments(){
+  const extra = [['#chat', 'keyboard', '#5B5784', 'typeIt', 'typeItP'], ['#health', 'heart', '#C2267A', 'hH', 'healthP']];
   const close = sheet(h('h2', null, t('pickMoment')), h('div', {class:'mpick'}, MOMENTS.map((m) => h('a', {class:'mp', href: m.href, style:`--c:${m.c}`, onclick: () => close()},
-    h('span', {class:'ji'}, icon(m.icon)), h('span', null, h('b', null, t('m_' + m.key)), h('small', null, t('m_' + m.key + 'P')))))));
+    h('span', {class:'ji'}, icon(m.icon)), h('span', null, h('b', null, t('m_' + m.key)), h('small', null, t('m_' + m.key + 'P'))))),
+    extra.map(([href, ic, c, k, sub]) => h('a', {class:'mp', href, style:`--c:${c}`, onclick: () => { close(); if (href === '#chat') startNewChat(); }},
+      h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, t(k)), h('small', null, t(sub)))))));
 }
 
 // ---------------------------------------------------------------- the four scenes, played on the console's screen
@@ -4389,11 +4431,14 @@ function Console(){
     h('section', {class:'kstudio'},
       h('div', {class:'kstext'}, h('span', {class:'ktag'}, h('i'), t('hTag')), h('h2', null, t('hTitle')), h('p', null, t('hSub')),
         h('ul', {class:'kuniq'}, [['u1', 'hand', '#E5508F'], ['u2', 'scale', '#16A05C'], ['u3', 'speaker', '#2F6BFF']].map(([k, ic, c]) => h('li', {style:`--c:${c}`}, h('i', null, icon(ic)), h('div', null, h('b', null, t(k)), h('small', null, t(k + 'd')))))),
-        h('div', {class:'kbtns'}, h('button', {class:'kbtn primary', type:'button', onclick: openMoments}, icon('mic'), t('startSession')), h('a', {class:'kbtn', href:'#portal'}, icon('scale'), t('partnerConsole')))),
+        h('div', {class:'kbtns'}, h('button', {class:'kbtn primary', type:'button', onclick: openMoments}, icon('mic'), t('startSession')), h('a', {class:'kbtn', href:'#portal'}, icon('scale'), t('partnerConsole'))),
+        typeBox()),
       h('div', {class:'kstage'}, tabs, screen, h('div', {class:'kfoot2'}, pipe, tryBtn))),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('caseK')), h('h2', null, t('caseH')), h('p', null, t('caseSub')))),
     h('section', {class:'kcase'}, caseBox, h('div', {class:'kside'}, grpBox,
       h('a', {class:'kmini champ', href:'#champion'}, h('small', null, t('chK')), h('b', null, t('chT')), h('span', null, t('chD')), h('span', {style:'font-weight:800;color:var(--rehearse)'}, t('chOpen'))))),
+    h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('healthK')), h('h2', null, t('hH')), h('p', null, t('hSub')))),
+    healthTiles(),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('newK')), h('h2', null, t('newH')), h('p', null, t('newSub')))),
     h('section', {class:'kfeat'}, FEATURES.map(featureTile)),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('liveK')), h('h2', null, t('liveH')), h('p', null, t('liveSub'))), status),
@@ -4434,6 +4479,165 @@ function Console(){
   return root;
 }
 
+// ---------------------------------------------------------------- her health: the mind, pregnancy and maternity, periods
+const HT = {
+  en: {
+    hH:'Her health', hSub:'Talk about how you feel, pregnancy and maternity, and periods. Checked information, read aloud. HerEvo does not diagnose.',
+    t_mind:'Mind: talk about how you feel', t_mindD:'HerEvo listens and answers gently. If you are in danger, a trained person takes over.',
+    t_mat:'Pregnancy & maternity', t_matD:'Danger signs, check-ups, after the birth, and paid maternity leave at work.',
+    t_per:'Periods', t_perD:'What is normal, staying clean, and when to see a health worker.',
+    nMind:'Mind', nMat:'Pregnancy & maternity', nPer:'Periods', gHealth:'Her health',
+    helpH:'Someone to talk to', freeL:'free', askHealth:'Type or say a health question…', askBtn:'Ask',
+    draftNote:'Checked against WHO and government sources. Waiting for a doctor’s review.', openL2:'Open ›', goodKnow:'Good to know',
+    mindH:'Talk about how you feel', mindIntro:'Say or type what is on your mind. HerEvo listens. It is not a doctor, and this talk is not saved on the phone.',
+    mindHello:'I am here and I am listening. How are you feeling today?',
+    st1:'I feel alone', st2:'I can’t sleep', st3:'I worry all the time', st4:'Since the baby came I feel sad',
+    feelL:'You seem to feel', stepL:'One small step', personL:'A person can help', personD:'Talking to someone trained really helps. You can call:',
+    alertedL:'A trained helper has been told and will answer you here.', sosBtn:'Get help now', aboutThis:'Ask about this',
+    typeIt:'Type it', typeItP:'write your question in any language', phType:'Type your question here…', healthP:'mind · pregnancy · periods', healthK:'HER HEALTH',
+  },
+  bn: {
+    hH:'তাঁর স্বাস্থ্য', hSub:'মনের কথা বলা, গর্ভাবস্থা ও মাতৃত্ব, আর মাসিক। যাচাই করা তথ্য, পড়ে শোনানো হয়। HerEvo রোগ নির্ণয় করে না।',
+    t_mind:'মন: মনের কথা বলুন', t_mindD:'HerEvo মন দিয়ে শোনে, নরম করে উত্তর দেয়। বিপদ থাকলে একজন প্রশিক্ষিত মানুষ দায়িত্ব নেন।',
+    t_mat:'গর্ভাবস্থা ও মাতৃত্ব', t_matD:'বিপদচিহ্ন, চেকআপ, প্রসবের পরে, আর কাজে বেতনসহ মাতৃত্বকালীন ছুটি।',
+    t_per:'মাসিক', t_perD:'কোনটা স্বাভাবিক, পরিচ্ছন্নতা, আর কখন স্বাস্থ্যকর্মীর কাছে যাবেন।',
+    nMind:'মন', nMat:'গর্ভাবস্থা ও মাতৃত্ব', nPer:'মাসিক', gHealth:'তাঁর স্বাস্থ্য',
+    helpH:'কথা বলার মানুষ', freeL:'বিনামূল্যে', askHealth:'স্বাস্থ্য নিয়ে প্রশ্ন লিখুন বা বলুন…', askBtn:'জিজ্ঞাসা',
+    draftNote:'বিশ্ব স্বাস্থ্য সংস্থা ও সরকারি উৎসের সঙ্গে মেলানো। ডাক্তারের যাচাই বাকি।', openL2:'খুলুন ›', goodKnow:'জেনে রাখুন',
+    mindH:'মনের কথা বলুন', mindIntro:'মনে যা আছে বলুন বা লিখুন। HerEvo শুনবে। এটি ডাক্তার নয়, আর এই কথা ফোনে রাখা হয় না।',
+    mindHello:'আমি আছি, আপনার কথা শুনছি। আজ আপনার কেমন লাগছে?',
+    st1:'আমার খুব একা লাগে', st2:'রাতে ঘুম আসে না', st3:'সারাক্ষণ দুশ্চিন্তা হয়', st4:'বাচ্চা হওয়ার পর থেকে মন খারাপ',
+    feelL:'আপনার মনে হচ্ছে', stepL:'ছোট একটা কাজ', personL:'একজন মানুষ সাহায্য করতে পারেন', personD:'প্রশিক্ষিত কারও সঙ্গে কথা বললে সত্যিই উপকার হয়। ফোন করতে পারেন:',
+    alertedL:'একজন প্রশিক্ষিত সহায়তাকর্মীকে জানানো হয়েছে, তিনি এখানেই উত্তর দেবেন।', sosBtn:'এখনই সাহায্য নিন', aboutThis:'এ নিয়ে জিজ্ঞাসা করুন',
+    typeIt:'লিখে জিজ্ঞাসা', typeItP:'যেকোনো ভাষায় প্রশ্ন লিখুন', phType:'এখানে আপনার প্রশ্ন লিখুন…', healthP:'মন · গর্ভাবস্থা · মাসিক', healthK:'তাঁর স্বাস্থ্য',
+  },
+  sw: {
+    hH:'Afya yake', hSub:'Zungumza kuhusu hisia zako, ujauzito na uzazi, na hedhi. Taarifa zilizohakikiwa, zinasomwa kwa sauti. HerEvo haitambui magonjwa.',
+    t_mind:'Akili: zungumza kuhusu hisia zako', t_mindD:'HerEvo inasikiliza na kujibu kwa upole. Ukiwa hatarini, mtu aliyefunzwa anachukua nafasi.',
+    t_mat:'Ujauzito na uzazi', t_matD:'Dalili za hatari, kliniki, baada ya kujifungua, na likizo ya uzazi yenye malipo.',
+    t_per:'Hedhi', t_perD:'Kawaida ni nini, usafi, na wakati wa kumwona mhudumu wa afya.',
+    nMind:'Akili', nMat:'Ujauzito na uzazi', nPer:'Hedhi', gHealth:'Afya yake',
+    helpH:'Mtu wa kuzungumza naye', freeL:'bure', askHealth:'Andika au sema swali la afya…', askBtn:'Uliza',
+    draftNote:'Imelinganishwa na vyanzo vya WHO na serikali. Inasubiri ukaguzi wa daktari.', openL2:'Fungua ›', goodKnow:'Ni vizuri kujua',
+    mindH:'Zungumza kuhusu hisia zako', mindIntro:'Sema au andika kilicho moyoni. HerEvo inasikiliza. Si daktari, na mazungumzo haya hayahifadhiwi kwenye simu.',
+    mindHello:'Niko hapa na ninakusikiliza. Unajisikiaje leo?',
+    st1:'Najisikia mpweke', st2:'Sipati usingizi', st3:'Nina wasiwasi kila wakati', st4:'Tangu mtoto azaliwe nina huzuni',
+    feelL:'Inaonekana unahisi', stepL:'Hatua moja ndogo', personL:'Mtu anaweza kusaidia', personD:'Kuzungumza na mtu aliyefunzwa husaidia sana. Unaweza kupiga:',
+    alertedL:'Mhudumu aliyefunzwa amejulishwa na atakujibu hapa.', sosBtn:'Pata msaada sasa', aboutThis:'Uliza kuhusu hili',
+    typeIt:'Andika', typeItP:'andika swali lako kwa lugha yoyote', phType:'Andika swali lako hapa…', healthP:'akili · ujauzito · hedhi', healthK:'AFYA YAKE',
+  },
+  es: {
+    hH:'Su salud', hSub:'Hablar de cómo te sientes, embarazo y maternidad, y la regla. Información verificada, leída en voz alta. HerEvo no hace diagnósticos.',
+    t_mind:'Mente: habla de cómo te sientes', t_mindD:'HerEvo escucha y responde con calma. Si estás en peligro, una persona capacitada toma el caso.',
+    t_mat:'Embarazo y maternidad', t_matD:'Señales de alarma, control prenatal, después del parto y licencia de maternidad pagada.',
+    t_per:'La regla', t_perD:'Qué es normal, higiene y cuándo ir al centro de salud.',
+    nMind:'Mente', nMat:'Embarazo y maternidad', nPer:'La regla', gHealth:'Su salud',
+    helpH:'Alguien con quien hablar', freeL:'gratis', askHealth:'Escribe o di una pregunta de salud…', askBtn:'Preguntar',
+    draftNote:'Comparado con fuentes de la OMS y del gobierno. Falta revisión médica.', openL2:'Abrir ›', goodKnow:'Bueno saber',
+    mindH:'Habla de cómo te sientes', mindIntro:'Di o escribe lo que traes en la mente. HerEvo escucha. No es médico, y esta plática no se guarda en el teléfono.',
+    mindHello:'Aquí estoy y te escucho. ¿Cómo te sientes hoy?',
+    st1:'Me siento sola', st2:'No puedo dormir', st3:'Me preocupo todo el tiempo', st4:'Desde que nació el bebé me siento triste',
+    feelL:'Parece que sientes', stepL:'Un paso pequeño', personL:'Una persona puede ayudar', personD:'Hablar con alguien capacitado ayuda mucho. Puedes llamar:',
+    alertedL:'Ya avisamos a una persona capacitada; te responderá aquí.', sosBtn:'Pedir ayuda ya', aboutThis:'Preguntar sobre esto',
+    typeIt:'Escribir', typeItP:'escribe tu pregunta en cualquier idioma', phType:'Escribe tu pregunta aquí…', healthP:'mente · embarazo · regla', healthK:'SU SALUD',
+  },
+};
+for (const k of Object.keys(HT)) Object.assign(T[k], HT[k]);
+Object.assign(TITLES, {health:'hH', mind:'mindH'});
+Object.assign(ICONS, {
+  drop:'<path d="M12 3.5c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  baby:'<circle cx="12" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 21v-3a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2.2" fill="currentColor"/>',
+});
+const HEALTH_TILES = [['mind', '#mind', 'heart', '#C2267A'], ['mat', '#health/maternity', 'baby', '#E07A00'], ['per', '#health/periods', 'drop', '#D6336C']];
+const healthCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+const healthTiles = () => h('div', {class:'hltiles'}, HEALTH_TILES.map(([k, href, ic, c]) => h('a', {class:'hlt', href, style:`--c:${c}`},
+  h('i', null, icon(ic)), h('b', null, t('t_' + k)), h('p', null, t('t_' + k + 'D')), h('span', {class:'go2'}, t('openL2')))));
+let healthCache = {};
+async function healthData(){
+  const key = healthCC() + ':' + S.lang;
+  if (!healthCache[key]) healthCache[key] = await (await fetch('/v1/health/' + healthCC() + '?lang=' + S.lang)).json();
+  return healthCache[key];
+}
+const telNum = (p) => p.replace(/[^+\d]/g, '');
+function helplineList(lines, compact){
+  return h('div', {class: compact ? 'hchips' : 'hlines'}, lines.map((x) => compact
+    ? h('a', {class:'hchip', href:'tel:' + telNum(x.phone)}, icon('phone'), num(x.phone))
+    : h('a', {class:'hline', href:'tel:' + telNum(x.phone)}, h('span', {class:'ic', style:`--c:${x.kind === 'mental' ? '#C2267A' : x.kind === 'emergency' ? '#DF3A1F' : '#0E7C86'}`}, icon(x.kind === 'mental' ? 'heart' : 'phone')),
+      h('span', {style:'min-width:0'}, h('b', null, x.name), x.free ? h('small', null, t('freeL')) : null), h('span', {class:'ph'}, num(x.phone)))));
+}
+// Ask anything by typing: the conversation page picks the question up and sends it.
+function askTyped(text){
+  text = (text || '').trim(); if (!text) return;
+  window.__askText = text; Chats.cur = null;
+  if (location.hash === '#chat') route(); else location.hash = '#chat';
+}
+function typeBox(ph){
+  const inp = h('input', {type:'text', placeholder: ph || t('phType'), 'aria-label': ph || t('phType'), enterkeyhint:'send'});
+  return h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); askTyped(inp.value); }}, icon('keyboard'), inp, h('button', {type:'submit'}, t('askBtn')));
+}
+function healthCards(cards){
+  return cards.map((c) => h('article', {class:'hcard'}, h('div', {class:'top'}, h('h3', null, c.title), listenBtn(c.title + '. ' + c.text, 'listen')),
+    h('p', null, c.text), h('small', null, c.source)));
+}
+
+function Health(arg){
+  const root = h('div', {class:'hl'});
+  const topic = arg === 'maternity' ? 'mat' : arg === 'periods' ? 'per' : null;
+  const body = h('div', {class:'hl'}, h('p', {class:'sub'}, h('span', {class:'spinner'})));
+  if (!topic){
+    fill(root, h('header', {class:'hlhead'}, h('h1', null, t('hH')), h('p', null, t('hSub'))), healthTiles(), body);
+    healthData().then((d) => fill(body,
+      h('section', {class:'kcard'}, h('h3', {class:'h3i'}, icon('phone'), t('helpH')), helplineList(d.helplines)),
+      typeBox(t('askHealth')), h('p', {class:'hnote'}, icon('info'), t('draftNote')))).catch(() => fill(body, h('p', {class:'sub'}, t('busy'))));
+    return root;
+  }
+  const [k, , ic, c] = HEALTH_TILES.find((x) => x[0] === topic);
+  fill(root, h('header', {class:'hlhead tone', style:`--c:${c}`}, h('span', {class:'hi'}, icon(ic)), h('div', null, h('h1', null, t('t_' + k)), h('p', null, t('t_' + k + 'D')))), body);
+  healthData().then((d) => {
+    const cards = d.topics[arg === 'maternity' ? 'maternity' : 'periods'];
+    fill(body, healthCards(cards), typeBox(t('aboutThis') + '…'),
+      h('section', {class:'kcard'}, h('h3', {class:'h3i'}, icon('phone'), t('helpH')), helplineList(d.helplines.filter((x) => x.kind !== 'mental' || arg === 'maternity'))),
+      h('p', {class:'hnote'}, icon('info'), t('draftNote')));
+  }).catch(() => fill(body, h('p', {class:'sub'}, t('busy'))));
+  return root;
+}
+
+function Mind(){
+  const root = h('div', {class:'mindpage'});
+  const log = h('div', {class:'chatlog', 'aria-live':'polite'});
+  const lines = h('div');
+  const know = h('div', {class:'hl'});
+  const history = [];
+  const scrollDown = () => setTimeout(() => { const last = log.lastElementChild; if (last) last.scrollIntoView({behavior:'smooth', block:'end'}); }, 50);
+  const herBub = (text) => h('div', {class:'msg her'}, h('div', {class:'bub'}, text));
+  const evoBub = (text, ...extra) => h('div', {class:'msg herevo'}, h('span', {class:'av'}, logo()), h('div', {class:'bub'}, h('p', null, text), ...extra, h('div', {class:'tools'}, listenBtn(text, 'mini'))));
+  const starters = h('div', {class:'starters'}, ['st1', 'st2', 'st3', 'st4'].map((k) => h('button', {type:'button', onclick: () => send(t(k))}, t(k))));
+  async function send(text, pending){
+    text = (text || '').trim(); if (!text) return;
+    starters.remove();
+    if (pending) pending.replaceWith(herBub(text)); else log.append(herBub(text));
+    const wait = h('div', {class:'msg herevo'}, h('span', {class:'av'}, logo()), h('div', {class:'bub typing'}, h('span', {class:'dots'}, h('i'), h('i'), h('i'))));
+    log.append(wait); scrollDown();
+    try{
+      const r = await api('/v1/mind', {session_id:S.sid, history: history.slice(-20), said:text, lang:S.lang, country: healthCC()}, 60000);
+      history.push({who:'her', text}, {who:'them', text:r.reply});
+      const tags = (r.feeling || r.step) ? h('div', {class:'mtags'}, r.feeling ? h('span', {class:'mtag'}, t('feelL') + ': ' + r.feeling) : null, r.step ? h('span', {class:'mtag step'}, t('stepL') + ': ' + r.step) : null) : null;
+      const person = r.risk === 'high' || r.suggest_person ? h('div', {class:'mperson' + (r.risk === 'high' ? ' high' : '')},
+        h('b', null, r.helper_alerted ? t('alertedL') : t('personL')), h('span', null, t('personD')), helplineList(r.helplines || [], true),
+        r.risk === 'high' ? h('button', {class:'btn', type:'button', onclick: openSOS}, icon('shield'), t('sosBtn')) : null) : null;
+      const b = evoBub(r.reply, tags, person);
+      wait.replaceWith(b); scrollDown();
+      if (S.voice) speak(r.reply, b.querySelector('.mini'));
+    }catch(e){ wait.remove(); toast(t('busy')); }
+  }
+  const bar0 = composer(send, (pendingText) => { const b = h('div', {class:'msg her'}, h('div', {class:'bub pending'}, h('span', {class:'spinner'}), ' ', pendingText)); log.append(b); scrollDown(); return b; });
+  fill(log, evoBub(t('mindHello')), starters);
+  fill(root, h('div', {class:'mindhead'}, h('h1', null, icon('heart'), t('mindH')), h('p', null, t('mindIntro')), lines), log, bar0,
+    h('details', {class:'knowbox'}, h('summary', null, t('goodKnow')), know));
+  healthData().then((d) => { fill(lines, helplineList(d.helplines.filter((x) => x.kind === 'mental' || x.kind === 'health' || x.kind === 'emergency'), true)); fill(know, healthCards(d.topics.mind)); }).catch(() => {});
+  return root;
+}
+
 // ---------------------------------------------------------------- the Lens home (phones): a camera for her rights
 function LensHome(){
   let mode = store.get('lensMode', 'paper');
@@ -4471,7 +4675,8 @@ function LensHome(){
   }
   fill(root, viewfinder, say, caption, tabs,
     h('div', {class:'lrow'}, h('a', {class:'lside', href:'#goals', 'aria-label': t('myCases')}, icon('book'), h('small', null, t('myCases'))), shutter, h('a', {class:'lside', href:'#chat', 'aria-label': t('askL')}, icon('mic'), h('small', null, t('askL')))), cam,
-    h('section', {class:'lmore'}, h('h2', null, t('caseH')), caseBox, grpBox, h('h2', null, t('moreH')), h('div', {class:'lscroll'}, FEATURES.map(featureTile))));
+    typeBox(),
+    h('section', {class:'lmore'}, h('h2', null, t('hH')), healthTiles(), h('h2', null, t('caseH')), caseBox, grpBox, h('h2', null, t('moreH')), h('div', {class:'lscroll'}, FEATURES.map(featureTile))));
   fill(caseBox, caseTracker(null));
   cApi('GET', '/v1/goals').then((r) => { const g = (r.goals || []).find((x) => x.status !== 'done'); if (g) fill(caseBox, caseTracker(g)); }).catch(() => {});
   groupCard(grpBox);

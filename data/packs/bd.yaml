@@ -90,6 +90,12 @@ contacts:
     phone: "16263"
     free: false
     source: "Directorate General of Health Services (dghs.gov.bd)"
+  - id: bd-kpr
+    kind: mental
+    name: Kaan Pete Roi emotional support (every day 3 pm to 3 am)
+    phone: "09612-119911"
+    free: false
+    source: "Kaan Pete Roi (kaanpeteroi.org/helpline-service)"
 
 entries:
   # ---------------- RIGHTS ----------------
@@ -521,6 +527,81 @@ entries:
           নির্ণয় করে না। জাতীয় স্বাস্থ্য বাতায়ন ১৬২৬৩।
     source: "UNICEF Guidance on Menstrual Health and Hygiene (2019); WHO"
     source_url: https://www.unicef.org/
+
+
+  - id: bd-health-mind
+    module: health
+    topic: mind
+    gap: null
+    title: "Feeling low, worried or alone: you can get help"
+    text: >-
+      Feeling sad, worried or empty most of the day, not sleeping or eating, or losing interest in
+      everything is common, and it can get better with help. Talking to someone she trusts helps. If it
+      lasts more than two weeks or makes daily work hard, she can see a health worker at the Upazila Health
+      Complex; the National Institute of Mental Health in Dhaka also treats people. Kaan Pete Roi listens
+      on 09612-119911, every day from 3 pm to 3 am. The national health call centre is 16263. If she might
+      hurt herself, call 999 now. HerEvo does not diagnose.
+    keywords: মন খারাপ দুশ্চিন্তা একা লাগে ঘুম হয় না কান্না হতাশা মানসিক চাপ ভয় মনের কষ্ট মরে যেতে ইচ্ছা depression anxiety
+    local:
+      bn:
+        title: "মন খারাপ, দুশ্চিন্তা বা একা লাগছে: সাহায্য পাওয়া যায়"
+        text: >-
+          দিনের বেশির ভাগ সময় মন খারাপ, দুশ্চিন্তা বা ফাঁকা লাগা, ঘুম বা খাওয়া না হওয়া, কোনো কিছুতে
+          আগ্রহ না থাকা খুবই সাধারণ, আর সাহায্য পেলে ভালো হয়। বিশ্বাসের কারও সঙ্গে কথা বললে উপকার হয়।
+          দুই সপ্তাহের বেশি চললে বা রোজকার কাজ কঠিন হয়ে গেলে উপজেলা স্বাস্থ্য কমপ্লেক্সে স্বাস্থ্যকর্মীর
+          কাছে যাওয়া যায়; ঢাকার জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউটেও চিকিৎসা হয়। কান পেতে রই প্রতিদিন
+          বিকেল ৩টা থেকে রাত ৩টা পর্যন্ত কথা শোনে: ০৯৬১২-১১৯৯১১। জাতীয় স্বাস্থ্য বাতায়ন ১৬২৬৩। নিজের ক্ষতি
+          করার ভয় থাকলে এখনই ৯৯৯ নম্বরে ফোন করুন। HerEvo রোগ নির্ণয় করে না।
+    source: "WHO depression fact sheet; Kaan Pete Roi (kaanpeteroi.org); DGHS Shasthyo Batayon 16263"
+    source_url: https://kaanpeteroi.org/helpline-service/
+
+  - id: bd-health-mind-after-birth
+    module: health
+    topic: mind
+    gap: null
+    title: "Feelings after giving birth"
+    text: >-
+      In the first days after giving birth many mothers cry easily or feel worried; this usually passes
+      within two weeks. If sadness, worry, not sleeping even when the baby sleeps, or not feeling close to
+      the baby lasts longer than two weeks, she should see a health worker; it is common and it can be
+      treated. If she has thoughts of hurting herself or the baby, she should get help the same day: call
+      999 or the health call centre 16263. HerEvo does not diagnose.
+    keywords: প্রসবের পর মন খারাপ কান্না বাচ্চা হওয়ার পর দুশ্চিন্তা ঘুম নেই মায়ের মন postpartum depression
+    local:
+      bn:
+        title: "প্রসবের পর মনের অবস্থা"
+        text: >-
+          প্রসবের পর প্রথম কয়েক দিন অনেক মা সহজে কেঁদে ফেলেন বা দুশ্চিন্তা করেন; সাধারণত দুই সপ্তাহের মধ্যে
+          তা কেটে যায়। মন খারাপ, দুশ্চিন্তা, বাচ্চা ঘুমালেও ঘুম না আসা, বা বাচ্চার প্রতি টান না লাগা দুই
+          সপ্তাহের বেশি চললে স্বাস্থ্যকর্মীর কাছে যাওয়া উচিত; এটা খুবই সাধারণ এবং চিকিৎসা আছে। নিজের বা
+          বাচ্চার ক্ষতি করার চিন্তা এলে সেদিনই সাহায্য নিন: ৯৯৯ বা জাতীয় স্বাস্থ্য বাতায়ন ১৬২৬৩। HerEvo রোগ
+          নির্ণয় করে না।
+    source: "WHO guide for integration of perinatal mental health in maternal and child health services (2022)"
+    source_url: https://www.who.int/
+
+  - id: bd-rights-maternity-leave
+    module: rights
+    topic: maternity_leave
+    gap: null
+    title: "Paid maternity leave at work"
+    text: >-
+      A woman worker covered by the Bangladesh Labour Act 2006 who has worked for her employer for at least
+      six months before the birth has the right to paid maternity benefit. The 2026 amendment raised it
+      from 112 days (eight weeks before and eight weeks after the birth) to 120 days. If she is dismissed
+      without good cause in the months around the birth, she still keeps the benefit. Government employees
+      get six months of paid maternity leave. Free legal aid: 16430.
+    keywords: মাতৃত্বকালীন ছুটি মাতৃত্ব ছুটি গর্ভবতী চাকরি কারখানা গার্মেন্টস বেতন সহ ছুটি maternity leave
+    local:
+      bn:
+        title: "বেতনসহ মাতৃত্বকালীন ছুটি"
+        text: >-
+          বাংলাদেশ শ্রম আইন ২০০৬-এর আওতায় থাকা যে নারী শ্রমিক সন্তান জন্মের আগে অন্তত ছয় মাস একই
+          মালিকের কাছে কাজ করেছেন, তিনি বেতনসহ মাতৃত্বকালীন সুবিধা পাওয়ার অধিকারী। ২০২৬ সালের সংশোধনীতে
+          তা ১১২ দিন (জন্মের আগে আট সপ্তাহ ও পরে আট সপ্তাহ) থেকে বেড়ে ১২০ দিন হয়েছে। জন্মের আগে-পরে
+          যথেষ্ট কারণ ছাড়া চাকরি থেকে বাদ দিলেও এই সুবিধা তাঁর থাকে। সরকারি কর্মচারীরা ছয় মাস বেতনসহ
+          মাতৃত্বকালীন ছুটি পান। বিনামূল্যে আইনি সহায়তা: ১৬৪৩০।
+    source: "Bangladesh Labour Act 2006, sections 45-50, as amended in 2026; Ministry of Public Administration"
+    source_url: http://bdlaws.minlaw.gov.bd/
 
 # Papers HerEvo writes for her. {field} is filled from the conversation; anything unknown, and always her
 # name, address and phone number, stays as a blank line for her to fill in by hand. Drafts for expert review.
