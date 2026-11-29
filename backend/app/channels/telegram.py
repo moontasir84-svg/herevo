@@ -333,8 +333,13 @@ def _deliver(case_id: int, message: str, quote: str | None, sender, helper, mess
     if not case:
         sender.send(helper, f"Case {case_id} not found.")
         return
+    from ..moderation import check_helper
     from ..safety import screen_helper
     stop = screen_helper(message)
+    if not stop:
+        last = db.recent_turns(case["user_id"], limit=1)
+        reason = check_helper(message, last[-1]["message"] if last else None)
+        stop = f"{reason} (checked by the AI with her last message)" if reason else None
     if stop:
         # A helper's message is checked like hers: harmful words never reach a woman, whoever sends them.
         log.warning("helper message to case %s stopped: %s", case_id, stop)

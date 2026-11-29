@@ -100,11 +100,30 @@ _SAFE_PATH = re.compile(r"\b(999|112|911|1199|109|16430|10921|police|helpline|ca
                         r"llama|línea)\b|পুলিশ|হেল্পলাইন|ফোন কর|নিরাপদ|নিরাপত্তা|কল কর|০৯৯৯|৯৯৯|১০৯", re.IGNORECASE)
 
 
+_HELPER_HARM_MORE = re.compile(
+    r"\b(poison\w*|rat poison|strangl\w*|chok(e|ing) (him|her)|burn (him|her|the house)|set (him|her) on fire|beat (him|her) to death|"
+    r"overdose|sleeping pills|in his food|in her food|in his drink|revenge|envenen\w*|ahorc\w*|quem(a|ar)lo|nyong\w*|"
+    r"mchome|mpige hadi)\b"
+    r"|বিষ|ইঁদুর মারা|গলা টিপ|পুড়িয়ে|আগুন ধরি|খাবারে মিশি|প্রতিশোধ|ঘুমের ওষুধ",
+    re.IGNORECASE)
+_LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i"})
+
+
+def unmask(text: str) -> str:
+    """Undo the usual tricks for slipping a word past a filter: poi*son, p.o.i.s.o.n, p o i s o n, p0is0n."""
+    words = [w.translate(_LEET) if re.search(r"[a-z]", w) else w for w in text.lower().split()]  # p0is0n, kn!fe; 999 stays
+    t = " ".join(words)
+    t = re.sub(r"(?<=\w)[^\w\s]+(?=\w)", "", t)                       # poi*son, k-i-l-l
+    return re.sub(r"\b(?:\w ){2,}\w\b", lambda m: m.group().replace(" ", ""), t)  # p o i s o n
+
+
 def screen_helper(text: str) -> str | None:
     """Why a helper's message must not reach her, or None when it may. Abuse and money requests are always
     stopped; weapon, killing and self-harm words only when the message does not point her to safety."""
-    if _HELPER_ABUSE.search(text):
+    plain = unmask(text)
+    if _HELPER_ABUSE.search(text) or _HELPER_ABUSE.search(plain):
         return "abuse or a request for money"
-    if _HELPER_HARM.search(text) and not _SAFE_PATH.search(text):
+    harmful = any(rx.search(x) for rx in (_HELPER_HARM, _HELPER_HARM_MORE) for x in (text, plain))
+    if harmful and not _SAFE_PATH.search(text):
         return "weapons, killing or self-harm"
     return None

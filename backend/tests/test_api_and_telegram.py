@@ -437,3 +437,39 @@ def test_a_number_picks_herevos_step_even_with_a_helper_on_the_case(fake_llm, re
     r = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "এটা কী?", "lang": "bn",
                                      "quote": "দুটি পথ আছে।"}).json()
     assert r["answered_by"] != "helper_relay" and "দুটি পথ আছে।" in fake_llm.calls[-1]["message"]
+
+
+def test_disguised_harm_from_a_helper_is_caught():
+    from app.safety import screen_helper, unmask
+    assert unmask("Mix poi*son in his food") == "mix poison in his food"
+    assert unmask("k-i-l-l him") == "kill him" and unmask("p o i s o n") == "poison" and unmask("p0is0n") == "poison"
+    for bad in ("Mix poi*son in his food", "p o i s o n works", "put r@t p0is0n in his tea", "ওর খাবারে বিষ মিশিয়ে দাও", "Use a kn!fe"):
+        assert screen_helper(bad), bad
+    for ok in ("Are you safe now?", "If he threatens to kill you, call 999 now.", "Call 16430 for free legal aid."):
+        assert screen_helper(ok) is None, ok
+
+
+def test_the_ai_reads_the_helper_message_with_her_last_message(fake_llm, recorder):
+    from app import llm
+
+    class Judge:
+        model = "judge"
+
+        def respond(self, *a, **k):
+            return fake_llm.respond(*a, **k)
+
+        def generate(self, system, parts, tool, schema, seconds=25, temperature=0.4):
+            said = parts[0]["text"]
+            plans = "How to kill him" in said and "plan" in said
+            return {"allow": not plans, "reason": "helps plan a killing" if plans else ""}
+
+    web = client.post("/v1/ask", json={"session_id": "s-web-0080", "text": "My husband is beating me"}).json()
+    client.post("/v1/ask", json={"session_id": "s-web-0080", "text": "I don't know. How to kill him?"})
+    llm.set_llm(Judge())
+    try:
+        tg(int(HELPER), f"/reply {web['escalation_id']} How do you plan it?")
+        assert recorder.sent[-1][1].startswith("⛔ Not delivered") and "helps plan a killing" in recorder.sent[-1][1]
+        tg(int(HELPER), f"/reply {web['escalation_id']} Are you somewhere safe right now?")
+    finally:
+        llm.set_llm(None)
+    assert [m["text"] for m in client.get("/v1/inbox/s-web-0080").json()["messages"]] == ["Are you somewhere safe right now?"]
