@@ -1787,7 +1787,10 @@ async function speak(text, btn, onEnd){
   // 2. the phone has its own voice for this language: instant
   if (vl === 'en' || hasVoice(vl)) return browserVoice(text);
   // 3. HerEvo's voice, sentence by sentence: all requested at once, played in order as they arrive
-  const parts = sentences(text);
+  // Two requests at most: the first sentence (so she hears something fast), then all the rest together. The free
+  // voice has a small daily limit, and one request per sentence used it up in a few taps.
+  const all = sentences(text);
+  const parts = all.length > 1 ? [all[0], all.slice(1).join(' ')] : all;
   const urls = parts.map((p) => recorded(p, vl) ? Promise.resolve(recorded(p, vl)) : serverVoice(p, vl));
   urls.forEach((u) => u.catch(() => {}));
   try{
@@ -1798,7 +1801,11 @@ async function speak(text, btn, onEnd){
       if (token !== speakToken) return;
     }
     done();
-  }catch(e){ if (token === speakToken) browserVoice(text); }
+  }catch(e){
+    if (token !== speakToken) return;
+    if (vl === 'en' || hasVoice(vl)) return browserVoice(text);
+    toast(t('voiceRest')); done();  // say so, never go silent
+  }
 }
 function listenBtn(text, cls){ const b = h('button', {class: cls || 'listen dark', type:'button', 'aria-label': t('listen'), onclick: (e) => { e.preventDefault(); e.stopPropagation(); if (b.classList.contains('playing')){ stopSpeech(); return; } speak(typeof text === 'function' ? text() : text, b); }}, icon('speaker')); return b; }
 
@@ -1955,7 +1962,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.11.29e';
+const HEREVO_VERSION = '2026.11.29f';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -4483,6 +4490,13 @@ function Console(){
   return root;
 }
 
+const VT = {
+  en: {voiceRest:'The Bangla voice is resting for now (the free daily limit is used up). The words are on the screen. In the Microsoft Edge browser, Bangla is read aloud at once.'},
+  bn: {voiceRest:'বাংলা কণ্ঠ এখন বিশ্রামে আছে (আজকের বিনামূল্যের সীমা শেষ)। লেখাটা পর্দায় আছে। Microsoft Edge ব্রাউজারে খুললে বাংলা সঙ্গে সঙ্গে পড়ে শোনানো হয়।'},
+  sw: {voiceRest:'Sauti iko mapumzikoni kwa sasa (kikomo cha bure cha leo kimeisha). Maneno yako kwenye skrini.'},
+  es: {voiceRest:'La voz está descansando por ahora (se acabó el límite gratuito de hoy). Las palabras están en la pantalla.'},
+};
+for (const k of Object.keys(VT)) Object.assign(T[k], VT[k]);
 // ---------------------------------------------------------------- her health: the mind, pregnancy and maternity, periods
 const HT = {
   en: {

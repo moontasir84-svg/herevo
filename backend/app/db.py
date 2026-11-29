@@ -493,6 +493,20 @@ def delete_chat(account_id: str, chat_id: str) -> None:
 
 # --- The console's activity log: tool, language, model and time only ------------------------------------------
 
+def tts_get(key: str) -> bytes | None:
+    with pool().connection() as conn:
+        row = conn.execute("SELECT audio FROM tts_cache WHERE key = %s", (key,)).fetchone()
+    return bytes(row["audio"]) if row else None
+
+
+def tts_put(key: str, lang: str, audio: bytes, keep: int = 400) -> None:
+    with pool().connection() as conn:
+        conn.execute("INSERT INTO tts_cache (key, lang, audio) VALUES (%s,%s,%s) ON CONFLICT (key) DO NOTHING",
+                     (key, lang, audio))
+        conn.execute("DELETE FROM tts_cache WHERE key IN (SELECT key FROM tts_cache ORDER BY created_at DESC OFFSET %s)",
+                     (keep,))
+
+
 def add_activity(tool: str, lang: str | None, country: str | None, model: str | None, source: str | None,
                  ms: int, ok: bool) -> None:
     with pool().connection() as conn:

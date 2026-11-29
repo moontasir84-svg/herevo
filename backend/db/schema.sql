@@ -275,3 +275,11 @@ CREATE TABLE IF NOT EXISTS activity (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS activity_time ON activity (created_at DESC);
+
+-- Voice clips made by the server voice, kept so the same sentence never spends the daily voice limit twice.
+CREATE TABLE IF NOT EXISTS tts_cache (
+    key         TEXT PRIMARY KEY,
+    lang        TEXT NOT NULL,
+    audio       BYTEA NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

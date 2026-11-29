@@ -84,7 +84,7 @@ def database():
 @pytest.fixture(autouse=True)
 def clean(database):
     with db.pool().connection() as conn:
-        conn.execute("TRUNCATE users, sales, cases, escalations, turns, radar, accounts, groups, goals, activity RESTART IDENTITY CASCADE")
+        conn.execute("TRUNCATE users, sales, cases, escalations, turns, radar, accounts, groups, goals, activity, tts_cache RESTART IDENTITY CASCADE")
     from app import main
     main._hits.clear()
     yield

@@ -233,23 +233,38 @@ _tts_cache: dict[tuple[str, str], bytes] = {}
 
 @app.post("/v1/tts")
 def tts(body: SpeakIn):
-    """Read an answer aloud (WAV) for browsers that have no voice for her language, such as Bangla on Windows."""
+    """Read an answer aloud (WAV) for browsers that have no voice for her language, such as Bangla on Windows.
+    Every clip is kept in the database, so the same sentence never spends the daily voice limit twice."""
+    import hashlib
+
     from fastapi.responses import Response
 
     from .speech import get_speech
-    key = (body.lang, body.text)
-    if key not in _tts_cache:
+    text = " ".join(body.text.split())
+    key = hashlib.sha1(f"{body.lang}|{text}".encode()).hexdigest()
+    wav = _tts_cache.get(key)
+    if wav is None:
+        try:
+            wav = db.tts_get(key)
+        except Exception:  # noqa: BLE001 - the cache is a help, never a reason to fail
+            wav = None
+    if wav is None:
         if rate_limited("tts:" + body.session_id, 80):
             raise HTTPException(429, "Too many voice requests. Please wait a few minutes.")
         sp = get_speech()
         speak = getattr(sp, "speak_wav", None)
-        wav = speak(body.text, body.lang) if speak else None
+        wav = speak(text, body.lang) if speak else None
         if not wav:
-            raise HTTPException(503, "Voice is not available right now.")
-        if len(_tts_cache) > 200:
-            _tts_cache.clear()
-        _tts_cache[key] = wav
-    return Response(_tts_cache[key], media_type="audio/wav", headers={"Cache-Control": "no-store"})
+            resting = bool(sp and getattr(sp, "resting", lambda: False)())
+            raise HTTPException(503, "resting" if resting else "Voice is not available right now.")
+        try:
+            db.tts_put(key, body.lang, wav)
+        except Exception:  # noqa: BLE001
+            pass
+    if len(_tts_cache) > 200:
+        _tts_cache.clear()
+    _tts_cache[key] = wav
+    return Response(wav, media_type="audio/wav", headers={"Cache-Control": "no-store"})
 
 
 class HearIn(BaseModel):

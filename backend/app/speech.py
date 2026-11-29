@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import base64
 import re
+import time
 import logging
 from typing import Protocol
 
@@ -115,11 +116,19 @@ class GeminiSpeech:
         names.sort(key=lambda n: ("flash" not in n, "preview" in n, n))  # flash first, stable before preview
         return names + [m for m in self.TTS_FALLBACKS if m not in names]
 
+    def resting(self) -> bool:
+        """True while every voice model has said its quota is used up; we stop asking for a while."""
+        return time.monotonic() < self.__dict__.get("_rest_until", 0.0)
+
     def speak_wav(self, text: str, language: str) -> bytes | None:
+        if self.resting():
+            return None
         body = {"contents": [{"parts": [{"text": text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}}}
+        tried = quota = 0
         for model in self._tts_models()[:4]:
+            tried += 1
             try:
                 r = httpx.post(self.URL.format(model=model), headers={"x-goog-api-key": self.key}, json=body, timeout=45)
             except httpx.HTTPError as exc:
@@ -127,6 +136,7 @@ class GeminiSpeech:
                 continue
             if r.status_code != 200:
                 log.warning("TTS %s HTTP %s %s", model, r.status_code, r.text[:200])
+                quota += r.status_code == 429
                 continue
             try:
                 part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -139,6 +149,8 @@ class GeminiSpeech:
             if m:
                 rate = int(m.group(1))
             return pcm_to_wav(pcm, rate)
+        if tried and quota == tried:
+            self._rest_until = time.monotonic() + 900  # every model is out of quota: rest 15 minutes
         return None
 
 

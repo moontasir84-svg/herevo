@@ -80,3 +80,41 @@ def test_website_answers_in_the_language_she_picked_or_wrote():
              ("msaada tafadhali", "en", "sw"), ("hola", "es", "es"), ("ok", "sw", "sw")]
     for text, ui, want in cases:
         assert web_language(text, detect_language(text), ui) == want, (text, ui)
+
+
+def test_a_voice_clip_is_made_once_and_kept(monkeypatch):
+    from app import main, speech
+
+    class FakeVoice:
+        calls = 0
+
+        def speak_wav(self, text, lang):
+            FakeVoice.calls += 1
+            return b"RIFF-fake-wav"
+
+        def resting(self):
+            return False
+
+    monkeypatch.setattr(speech, "get_speech", lambda: FakeVoice())
+    main._tts_cache.clear()
+    body = {"text": "মাসিক স্বাভাবিক।  ", "lang": "bn", "session_id": "voice-test-0001"}
+    assert client.post("/v1/tts", json=body).content == b"RIFF-fake-wav"
+    main._tts_cache.clear()  # as after a restart: the database still has it
+    assert client.post("/v1/tts", json=body).content == b"RIFF-fake-wav"
+    assert FakeVoice.calls == 1
+
+
+def test_a_resting_voice_says_so(monkeypatch):
+    from app import main, speech
+
+    class Tired:
+        def speak_wav(self, text, lang):
+            return None
+
+        def resting(self):
+            return True
+
+    monkeypatch.setattr(speech, "get_speech", lambda: Tired())
+    main._tts_cache.clear()
+    r = client.post("/v1/tts", json={"text": "নতুন বাক্য", "lang": "bn", "session_id": "voice-test-0002"})
+    assert r.status_code == 503 and r.json()["detail"] == "resting"
