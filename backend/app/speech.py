@@ -150,7 +150,7 @@ class GeminiSpeech:
                 rate = int(m.group(1))
             return pcm_to_wav(pcm, rate)
         if tried and quota == tried:
-            self._rest_until = time.monotonic() + 900  # every model is out of quota: rest 15 minutes
+            self._rest_until = time.monotonic() + 120  # every model is out of quota: stop asking for two minutes
         return None
 
 

@@ -43,11 +43,16 @@ def main() -> int:
             continue
         print(f"{k}: {p['text'][:60]}")
         wav = tts(p["text"], p["lang"])
-        if wav is None:
-            time.sleep(20)
+        for wait in (130, 130):  # the free voice allows only a few clips a minute: wait out the window, twice
+            if wav is not None:
+                break
+            time.sleep(wait)
             wav = tts(p["text"], p["lang"])
         if wav is None:
             missing += 1
+            if missing >= 3:
+                print("the voice keeps refusing (daily limit?): stopping; run again later")
+                break
             continue
         tmp = Path("/tmp/voice.wav")
         tmp.write_bytes(wav)
@@ -56,7 +61,7 @@ def main() -> int:
         manifest[k] = f"{k}.mp3"
         made += 1
         manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True), encoding="utf-8")
-        time.sleep(4)
+        time.sleep(25)  # at most a few clips a minute
     print(f"recorded {made}, still missing {missing}, total {len(manifest)}")
     return 0
 
