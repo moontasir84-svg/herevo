@@ -755,6 +755,22 @@ def app_page():
     return FileResponse(WEB_DIR / "app.html", media_type="text/html")
 
 
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def web_manifest():
+    """Lets Chrome install HerEvo as an app: its own icon, full screen."""
+    from fastapi.responses import FileResponse
+    return FileResponse(WEB_DIR / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/.well-known/assetlinks.json", include_in_schema=False)
+def asset_links():
+    """Tells Android that the HerEvo app (android/) belongs to this site, so it opens full screen without an
+    address bar. Holds only the public fingerprint of the app's signing certificate."""
+    import json as _json
+    p = WEB_DIR / "assetlinks.json"
+    return _json.loads(p.read_text()) if p.exists() else []
+
+
 @app.get("/chat", include_in_schema=False)
 def chat_page():
     """The conversation with HerEvo (typed or spoken questions, helper relay, evidence map)."""

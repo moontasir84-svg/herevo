@@ -1,0 +1,54 @@
+name: android
+
+# Builds HerEvo for Android (a Trusted Web Activity: herevo.onrender.com in the phone's own Chrome, full screen) and
+# publishes HerEvo.apk as a GitHub release for direct install. Run by hand.
+#
+# The signing key is made fresh inside this run and never leaves it (no key in the repository). The run prints the
+# key's public fingerprint; it goes into web/assetlinks.json so Android lets the app open the site without an address
+# bar. A new build has a new key: uninstall the old app before installing the new one.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Signing key, made for this build only
+        run: |
+          KS_PASS=$(openssl rand -hex 16)
+          echo "::add-mask::$KS_PASS"
+          echo "KS_PASS=$KS_PASS" >> $GITHUB_ENV
+          echo "KS_PATH=$RUNNER_TEMP/herevo.jks" >> $GITHUB_ENV
+          keytool -genkeypair -keystore $RUNNER_TEMP/herevo.jks -alias herevo -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass $KS_PASS -keypass $KS_PASS -dname "CN=HerEvo, O=Headless Chickens" -noprompt
+          echo "FINGERPRINT $(keytool -list -v -keystore $RUNNER_TEMP/herevo.jks -storepass $KS_PASS -alias herevo | grep 'SHA256:' | head -1 | awk '{print $2}')"
+      - name: Build the app
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 2026.12.${{ github.run_number }}
+        run: cd android && gradle --no-daemon assembleRelease
+      - name: Publish HerEvo.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk HerEvo.apk
+          ls -la HerEvo.apk
+          gh release create "android-${{ github.run_number }}" HerEvo.apk --latest --title "HerEvo for Android (build ${{ github.run_number }})" \
+            --notes "Install on an Android phone: open this page on the phone, tap HerEvo.apk, then Open. If Android asks, allow your browser to install unknown apps. If you had an older HerEvo build, uninstall it first. HerEvo opens herevo.onrender.com in Chrome, full screen."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HerEvo-apk
+          path: HerEvo.apk

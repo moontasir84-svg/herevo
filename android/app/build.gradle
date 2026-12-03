@@ -1,0 +1,37 @@
+// HerEvo for Android: a Trusted Web Activity. The app opens herevo.onrender.com in the phone's own Chrome, full screen,
+// so the microphone, camera, voice and offline cache work exactly as on the website. Built by .github/workflows/android.yml.
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.herevo.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.herevo.app'
+        minSdk 23
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName System.getenv('VERSION_NAME') ?: '2026.12.03'
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KS_PATH') ?: 'missing.jks')
+            storePassword System.getenv('KS_PASS')
+            keyAlias 'herevo'
+            keyPassword System.getenv('KS_PASS')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
