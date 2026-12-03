@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-flash-latest"
     # Tried in order when the main model is overloaded, rate-limited or retired.
-    gemini_backup_models: str = "gemini-flash-lite-latest,gemini-2.5-flash,gemini-2.5-flash-lite"
+    gemini_backup_models: str = "gemini-flash-lite-latest,gemini-3.5-flash-lite,gemini-2.5-flash"
 
     # Embeddings: "voyage" in production, "hash" for offline tests and local dev
     embeddings_provider: str = "hash"
