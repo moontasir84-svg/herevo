@@ -8,3 +8,4 @@ venv/
 sense/data/
 sense/out/
 sense/out_train.log
+sense/out_hybrid/

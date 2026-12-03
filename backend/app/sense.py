@@ -85,7 +85,13 @@ def _spans(text, tags, names):
             cur = None
     if cur:
         out.append(cur)
-    return [{"text": text[s:e].strip(), "label": lab} for s, e, lab in out if text[s:e].strip()]
+    keep = []
+    for s, e, lab in out:
+        t = text[s:e].strip()
+        # a stray letter or two is noise; an amount must have a number in it
+        if len(t) >= 3 and (lab != "AMT" or re.search(r"[0-9০-৯]|elfu|mia|mil|হাজার|শো|শ", t)):
+            keep.append({"text": t, "label": lab})
+    return keep
 
 
 def read(text: str) -> dict | None:

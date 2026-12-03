@@ -1144,7 +1144,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .stable td{padding:9px 8px;border-bottom:1px solid var(--line)}.stable td.ours{font-weight:800;color:#7A3FB8}
 .tscroll{overflow-x:auto}
 /* ---- her health ---- */
-.hl{max-width:980px;margin:0 auto;display:grid;gap:16px;width:100%}
+.hl{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}.hl>*{min-width:0}
 .hlhead h1{margin:0;font-family:var(--f-display);font-size:28px}.hlhead p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:60em}
 .hlhead.tone{display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
 .hlhead .hi{flex:none;width:54px;height:54px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.hlhead .hi svg{width:28px;height:28px}
@@ -2094,7 +2094,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.03a';
+const HEREVO_VERSION = '2026.12.03b';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -5179,28 +5179,28 @@ function systemFlow(d){
 const ST = {
   en: {sH:'HerEvo Sense: our own model', sSub:'Trained by the HerEvo team for one job: understanding what a woman says, in Bangla (also typed in English letters), English, Kiswahili and Spanish. It runs right here on this device.',
        sTry:'Type anything she might say…', sOnDevice:'running on this device', sMoment:'Moment', sUrg:'Urgency', sKind:'Goes in her khata', sFound:'Found',
-       sLoading:'Loading the model (about 1.5 MB)…', sFail:'The model could not load in this browser.', sScores:'Scores on {n} test items written by hand (never seen in training)',
+       sLoading:'Loading the model (about 5 MB, once)…', sFail:'The model could not load in this browser.', sScores:'Scores on {n} test items written by hand before training, kept apart and scored once',
        sMetric:'What it is tested on', sOurs:'HerEvo Sense', sRules:'HerEvo rules', sBig:'Big AI', sWeights:'{w} weights · {mb} MB on the phone · trained on made-up examples',
        sm_moment:'Which moment (13 kinds)', sm_now:'Spots a “danger now” message', sm_urg:'Urgency (none, soon, now)', sm_kind:'What to record (14 kinds)', sm_paper:'Paper sentence: safe, check or danger', sm_amt:'Finds the amount',
        sLimits:'Limits, said plainly', sLimitsD:'It learned from examples the team made up, not from real women’s messages. It is an extra layer: when it is not sure, the big AI decides, and HerEvo’s safety screen always runs too. A doctor and a lawyer have not reviewed it.',
        u_none:'no rush', u_soon:'soon', u_now:'danger now', offlineDanger:'No signal, but this sounds like danger. Call now:'},
   bn: {sH:'HerEvo Sense: আমাদের নিজের মডেল', sSub:'HerEvo দল নিজেরা প্রশিক্ষণ দিয়েছে একটি কাজের জন্য: একজন নারী যা বলেন তা বোঝা, বাংলায় (ইংরেজি অক্ষরে লেখা বাংলাও), ইংরেজি, সোয়াহিলি আর স্প্যানিশে। এটি এই যন্ত্রেই চলে।',
        sTry:'তিনি যা বলতে পারেন, লিখুন…', sOnDevice:'এই যন্ত্রেই চলছে', sMoment:'মুহূর্ত', sUrg:'জরুরি কতটা', sKind:'খাতায় যা উঠবে', sFound:'পাওয়া গেছে',
-       sLoading:'মডেল আসছে (প্রায় ১.৫ MB)…', sFail:'এই ব্রাউজারে মডেল চালানো গেল না।', sScores:'হাতে লেখা {n}টি পরীক্ষার উদাহরণে ফল (প্রশিক্ষণে কখনো দেখেনি)',
+       sLoading:'মডেল আসছে (প্রায় ৫ MB, একবারই)…', sFail:'এই ব্রাউজারে মডেল চালানো গেল না।', sScores:'প্রশিক্ষণের আগে হাতে লেখা {n}টি পরীক্ষার উদাহরণে ফল (আলাদা রাখা, একবারই যাচাই)',
        sMetric:'কী পরীক্ষা হলো', sOurs:'HerEvo Sense', sRules:'HerEvo নিয়ম', sBig:'বড় AI', sWeights:'{w}টি ওজন · ফোনে {mb} MB · বানানো উদাহরণে প্রশিক্ষিত',
        sm_moment:'কোন মুহূর্ত (১৩ রকম)', sm_now:'“এখনই বিপদ” বার্তা ধরতে পারা', sm_urg:'জরুরি (না, শিগগির, এখনই)', sm_kind:'কী লিখতে হবে (১৪ রকম)', sm_paper:'কাগজের বাক্য: নিরাপদ, দেখে নিন, না বিপদ', sm_amt:'টাকার অঙ্ক খুঁজে পাওয়া',
        sLimits:'সীমাবদ্ধতা, সোজা কথায়', sLimitsD:'এটি শিখেছে দলের বানানো উদাহরণ থেকে, আসল নারীদের বার্তা থেকে নয়। এটি একটি বাড়তি স্তর: নিশ্চিত না হলে বড় AI সিদ্ধান্ত নেয়, আর HerEvo-র নিরাপত্তা যাচাই সবসময় চলে। ডাক্তার ও আইনজীবী এটি এখনো যাচাই করেননি।',
        u_none:'তাড়া নেই', u_soon:'শিগগির', u_now:'এখনই বিপদ', offlineDanger:'ইন্টারনেট নেই, কিন্তু এটা বিপদের মতো শোনাচ্ছে। এখনই ফোন করুন:'},
   sw: {sH:'HerEvo Sense: modeli yetu', sSub:'Imefunzwa na timu ya HerEvo kwa kazi moja: kuelewa anachosema mwanamke, kwa Kibangla, Kiingereza, Kiswahili na Kihispania. Inafanya kazi hapa kwenye kifaa hiki.',
        sTry:'Andika chochote anachoweza kusema…', sOnDevice:'inafanya kazi kwenye kifaa hiki', sMoment:'Wakati', sUrg:'Dharura', sKind:'Kinaingia kwenye khata', sFound:'Imepatikana',
-       sLoading:'Inapakia modeli (karibu MB 1.5)…', sFail:'Modeli haikuweza kufunguka kwenye kivinjari hiki.', sScores:'Alama kwenye mifano {n} iliyoandikwa kwa mkono (haikuonekana katika mafunzo)',
+       sLoading:'Inapakia modeli (karibu MB 5, mara moja tu)…', sFail:'Modeli haikuweza kufunguka kwenye kivinjari hiki.', sScores:'Alama kwenye mifano {n} iliyoandikwa kwa mkono kabla ya mafunzo (ilitengwa, ikapimwa mara moja)',
        sMetric:'Kinachopimwa', sOurs:'HerEvo Sense', sRules:'Kanuni za HerEvo', sBig:'AI kubwa', sWeights:'uzito {w} · MB {mb} kwenye simu · imefunzwa kwa mifano ya kubuni',
        sm_moment:'Wakati gani (aina 13)', sm_now:'Inatambua ujumbe wa “hatari sasa”', sm_urg:'Dharura (hapana, karibuni, sasa)', sm_kind:'Nini cha kuandika (aina 14)', sm_paper:'Sentensi ya karatasi: salama, kagua au hatari', sm_amt:'Inapata kiasi cha pesa',
        sLimits:'Mipaka, kwa uwazi', sLimitsD:'Imejifunza kutoka mifano iliyobuniwa na timu, si ujumbe halisi wa wanawake. Ni safu ya ziada: isipokuwa na uhakika, AI kubwa inaamua, na ukaguzi wa usalama wa HerEvo hufanya kazi kila wakati.',
        u_none:'hakuna haraka', u_soon:'karibuni', u_now:'hatari sasa', offlineDanger:'Hakuna mtandao, lakini hii inaonekana hatari. Piga simu sasa:'},
   es: {sH:'HerEvo Sense: nuestro propio modelo', sSub:'Entrenado por el equipo de HerEvo para una tarea: entender lo que dice una mujer, en bengalí, inglés, suajili y español. Corre aquí mismo, en este dispositivo.',
        sTry:'Escribe algo que ella podría decir…', sOnDevice:'corriendo en este dispositivo', sMoment:'Momento', sUrg:'Urgencia', sKind:'Va a su khata', sFound:'Encontrado',
-       sLoading:'Cargando el modelo (cerca de 1.5 MB)…', sFail:'El modelo no pudo cargar en este navegador.', sScores:'Resultados en {n} ejemplos escritos a mano (nunca vistos en el entrenamiento)',
+       sLoading:'Cargando el modelo (cerca de 5 MB, una sola vez)…', sFail:'El modelo no pudo cargar en este navegador.', sScores:'Resultados en {n} ejemplos escritos a mano antes del entrenamiento (apartados y evaluados una sola vez)',
        sMetric:'Qué se mide', sOurs:'HerEvo Sense', sRules:'Reglas de HerEvo', sBig:'IA grande', sWeights:'{w} pesos · {mb} MB en el teléfono · entrenado con ejemplos inventados',
        sm_moment:'Qué momento (13 tipos)', sm_now:'Detecta un mensaje de “peligro ahora”', sm_urg:'Urgencia (no, pronto, ahora)', sm_kind:'Qué registrar (14 tipos)', sm_paper:'Frase de un papel: seguro, revisar o peligro', sm_amt:'Encuentra la cantidad',
        sLimits:'Límites, dichos claro', sLimitsD:'Aprendió de ejemplos inventados por el equipo, no de mensajes reales. Es una capa extra: si no está seguro, decide la IA grande, y el filtro de seguridad de HerEvo siempre corre.',
@@ -5217,8 +5217,8 @@ function senseLocal(){
   if (senseLocalP) return senseLocalP;
   senseLocalP = (async () => {
     if (!window.ort){
-      await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/ort.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-      ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/';
+      await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+      ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/';
       ort.env.wasm.numThreads = 1;
     }
     const [vocab, labels] = await Promise.all([fetch('/sense/vocab.json').then((r) => r.json()), fetch('/sense/labels.json').then((r) => r.json())]);
@@ -5258,7 +5258,8 @@ function senseLocal(){
       }
       if (cur) spans.push(cur);
       const [moment, mp] = best(out.moment.data, labels.moments), [urgency, up] = best(out.urgency.data, labels.urgency), [kind, kp] = best(out.kind.data, labels.kinds);
-      return {moment, mp, urgency, up, kind, kp, ms, spans: spans.map((x) => ({text: chars.slice(x.s, x.e).join('').trim(), label: x.l})).filter((x) => x.text)};
+      return {moment, mp, urgency, up, kind, kp, ms, spans: spans.map((x) => ({text: chars.slice(x.s, x.e).join('').trim(), label: x.l}))
+        .filter((x) => Array.from(x.text).length >= 3 && (x.label !== 'AMT' || /[0-9০-৯]|elfu|mia|mil|হাজার|শো|শ/.test(x.text)))};
     };
   })();
   senseLocalP.catch(() => { senseLocalP = null; });
@@ -5294,7 +5295,7 @@ function senseTry(){
         chip(t('sMoment'), momentName(r.moment), r.mp),
         chip(t('sUrg'), t('u_' + r.urgency), r.up, 'u-' + r.urgency),
         chip(t('sKind'), r.kind === 'none' ? '—' : t('kind_' + r.kind), r.kp)),
-      r.spans.length ? h('div', {class:'sspans'}, h('small', null, t('sFound') + ':'), r.spans.map((x) => h('span', {class:'sspan s-' + x.l}, h('em', null, x.l === 'AMT' ? '৳/$' : x.l === 'PER' ? '👤' : '📅'), x.text))) : null,
+      r.spans.length ? h('div', {class:'sspans'}, h('small', null, t('sFound') + ':'), r.spans.map((x) => h('span', {class:'sspan s-' + x.label}, h('em', null, x.label === 'AMT' ? '৳/$' : x.label === 'PER' ? '👤' : '📅'), x.text))) : null,
       h('p', {class:'sms kmono'}, t('sOnDevice') + ' · ' + r.ms.toFixed(1) + ' ms'));
   };
   inp.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 180); });

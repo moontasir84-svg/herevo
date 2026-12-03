@@ -337,14 +337,20 @@ def rules_understand(text: str, lang: str, country: str) -> dict:
 
 
 def understand(text: str, lang: str, country: str) -> dict:
-    """HerEvo Sense first (our own model, when it is loaded and sure), then the AI, then plain rules."""
-    try:
-        from . import sense
-        s = sense.read(text)
-        if s and s.get("sure"):
-            return sense.to_khata(s, text, lang, country)
-    except Exception as e:  # noqa: BLE001 - our model is an extra layer, never a single point of failure
-        log.info("sense not used: %s", e)
+    """One short thing she said: HerEvo Sense first (our own model, on this server, when it is sure). A longer story
+    with several things in it: the AI first, since Sense writes one entry per message. Then plain rules."""
+    def by_sense():
+        try:
+            from . import sense
+            s = sense.read(text)
+            if s and s.get("sure"):
+                return sense.to_khata(s, text, lang, country)
+        except Exception as e:  # noqa: BLE001 - our model is an extra layer, never a single point of failure
+            log.info("sense not used: %s", e)
+        return None
+    short = len(text) <= 140 and not re.search(r"[.।?!]\s+\S", text.strip())
+    if short and (got := by_sense()):
+        return got
     llm = get_llm()
     if llm is not None and hasattr(llm, "generate"):
         try:
@@ -360,6 +366,8 @@ def understand(text: str, lang: str, country: str) -> dict:
                 return {"entries": ents[:6], "coming": coming[:4], "source": "ai"}
         except Exception as e:  # noqa: BLE001
             log.warning("khata AI failed: %s", e)
+    if not short and (got := by_sense()):
+        return got
     return rules_understand(text, lang, country)
 
 

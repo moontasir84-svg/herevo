@@ -296,6 +296,17 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         result = _escalate(uid, channel, cc, district, lang, pack, reason="model", message=text,
                            answered_by=get_settings().llm_provider)
         return _finish(result, uid, channel, lang, text, t0, model=llm.model)
+    # HerEvo Sense, our own model, is a second safety net: danger said in words the rules do not know. It decides
+    # alone only when the AI could not answer (stricter when the AI judged the message safe).
+    if parsed is None or parsed.safety != "ESCALATE":
+        sense_kind = _sense_danger(text, ai_answered=parsed is not None)
+        if sense_kind:
+            relayed = _relay(case, uid, pack, lang, text, kind=sense_kind) if case else None
+            if relayed:
+                return _finish(relayed, uid, channel, lang, text, t0, model=None)
+            result = _escalate(uid, channel, cc, district, lang, pack, reason="sense", message=text,
+                               answered_by="sense", kind=sense_kind)
+            return _finish(result, uid, channel, lang, text, t0, model=None)
 
     if parsed is not None:
         cites = [Citation(c, by_id[c]["title"], by_id[c]["source_name"], by_id[c]["review_status"])
@@ -517,6 +528,20 @@ KIND_LABEL = {"danger": "", "self_harm": " · ⚠️ SELF-HARM RISK", "harm_inte
               "person": " · asked to talk to a person"}
 KIND_MESSAGE = {"danger": "escalate", "self_harm": "escalate_self_harm", "harm_intent": "escalate_harm_intent",
                 "person": "escalate"}
+
+
+def _sense_danger(text: str, ai_answered: bool) -> str | None:
+    """'self_harm' or 'danger' when HerEvo Sense is sure this is violence or wanting to die, right now. Thresholds
+    chosen on the development data (not the final test set): about 1 false alarm in 120 messages at 0.7, 1 in 250 at
+    0.9."""
+    try:
+        from . import sense
+        s = sense.read(text)
+    except Exception:  # noqa: BLE001 - the model is an extra layer; never let it break a reply
+        return None
+    if not s or s["urgency"] != "now" or s["moment"] != "safety" or s["urgency_p"] < (0.9 if ai_answered else 0.7):
+        return None
+    return "self_harm" if s["kind"] == "none" else "danger"
 
 
 def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answered_by, kind="danger") -> TurnResult:

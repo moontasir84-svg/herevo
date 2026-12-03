@@ -17,46 +17,89 @@ One message in, five answers out:
 
 Languages: Bangla, Bangla typed in Latin letters ("ami 500 taka joma dilam"), English, Kiswahili and Spanish.
 
+## Results (test set 2: written by hand before training, kept apart, scored once)
+
+116 messages and 15 paper sentences (`testset2.jsonl`). "Rules" is HerEvo without the model: the word rules in
+`backend/app/khata.py` and the safety screen in `backend/app/safety.py`.
+
+| What is tested | HerEvo Sense | Rules |
+|---|---|---|
+| Which moment (13 kinds) | **83%** | — |
+| Urgency (none, soon, now) | **91%** | 71% |
+| What goes in the khata (14 kinds) | **89%** | 50% |
+| Spots a "danger right now" message | **87%** (13 of 15) | 0% |
+| False "danger now" alarms | 3 of 101 | — |
+| Paper sentence: safe, check, danger | 73% (every "danger" sentence caught) | — |
+| Finds the amount | 61% | — |
+
+By language (moment): Bangla 81%, Bangla in Latin letters 94%, English 60%, Kiswahili 96%, Spanish 88%. English is
+weakest because its test messages mix three countries' words. On test set 1 (see below) the same model scores 84%,
+93%, 87% and 89% on the first four rows. The big AI will be scored on test set 2 too (`compare_live.py`, test mode)
+and shown next to these numbers; that run waits for the AI quota.
+
+Size: 4,978,152 weights, 5.2 MB as an 8-bit file. Reads a message in a few milliseconds on a phone.
+
 ## How it is built
 
-- A character-level transformer: 4 layers, 4 heads, width 192, 1,480,680 weights. It reads characters, not words, so
-  one fixed alphabet covers every language and typos do not break it, and no tokenizer download is needed.
-- Exported to ONNX and shrunk to 8-bit weights. The same file runs on the server (onnxruntime) and in the browser
-  (onnxruntime-web), and the offline cache keeps it on the phone.
-- In HerEvo it is an **extra layer, never the only one**: when it is less than 80% sure, the big AI decides. The safety
-  screen and the helper hand-over always run as well. With no signal at all, it still recognises a danger message on
-  the phone and shows the emergency numbers.
+- **Word pieces decide the meaning.** Every 2 to 5 characters inside each word are hashed into 65,536 buckets
+  (like fastText); their learned vectors are averaged and four small heads give moment, urgency, kind and paper.
+  A piece such as "ঘুষ", "kopa" or "golpe" means the same wherever it sits, which is what lets the model handle
+  sentences it has never seen. The same hashing runs in Python and in JavaScript (checked identical).
+- **A small character transformer finds the details** (2 layers, width 192): which characters are the amount, the
+  people and the dates.
+- Exported to ONNX and shrunk to 8-bit weights (same scores as full precision). The same file runs on the server
+  (onnxruntime) and in the browser (onnxruntime-web); the offline cache keeps it on the phone.
+
+## How we got here, said plainly
+
+1. **Version 1** was a 4-layer character transformer trained only on ~330 team-written templates. It scored 99% on
+   more template sentences and **36%** on hand-written test set 1, worse than the word rules on the khata: it had
+   learned the templates' shapes, not their meaning. We did not ship it.
+2. We read its mistakes, wrote **1,481 more varied practice messages** (`bank_*.py`) and added the word pieces. A
+   transformer-plus-pieces version reached 78% on test set 1; letting **only the word pieces** decide the meaning
+   (the transformer kept for the details) reached 84%. That is the shipped model.
+3. Because test set 1 was read while fixing things, it is no longer a clean measure. **Test set 2 was written
+   before any new model was trained** and scored once, at the end. Its numbers are the ones above.
 
 ## Data, said plainly
 
-- **Training data is made up.** `generate.py` fills about 330 templates written by the team (in five language forms)
-  with varied names, relations, amounts (digits, Bangla digits, words, currencies), dates, places and noise (fillers,
-  typos, lower case). 40,000 examples for training and 3,000 for choosing the best epoch. No real woman's message was
-  used.
-- **The test set is written by hand, separately** (`write_testset.py`): 118 messages and 26 paper sentences, in a
-  different, messier style (several ideas in one sentence, local words, code-mixing). None of them appear in the
-  training data (checked). It was written with AI assistance by the team; it is not a sample of real users.
-- The labels follow the definitions in `generate.py`; the same definitions are given to the big AI when it is
-  compared on the same items (`compare_live.py`).
+- **No real woman's message was used.** Training data is made up: `generate.py` mixes the team's templates (filled
+  with varied names, relations, amounts in digits, Bangla digits and words, dates, places, fillers and typos) with
+  the practice messages in `bank_*.py`, plus greetings and small questions around them that change nothing. 60,000
+  examples for training; one practice message in eight is held out to choose the best epoch.
+- The practice messages and both test sets were written by the team with AI assistance (Claude). Practice messages
+  that were close rewordings of any test item (4-letter-piece overlap of 40% or more) were removed: 17 of them.
+  The same author style on both sides is a real limit: scores on real women's messages will be lower.
+- We first planned to have Gemini write practice messages (`collect_gemini.py`, test mode only), but the free quota
+  is needed by the live app, so we did not use it for training.
 
-## Results
+## Where HerEvo uses it
 
-See `results.json` (written by `evaluate.py`), shown on the HerEvo console next to HerEvo's word rules and the big AI.
+- **Her khata:** a short message she says is read by Sense first when it is sure (80%+ on moment and kind); longer
+  stories go to the AI first; the plain rules come last. She confirms every entry.
+- **A second safety net:** when Sense is sure a message is violence or wanting to die right now (70%+ when the AI
+  could not answer, 90%+ when the AI judged it safe), a trained helper is alerted. Thresholds were chosen on the
+  development data, not on test set 2. The word rules and the AI's own safety check always run as well.
+- **On the phone, with no signal:** a danger message still gets the emergency numbers.
 
 ## Limits
 
-- Made-up training data: real messages will be messier and will include situations the templates never covered.
-- 144 test items is small; differences of a few percent are not meaningful.
+- Made-up data: real messages will be messier and include situations nobody wrote down.
+- 131 test items is small; differences of a few percent are not meaningful.
+- It misses some danger said very indirectly ("they'd be better without me"), which is why it is never the only
+  safety layer.
 - It has not been reviewed by a doctor or a lawyer, and it never gives advice itself: it only decides where a
-  message goes and what to write down, and the woman confirms every khata entry.
+  message goes and what to write down.
 
 ## Reproduce
 
 ```
-python3 sense/generate.py --n 40000 --out sense/data/train.jsonl
-python3 sense/generate.py --n 3000 --seed 99 --out sense/data/dev.jsonl
-python3 sense/write_testset.py
-PYTHONPATH=sense python3 sense/train.py --epochs 8 --out sense/out
-python3 sense/evaluate.py
+python3 sense/write_testset.py && python3 sense/write_testset2.py
+python3 sense/generate.py --n 60000 --out sense/data/train2.jsonl
+python3 sense/generate.py --n 4000 --seed 99 --split dev --out sense/data/dev2.jsonl
+PYTHONPATH=sense python3 sense/train.py --train sense/data/train2.jsonl --dev sense/data/dev2.jsonl --epochs 6 --out sense/out_hybrid
+PYTHONPATH=sense python3 sense/train.py --train sense/data/train2.jsonl --dev sense/data/dev2.jsonl --epochs 6 --lr 2e-3 \
+    --init sense/out_hybrid/sense.pt --heads-only --out sense/out
+python3 sense/evaluate.py --test sense/testset2.jsonl --also sense/testset.jsonl
 python3 sense/export.py
 ```

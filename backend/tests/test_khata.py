@@ -40,7 +40,7 @@ def test_witnesses_are_sealed_too():
 
 def test_she_says_it_checks_it_and_it_is_sealed():
     r = client.post("/v1/khata/understand", json={"session_id": SID, "text": "আজ সমিতিতে ৫০ টাকা জমা দিলাম", "lang": "bn"}).json()
-    assert r["source"] == "rules" and r["entries"][0]["kind"] == "saving" and r["entries"][0]["amount"] == 50
+    assert r["source"] in ("sense", "rules") and r["entries"][0]["kind"] == "saving" and r["entries"][0]["amount"] == 50
     assert client.get(f"/v1/khata?session_id={SID}").json()["entries"] == []  # nothing written yet
     saved = client.post("/v1/khata", json={"session_id": SID, "entries": r["entries"], "lang": "bn"}).json()
     assert saved["sealed"][0]["seq"] == 1 and saved["seal"]["ok"]

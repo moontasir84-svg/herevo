@@ -67,39 +67,35 @@ def grams(text: str, index: dict) -> list[int]:
 
 
 class Sense(nn.Module):
-    """Two ways of reading at once: the word pieces (a bag of hashed 2-5 character pieces, which carries the meaning
-    and copes with new sentences) and the characters in order (a small transformer, which finds where the amount,
-    people and dates are and how the sentence is built)."""
+    """Two readers. The word pieces (a bag of hashed 2-5 character pieces, like fastText) decide the meaning: which
+    moment, how urgent, what goes in the khata, how risky a paper sentence is. The characters in order (a small
+    transformer) find where the amount, the people and the dates are. A first version also let the transformer
+    decide the meaning; it learned the shapes of the training sentences and did worse on new ones (see README)."""
 
     def __init__(self, vocab_size: int, d: int = 192, layers: int = 2, heads: int = 4, ff: int = 512, drop: float = 0.1,
                  dg: int = 64):
         super().__init__()
         self.gram = nn.Embedding(BUCKETS, dg, padding_idx=0)
-        self.mix = nn.Sequential(nn.Linear(d + dg, d), nn.GELU(), nn.Dropout(0.2))
-        self.branch_drop = 0.3  # in training, the sentence reader is sometimes switched off so the word pieces learn alone
+        self.drop = nn.Dropout(0.3)
+        self.skip_tags = False  # while training only the meaning heads
         self.emb = nn.Embedding(vocab_size, d, padding_idx=0)
         self.pos = nn.Embedding(MAXLEN, d)
         layer = nn.TransformerEncoderLayer(d, heads, ff, drop, batch_first=True, norm_first=True, activation="gelu")
         self.enc = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(d)
-        self.moment = nn.Linear(d, len(MOMENTS))
-        self.urgency = nn.Linear(d, len(URGENCY))
-        self.kind = nn.Linear(d, len(KINDS))
-        self.paper = nn.Linear(d, len(PAPER))
+        self.moment = nn.Linear(dg, len(MOMENTS))
+        self.urgency = nn.Linear(dg, len(URGENCY))
+        self.kind = nn.Linear(dg, len(KINDS))
+        self.paper = nn.Linear(dg, len(PAPER))
         self.tags = nn.Linear(d, len(TAGS))
 
     def forward(self, ids: torch.Tensor, gids: torch.Tensor):
+        gk = (gids != 0).unsqueeze(-1).float()
+        z = self.drop((self.gram(gids) * gk).sum(1) / gk.sum(1).clamp(min=1))
+        heads = (self.moment(z), self.urgency(z), self.kind(z), self.paper(z))
+        if self.skip_tags:
+            return (*heads, None)
         mask = ids == 0
         pos = torch.arange(ids.shape[1], device=ids.device).unsqueeze(0)
-        x = self.emb(ids) + self.pos(pos)
-        x = self.norm(self.enc(x, src_key_padding_mask=mask))
-        keep = (~mask).unsqueeze(-1).float()
-        pooled = (x * keep).sum(1) / keep.sum(1).clamp(min=1)
-        pooled = (pooled + x[:, 0]) / 2  # the summary token and the average of every character
-        gk = (gids != 0).unsqueeze(-1).float()
-        bag = (self.gram(gids) * gk).sum(1) / gk.sum(1).clamp(min=1)
-        if self.training and self.branch_drop:
-            keep_s = (torch.rand(ids.shape[0], 1, device=ids.device) > self.branch_drop).float()
-            pooled = pooled * keep_s
-        pooled = self.mix(torch.cat([pooled, bag], -1))
-        return self.moment(pooled), self.urgency(pooled), self.kind(pooled), self.paper(pooled), self.tags(x)
+        x = self.norm(self.enc(self.emb(ids) + self.pos(pos), src_key_padding_mask=mask))
+        return (*heads, self.tags(x))

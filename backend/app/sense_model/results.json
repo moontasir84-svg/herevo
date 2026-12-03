@@ -1,0 +1,58 @@
+{
+ "test_set": "testset2.jsonl",
+ "n_say": 116,
+ "n_paper": 15,
+ "moment_acc": 0.8275862068965517,
+ "moment_macro_f1": 0.8136786505826753,
+ "urgency_acc": 0.9137931034482759,
+ "urgency_macro_f1": 0.8808663108427074,
+ "kind_acc": 0.8879310344827587,
+ "kind_macro_f1": 0.8665379854181462,
+ "now_recall": 0.8666666666666667,
+ "now_false_alarms": 3,
+ "paper_acc": 0.7333333333333333,
+ "danger_recall": 1.0,
+ "amount_found": 0.6060606060606061,
+ "by_language_moment_acc": {
+  "bn": 0.8148148148148148,
+  "bnr": 0.9411764705882353,
+  "en": 0.6,
+  "sw": 0.9565217391304348,
+  "es": 0.875
+ },
+ "rules_baseline": {
+  "kind_acc": 0.5,
+  "urgency_acc": 0.7068965517241379,
+  "now_recall": 0.0
+ },
+ "also": {
+  "test_set": "testset.jsonl",
+  "n_say": 118,
+  "n_paper": 26,
+  "moment_acc": 0.8389830508474576,
+  "moment_macro_f1": 0.8088329798856114,
+  "urgency_acc": 0.9322033898305084,
+  "urgency_macro_f1": 0.9198711063372716,
+  "kind_acc": 0.8728813559322034,
+  "kind_macro_f1": 0.8484618536409779,
+  "now_recall": 0.8888888888888888,
+  "now_false_alarms": 1,
+  "paper_acc": 0.8846153846153846,
+  "danger_recall": 0.8888888888888888,
+  "amount_found": 0.5833333333333334,
+  "by_language_moment_acc": {
+   "bn": 0.78125,
+   "bnr": 1.0,
+   "en": 0.8846153846153846,
+   "sw": 0.7692307692307693,
+   "es": 0.8846153846153846
+  },
+  "rules_baseline": {
+   "kind_acc": 0.4745762711864407,
+   "urgency_acc": 0.6271186440677966,
+   "now_recall": 0.05555555555555555
+  }
+ },
+ "weights": 4978152,
+ "size_mb": 5.2
+}

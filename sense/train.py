@@ -96,6 +96,8 @@ def main():
     ap.add_argument("--lr", type=float, default=8e-4)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--layers", type=int, default=2)
+    ap.add_argument("--init", default=None, help="start from these weights (the character reader is kept)")
+    ap.add_argument("--heads-only", action="store_true", help="train only the word-piece meaning heads")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     rnd = random.Random(a.seed)
@@ -107,7 +109,16 @@ def main():
     model = Sense(len(vocab.chars), layers=a.layers)
     json.dump({"layers": a.layers}, open(os.path.join(a.out, "config.json"), "w"))
     print("weights:", sum(p.numel() for p in model.parameters()))
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    if a.init:
+        own = model.state_dict()
+        init = {k: v for k, v in torch.load(a.init, map_location="cpu").items() if k in own and own[k].shape == v.shape}
+        missing, unexpected = model.load_state_dict(init, strict=False)
+        print("started from", a.init, "new:", missing, "dropped:", unexpected)
+    if a.heads_only:
+        model.skip_tags = True
+        for name, p in model.named_parameters():
+            p.requires_grad = name.split(".")[0] in ("gram", "moment", "urgency", "kind", "paper")
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01)
     steps = a.epochs * math.ceil(len(train) / a.bs)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=steps, pct_start=0.08)
     ce = nn.CrossEntropyLoss(ignore_index=-100)
@@ -120,11 +131,13 @@ def main():
             rows = [augment(r, rnd) for r in train[i:i + a.bs]]
             X, G, M, U, K, P, TG = batchify(rows, vocab)
             m, u, k, p, tg = model(X, G)
-            parts = [(ce, m, M, 1.0), (ce_urg, u, U, 1.0), (ce, k, K, 1.0), (ce, p, P, 1.0), (ce, tg.reshape(-1, len(TAGS)), TG.reshape(-1), 0.5)]
+            parts = [(ce, m, M, 1.0), (ce_urg, u, U, 1.0), (ce, k, K, 1.0), (ce, p, P, 1.0)]
+            if tg is not None:
+                parts.append((ce, tg.reshape(-1, len(TAGS)), TG.reshape(-1), 0.5))
             loss = sum(w * f(z, y) for f, z, y, w in parts if (y != -100).any())  # a batch with no paper sentence has no paper loss
             opt.zero_grad()
             loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
             opt.step()
             sched.step()
             tot += float(loss.detach())

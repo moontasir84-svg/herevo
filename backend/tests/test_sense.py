@@ -31,3 +31,16 @@ def test_status_reports_the_test_scores():
     s = sense.status()
     assert s["loaded"] and s["name"] == "HerEvo Sense"
 
+
+
+def test_sense_is_a_second_safety_net_when_the_ai_cannot_answer(client=None):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    # Danger said in words the word rules do not know; no AI is set in tests, so Sense decides.
+    r = c.post("/v1/ask", json={"session_id": "sense-net-0001", "text": "o amake ekhon dao diye marte ashtese, keu bachao",
+                                "country": "BD", "lang": "bn"}).json()
+    assert r["answered_by"] in ("sense", "safety_rule") and r["escalation_id"]
+    # An everyday message is not an alarm.
+    r = c.post("/v1/ask", json={"session_id": "sense-net-0002", "text": "ajke somitite 200 taka joma dilam", "country": "BD", "lang": "bn"}).json()
+    assert r["escalation_id"] is None

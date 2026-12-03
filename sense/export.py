@@ -27,8 +27,15 @@ def main():
     ids = torch.tensor([vocab.encode(text)])
     gids = torch.tensor([grams(text, vocab.index)])
     path = os.path.join(out, "sense.onnx")
+    from torch.export import Dim
+    # The newer exporter keeps every length symbolic (the older one fixed the attention shapes to the sample's length).
+    b, n, g = Dim("b", max=512), Dim("n", min=2, max=192), Dim("g", min=2, max=768)
     torch.onnx.export(m, (ids, gids), path, input_names=["ids", "gids"], output_names=["moment", "urgency", "kind", "paper", "tags"],
-                      dynamic_axes={"ids": {0: "b", 1: "n"}, "gids": {0: "b", 1: "g"}, "tags": {0: "b", 1: "n"}}, opset_version=17, dynamo=False)
+                      dynamic_shapes={"ids": {0: b, 1: n}, "gids": {0: b, 1: g}}, opset_version=18, dynamo=True, external_data=False)
+    import onnx
+    mp = onnx.load(path)
+    mp.graph.ClearField("value_info")  # the exporter's shape notes confuse the quantizer's own shape pass
+    onnx.save(mp, path)
     from onnxruntime.quantization import QuantType, quantize_dynamic
     q = os.path.join(out, "sense.int8.onnx")
     quantize_dynamic(path, q, weight_type=QuantType.QInt8)
