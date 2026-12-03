@@ -105,7 +105,8 @@ class TurnResult:
     steps: list[str] = field(default_factory=list)       # concrete next steps, in her language
     steps_en: list[str] = field(default_factory=list)
     calculation: str | None = None                       # inheritance shares worked out by HerEvo, not the AI
-    document: dict | None = None                         # a paper HerEvo wrote for her (see documents.py)  # language of the reply (hers, or the one she asked for)
+    document: dict | None = None                         # a paper HerEvo wrote for her (see documents.py)
+    law_country: str | None = None                       # whose law the answer used, when not where she lives
     latency_ms: int = 0
 
     def to_dict(self) -> dict:
@@ -187,13 +188,17 @@ def web_language(text: str, detected: str, ui_lang: str) -> str:
 
 def handle(*, uid: str, channel: str, text: str, country: str | None = None, district: str | None = None,
            reply_to: int | None = None, ui_lang: str | None = None, quote: str | None = None,
-           picked: str | None = None) -> TurnResult:
+           picked: str | None = None, law_country: str | None = None) -> TurnResult:
     t0 = time.monotonic()
     text = text.strip()[:2000]
     quote = " ".join((quote or "").split())[:400] or None
     picked = " ".join((picked or "").split())[:300] or None
     pack = load_pack(country or "BD")
     cc = pack["country"]
+    # Where she lives (helplines, emergency numbers) and whose law her question is about (her land may be in another
+    # country than the one she lives or works in) are two different things.
+    law_cc = law_country.upper() if law_country and law_country.upper() in ("BD", "KE", "MX") else cc
+    law_pack = load_pack(law_cc) if law_cc != cc else pack  # free legal aid comes from the country of the law
     lang_in = detect_language(text)
     asked = requested_language(text)
     if asked:
@@ -254,10 +259,10 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     query = text if not history or len(text.split()) >= 8 else f"{history[-1]['message']} {text}"
     if picked or quote:
         query = f"{picked or quote} {text}"
-    passages = retrieve(cc, query)
+    passages = retrieve(law_cc, query)
     for p in passages:  # the checked translation in her language, when the pack has one
         if lang != "en":
-            p["local"] = local_entry(cc, p["id"], lang)
+            p["local"] = local_entry(law_cc, p["id"], lang)
     by_id = {p["id"]: p for p in passages}
 
     # 3. One Claude call.
@@ -271,6 +276,9 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                 said = f'[She chose this step from your last answer: "{picked}". Continue from it.] {text}'
             elif quote:
                 said = f'[She is replying to this earlier message: "{quote}"] {text}'
+            if law_cc != cc:
+                said = (f"[She lives in {COUNTRY_NAMES.get(cc, cc)}. Her question is about the law and land of "
+                        f"{COUNTRY_NAMES.get(law_cc, law_cc)}: answer for {COUNTRY_NAMES.get(law_cc, law_cc)}, using its passages.] {said}")
             parsed = parse(llm.respond(lang, passages, said, history=history, note=_case_note(case, uid)), set(by_id))
         except (ValidationError, ValueError, KeyError, TypeError) as exc:
             failure = exc
@@ -318,7 +326,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                             steps=parsed.steps, steps_en=parsed.steps_en)
         if not parsed.covered:
             result.citations = []
-        _solve(result, parsed, pack, cc, lang, uid)
+        _solve(result, parsed, pack, law_cc, lang, uid)
     else:
         # 4. Fallback: rules + pre-checked text only. Never an unvalidated answer.
         intent = fallback_intent(text)
@@ -343,11 +351,11 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                 reply = f"{_msg(pack, 'closest_en_only', lang)}\n\n{passage}"
             reply_en = f"{_msg(pack, 'closest', 'en')}\n\n{passage}"
             if intent == "RIGHTS":
-                reply += "\n\n" + _msg(pack, "not_covered", lang).split(". ", 1)[-1].split("। ", 1)[-1]
-                reply_en += "\n\n" + _msg(pack, "not_covered", "en").split(". ", 1)[-1]
+                reply += "\n\n" + _msg(law_pack, "not_covered", lang).split(". ", 1)[-1].split("। ", 1)[-1]
+                reply_en += "\n\n" + _msg(law_pack, "not_covered", "en").split(". ", 1)[-1]
             cites = [Citation(top["id"], top["title"], top["source_name"], top["review_status"])]
         else:
-            reply, reply_en = _msg(pack, "not_covered", lang), _msg(pack, "not_covered", "en")
+            reply, reply_en = _msg(law_pack, "not_covered", lang), _msg(law_pack, "not_covered", "en")
         result = TurnResult(reply=reply, reply_en=reply_en, intent=intent, confidence=None, safety="OK",
                             answered_by="fallback", sale=sale, citations=cites,
                             fallback_reason=why_fallback(failure, llm is not None))
@@ -360,9 +368,11 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         db.add_sale(uid, result.sale)
     if result.intent == "RIGHTS":
         cited = [c.id for c in result.citations] or ([passages[0]["id"]] if passages and result.answered_by == "fallback" else [])
-        gap = next((entry_gap(cc, i) for i in cited if entry_gap(cc, i)), "other")
-        db.add_case(cc, district, "RIGHTS", gap)
+        gap = next((entry_gap(law_cc, i) for i in cited if entry_gap(law_cc, i)), "other")
+        db.add_case(law_cc, district if law_cc == cc else None, "RIGHTS", gap)
         result.gap = gap
+    if law_cc != cc:
+        result.law_country = law_cc
     return _finish(result, uid, channel, lang, text, t0, model=getattr(llm, "last_model", llm.model) if parsed is not None else None)
 
 
@@ -528,6 +538,9 @@ KIND_LABEL = {"danger": "", "self_harm": " · ⚠️ SELF-HARM RISK", "harm_inte
               "person": " · asked to talk to a person"}
 KIND_MESSAGE = {"danger": "escalate", "self_harm": "escalate_self_harm", "harm_intent": "escalate_harm_intent",
                 "person": "escalate"}
+
+
+COUNTRY_NAMES = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
 
 
 def _sense_danger(text: str, ai_answered: bool) -> str | None:

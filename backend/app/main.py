@@ -188,6 +188,7 @@ class AskIn(BaseModel):
     lang: str | None = Field(default=None, max_length=5)  # the language she picked on the website
     quote: str | None = Field(default=None, max_length=1200)  # one earlier HerEvo message she is replying to
     picked: str | None = Field(default=None, max_length=600)  # the step she tapped in HerEvo's last answer
+    law_country: str | None = Field(default=None, pattern="^(BD|KE|MX)$")  # whose law: her land may be elsewhere
 
 
 
@@ -225,7 +226,7 @@ def ask(body: AskIn):
     return _logged("ask", None, country, lambda: handle(uid=uid, channel="web", text=body.text, country=country,
                                                         district=body.district, reply_to=body.reply_to,
                                                         ui_lang=body.lang, quote=body.quote,
-                                                        picked=body.picked).to_dict())
+                                                        picked=body.picked, law_country=body.law_country).to_dict())
 
 
 class SpeakIn(BaseModel):

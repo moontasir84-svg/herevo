@@ -135,3 +135,13 @@ def test_her_disguised_words_are_read_too():
         assert screen(t).escalate and screen(t).kind == "harm_intent", t
     assert screen("আমি ওকে খুন করতে চাই").kind == "harm_intent"
     assert not screen("my skills at sewing").escalate and not screen("how do I grow rice").escalate
+
+
+def test_her_land_can_be_in_another_country_than_where_she_lives():
+    body = {"session_id": "law-country-0001", "text": "how do I put my late father's land in my name, mutation", "country": "KE", "lang": "en"}
+    here = client.post("/v1/ask", json=body).json()
+    there = client.post("/v1/ask", json=dict(body, session_id="law-country-0002", law_country="BD")).json()
+    assert here["law_country"] is None and there["law_country"] == "BD"
+    ids = [c["id"] for c in there["citations"]]
+    assert not ids or all(i.startswith("bd-") for i in ids)
+    assert "mutation" in there["reply_en"].lower() or "namjari" in there["reply_en"].lower() or ids
