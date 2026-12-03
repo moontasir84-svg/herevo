@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
+import re
 from pathlib import Path
 
 from pgvector.psycopg import register_vector
@@ -398,20 +400,79 @@ def name_key(name: str) -> str:
     return " ".join(name.split()).casefold()
 
 
-def create_account(name: str, pin: str) -> dict | None:
-    """None if the name is taken."""
+_CC = {"BD": "880", "KE": "254", "MX": "52"}
+
+
+def is_contact(text: str) -> bool:
+    """An email address or a phone number (7+ digits), rather than a name."""
+    t = text.strip()
+    return bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", t)) or len(re.sub(r"\D", "", t)) >= 7 and not re.search(r"[^\d\s+()\-.]", t)
+
+
+def normal_contact(text: str, country: str = "BD") -> str:
+    """One spelling per email or number: 01712-345678, +8801712345678 and 008801712345678 are the same phone."""
+    t = text.strip()
+    if "@" in t:
+        return t.casefold()
+    d = re.sub(r"\D", "", t)
+    d = d[2:] if d.startswith("00") else d
+    cc = _CC.get(country, "")
+    if any(d.startswith(c) and len(d) > 10 for c in _CC.values()):
+        return "+" + d
+    return "+" + cc + d.lstrip("0") if cc else "+" + d
+
+
+def contact_hint(text: str) -> str:
+    t = text.strip()
+    if "@" in t:
+        user, dom = t.split("@", 1)
+        return user[:1] + "•••@" + dom
+    return "•••• " + re.sub(r"\D", "", t)[-4:]
+
+
+def _secret(name: str) -> bytes:
+    import secrets
+    with pool().connection() as conn:
+        conn.execute("INSERT INTO app_secrets (name, value) VALUES (%s, %s) ON CONFLICT (name) DO NOTHING", (name, secrets.token_hex(32)))
+        r = conn.execute("SELECT value FROM app_secrets WHERE name = %s", (name,)).fetchone()
+    return bytes.fromhex(r["value"] if isinstance(r, dict) else r[0])
+
+
+def contact_key(text: str, country: str = "BD") -> str:
+    return hmac.new(_secret("contact"), normal_contact(text, country).encode(), "sha256").hexdigest()
+
+
+def create_account(name: str, pin: str, contact: str | None = None, country: str = "BD") -> dict | None | str:
+    """None if the name is taken, "contact" if the phone or email already has an account."""
     import secrets
     acc_id = secrets.token_hex(12)
+    ck = contact_key(contact, country) if contact else None
+    if ck:
+        with pool().connection() as conn:
+            if conn.execute("SELECT 1 FROM accounts WHERE contact_key = %s", (ck,)).fetchone():
+                return "contact"
     with pool().connection() as conn:
-        r = conn.execute("INSERT INTO accounts (id, name_key, display_name, pin_hash) VALUES (%s, %s, %s, %s) "
-                         "ON CONFLICT (name_key) DO NOTHING RETURNING id",
-                         (acc_id, name_key(name), " ".join(name.split()), _pin_hash(pin))).fetchone()
+        r = conn.execute("INSERT INTO accounts (id, name_key, display_name, pin_hash, contact_key, contact_hint) "
+                         "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING RETURNING id",
+                         (acc_id, name_key(name), " ".join(name.split()), _pin_hash(pin), ck,
+                          contact_hint(contact) if contact else None)).fetchone()
     return {"id": acc_id, "name": " ".join(name.split())} if r else None
 
 
-def check_login(name: str, pin: str) -> dict | None:
+def account_hint(account_id: str) -> str | None:
     with pool().connection() as conn:
-        r = conn.execute("SELECT id, display_name, pin_hash FROM accounts WHERE name_key = %s", (name_key(name),)).fetchone()
+        r = conn.execute("SELECT contact_hint FROM accounts WHERE id = %s", (account_id,)).fetchone()
+    return (r["contact_hint"] if isinstance(r, dict) else r[0]) if r else None
+
+
+def check_login(name: str, pin: str, country: str = "BD") -> dict | None:
+    """She logs in with her name, or with her phone number or email."""
+    with pool().connection() as conn:
+        if is_contact(name):
+            r = conn.execute("SELECT id, display_name, pin_hash FROM accounts WHERE contact_key = %s",
+                             (contact_key(name, country),)).fetchone()
+        else:
+            r = conn.execute("SELECT id, display_name, pin_hash FROM accounts WHERE name_key = %s", (name_key(name),)).fetchone()
     if not r:
         return None
     row = r if isinstance(r, dict) else {"id": r[0], "display_name": r[1], "pin_hash": r[2]}

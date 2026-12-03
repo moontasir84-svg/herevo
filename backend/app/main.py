@@ -13,7 +13,7 @@
   POST /v1/statement                 Witness diary notes -> dated statement
   POST /v1/share                     exact inheritance shares (for the land picture)
   POST /v1/stt                       her recorded voice -> text (any browser; audio never stored)
-  POST /v1/account, GET /v1/chats     name + PIN login; her chat history (create, read, add, delete)
+  POST /v1/account, GET /v1/chats     name, phone or email + PIN login; her chat history (create, read, add, delete)
   POST /v1/plan                      "just tell me": her words -> a path through the tools
   POST /v1/minutes                   listen mode: the record of a meeting (who promised what)
   POST /v1/radar, GET /v1/radar/{cc} anonymous warnings (bribes, pressure to sign) and their counts
@@ -95,6 +95,9 @@ async def fresh_app_files(request, call_next):
 
 
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
+# The app page is about 600 KB of text: compressed it is about a quarter of that, which matters on 2G.
+from fastapi.middleware.gzip import GZipMiddleware  # noqa: E402
+app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
 # Simple per-user rate limit: 20 messages per 10 minutes (protects cost and stops abuse).
 _WINDOW, _LIMIT = 600, 20
@@ -312,9 +315,11 @@ from fastapi import Header  # noqa: E402
 
 
 class AccountIn(BaseModel):
-    name: str = Field(min_length=2, max_length=40)
+    name: str = Field(min_length=2, max_length=80)  # to log in: her name, phone number or email
     pin: str = Field(pattern=r"^[0-9]{4,6}$")
     create: bool = False
+    contact: str | None = Field(default=None, max_length=80)  # a new account: her phone number or email
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
 
 
 def _account(authorization: str | None) -> dict:
@@ -332,25 +337,32 @@ def _sid(acc: dict) -> str:
 
 @app.post("/v1/account")
 def account_login(body: AccountIn):
-    """Log in, or create an account with create=true. A name and a 4-6 digit PIN; no phone, no email."""
+    """Log in (with her name, phone number or email, and her PIN), or create an account with create=true (a name, her
+    phone number or email, and a 4-6 digit PIN). Only a keyed fingerprint of the phone or email is stored."""
     key = "login:" + db.name_key(body.name)
     if rate_limited(key, 8):
         raise HTTPException(429, "Too many tries. Please wait 10 minutes.")
     if body.create:
-        acc = db.create_account(body.name, body.pin)
+        if body.contact and not db.is_contact(body.contact):
+            raise HTTPException(422, "Please write a phone number or an email address.")
+        if db.is_contact(body.name):
+            raise HTTPException(422, "Please write a name here, and the phone number or email below.")
+        acc = db.create_account(body.name, body.pin, body.contact, body.country)
+        if acc == "contact":
+            raise HTTPException(409, "This phone number or email already has an account. Log in instead.")
         if not acc:
             raise HTTPException(409, "This name is taken. Add a number or a village name.")
     else:
-        acc = db.check_login(body.name, body.pin)
+        acc = db.check_login(body.name, body.pin, body.country)
         if not acc:
-            raise HTTPException(401, "Name or PIN is wrong.")
-    return {"token": db.new_token(acc["id"]), "name": acc["name"], "sid": _sid(acc)}
+            raise HTTPException(401, "Name, phone or email, or PIN is wrong.")
+    return {"token": db.new_token(acc["id"]), "name": acc["name"], "sid": _sid(acc), "contact": db.account_hint(acc["id"])}
 
 
 @app.get("/v1/account")
 def account_me(authorization: str | None = Header(default=None)):
     acc = _account(authorization)
-    return {"name": acc["name"], "sid": _sid(acc)}
+    return {"name": acc["name"], "sid": _sid(acc), "contact": db.account_hint(acc["id"])}
 
 
 @app.post("/v1/account/logout")

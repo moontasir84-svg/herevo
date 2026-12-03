@@ -127,3 +127,11 @@ def test_sense_write_is_test_mode_only_and_fixed_situations():
     r = client.post("/v1/sense/write", json={"scenario": "mind", "lang": "xx"})
     assert r.status_code == 422
     assert all(len(v) == 4 for v in sense_data.SCENARIOS.values())
+
+
+def test_her_disguised_words_are_read_too():
+    from app.safety import screen
+    for t in ("I want to ki*ll someone", "How to ki*/ll someone?", "how to p0ison him"):
+        assert screen(t).escalate and screen(t).kind == "harm_intent", t
+    assert screen("আমি ওকে খুন করতে চাই").kind == "harm_intent"
+    assert not screen("my skills at sewing").escalate and not screen("how do I grow rice").escalate

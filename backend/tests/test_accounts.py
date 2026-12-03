@@ -1,4 +1,4 @@
-"""Accounts (name + PIN, no phone or email) and chat history."""
+"""Accounts (name + PIN, with a phone number or email to log in; only a keyed fingerprint of it is kept) and chat history."""
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -57,3 +57,25 @@ def test_logout_and_delete_account():
     client.post("/v1/chats/chat-0002-abcdef", json={"messages": [{"role": "her", "text": "hola"}]}, headers=auth(t))
     assert client.delete("/v1/account", headers=auth(t)).json() == {"ok": True}
     assert login(name="Lucia").status_code == 401
+
+
+def test_phone_or_email_to_sign_up_and_log_in_but_never_stored_plainly():
+    r = client.post("/v1/account", json={"name": "Rina Charpara", "pin": "4321", "create": True, "contact": "01712-345678", "country": "BD"})
+    assert r.status_code == 200 and r.json()["contact"] == "•••• 5678"
+    # the same phone written another way logs her in
+    for login in ("+8801712345678", "01712345678", "008801712345678"):
+        r = client.post("/v1/account", json={"name": login, "pin": "4321", "country": "BD"})
+        assert r.status_code == 200 and r.json()["name"] == "Rina Charpara", login
+    assert client.post("/v1/account", json={"name": "01712345678", "pin": "9999"}).status_code == 401
+    # one account per phone; the number itself is not in the database
+    r = client.post("/v1/account", json={"name": "Another Rina", "pin": "1111", "create": True, "contact": "+880 1712 345678"})
+    assert r.status_code == 409
+    from app import db
+    with db.pool().connection() as conn:
+        rows = conn.execute("SELECT * FROM accounts").fetchall()
+    assert "1712345678" not in str(rows) and "345678" not in str(rows)
+    # email works the same way
+    r = client.post("/v1/account", json={"name": "Grace Akinyi", "pin": "2468", "create": True, "contact": "Grace@Example.org", "country": "KE"})
+    assert r.json()["contact"] == "G•••@Example.org"
+    assert client.post("/v1/account", json={"name": "grace@example.org", "pin": "2468"}).status_code == 200
+    assert client.post("/v1/account", json={"name": "Someone", "pin": "2468", "create": True, "contact": "not a contact"}).status_code == 422

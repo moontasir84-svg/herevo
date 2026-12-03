@@ -669,6 +669,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
   #bnav a.on{color:var(--shapla)}
   body:not(.nobnav) main{padding-bottom:90px!important}
   body.nobnav #bnav{display:none}
+  body:not(.nobnav) .composer2{bottom:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:8px}
 }
 .hh{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .hhero{border-radius:28px;padding:22px 20px;background:linear-gradient(160deg,#1D1A3A,#2C2657);color:#fff;display:grid;gap:10px}
@@ -1148,6 +1149,30 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .hlhead h1{margin:0;font-family:var(--f-display);font-size:28px}.hlhead p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:60em}
 .hlhead.tone{display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
 .hlhead .hi{flex:none;width:54px;height:54px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.hlhead .hi svg{width:28px;height:28px}
+/* ---- the phone home: emergency first, then one question: what do you need help with? */
+.chome{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.sosnow{background:#C8261E;color:#fff;border-radius:24px;padding:16px 16px 14px;box-shadow:0 12px 28px rgba(200,38,30,.28)}
+.sosnow h2{margin:0 0 10px;font-size:20px;display:flex;align-items:center;gap:8px}.sosnow h2 svg{width:24px;height:24px}
+.sosnow .calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sosnow .calls a{display:flex;align-items:center;gap:10px;background:#fff;color:#C8261E;text-decoration:none;border-radius:16px;padding:10px 12px;min-height:56px}
+.sosnow .calls a b{font-size:22px;line-height:1}.sosnow .calls a small{display:block;color:#7A1A14;font-size:12.5px;line-height:1.25}
+.sosnow .calls a svg{flex:none;width:22px;height:22px}
+.sosnow .more{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.sosnow .more svg{width:20px;height:20px;flex:none}
+@media (max-width:440px){.bar .brand .wm{display:none}}
+.sosnow .more button,.sosnow .more a{flex:1;min-height:46px;border-radius:14px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-weight:700;font-size:14.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.cq{margin:4px 2px 0;font-size:21px;font-family:var(--f-display);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ctile{display:flex;flex-direction:column;gap:8px;min-height:128px;padding:16px;border-radius:22px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(29,26,58,.05)}
+.ctile i{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.ctile i svg{width:24px;height:24px}
+.ctile b{font-size:17px;line-height:1.2}.ctile small{color:var(--muted);font-size:13px;line-height:1.35}
+.ctile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}.ctile.wide span{display:flex;flex-direction:column;gap:2px}
+.clist{display:grid;gap:10px}
+.crow{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);min-height:64px}
+.crow i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.crow i svg{width:24px;height:24px}
+.crow span{display:flex;flex-direction:column;gap:2px;min-width:0}.crow b{font-size:16.5px}.crow small{color:var(--muted);font-size:13.5px;line-height:1.35}
+.chead{display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left}.chead>div{flex:1;min-width:0}.chead i{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.chead i svg{width:28px;height:28px}
+.chead h1{margin:0;font-size:24px}.chead p{margin:2px 0 0;color:var(--muted)}
 .hltiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .hlt{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;background:var(--c);color:#fff;text-decoration:none;min-height:180px;box-shadow:0 12px 28px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s}
 .hlt:hover{transform:translateY(-2px)}
@@ -1704,10 +1729,10 @@ T.es = {
   money:'Libro de ingresos', world:'En el mundo', business:'Modelo de negocio', pickLang:'Idioma', pickCountry:'País',
 };
 
-Object.assign(T.bn, {"newChat": "নতুন কথা", "history": "আগের কথা", "noHistory": "এখনো কোনো কথা নেই", "tools": "সরঞ্জাম", "aboutH": "HerEvo সম্পর্কে", "login": "লগইন", "logout": "লগআউট", "account": "অ্যাকাউন্ট", "wTitle": "আসসালামু আলাইকুম! আমি HerEvo", "wSub": "জমি, ফসল, টাকা, স্বাস্থ্য বা নিরাপত্তা: যেকোনো কথা লিখুন বা মাইকে বলুন। আমি আপনার ভাষায় উত্তর দেব।", "ph": "এখানে লিখুন…", "recHint": "বলুন… থামলে নিজে থেকেই পাঠাবে", "recCancel": "বাতিল", "recSend": "পাঠান", "transcribing": "শুনে লিখছি…", "typing": "HerEvo লিখছে…", "helperName": "সহায়তাকর্মী", "you": "আপনি", "c1": "আমার জমির ভাগ কত?", "c2": "কাগজ পড়ে শোনাও", "c3": "অফিসে ঘুষ চাইছে", "c4": "ধানের পাতা হলুদ হয়ে যাচ্ছে", "c5": "আজকের বিক্রি লিখুন", "c6": "আমি বিপদে আছি", "q1": "আমার স্বামী মারা গেছেন। জমিতে আমার ভাগ কত?", "q3": "ভূমি অফিসের লোক নামজারির জন্য পাঁচ হাজার টাকা চাইছে।", "q4": "ধানের পাতা হলুদ হয়ে যাচ্ছে, কী করব?", "aShare": "আমার ভাগ দেখুন", "aRehearse": "কথার মহড়া দিন", "aLens": "কাগজ পড়ান", "aMoney": "আয়ের খাতা", "aWitness": "গোপন ডায়েরি", "aSOS": "এখনই সাহায্য", "aCounter": "অফিসে পাশে থাকব", "saveBanner": "লগইন করলে আপনার কথা অন্য ফোনেও থাকবে।", "loginH": "লগইন", "createH": "নতুন অ্যাকাউন্ট", "nameL": "আপনার নাম", "nameHint": "যেকোনো নাম, যেমন “রিনা চরপাড়া”", "pinL": "গোপন সংখ্যা (৪–৬ অঙ্ক)", "loginGo": "লগইন করুন", "createGo": "অ্যাকাউন্ট খুলুন", "haveAcc": "আগে অ্যাকাউন্ট আছে? লগইন করুন", "noAcc": "অ্যাকাউন্ট নেই? নতুন খুলুন", "accNote": "ফোন নম্বর বা ইমেইল লাগবে না। আপনার কথা শুধু আপনি দেখবেন, যেকোনো সময় মুছে ফেলতে পারবেন।", "deleteAcc": "অ্যাকাউন্ট ও সব কথা মুছুন", "welcomeLang": "আপনার ভাষা বেছে নিন", "voiceOn": "উত্তর শুনিয়ে দেবে", "voiceOff": "উত্তর শুধু লেখা", "delChat": "মুছুন", "menu": "মেনু", "guest": "অতিথি", "copied2": "কপি হয়েছে"});
-Object.assign(T.en, {"newChat": "New chat", "history": "Your chats", "noHistory": "No chats yet", "tools": "Tools", "aboutH": "About HerEvo", "login": "Log in", "logout": "Log out", "account": "Account", "wTitle": "Hello! I am HerEvo", "wSub": "Land, harvest, money, health or safety: type or speak anything. I answer in your language.", "ph": "Type here…", "recHint": "Speak… it sends when you pause", "recCancel": "Cancel", "recSend": "Send", "transcribing": "Writing down what you said…", "typing": "HerEvo is writing…", "helperName": "Trained helper", "you": "You", "c1": "What is my share of the land?", "c2": "Read a paper to me", "c3": "The office wants a bribe", "c4": "My rice leaves are turning yellow", "c5": "Write down today’s sales", "c6": "I am in danger", "q1": "My husband died. What is my share of the land?", "q3": "The land office clerk wants five thousand taka for my mutation.", "q4": "My rice leaves are turning yellow, what should I do?", "aShare": "See my share", "aRehearse": "Practise the talk", "aLens": "Read a paper", "aMoney": "Income record", "aWitness": "Private diary", "aSOS": "Get help now", "aCounter": "I’ll be with you at the office", "saveBanner": "Log in to keep your chats on any phone.", "loginH": "Log in", "createH": "New account", "nameL": "Your name", "nameHint": "Any name, for example “Rina Charpara”", "pinL": "Secret number (4–6 digits)", "loginGo": "Log in", "createGo": "Create account", "haveAcc": "Already have an account? Log in", "noAcc": "No account? Create one", "accNote": "No phone number or email needed. Only you see your chats, and you can delete them any time.", "deleteAcc": "Delete my account and all chats", "welcomeLang": "Choose your language", "voiceOn": "Answers read aloud", "voiceOff": "Answers as text only", "delChat": "Delete", "menu": "Menu", "guest": "Guest", "copied2": "Copied"});
-Object.assign(T.sw, {"newChat": "Mazungumzo mapya", "history": "Mazungumzo yako", "noHistory": "Bado hakuna mazungumzo", "tools": "Zana", "aboutH": "Kuhusu HerEvo", "login": "Ingia", "logout": "Toka", "account": "Akaunti", "wTitle": "Habari! Mimi ni HerEvo", "wSub": "Ardhi, mavuno, pesa, afya au usalama: andika au sema chochote. Ninajibu kwa lugha yako.", "ph": "Andika hapa…", "recHint": "Ongea… itatuma ukinyamaza", "recCancel": "Ghairi", "recSend": "Tuma", "transcribing": "Ninaandika ulichosema…", "typing": "HerEvo inaandika…", "helperName": "Msaidizi", "you": "Wewe", "c1": "Sehemu yangu ya ardhi ni ipi?", "c2": "Nisomee karatasi", "c3": "Ofisi inataka hongo", "c4": "Majani ya mahindi yanageuka manjano", "c5": "Andika mauzo ya leo", "c6": "Niko hatarini", "q1": "Mume wangu amefariki. Sehemu yangu ya ardhi ni ipi?", "q3": "Karani anataka hongo ili kushughulikia hati yangu.", "q4": "Majani ya mahindi yanageuka manjano, nifanye nini?", "aShare": "Ona sehemu yangu", "aRehearse": "Fanya mazoezi", "aLens": "Soma karatasi", "aMoney": "Daftari la mapato", "aWitness": "Shajara ya siri", "aSOS": "Pata msaada sasa", "aCounter": "Nitakuwa nawe ofisini", "saveBanner": "Ingia ili mazungumzo yako yabaki kwenye simu yoyote.", "loginH": "Ingia", "createH": "Akaunti mpya", "nameL": "Jina lako", "nameHint": "Jina lolote, mfano “Amina Kisumu”", "pinL": "Namba ya siri (tarakimu 4–6)", "loginGo": "Ingia", "createGo": "Fungua akaunti", "haveAcc": "Una akaunti? Ingia", "noAcc": "Huna akaunti? Fungua", "accNote": "Hakuna namba ya simu wala barua pepe. Ni wewe tu unayeona mazungumzo yako.", "deleteAcc": "Futa akaunti na mazungumzo yote", "welcomeLang": "Chagua lugha yako", "voiceOn": "Majibu yanasomwa kwa sauti", "voiceOff": "Majibu kwa maandishi tu", "delChat": "Futa", "menu": "Menyu", "guest": "Mgeni", "copied2": "Imenakiliwa"});
-Object.assign(T.es, {"newChat": "Nueva conversación", "history": "Tus conversaciones", "noHistory": "Aún no hay conversaciones", "tools": "Herramientas", "aboutH": "Sobre HerEvo", "login": "Entrar", "logout": "Salir", "account": "Cuenta", "wTitle": "¡Hola! Soy HerEvo", "wSub": "Tierra, cosecha, dinero, salud o seguridad: escribe o habla de lo que sea. Respondo en tu idioma.", "ph": "Escribe aquí…", "recHint": "Habla… se envía cuando haces una pausa", "recCancel": "Cancelar", "recSend": "Enviar", "transcribing": "Escribiendo lo que dijiste…", "typing": "HerEvo está escribiendo…", "helperName": "Acompañante", "you": "Tú", "c1": "¿Cuál es mi parte de la tierra?", "c2": "Léeme un papel", "c3": "En la oficina piden mordida", "c4": "Mi maíz tiene hojas amarillas", "c5": "Anotar las ventas de hoy", "c6": "Estoy en peligro", "q1": "Mi esposo murió. ¿Cuál es mi parte de la parcela?", "q3": "En la oficina me piden dinero extra para mi trámite.", "q4": "Mi maíz tiene hojas amarillas, ¿qué hago?", "aShare": "Ver mi parte", "aRehearse": "Ensayar la conversación", "aLens": "Leer un papel", "aMoney": "Libro de ingresos", "aWitness": "Diario privado", "aSOS": "Pedir ayuda ya", "aCounter": "Te acompaño en la oficina", "saveBanner": "Entra para guardar tus conversaciones en cualquier teléfono.", "loginH": "Entrar", "createH": "Cuenta nueva", "nameL": "Tu nombre", "nameHint": "Cualquier nombre, por ejemplo “Lucía Oaxaca”", "pinL": "Número secreto (4–6 dígitos)", "loginGo": "Entrar", "createGo": "Crear cuenta", "haveAcc": "¿Ya tienes cuenta? Entra", "noAcc": "¿No tienes cuenta? Crea una", "accNote": "Sin número de teléfono ni correo. Solo tú ves tus conversaciones y puedes borrarlas cuando quieras.", "deleteAcc": "Borrar mi cuenta y todo", "welcomeLang": "Elige tu idioma", "voiceOn": "Respuestas en voz alta", "voiceOff": "Respuestas solo en texto", "delChat": "Borrar", "menu": "Menú", "guest": "Invitada", "copied2": "Copiado"});
+Object.assign(T.bn, {"newChat": "নতুন কথা", "history": "আগের কথা", "noHistory": "এখনো কোনো কথা নেই", "tools": "সরঞ্জাম", "aboutH": "HerEvo সম্পর্কে", "login": "লগইন", "logout": "লগআউট", "account": "অ্যাকাউন্ট", "wTitle": "আসসালামু আলাইকুম! আমি HerEvo", "wSub": "জমি, ফসল, টাকা, স্বাস্থ্য বা নিরাপত্তা: যেকোনো কথা লিখুন বা মাইকে বলুন। আমি আপনার ভাষায় উত্তর দেব।", "ph": "এখানে লিখুন…", "recHint": "বলুন… থামলে নিজে থেকেই পাঠাবে", "recCancel": "বাতিল", "recSend": "পাঠান", "transcribing": "শুনে লিখছি…", "typing": "HerEvo লিখছে…", "helperName": "সহায়তাকর্মী", "you": "আপনি", "c1": "আমার জমির ভাগ কত?", "c2": "কাগজ পড়ে শোনাও", "c3": "অফিসে ঘুষ চাইছে", "c4": "ধানের পাতা হলুদ হয়ে যাচ্ছে", "c5": "আজকের বিক্রি লিখুন", "c6": "আমি বিপদে আছি", "q1": "আমার স্বামী মারা গেছেন। জমিতে আমার ভাগ কত?", "q3": "ভূমি অফিসের লোক নামজারির জন্য পাঁচ হাজার টাকা চাইছে।", "q4": "ধানের পাতা হলুদ হয়ে যাচ্ছে, কী করব?", "aShare": "আমার ভাগ দেখুন", "aRehearse": "কথার মহড়া দিন", "aLens": "কাগজ পড়ান", "aMoney": "আয়ের খাতা", "aWitness": "গোপন ডায়েরি", "aSOS": "এখনই সাহায্য", "aCounter": "অফিসে পাশে থাকব", "saveBanner": "লগইন করলে আপনার কথা অন্য ফোনেও থাকবে।", "loginH": "লগইন", "createH": "নতুন অ্যাকাউন্ট", "nameL": "আপনার নাম", "nameHint": "যেকোনো নাম, যেমন “রিনা চরপাড়া”", "pinL": "গোপন সংখ্যা (৪–৬ অঙ্ক)", "loginGo": "লগইন করুন", "createGo": "অ্যাকাউন্ট খুলুন", "haveAcc": "আগে অ্যাকাউন্ট আছে? লগইন করুন", "noAcc": "অ্যাকাউন্ট নেই? নতুন খুলুন", "accNote": "আপনার ফোন নম্বর বা ইমেইল দিয়ে পরে সহজে লগইন করতে পারবেন। নম্বরটা আমরা সরাসরি রাখি না, শুধু একটা গোপন ছাপ রাখি। আপনার কথা শুধু আপনি দেখবেন, যেকোনো সময় মুছে ফেলতে পারবেন।", "contactL": "ফোন নম্বর বা ইমেইল", "contactHint": "যেমন 01712-345678", "loginNameL": "নাম, ফোন নম্বর বা ইমেইল", "contactNeed": "ফোন নম্বর বা ইমেইল লিখুন", "deleteAcc": "অ্যাকাউন্ট ও সব কথা মুছুন", "welcomeLang": "আপনার ভাষা বেছে নিন", "voiceOn": "উত্তর শুনিয়ে দেবে", "voiceOff": "উত্তর শুধু লেখা", "delChat": "মুছুন", "menu": "মেনু", "guest": "অতিথি", "copied2": "কপি হয়েছে"});
+Object.assign(T.en, {"newChat": "New chat", "history": "Your chats", "noHistory": "No chats yet", "tools": "Tools", "aboutH": "About HerEvo", "login": "Log in", "logout": "Log out", "account": "Account", "wTitle": "Hello! I am HerEvo", "wSub": "Land, harvest, money, health or safety: type or speak anything. I answer in your language.", "ph": "Type here…", "recHint": "Speak… it sends when you pause", "recCancel": "Cancel", "recSend": "Send", "transcribing": "Writing down what you said…", "typing": "HerEvo is writing…", "helperName": "Trained helper", "you": "You", "c1": "What is my share of the land?", "c2": "Read a paper to me", "c3": "The office wants a bribe", "c4": "My rice leaves are turning yellow", "c5": "Write down today’s sales", "c6": "I am in danger", "q1": "My husband died. What is my share of the land?", "q3": "The land office clerk wants five thousand taka for my mutation.", "q4": "My rice leaves are turning yellow, what should I do?", "aShare": "See my share", "aRehearse": "Practise the talk", "aLens": "Read a paper", "aMoney": "Income record", "aWitness": "Private diary", "aSOS": "Get help now", "aCounter": "I’ll be with you at the office", "saveBanner": "Log in to keep your chats on any phone.", "loginH": "Log in", "createH": "New account", "nameL": "Your name", "nameHint": "Any name, for example “Rina Charpara”", "pinL": "Secret number (4–6 digits)", "loginGo": "Log in", "createGo": "Create account", "haveAcc": "Already have an account? Log in", "noAcc": "No account? Create one", "accNote": "Your phone number or email lets you log in easily later. We never keep the number itself, only a secret fingerprint of it. Only you see your chats, and you can delete them any time.", "contactL": "Phone number or email", "contactHint": "For example 01712-345678", "loginNameL": "Name, phone number or email", "contactNeed": "Write a phone number or an email", "deleteAcc": "Delete my account and all chats", "welcomeLang": "Choose your language", "voiceOn": "Answers read aloud", "voiceOff": "Answers as text only", "delChat": "Delete", "menu": "Menu", "guest": "Guest", "copied2": "Copied"});
+Object.assign(T.sw, {"newChat": "Mazungumzo mapya", "history": "Mazungumzo yako", "noHistory": "Bado hakuna mazungumzo", "tools": "Zana", "aboutH": "Kuhusu HerEvo", "login": "Ingia", "logout": "Toka", "account": "Akaunti", "wTitle": "Habari! Mimi ni HerEvo", "wSub": "Ardhi, mavuno, pesa, afya au usalama: andika au sema chochote. Ninajibu kwa lugha yako.", "ph": "Andika hapa…", "recHint": "Ongea… itatuma ukinyamaza", "recCancel": "Ghairi", "recSend": "Tuma", "transcribing": "Ninaandika ulichosema…", "typing": "HerEvo inaandika…", "helperName": "Msaidizi", "you": "Wewe", "c1": "Sehemu yangu ya ardhi ni ipi?", "c2": "Nisomee karatasi", "c3": "Ofisi inataka hongo", "c4": "Majani ya mahindi yanageuka manjano", "c5": "Andika mauzo ya leo", "c6": "Niko hatarini", "q1": "Mume wangu amefariki. Sehemu yangu ya ardhi ni ipi?", "q3": "Karani anataka hongo ili kushughulikia hati yangu.", "q4": "Majani ya mahindi yanageuka manjano, nifanye nini?", "aShare": "Ona sehemu yangu", "aRehearse": "Fanya mazoezi", "aLens": "Soma karatasi", "aMoney": "Daftari la mapato", "aWitness": "Shajara ya siri", "aSOS": "Pata msaada sasa", "aCounter": "Nitakuwa nawe ofisini", "saveBanner": "Ingia ili mazungumzo yako yabaki kwenye simu yoyote.", "loginH": "Ingia", "createH": "Akaunti mpya", "nameL": "Jina lako", "nameHint": "Jina lolote, mfano “Amina Kisumu”", "pinL": "Namba ya siri (tarakimu 4–6)", "loginGo": "Ingia", "createGo": "Fungua akaunti", "haveAcc": "Una akaunti? Ingia", "noAcc": "Huna akaunti? Fungua", "accNote": "Namba yako ya simu au barua pepe inakusaidia kuingia kwa urahisi baadaye. Hatuhifadhi namba yenyewe, ni alama ya siri tu. Ni wewe tu unayeona mazungumzo yako.", "contactL": "Namba ya simu au barua pepe", "contactHint": "Mfano 0712 345 678", "loginNameL": "Jina, namba ya simu au barua pepe", "contactNeed": "Andika namba ya simu au barua pepe", "deleteAcc": "Futa akaunti na mazungumzo yote", "welcomeLang": "Chagua lugha yako", "voiceOn": "Majibu yanasomwa kwa sauti", "voiceOff": "Majibu kwa maandishi tu", "delChat": "Futa", "menu": "Menyu", "guest": "Mgeni", "copied2": "Imenakiliwa"});
+Object.assign(T.es, {"newChat": "Nueva conversación", "history": "Tus conversaciones", "noHistory": "Aún no hay conversaciones", "tools": "Herramientas", "aboutH": "Sobre HerEvo", "login": "Entrar", "logout": "Salir", "account": "Cuenta", "wTitle": "¡Hola! Soy HerEvo", "wSub": "Tierra, cosecha, dinero, salud o seguridad: escribe o habla de lo que sea. Respondo en tu idioma.", "ph": "Escribe aquí…", "recHint": "Habla… se envía cuando haces una pausa", "recCancel": "Cancelar", "recSend": "Enviar", "transcribing": "Escribiendo lo que dijiste…", "typing": "HerEvo está escribiendo…", "helperName": "Acompañante", "you": "Tú", "c1": "¿Cuál es mi parte de la tierra?", "c2": "Léeme un papel", "c3": "En la oficina piden mordida", "c4": "Mi maíz tiene hojas amarillas", "c5": "Anotar las ventas de hoy", "c6": "Estoy en peligro", "q1": "Mi esposo murió. ¿Cuál es mi parte de la parcela?", "q3": "En la oficina me piden dinero extra para mi trámite.", "q4": "Mi maíz tiene hojas amarillas, ¿qué hago?", "aShare": "Ver mi parte", "aRehearse": "Ensayar la conversación", "aLens": "Leer un papel", "aMoney": "Libro de ingresos", "aWitness": "Diario privado", "aSOS": "Pedir ayuda ya", "aCounter": "Te acompaño en la oficina", "saveBanner": "Entra para guardar tus conversaciones en cualquier teléfono.", "loginH": "Entrar", "createH": "Cuenta nueva", "nameL": "Tu nombre", "nameHint": "Cualquier nombre, por ejemplo “Lucía Oaxaca”", "pinL": "Número secreto (4–6 dígitos)", "loginGo": "Entrar", "createGo": "Crear cuenta", "haveAcc": "¿Ya tienes cuenta? Entra", "noAcc": "¿No tienes cuenta? Crea una", "accNote": "Tu teléfono o correo te deja entrar fácil después. Nunca guardamos el número en sí, solo una huella secreta. Solo tú ves tus conversaciones y puedes borrarlas cuando quieras.", "contactL": "Teléfono o correo", "contactHint": "Por ejemplo 55 1234 5678", "loginNameL": "Nombre, teléfono o correo", "contactNeed": "Escribe un teléfono o un correo", "deleteAcc": "Borrar mi cuenta y todo", "welcomeLang": "Elige tu idioma", "voiceOn": "Respuestas en voz alta", "voiceOff": "Respuestas solo en texto", "delChat": "Borrar", "menu": "Menú", "guest": "Invitada", "copied2": "Copiado"});
 
 /* ============================================================== state */
 // In champion mode each woman she helps has her own path, family, diary and code on this phone.
@@ -2094,7 +2119,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.03b';
+const HEREVO_VERSION = '2026.12.03c';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2158,7 +2183,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {cat: CategoryView, sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -2168,7 +2193,7 @@ function route(){
   const key = VIEWS[name] ? name : 'home';
   bar(key); navs(key); closeDrawer();
   bottomNav({home:'home', goals:'goals', chat:'chat', safety:'safety', profile:'profile'}[key] || '');
-  document.body.classList.toggle('nobnav', key === 'chat' || key === 'group');
+  document.body.classList.toggle('nobnav', key === 'group');
   const v = h('div', {class:'view view-' + key}); v.append(VIEWS[key](arg));
   fill($('#view'), v);
   const app = $('#app'); if (app.scrollTop) app.scrollTop = 0; window.scrollTo(0, 0);
@@ -2552,32 +2577,37 @@ function watchHelpers(log, bubble){
 function openAccount(){
   closeDrawer();
   if (ACCOUNT){
-    const close = sheet(h('h2', null, ACCOUNT.name), h('p', {class:'sub'}, t('accNote')),
+    const close = sheet(h('h2', null, ACCOUNT.name), ACCOUNT.contact ? h('p', {class:'sub', style:'margin:0'}, ACCOUNT.contact) : null, h('p', {class:'sub'}, t('accNote')),
       h('button', {class:'btn block', type:'button', onclick: async () => { try{ await authApi('/v1/account/logout', 'POST'); }catch(e){} setAccount(null); Chats.cur = null; close(); route(); }}, t('logout')),
       h('button', {class:'danger-link', type:'button', style:'display:block;margin:14px auto 0', onclick: async (e) => { if (e.currentTarget.dataset.sure !== '1'){ e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = t('confirmDelete'); return; } try{ await authApi('/v1/account', 'DELETE'); }catch(err){} setAccount(null); Chats.cur = null; close(); route(); }}, t('deleteAcc')));
     return;
   }
   let create = false;
-  const name = h('input', {type:'text', maxlength:'40', autocomplete:'username', placeholder: t('nameHint')});
+  const name = h('input', {type:'text', maxlength:'80', autocomplete:'username', placeholder: t('nameHint')});
+  const contact = h('input', {type:'text', inputmode:'email', maxlength:'80', autocomplete:'tel', placeholder: t('contactHint')});
+  const nameLab = h('span', null, t('loginNameL'));
+  const contactRow = h('label', {class:'inp', style:'margin-top:10px', hidden:true}, t('contactL'), contact);
   const pin = h('input', {type:'password', inputmode:'numeric', pattern:'[0-9]*', maxlength:'6', autocomplete:'current-password', placeholder:'••••'});
   const err = h('p', {class:'err', role:'alert'});
   const title = h('h2', null, t('loginH'));
   const go = h('button', {class:'btn block', type:'button', onclick: submit}, t('loginGo'));
-  const sw = h('button', {class:'linkbtn', type:'button', onclick: () => { create = !create; title.textContent = create ? t('createH') : t('loginH'); go.textContent = create ? t('createGo') : t('loginGo'); sw.textContent = create ? t('haveAcc') : t('noAcc'); err.textContent = ''; }}, t('noAcc'));
+  const sw = h('button', {class:'linkbtn', type:'button', onclick: () => { create = !create; contactRow.hidden = !create; nameLab.textContent = create ? t('nameL') : t('loginNameL'); title.textContent = create ? t('createH') : t('loginH'); go.textContent = create ? t('createGo') : t('loginGo'); sw.textContent = create ? t('haveAcc') : t('noAcc'); err.textContent = ''; }}, t('noAcc'));
   async function submit(){
     err.textContent = '';
     if (name.value.trim().length < 2 || !/^[0-9]{4,6}$/.test(pin.value)){ err.textContent = t('pinL'); return; }
+    const c = contact.value.trim();
+    if (create && !(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) || c.replace(/\D/g, '').length >= 7)){ err.textContent = t('contactNeed'); contact.focus(); return; }
     go.disabled = true;
     try{
-      const r = await authApi('/v1/account', 'POST', {name:name.value, pin:pin.value, create});
-      setAccount({token:r.token, name:r.name, sid:r.sid});
+      const r = await authApi('/v1/account', 'POST', {name:name.value, pin:pin.value, create, contact: create ? c : null, country: S.country});
+      setAccount({token:r.token, name:r.name, sid:r.sid, contact:r.contact || ''});
       await Chats.uploadGuestChats();
       Chats.cur = null; close(); route();
     }catch(e){ err.textContent = (e.detail && e.detail.detail) || t('busy'); }
     go.disabled = false;
   }
   const close = sheet(title, h('p', {class:'sub'}, t('accNote')),
-    h('label', {class:'inp'}, t('nameL'), name), h('label', {class:'inp', style:'margin-top:10px'}, t('pinL'), pin), err, go, sw);
+    h('label', {class:'inp'}, nameLab, name), contactRow, h('label', {class:'inp', style:'margin-top:10px'}, t('pinL'), pin), err, go, sw);
   setTimeout(() => name.focus(), 200);
 }
 function firstVisitLanguage(){
@@ -4503,7 +4533,7 @@ const fmtS = (ms) => S.lang === 'bn' ? bnDigits((ms / 1000).toFixed(1)) : (ms / 
 let lastDesk = null;
 window.addEventListener('resize', () => { const d = isDesk(); if (lastDesk !== null && d !== lastDesk && (location.hash === '#home' || location.hash === '' || location.hash === '#')) route(); lastDesk = d; });
 
-function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : KhataHome(); }
+function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : CategoryHome(); }
 
 function openMoments(){
   const extra = [['#chat', 'keyboard', '#5B5784', 'typeIt', 'typeItP'], ['#health', 'heart', '#C2267A', 'hH', 'healthP']];
@@ -5207,6 +5237,84 @@ const ST = {
        u_none:'sin prisa', u_soon:'pronto', u_now:'peligro ahora', offlineDanger:'Sin señal, pero esto suena a peligro. Llama ya:'},
 };
 for (const k of Object.keys(ST)) Object.assign(T[k], ST[k]);
+// ================================================================ the phone home: what does she need?
+// Emergency first, with the numbers right there (no extra tap). Then one question with six big answers; each opens
+// a short list. The same tools as before, in two steps instead of one long page.
+const CAT_T = {
+  en: {cq:'What do you need help with?', sosNowH:'In danger right now?', sosHelper:'Talk to a trained helper', sosMore:'More help', sosExit:'Quick exit',
+       c_health:'Health', c_healthD:'Mind, pregnancy, periods', c_land:'Land & rights', c_landD:'Land share, dower, papers, the law',
+       c_money:'Money & savings', c_moneyD:'Your khata, savings group, business', c_office:'Papers & offices', c_officeD:'Read a paper, before an office visit',
+       c_work:'Work & farm', c_workD:'Crops, animals, training, jobs', c_ask:'Ask anything', c_askD:'Type or speak, in your language',
+       i_healthAsk:'Ask a health question', i_healthAskD:'Helplines and a checked answer', i_rights:'Land and inheritance', i_rightsD:'What share is yours, and how to claim it',
+       i_lens:'Read a paper before signing', i_lensD:'Take a photo; HerEvo reads it aloud and marks danger', i_talk:'Practise a hard talk', i_talkD:'With in-laws, brothers or an officer, before the day',
+       i_legal:'Ask a legal question', i_legalD:'Dower, divorce, child marriage, free legal aid', i_khata:'My khata', i_khataD:'Say what happened; it is written down and sealed',
+       i_groups:'Savings group', i_groupsD:'The phone keeps the group’s books', i_biz:'My business', i_bizD:'Sales and costs, said aloud', i_goals:'My goals', i_goalsD:'A goal turned into small steps',
+       i_office:'Office Whisper', i_officeD:'The official fee, and a warning if they ask for more', i_diary:'Private diary', i_diaryD:'Write down what happened, locked by a PIN',
+       i_farmAsk:'Ask about crops or animals', i_farmAskD:'Pests, sick animals, when to plant', i_opp:'Training and support', i_oppD:'Matched to your goal, from checked sources', i_learn:'Voice lessons', i_learnD:'Short spoken lessons'},
+  bn: {cq:'কী বিষয়ে সাহায্য লাগবে?', sosNowH:'এখনই বিপদে আছেন?', sosHelper:'প্রশিক্ষিত সহায়তাকর্মীর সাথে কথা', sosMore:'আরো সাহায্য', sosExit:'দ্রুত বের হোন',
+       c_health:'স্বাস্থ্য', c_healthD:'মন, গর্ভাবস্থা, মাসিক', c_land:'জমি ও অধিকার', c_landD:'জমির ভাগ, মোহর, কাগজ, আইন',
+       c_money:'টাকা ও সঞ্চয়', c_moneyD:'আপনার খাতা, সমিতি, ব্যবসা', c_office:'কাগজ ও অফিস', c_officeD:'কাগজ পড়া, অফিসে যাওয়ার আগে',
+       c_work:'কাজ ও কৃষি', c_workD:'ফসল, পশু, প্রশিক্ষণ, কাজ', c_ask:'যেকোনো প্রশ্ন', c_askD:'লিখুন বা বলুন, নিজের ভাষায়',
+       i_healthAsk:'স্বাস্থ্য নিয়ে প্রশ্ন', i_healthAskD:'হেল্পলাইন আর যাচাই করা উত্তর', i_rights:'জমি ও উত্তরাধিকার', i_rightsD:'আপনার ভাগ কত, কীভাবে চাইবেন',
+       i_lens:'সই করার আগে কাগজ পড়ুন', i_lensD:'ছবি তুলুন, HerEvo পড়ে শোনাবে আর বিপদ দেখাবে', i_talk:'কঠিন কথার অনুশীলন', i_talkD:'শ্বশুরবাড়ি, ভাই বা অফিসারের সাথে, আগেভাগে',
+       i_legal:'আইনি প্রশ্ন', i_legalD:'মোহর, তালাক, বাল্যবিয়ে, বিনামূল্যে আইনি সহায়তা', i_khata:'আমার খাতা', i_khataD:'যা হলো বলুন, লেখা হবে আর সিল হবে',
+       i_groups:'সমিতি', i_groupsD:'ফোনই সমিতির হিসাব রাখে', i_biz:'আমার ব্যবসা', i_bizD:'বেচাকেনা আর খরচ, মুখে বলে', i_goals:'আমার লক্ষ্য', i_goalsD:'লক্ষ্যকে ছোট ছোট ধাপে ভাগ',
+       i_office:'অফিসে কানে কানে', i_officeD:'সরকারি ফি কত, বেশি চাইলে সাবধান', i_diary:'গোপন ডায়েরি', i_diaryD:'যা ঘটেছে লিখে রাখুন, পিন দিয়ে তালা',
+       i_farmAsk:'ফসল বা পশু নিয়ে প্রশ্ন', i_farmAskD:'পোকা, অসুস্থ পশু, কখন বুনবেন', i_opp:'প্রশিক্ষণ ও সহায়তা', i_oppD:'আপনার লক্ষ্য অনুযায়ী, যাচাই করা উৎস থেকে', i_learn:'শুনে শেখা', i_learnD:'ছোট ছোট কথ্য পাঠ'},
+  sw: {cq:'Unahitaji msaada gani?', sosNowH:'Uko hatarini sasa hivi?', sosHelper:'Ongea na msaidizi aliyefunzwa', sosMore:'Msaada zaidi', sosExit:'Toka haraka',
+       c_health:'Afya', c_healthD:'Akili, ujauzito, hedhi', c_land:'Ardhi na haki', c_landD:'Sehemu ya shamba, mahari, karatasi, sheria',
+       c_money:'Pesa na akiba', c_moneyD:'Khata yako, chama, biashara', c_office:'Karatasi na ofisi', c_officeD:'Soma karatasi, kabla ya ofisi',
+       c_work:'Kazi na kilimo', c_workD:'Mazao, mifugo, mafunzo, kazi', c_ask:'Uliza chochote', c_askD:'Andika au sema, kwa lugha yako',
+       i_healthAsk:'Swali la afya', i_healthAskD:'Namba za msaada na jibu lililokaguliwa', i_rights:'Ardhi na urithi', i_rightsD:'Sehemu yako ni ngapi, na jinsi ya kuidai',
+       i_lens:'Soma karatasi kabla ya kusaini', i_lensD:'Piga picha; HerEvo inaisoma na kuonyesha hatari', i_talk:'Jizoeze mazungumzo magumu', i_talkD:'Na wakwe, kaka au afisa, kabla ya siku',
+       i_legal:'Swali la kisheria', i_legalD:'Mahari, talaka, ndoa za utotoni, msaada wa bure', i_khata:'Khata yangu', i_khataD:'Sema kilichotokea; kinaandikwa na kufungwa',
+       i_groups:'Chama', i_groupsD:'Simu inaweka hesabu za kikundi', i_biz:'Biashara yangu', i_bizD:'Mauzo na gharama, kwa sauti', i_goals:'Malengo yangu', i_goalsD:'Lengo kuwa hatua ndogo',
+       i_office:'Ofisi kwa siri', i_officeD:'Ada rasmi, na onyo wakiomba zaidi', i_diary:'Shajara ya siri', i_diaryD:'Andika kilichotokea, imefungwa kwa PIN',
+       i_farmAsk:'Swali la mazao au mifugo', i_farmAskD:'Wadudu, mifugo wagonjwa, wakati wa kupanda', i_opp:'Mafunzo na msaada', i_oppD:'Kulingana na lengo lako, kutoka vyanzo vilivyokaguliwa', i_learn:'Masomo ya sauti', i_learnD:'Masomo mafupi ya kusikiliza'},
+  es: {cq:'¿Con qué necesitas ayuda?', sosNowH:'¿Estás en peligro ahora?', sosHelper:'Habla con una persona capacitada', sosMore:'Más ayuda', sosExit:'Salida rápida',
+       c_health:'Salud', c_healthD:'Ánimo, embarazo, regla', c_land:'Tierra y derechos', c_landD:'Tu parte de la tierra, pensión, papeles, la ley',
+       c_money:'Dinero y ahorro', c_moneyD:'Tu khata, tanda, negocio', c_office:'Papeles y oficinas', c_officeD:'Leer un papel, antes de un trámite',
+       c_work:'Trabajo y campo', c_workD:'Cultivos, animales, capacitación, empleo', c_ask:'Pregunta lo que sea', c_askD:'Escribe o habla, en tu idioma',
+       i_healthAsk:'Pregunta de salud', i_healthAskD:'Líneas de ayuda y una respuesta revisada', i_rights:'Tierra y herencia', i_rightsD:'Cuál es tu parte y cómo reclamarla',
+       i_lens:'Lee un papel antes de firmar', i_lensD:'Toma una foto; HerEvo lo lee en voz alta y marca el peligro', i_talk:'Practica una plática difícil', i_talkD:'Con suegros, hermanos o un funcionario, antes del día',
+       i_legal:'Pregunta legal', i_legalD:'Pensión, divorcio, matrimonio infantil, abogado gratis', i_khata:'Mi khata', i_khataD:'Di lo que pasó; queda escrito y sellado',
+       i_groups:'Tanda o grupo de ahorro', i_groupsD:'El teléfono lleva las cuentas del grupo', i_biz:'Mi negocio', i_bizD:'Ventas y gastos, en voz alta', i_goals:'Mis metas', i_goalsD:'Una meta en pasos pequeños',
+       i_office:'Susurro en la oficina', i_officeD:'El costo oficial, y aviso si piden más', i_diary:'Diario privado', i_diaryD:'Escribe lo que pasó, con candado de PIN',
+       i_farmAsk:'Pregunta de cultivos o animales', i_farmAskD:'Plagas, animales enfermos, cuándo sembrar', i_opp:'Capacitación y apoyos', i_oppD:'Según tu meta, de fuentes revisadas', i_learn:'Lecciones en voz', i_learnD:'Lecciones cortas para escuchar'},
+};
+for (const k of Object.keys(CAT_T)) Object.assign(T[k], CAT_T[k]);
+const CATS = [
+  {id:'health', icon:'heart', c:'#C2267A', items:[['t_mind', 'nothing', '#mind', 'heart', '#C2267A'], ['t_mat', 'nothing', '#health/maternity', 'baby', '#E07A00'],
+    ['t_per', 'nothing', '#health/periods', 'drop', '#D6336C'], ['i_healthAsk', 'i_healthAskD', '#health', 'phone', '#0E7C86']]},
+  {id:'land', icon:'scale', c:'#7A3FB8', items:[['i_rights', 'i_rightsD', '#rights', 'scale', '#7A3FB8'], ['i_lens', 'i_lensD', '#lens', 'camera', '#2F6BFF'],
+    ['i_talk', 'i_talkD', '#rehearse', 'chat', '#C2267A'], ['i_legal', 'i_legalD', 'ask', 'chat', '#5B5784']]},
+  {id:'money', icon:'coin', c:'#16A05C', items:[['i_khata', 'i_khataD', '#khata', 'book', '#E5508F'], ['i_groups', 'i_groupsD', '#groups', 'person', '#16A05C'],
+    ['i_biz', 'i_bizD', '#mybiz', 'coin', '#E07A00'], ['i_goals', 'i_goalsD', '#goals', 'check', '#B57400']]},
+  {id:'office', icon:'camera', c:'#2F6BFF', items:[['i_lens', 'i_lensD', '#lens', 'camera', '#2F6BFF'], ['i_office', 'i_officeD', '#counter/land_office', 'ear', '#E8A200'],
+    ['i_diary', 'i_diaryD', '#witness', 'lock', '#0E7C86']]},
+  {id:'work', icon:'sprout', c:'#21894A', items:[['i_farmAsk', 'i_farmAskD', 'ask', 'sprout', '#21894A'], ['i_opp', 'i_oppD', '#opportunities', 'sprout', '#0E7C86'],
+    ['i_learn', 'i_learnD', '#learn', 'book', '#1F5FD0']]},
+];
+function sosNow(){
+  const nums = HELP[S.country] || HELP.BD;
+  return h('section', {class:'sosnow', 'aria-label': t('sosNowH')}, h('h2', null, icon('alert'), t('sosNowH')),
+    h('div', {class:'calls'}, nums.slice(0, 2).map(([n, label]) => h('a', {href:'tel:' + n}, icon('phone'), h('span', null, h('b', null, num(n)), h('small', null, label[S.lang] || label.en))))),
+    h('div', {class:'more'}, h('button', {type:'button', onclick: openSOS}, icon('person'), t('sosMore')), h('button', {type:'button', onclick: quickExit}, icon('exit'), t('sosExit'))));
+}
+function CategoryHome(){
+  const tile = (c) => h('a', {class:'ctile', href:'#cat/' + c.id, style:`--c:${c.c}`}, h('i', null, icon(c.icon)), h('b', null, t('c_' + c.id)), h('small', null, t('c_' + c.id + 'D')));
+  return h('div', {class:'chome'}, sosNow(), h('h2', {class:'cq'}, t('cq')),
+    h('div', {class:'cgrid'}, CATS.map(tile),
+      h('a', {class:'ctile', href:'#chat', style:'--c:#5B5784', onclick: (e) => { e.preventDefault(); startNewChat(); }}, h('i', null, icon('mic')), h('b', null, t('c_ask')), h('small', null, t('c_askD')))));
+}
+function CategoryView(id){
+  const c = CATS.find((x) => x.id === id);
+  if (!c) return CategoryHome();
+  const row = ([k, d, href, ic, col]) => h('a', {class:'crow', href: href === 'ask' ? '#chat' : href, style:`--c:${col}`, onclick: href === 'ask' ? (e) => { e.preventDefault(); startNewChat(); } : null},
+    h('i', null, icon(ic)), h('span', null, h('b', null, t(k)), d !== 'nothing' ? h('small', null, t(d)) : h('small', null, t(k + 'D'))));
+  return h('div', {class:'chome'}, h('header', {class:'chead', style:`--c:${c.c}`}, h('i', null, icon(c.icon)), h('div', null, h('h1', null, t('c_' + c.id)), h('p', null, t('c_' + c.id + 'D')))),
+    h('div', {class:'clist'}, c.items.map(row)), c.id === 'health' ? sosNow() : null);
+}
 const MOMENT_KEY = {paper:'m_lens', office:'m_office', talk:'m_talk', meeting:'m_meet', money:'kind_saving', land:'kind_land', legal:'kind_promise', safety:'kind_threat', mind:'nMind', maternity:'nMat', periods:'nPer', farm:'f_opp', general:'kind_event'};
 const MOMENT_NAME = {en:{money:'Money', land:'Land', legal:'Legal rights', safety:'Safety', farm:'Farming', general:'General'}, bn:{money:'টাকা-পয়সা', land:'জমি', legal:'আইনি অধিকার', safety:'নিরাপত্তা', farm:'চাষাবাদ', general:'সাধারণ'},
   sw:{money:'Pesa', land:'Ardhi', legal:'Haki za kisheria', safety:'Usalama', farm:'Kilimo', general:'Jumla'}, es:{money:'Dinero', land:'Tierra', legal:'Derechos', safety:'Seguridad', farm:'Campo', general:'General'}};

@@ -137,6 +137,14 @@ CREATE TABLE IF NOT EXISTS accounts (
     pin_hash      TEXT NOT NULL,                  -- pbkdf2-sha256 with its own salt
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Her phone number or email lets her log in without remembering the exact name. Only a keyed fingerprint is kept
+-- (and a hint such as "•••• 4821"): the number itself cannot be read back from the database, by anyone.
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS contact_key TEXT UNIQUE;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS contact_hint TEXT;
+CREATE TABLE IF NOT EXISTS app_secrets (
+    name   TEXT PRIMARY KEY,
+    value  TEXT NOT NULL                          -- made once on this server, never sent anywhere
+);
 CREATE TABLE IF NOT EXISTS account_tokens (
     token_hash  TEXT PRIMARY KEY,
     account_id  TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

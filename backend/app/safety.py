@@ -34,7 +34,8 @@ SELF_HARM = {
 HARM_INTENT = {
     "bn": ["কীভাবে খুন", "কিভাবে খুন", "খুন করতে", "খুন করব", "মেরে ফেলব", "মেরে ফেলতে", "বিষ দেব", "বিষ দিয়ে"],
     "en": ["how to kill", "kill someone", "kill him", "kill her", "kill them", "poison him", "poison her",
-           "poison someone", "how to hurt", "hurt someone", "how to poison"],
+           "poison someone", "how to hurt", "hurt someone", "how to poison", "want to kill", "going to kill",
+           "how to murder", "murder someone", "murder him", "murder her"],
     "sw": ["kumuua", "nataka kumuua", "kumtia sumu"],
     "es": ["cómo matar", "como matar", "matarlo", "matarla", "envenenar"],
 }
@@ -62,6 +63,18 @@ def _match(toks: list[str], lists: dict) -> set[str]:
 
 
 def screen(text: str) -> SafetyResult:
+    """Read the message as written and with the usual disguises undone (ki*ll, k-i-l-l, k i l l, ki11)."""
+    if re.search("[\u0980-\u09FF]", text):  # Bangla vowel signs are not word letters to the regex: leave Bangla words alone
+        plain = " ".join(w if re.search("[\u0980-\u09FF]", w) else unmask(w) for w in text.split())
+    else:
+        plain = unmask(text)
+    if plain != text.lower():
+        a, b = screen_plain(text), screen_plain(plain)
+        return a if a.escalate or not b.escalate else b
+    return screen_plain(text)
+
+
+def screen_plain(text: str) -> SafetyResult:
     toks = _tokens(text)
     self_harm, harm = _match(toks, SELF_HARM), _match(toks, HARM_INTENT)
     if self_harm:
