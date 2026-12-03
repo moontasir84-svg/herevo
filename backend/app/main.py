@@ -782,6 +782,167 @@ def _group(gid: str, session_id: str, authorization: str | None) -> dict:
     return g
 
 
+# ---------------------------------------------------------------- the khata: her record, sealed
+class KhataSay(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    text: str = Field(min_length=1, max_length=2000)
+    lang: str = "bn"
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+
+
+class KhataEntry(BaseModel):
+    kind: str = Field(max_length=20)
+    title: str = Field(min_length=1, max_length=200)
+    amount: float | None = None
+    person: str | None = Field(default=None, max_length=60)
+    place: str | None = Field(default=None, max_length=80)
+    happened_on: str | None = Field(default=None, max_length=10)
+    said: str | None = Field(default=None, max_length=600)
+    source: str = Field(default="text", pattern="^(voice|text|paper|office|meeting|diary|case)$")
+
+
+class KhataComing(BaseModel):
+    what: str = Field(min_length=1, max_length=200)
+    due_at: str = Field(max_length=40)
+    kind: str = Field(default="other", pattern="^(office|hearing|loan|health|meeting|other)$")
+
+
+class KhataSave(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    entries: list[KhataEntry] = Field(default_factory=list, max_length=10)
+    coming: list[KhataComing] = Field(default_factory=list, max_length=5)
+    lang: str = "bn"
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+
+
+class WitnessIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    name: str = Field(min_length=1, max_length=40)
+    said: str | None = Field(default=None, max_length=300)
+
+
+class VoidIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    why: str | None = Field(default=None, max_length=300)
+
+
+class ConsentIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    partner: str = Field(min_length=2, max_length=80)
+    purpose: str = Field(pattern="^(credit|legal|programme)$")
+    said: str | None = Field(default=None, max_length=300)
+    days: int = Field(default=30, ge=1, le=365)
+
+
+class SampleKhataIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+    lang: str = Field(default="bn", pattern="^(bn|en|sw|es)$")
+
+
+class CallIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    lang: str = "bn"
+
+
+@app.get("/v1/khata")
+def khata_get(session_id: str, authorization: str | None = Header(default=None)):
+    """Her khata: the sealed entries, totals, whether the seal holds, what is coming up and who can see it."""
+    from . import khata
+    owner = _owner(session_id, authorization)
+    return {"entries": khata.entries(owner), "totals": khata.totals(owner), "seal": khata.verify(owner),
+            "coming": khata.reminders(owner), "consents": khata.consents(owner)}
+
+
+@app.post("/v1/khata/understand")
+def khata_understand(body: KhataSay, authorization: str | None = Header(default=None)):
+    """What she said, as entries for her to check. Nothing is written until she confirms."""
+    from . import khata
+    _owner(body.session_id, authorization)
+    lang = _tool_guard(body.session_id, body.lang)
+    return _logged("khata", lang, body.country, lambda: khata.proposal(body.text, lang, body.country))
+
+
+@app.post("/v1/khata")
+def khata_save(body: KhataSave, authorization: str | None = Header(default=None)):
+    import datetime as dt
+
+    from . import khata
+    owner = _owner(body.session_id, authorization)
+    if rate_limited("khata:" + body.session_id, 120):
+        raise HTTPException(429, "Too many entries. Please wait a few minutes.")
+    sealed = [khata.add(owner, e.model_dump(), body.lang, body.country) for e in body.entries]
+    coming = []
+    for c in body.coming:
+        try:
+            when = dt.datetime.fromisoformat(c.due_at)
+        except ValueError:
+            raise HTTPException(422, "due_at must be a date and time")
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=dt.timezone.utc)
+        coming.append(khata.add_reminder(owner, when, c.what, c.kind, None, body.lang))
+    return {"sealed": sealed, "coming": coming, "seal": khata.verify(owner)}
+
+
+@app.post("/v1/khata/{seq}/witness")
+def khata_witness(seq: int, body: WitnessIn, authorization: str | None = Header(default=None)):
+    from . import khata
+    try:
+        return khata.witness(_owner(body.session_id, authorization), seq, body.name, body.said)
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+
+
+@app.post("/v1/khata/{seq}/void")
+def khata_void(seq: int, body: VoidIn, authorization: str | None = Header(default=None)):
+    from . import khata
+    try:
+        return khata.void(_owner(body.session_id, authorization), seq, body.why)
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/v1/khata/consent")
+def khata_consent(body: ConsentIn, authorization: str | None = Header(default=None)):
+    from . import khata
+    return khata.give_consent(_owner(body.session_id, authorization), body.partner, body.purpose, body.said, body.days)
+
+
+@app.delete("/v1/khata/consent/{token}")
+def khata_revoke(token: str, session_id: str, authorization: str | None = Header(default=None)):
+    from . import khata
+    if not khata.revoke(_owner(session_id, authorization), token):
+        raise HTTPException(404, "No such consent")
+    return {"revoked": True}
+
+
+@app.get("/v1/proof/{token}")
+def khata_proof(token: str):
+    """For a partner: a proof of her record while she allows it. No name, no words, no other people."""
+    from . import khata
+    if rate_limited("proof:" + token, 60):
+        raise HTTPException(429, "Too many checks")
+    p = khata.proof(token)
+    if p is None:
+        raise HTTPException(404, "No such code")
+    return p
+
+
+@app.post("/v1/khata/sample")
+def khata_sample(body: SampleKhataIn, authorization: str | None = Header(default=None)):
+    from . import khata
+    return khata.make_sample(_owner(body.session_id, authorization), body.country, body.lang)
+
+
+@app.post("/v1/reminders/{rid}/call")
+def reminder_call(rid: int, body: CallIn, authorization: str | None = Header(default=None)):
+    from . import khata
+    r = khata.call_script(_owner(body.session_id, authorization), rid, body.lang)
+    if r is None:
+        raise HTTPException(404, "No such reminder")
+    return r
+
+
 class GroupIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     name: str = Field(min_length=2, max_length=60)

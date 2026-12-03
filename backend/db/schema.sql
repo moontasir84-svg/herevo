@@ -284,3 +284,58 @@ CREATE TABLE IF NOT EXISTS tts_cache (
     audio       BYTEA NOT NULL,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- ---------------------------------------------------------------- the khata: her record, sealed
+-- Every entry is chained to the one before it by a fingerprint (sha256), so nobody can quietly change or remove
+-- one later. Mistakes are never edited away: a new entry voids the old one, as in any honest ledger.
+CREATE TABLE IF NOT EXISTS khata (
+    id           BIGSERIAL PRIMARY KEY,
+    owner        TEXT NOT NULL,
+    seq          INT NOT NULL,
+    kind         TEXT NOT NULL,     -- saving | repayment | loan | income | expense | office_fee | bribe_ask | promise | threat | paper | health | land | event | void
+    title        TEXT NOT NULL,
+    amount       NUMERIC,
+    currency     TEXT,
+    person       TEXT,
+    place        TEXT,
+    happened_on  DATE NOT NULL,
+    said         TEXT,              -- her own words, only if she keeps them
+    source       TEXT NOT NULL,     -- voice | text | paper | office | meeting | diary | case | sample
+    lang         TEXT NOT NULL DEFAULT 'bn',
+    country      TEXT NOT NULL DEFAULT 'BD',
+    voids        INT,
+    witnesses    JSONB NOT NULL DEFAULT '[]',
+    prev_hash    TEXT NOT NULL,
+    hash         TEXT NOT NULL,
+    sample       BOOLEAN NOT NULL DEFAULT false,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (owner, seq)
+);
+-- A partner (lender, legal aid, programme) sees a proof only while she allows it, and never her words.
+CREATE TABLE IF NOT EXISTS khata_consents (
+    token        TEXT PRIMARY KEY,
+    owner        TEXT NOT NULL,
+    partner      TEXT NOT NULL,
+    purpose      TEXT NOT NULL,     -- credit | legal | programme
+    said         TEXT,
+    expires_at   TIMESTAMPTZ NOT NULL,
+    revoked      BOOLEAN NOT NULL DEFAULT false,
+    views        INT NOT NULL DEFAULT 0,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS khata_consents_owner ON khata_consents (owner);
+-- What is coming up: HerEvo calls her about it, so she never has to remember or ask.
+CREATE TABLE IF NOT EXISTS reminders (
+    id           BIGSERIAL PRIMARY KEY,
+    owner        TEXT NOT NULL,
+    due_at       TIMESTAMPTZ NOT NULL,
+    what         TEXT NOT NULL,
+    kind         TEXT NOT NULL DEFAULT 'other',   -- office | hearing | loan | health | meeting | other
+    href         TEXT,
+    lang         TEXT NOT NULL DEFAULT 'bn',
+    status       TEXT NOT NULL DEFAULT 'planned', -- planned | called | done
+    source       TEXT NOT NULL DEFAULT 'her',
+    sample       BOOLEAN NOT NULL DEFAULT false,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS reminders_owner ON reminders (owner, due_at);

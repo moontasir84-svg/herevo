@@ -1034,6 +1034,97 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .helpernote{display:flex;gap:10px;align-items:flex-start;margin:0 auto 6px;width:100%;max-width:980px;box-sizing:border-box;padding:10px 14px;border-radius:14px;background:var(--witness-2);color:var(--ink);font-size:13.5px;line-height:1.45}
 .helpernote svg{flex:none;width:18px;height:18px;color:var(--witness);margin-top:1px}
 .resend{display:flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:999px;padding:6px 12px;background:#E5484D;color:#fff;font-weight:700;font-size:13px}.resend svg{width:14px;height:14px}
+.khatabtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--night);color:#fff}.khatabtn svg{width:18px;height:18px}
+.khatabtn.done{background:var(--good)}
+
+/* ---- the khata ---- */
+.kpanel{display:grid;gap:14px;min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}
+.kpanel>*,.lhome>*,.kdemo>*{min-width:0}
+.kbody em{margin-left:6px}
+
+.khead2{display:grid;gap:12px;padding:18px;border-radius:24px;background:var(--stage,#17142F);color:#F3F0FA}
+.kh2t{display:flex;gap:12px;align-items:flex-start}.kh2t h2{margin:0;font-family:var(--f-display);font-size:24px;color:#fff}.kh2t p{margin:4px 0 0;color:#CFC9E6;font-size:14px;line-height:1.5}
+.kbook{flex:none;width:46px;height:46px;border-radius:14px;background:#E5508F;display:flex;align-items:center;justify-content:center;color:#fff}.kbook svg{width:24px;height:24px}
+.kseal2{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.kseal2 svg{width:15px;height:15px}.kseal2.ok{background:rgba(61,220,151,.16);color:#3DDC97}.kseal2.bad{background:rgba(255,90,95,.2);color:#FF8A8D}
+.kstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kstats div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07)}.kstats b{display:block;font-family:var(--f-display);font-size:19px;color:#fff}.kstats small{color:#B9B3D6;font-size:12px}
+.kcap{display:flex;gap:12px;align-items:center;padding:12px;border-radius:22px;background:var(--surface);border:1.5px solid var(--line)}
+.kmic{flex:none;width:64px;height:64px;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 35% 30%,#FF8CBC,#E5307A 60%,#B0175C);box-shadow:0 10px 24px rgba(229,48,122,.35);display:flex;align-items:center;justify-content:center}
+.kmic svg{width:28px;height:28px}.kmic.on{animation:pulse2 1.2s infinite}
+.kcapr{flex:1;min-width:0;display:grid;gap:6px}.kcapr>b{font-size:16px}
+.kcapr .ktype{padding:4px 4px 4px 12px}.kcam{flex:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#2F6BFF;background:var(--lens-2)}.kcam svg{width:20px;height:20px;color:#2F6BFF}
+.ksec2{display:grid;gap:10px}.ksec2>h3{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px}.ksec2>h3 svg{width:20px;height:20px;color:var(--shapla)}
+.ksec2>h3 small{font-weight:600;font-size:13px;color:var(--muted)}
+.kcoming{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kcoming li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.kdate{flex:none;width:48px;text-align:center;border-radius:12px;background:var(--counter-2);padding:4px 0}.kdate b{display:block;font-size:20px;line-height:1.1}.kdate small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.kwhat{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.4}
+.kcallb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:999px;border:0;background:var(--good);color:#fff;font-weight:800;font-size:13px}.kcallb svg{width:17px;height:17px}
+.kmonth{display:grid;gap:6px}.kmh{font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.kents{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.kents li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.kents li:hover{border-color:var(--shapla)}.kents li.voided{opacity:.55}.kents li.voided b{text-decoration:line-through}.kents li.isvoid{cursor:default;background:transparent;border-style:dashed}
+.kk{flex:none;width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center}.kk svg{width:18px;height:18px}
+.kbody{flex:1;min-width:0;display:grid}.kbody b{font-size:15px;line-height:1.35}.kbody small{color:var(--muted);font-size:12.5px}
+.kbody em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--good)}.kbody em svg{width:13px;height:13px}
+.kamt{flex:none;font-weight:800;font-size:14.5px}.kamt.in{color:var(--good)}
+.kseal3{flex:none;font-size:10.5px;color:var(--muted);font-family:var(--f-mono,monospace)}
+@media (max-width:520px){.kseal3{display:none}}
+.kconsents{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kconsents li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.kconsents li.off{opacity:.55}.kconsents li>span:nth-child(2){flex:1;min-width:0;display:grid}.kconsents small{color:var(--muted);font-size:12.5px}
+.kconsents .kmono{font-weight:800;font-size:13px;color:var(--good)}
+.kempty{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--surface);border:1.5px dashed var(--line)}.kempty p{margin:0;color:var(--muted)}
+.kmore{justify-self:start;font-weight:800;color:var(--shapla);text-decoration:none}
+.kconfs{display:grid;gap:8px;margin:10px 0 14px}
+.kconf{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.kconf input{width:20px;height:20px;flex:none}
+.kent{display:flex;gap:10px;align-items:center;min-width:0}.kent b{display:block}.kent small{display:block;color:var(--muted);font-size:12.5px}
+.kseal{font-family:var(--f-mono,monospace);font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}.kseal svg{width:14px;height:14px}
+.kwits{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.kwits li{display:flex;gap:6px;align-items:center}.kwits svg{width:15px;height:15px;color:var(--good)}
+.kpurp{display:grid;gap:8px;margin:6px 0 12px}.kpurp label{display:flex;gap:8px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.kcode{font-family:var(--f-mono,monospace);font-size:30px;font-weight:800;letter-spacing:.06em;text-align:center;padding:16px;border-radius:16px;background:var(--good-2);color:var(--good);margin:8px 0}
+.kcall{display:grid;justify-items:center;gap:10px;text-align:center;padding:10px 0}
+.kring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--good-2);animation:ring 1s ease-in-out infinite}
+.kring.on{animation:none}.kring span svg,.kring span img{width:56px;height:56px}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(22,160,92,.45)}50%{box-shadow:0 0 0 18px rgba(22,160,92,0)}}
+.kcall>b{font-size:20px}.kcall>p{margin:0;color:var(--muted)}.kscript{font-size:17px!important;color:var(--ink)!important;line-height:1.6;max-width:32em}
+.kcallbtns{display:flex;gap:28px;margin-top:8px}
+.kcallbtns button{display:grid;justify-items:center;gap:6px;border:0;background:none;font-weight:800;font-size:13px;color:var(--ink)}
+.kcallbtns button svg{width:30px;height:30px;padding:17px;box-sizing:content-box;border-radius:50%;color:#fff}
+.kcallbtns .no svg{background:#E5484D}.kcallbtns .yes svg{background:#16A05C}
+.kproof{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--surface);border:1.5px solid var(--good);margin-top:12px}
+.kproof.off{border-color:var(--danger);display:flex;align-items:center;gap:10px}.kproof.off svg{width:20px;height:20px;color:var(--danger)}
+.kprow{display:flex;justify-content:space-between;gap:10px;align-items:center}.kpok{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--good)}.kpok svg{width:18px;height:18px}
+.kpseal{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14px}.kpseal svg{width:17px;height:17px}
+.kpseal.ok{background:var(--good-2);color:var(--good)}.kpseal.bad{background:var(--danger-2);color:var(--danger)}
+.kpmeta{display:flex;flex-wrap:wrap;gap:6px}.kpmeta span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.kpnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.kpnums div{padding:10px;border-radius:12px;background:var(--paper)}.kpnums b{display:block;font-size:22px;font-family:var(--f-display)}.kpnums small{color:var(--muted);font-size:12px}
+.kptable{width:100%;border-collapse:collapse;font-size:14px}.kptable td{padding:6px 4px;border-bottom:1px solid var(--line)}.kptable td:first-child{display:flex;align-items:center;gap:8px}.kptable td:last-child{text-align:right;font-weight:800}
+.kptable .kk{width:26px;height:26px;border-radius:8px}.kptable .kk svg{width:14px;height:14px}
+.kptl{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}.kptl li span.kmono{color:var(--muted);margin-right:6px}.kptl b{margin-right:6px}.kptl em{font-style:normal;color:var(--good);margin-left:6px;display:inline-flex;gap:3px;align-items:center}.kptl em svg{width:12px;height:12px}
+.kpnote{margin:0;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12.5px}.kpnote svg{width:14px;height:14px;flex:none}
+.kmoms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kmoms a{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--surface));text-decoration:none;color:var(--ink);text-align:center}
+.kmoms i{width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.kmoms i svg{width:21px;height:21px}.kmoms b{font-size:12.5px;line-height:1.25}
+.lmh{margin:10px 2px 0;font-family:var(--f-display);font-size:20px}
+.ksystem{display:grid;gap:12px;padding:24px;border-radius:28px;background:var(--k-card);border:1px solid var(--k-line);box-shadow:var(--shadow)}
+.ksystem h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(26px,2.6vw,36px);line-height:1.15;text-wrap:balance}
+.ksystem>p{margin:0;color:var(--k-soft);font-size:16.5px;line-height:1.6;max-width:62em}
+.sysflow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+@media (min-width:1000px){.sysflow{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch}}
+.sysbox{position:relative;display:grid;gap:6px;align-content:start;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--c) 9%,var(--k-card));border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.sysbox .sbi{width:42px;height:42px;border-radius:13px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.sysbox .sbi svg{width:22px;height:22px}
+.sysbox b{font-size:17px}.sysbox small{color:var(--k-mute);font-size:13.5px;line-height:1.45}
+.sysbox .sbs{font-size:13px;font-weight:800;color:var(--c)}
+.sysbox .sbb{position:absolute;right:12px;top:12px;font-family:var(--f-mono);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--c);color:#fff}
+.sysarr{display:flex;align-items:center;justify-content:center;color:var(--k-mute)}.sysarr svg{width:22px;height:22px}
+@media (max-width:999px){.sysarr{transform:rotate(90deg);height:22px}}
+.kdemo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1100px){.kdemo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.kdemo .hl{max-width:none}
+.kcapr{grid-template-columns:minmax(0,1fr)}.ktype input{width:100%}
+@media (max-width:560px){.kcallb{font-size:0;gap:0;padding:0;width:44px;justify-content:center}.kcallb svg{width:19px;height:19px}.kcap{gap:10px;padding:10px}.kmic{width:54px;height:54px}.kcapr .ktype button{padding:0 12px}.kcam{display:none}}
 /* ---- her health ---- */
 .hl{max-width:980px;margin:0 auto;display:grid;gap:16px;width:100%}
 .hlhead h1{margin:0;font-family:var(--f-display);font-size:28px}.hlhead p{margin:4px 0 0;color:var(--muted);font-size:15.5px;max-width:60em}
@@ -1985,7 +2076,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.11.30b';
+const HEREVO_VERSION = '2026.12.03a';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2001,14 +2092,14 @@ function navs(key){
     [['lens', 'camera', '#2F6BFF', 'm_lens', 'bVision'], ['counter', 'ear', '#E8A200', 'm_office', 'bLive'], ['rehearse', 'chat', '#C2267A', 'm_talk', 'bVoice'], ['groups', 'person', '#16A05C', 'm_meet', 'bLive']]
       .map((n) => item(n, n[0] === 'counter' ? '#counter/land_office' : null)),
     h('div', {class:'grp'}, t('gHer')),
-    [['home', 'grid', '#E5508F', 'nConsole'], ['goals', 'check', '#B57400', 'nCases'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
+    [['khata', 'book', '#E5508F', 'kH'], ['home', 'grid', '#5B5784', 'nConsole'], ['goals', 'check', '#B57400', 'nCases'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
     h('div', {class:'grp'}, t('gHealth')),
     item(['mind', 'heart', '#C2267A', 'nMind']), item([key === 'health' && location.hash.includes('maternity') ? 'health' : 'h-mat', 'baby', '#E07A00', 'nMat'], '#health/maternity'),
     item([key === 'health' && location.hash.includes('periods') ? 'health' : 'h-per', 'drop', '#D6336C', 'nPer'], '#health/periods'),
     h('details', {class:'navgrp', open: key === 'chat' || null}, h('summary', {class:'grp'}, t('nAskH')),
       h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')), hist),
     h('div', {class:'grp'}, t('gPartners')),
-    [['portal', 'scale', '#7A3FB8', 'portalH'], ['programme', 'chart', '#0E7C86', 'programmeT'], ['command', 'grid', '#5B5784', 'cmdH'], ['business', 'coin', '#21894A', 'nBiz'], ['world', 'globe', '#1F5FD0', 'nWorld']].map((n) => item(n)),
+    [['proof', 'lock', '#16A05C', 'prH'], ['portal', 'scale', '#7A3FB8', 'portalH'], ['programme', 'chart', '#0E7C86', 'programmeT'], ['command', 'grid', '#5B5784', 'cmdH'], ['business', 'coin', '#21894A', 'nBiz'], ['world', 'globe', '#1F5FD0', 'nWorld']].map((n) => item(n)),
     h('span', {class:'sp'}),
     h('div', {class:'accbox'}, ACCOUNT ? [h('span', {class:'av'}, initial(ACCOUNT.name)), h('b', null, ACCOUNT.name), h('button', {type:'button', onclick: openAccount}, t('account'))]
       : [h('span', {class:'av'}, icon('user')), h('b', null, t('guest')), h('button', {type:'button', class:'loginbtn', onclick: openAccount}, t('login'))]),
@@ -2049,7 +2140,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -2820,6 +2911,8 @@ function Lens(){
       (res.dates || []).map((d) => h('button', {class:'remind', type:'button', onclick: () => ics(d)}, icon('info'), h('span', null, t('remindMe') + ': ' + d.what + ' · ' + fmtDay(d.date) + (d.time ? ', ' + num(d.time) : ''), h('small', null, t('remindSub'))))),
       (res.steps || []).length ? [h('h2', {class:'section'}, t('steps')), h('ol', {class:'steps'}, res.steps.map((s) => h('li', null, s)))] : null,
       nextLinks.length ? h('div', {class:'next'}, nextLinks) : null,
+      res.source !== 'unavailable' && !sample ? khataBtn(() => ({entries:[{kind:'paper', title:(res.title || res.doc_type || t('lensH')).slice(0, 150) + (v === 'do_not_sign' ? ' · ' + t('v_do_not_sign') : ''), source:'paper'}],
+        coming:(res.dates || []).filter((d) => d.date && d.date >= new Date().toISOString().slice(0, 10)).slice(0, 3).map((d) => ({what:String(d.what).slice(0, 190), due_at:d.date + 'T09:00:00', kind:'office'}))})) : null,
       h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: intro}, icon('camera'), t('again')),
       res.source === 'saved' ? h('p', {class:'src'}, t('saved')) : null,
       h('p', {class:'fine'}, icon('lock'), t('privacy')));
@@ -3084,7 +3177,8 @@ function Counter(arg){
         h('div', {class:'say'}, h('div', null, h('small', null, t('say')), h('p', null, r.whisper)), sayB),
         r.truth ? h('div', {class:'truth'}, icon('check'), h('span', null, r.truth)) : null,
         r.ask_for ? h('span', {class:'askfor'}, t('askFor') + ': ' + r.ask_for) : null,
-        r.red_flag ? warnOthers(place, heard, (sum) => drawRadar(radarBox, sum)) : null);
+        r.red_flag ? warnOthers(place, heard, (sum) => drawRadar(radarBox, sum)) : null,
+        r.red_flag ? khataBtn(() => ({entries:[{kind:'bribe_ask', title:heard.slice(0, 150), place:(placesRow.querySelector('[aria-pressed=true]') || {}).textContent || place, source:'office'}]})) : null);
       if (!r.red_flag && live) card.classList.add('calm');
       if (S.voice && (!live || r.red_flag)) speak(r.whisper, sayB);
       drawLive();
@@ -3214,6 +3308,9 @@ async function diary(root){
   const fmtDate = (d) => { try{ return new Date(d + 'T12:00:00').toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric', month:'long', year:'numeric'}); }catch(e){ return d; } };
   const tl = entries.length ? h('ol', {class:'timeline'}, entries.map((e, i) => h('li', {style:`animation-delay:${i * 40}ms`},
       h('div', {class:'when'}, fmtDate(e.at)), h('p', null, e.text),
+      khataBtn(async () => { const u = await cApi('POST', '/v1/khata/understand', {text:e.text, lang:S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD'}, 30000);
+        const first = (u.entries || [])[0] || {kind:'event', title:e.text.slice(0, 150)};
+        return {entries:[Object.assign(first, {happened_on:e.at.slice(0, 10), said:e.text.slice(0, 600), source:'diary'})]}; }, t('kDiarySave')),
       h('span', {class:'wax' + (ok[i] ? '' : ' bad')}, h('i', null, icon(ok[i] ? 'lock' : 'alert')), t('sealed') + ' ' + e.seal.slice(0, 8).toUpperCase(), i ? h('span', {style:'opacity:.6;display:inline-flex'}, icon('link')) : null))).reverse())
     : h('p', {class:'empty'}, t('empty'));
   const delArea = h('div', {style:'text-align:center;margin-top:18px'});
@@ -4387,7 +4484,7 @@ const fmtS = (ms) => S.lang === 'bn' ? bnDigits((ms / 1000).toFixed(1)) : (ms / 
 let lastDesk = null;
 window.addEventListener('resize', () => { const d = isDesk(); if (lastDesk !== null && d !== lastDesk && (location.hash === '#home' || location.hash === '' || location.hash === '#')) route(); lastDesk = d; });
 
-function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : LensHome(); }
+function HomeSwitch(){ lastDesk = isDesk(); return lastDesk ? Console() : KhataHome(); }
 
 function openMoments(){
   const extra = [['#chat', 'keyboard', '#5B5784', 'typeIt', 'typeItP'], ['#health', 'heart', '#C2267A', 'hH', 'healthP']];
@@ -4494,8 +4591,13 @@ function Console(){
   timer = setInterval(() => { if (!root.isConnected){ clearInterval(timer); return; } if (!held && !document.hidden) show((cur + 1) % MOMENTS.length); }, 8000);
   show(0);
   const caseBox = h('div'), grpBox = h('div');
+  const flowBox = h('div', null, systemFlow(null));
   fill(root,
     h('header', {class:'khead'}, h('div', null, h('div', {class:'kcrumb'}, t('crumbs')), h('h1', null, t('consoleT'))), chips),
+    h('section', {class:'ksystem'}, h('span', {class:'ktag'}, h('i'), t('hTag')), h('h2', null, t('sysH')), h('p', null, t('sysSub')), flowBox),
+    h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, 'LIVE'), h('h2', null, t('liveDemo')))),
+    h('section', {class:'kdemo'}, KhataPanel({compact:true}), h('div', {class:'kcard'}, ProofView(''))),
+    h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('newK')), h('h2', null, t('momentsFeed')))),
     h('section', {class:'kstudio'},
       h('div', {class:'kstext'}, h('span', {class:'ktag'}, h('i'), t('hTag')), h('h2', null, t('hTitle')), h('p', null, t('hSub')),
         h('ul', {class:'kuniq'}, [['u1', 'hand', '#E5508F'], ['u2', 'scale', '#16A05C'], ['u3', 'speaker', '#2F6BFF']].map(([k, ic, c]) => h('li', {style:`--c:${c}`}, h('i', null, icon(ic)), h('div', null, h('b', null, t(k)), h('small', null, t(k + 'd')))))),
@@ -4519,6 +4621,7 @@ function Console(){
   const kpi = (tag, val, label, sub) => h('div', {class:'kkpi'}, h('div', {class:'kkt'}, h('span', null, t(tag)), h('small', null, sub)), h('b', null, val), h('span', null, t(label)));
   const sys = (ic, title, desc, st, ok) => h('div', {class:'kcard ksy'}, h('span', {class:'ksi' + (ok ? ' ok' : ' warn')}, icon(ic)), h('div', null, h('b', null, t(title)), h('span', {class: ok ? 'kok' : 'kwarn'}, st), h('small', null, t(desc))));
   Promise.all([cApi('GET', '/v1/command').catch(() => null), fetch('/v1/activity').then((r) => r.json()).catch(() => ({recent:[], tools:{}}))]).then(([d, a]) => {
+    if (d) fill(flowBox, systemFlow(d));
     if (d){
       const ready = d.ai.models.filter((m) => m.status === 'ready').length, total = d.ai.models.length;
       const entries = d.packs.reduce((s, p) => s + p.entries, 0);
@@ -4568,6 +4671,26 @@ for (const k of Object.keys(RT)) Object.assign(T[k], RT[k]);
 Object.assign(ICONS, {reply:'<path d="M10 7 5 12l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 12H14a5 5 0 0 1 5 5v1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'});
 Object.assign(T.en, {resend:'Not sent. Tap to try again'}); Object.assign(T.bn, {resend:'যায়নি। আবার পাঠাতে চাপ দিন'});
 Object.assign(T.sw, {resend:'Haikutumwa. Gusa kujaribu tena'}); Object.assign(T.es, {resend:'No se envió. Toca para reintentar'});
+// ---------------------------------------------------------------- the khata: one button every tool can offer
+const KB = {
+  en: {kSave:'Keep in my khata', kSaved:'Sealed in your khata', kSaving:'Sealing…', kDiarySave:'Add to my khata (so a helper or lawyer can check it)'},
+  bn: {kSave:'আমার খাতায় রাখুন', kSaved:'আপনার খাতায় সিল করা হলো', kSaving:'সিল করা হচ্ছে…', kDiarySave:'আমার খাতায় তুলুন (সহায়তাকর্মী বা আইনজীবী যাচাই করতে পারবেন)'},
+  sw: {kSave:'Weka kwenye khata yangu', kSaved:'Imefungwa kwenye khata yako', kSaving:'Inafungwa…', kDiarySave:'Weka kwenye khata (ili msaidizi au wakili athibitishe)'},
+  es: {kSave:'Guardar en mi khata', kSaved:'Sellado en tu khata', kSaving:'Sellando…', kDiarySave:'Pasar a mi khata (para que una abogada lo verifique)'},
+};
+for (const k of Object.keys(KB)) Object.assign(T[k], KB[k]);
+function khataBtn(make, label){
+  const b = h('button', {class:'btn khatabtn', type:'button', onclick: async () => {
+    b.disabled = true; fill(b, h('span', {class:'spinner'}), t('kSaving'));
+    try{
+      const body = Object.assign({session_id:S.sid, lang:S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD', entries:[], coming:[]}, await make());
+      const r = await cApi('POST', '/v1/khata', body, 30000);
+      const seq = r.sealed && r.sealed[0] ? ' #' + num(String(r.sealed[0].seq)) : '';
+      fill(b, icon('lock'), t('kSaved') + seq); b.classList.add('done');
+    }catch(e){ b.disabled = false; fill(b, icon('book'), label || t('kSave')); }
+  }}, icon('book'), label || t('kSave'));
+  return b;
+}
 // ---------------------------------------------------------------- her health: the mind, pregnancy and maternity, periods
 const HT = {
   en: {
@@ -4632,7 +4755,7 @@ const HT = {
   },
 };
 for (const k of Object.keys(HT)) Object.assign(T[k], HT[k]);
-Object.assign(TITLES, {health:'hH', mind:'mindH'});
+Object.assign(TITLES, {health:'hH', mind:'mindH', khata:'kH', proof:'prH'});
 Object.assign(ICONS, {
   drop:'<path d="M12 3.5c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   baby:'<circle cx="12" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 21v-3a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2.2" fill="currentColor"/>',
@@ -4725,6 +4848,305 @@ function Mind(){
     h('details', {class:'knowbox'}, h('summary', null, t('goodKnow')), know));
   healthData().then((d) => { fill(lines, helplineList(d.helplines.filter((x) => x.kind === 'mental' || x.kind === 'health' || x.kind === 'emergency'), true)); fill(know, healthCards(d.topics.mind)); }).catch(() => {});
   return root;
+}
+
+// ================================================================ the khata: her record, sealed (home of the system)
+const KT2 = {
+  en: {
+    kH:'My khata', kSub:'The record of what happens to you, sealed so nobody can change it. You decide who sees it.',
+    kSealOk:'{n} entries · seal intact', kSealBad:'Seal broken at entry {n}: someone changed it', kEmpty:'Your khata is empty.',
+    kEmptyD:'Say what happened: a saving, a payment, a promise, a threat, a paper. HerEvo writes it down and seals it.',
+    kSample:'Show a sample khata', kSay:'What happened? Say it', kSayD:'or type it, or take a photo of a paper',
+    kCheck:'Is this right?', kCheckD:'Nothing is written until you say yes. Untick what is wrong.', kSeal:'Yes, seal it',
+    kComingH:'Coming up', kComingD:'HerEvo calls you before each one', kCall:'Hear HerEvo’s call', kCalling:'HerEvo is calling…',
+    kAnswer:'Answer', kDecline:'Decline', kRecordH:'My record', kWhoH:'Who can see it', kWhoD:'A partner sees a proof only while you allow it: totals and dates, never your words.',
+    kGive:'Allow a partner', kRevoke:'Stop', kPartner:'Who is it? (lender, legal aid, programme)', kPurpose:'What for?',
+    p_credit:'A loan (money only)', p_legal:'Legal help (dated events)', p_programme:'A programme (counts only)',
+    kCodeH:'Give this code to the partner', kCodeD:'They check it at herevo.onrender.com/#proof. It stops working when you press Stop, or in 30 days.',
+    kWitness:'A witness confirms', kWitnessName:'Witness name', kWitnessSaid:'What she says (optional)', kVoid:'This is wrong',
+    kVoided:'voided', kWitnessed:'witnessed by', kSaved:'saved', kRepaid:'repaid', kWit:'witnessed', kViews:'checked {n} times',
+    kStats:'Saved · repaid · witnessed', kHelp:'How the seal works', kHelpD:'Every entry carries a fingerprint of itself and of the entry before it. If anyone changes or removes one, every fingerprint after it stops matching, and HerEvo shows it.',
+    kind_saving:'Saving', kind_repayment:'Repayment', kind_loan:'Loan', kind_income:'Income', kind_expense:'Expense', kind_office_fee:'Office fee',
+    kind_bribe_ask:'Bribe asked', kind_promise:'Promise', kind_threat:'Threat', kind_paper:'Paper', kind_health:'Health', kind_land:'Land', kind_event:'Event', kind_void:'Correction',
+    prH:'Partner check', prSub:'A lender, legal aid or programme enters the code she gave them.', prCode:'Code, e.g. HE-7K3P-Q9WX', prCheck:'Check',
+    prActive:'Valid proof', prOff:'This code is no longer valid: she stopped it or it expired.', prSealOk:'Seal holds: nothing changed', prSealBad:'Seal broken: the record was changed',
+    prPeriod:'Period', prEntries:'entries', prWitnessed:'witnessed', prMonths:'months with saving or repaying', prNoWords:'No name, no words, no other people: only what she allowed.',
+    sysH:'HerEvo: the record-keeper for women who live without paper',
+    sysSub:'Courts, land offices and lenders believe only paper. HerEvo turns what she says, shows and does into a sealed record she owns, and makes it work for her.',
+    s_cap:'Capture', s_capD:'voice · paper photo · office · group meeting · chat', s_sense:'HerEvo Sense', s_senseD:'our own model: which moment, how urgent, what to record',
+    s_khata:'Her khata', s_khataD:'sealed entries · witnesses · voids', s_act:'Action', s_actD:'partner proofs · calls · helper · warning map',
+    sTraining:'training', sReady:'ready', liveDemo:'Live: her khata and what a lender sees',
+    momentsFeed:'Four moments that feed her khata',
+  },
+  bn: {
+    kH:'আমার খাতা', kSub:'আপনার সঙ্গে যা ঘটে তার হিসাব, সিল করা, যাতে কেউ বদলাতে না পারে। কে দেখবে, আপনি ঠিক করবেন।',
+    kSealOk:'{n}টি লেখা · সিল ঠিক আছে', kSealBad:'{n} নম্বর লেখায় সিল ভাঙা: কেউ বদলেছে', kEmpty:'আপনার খাতা এখনো খালি।',
+    kEmptyD:'যা ঘটেছে বলুন: সঞ্চয়, টাকা দেওয়া, কারও কথা দেওয়া, হুমকি, কোনো কাগজ। HerEvo লিখে রাখবে আর সিল করে দেবে।',
+    kSample:'নমুনা খাতা দেখুন', kSay:'কী হলো? বলুন', kSayD:'অথবা লিখুন, বা কাগজের ছবি তুলুন',
+    kCheck:'ঠিক আছে তো?', kCheckD:'আপনি হ্যাঁ না বলা পর্যন্ত কিছু লেখা হবে না। ভুল হলে টিক তুলে দিন।', kSeal:'হ্যাঁ, সিল করুন',
+    kComingH:'সামনে যা আছে', kComingD:'প্রতিটির আগে HerEvo আপনাকে ফোন করবে', kCall:'HerEvo-র কল শুনুন', kCalling:'HerEvo ফোন করছে…',
+    kAnswer:'ধরুন', kDecline:'কেটে দিন', kRecordH:'আমার হিসাব', kWhoH:'কে দেখতে পারে', kWhoD:'আপনি অনুমতি দিলে তবেই একজন সহযোগী প্রমাণ দেখেন: মোট আর তারিখ, আপনার কথা কখনো নয়।',
+    kGive:'অনুমতি দিন', kRevoke:'বন্ধ করুন', kPartner:'কে? (ঋণদাতা, আইনি সহায়তা, প্রকল্প)', kPurpose:'কিসের জন্য?',
+    p_credit:'ঋণ (শুধু টাকার হিসাব)', p_legal:'আইনি সহায়তা (তারিখসহ ঘটনা)', p_programme:'প্রকল্প (শুধু গণনা)',
+    kCodeH:'এই কোডটি সহযোগীকে দিন', kCodeD:'তাঁরা herevo.onrender.com/#proof-এ যাচাই করবেন। আপনি বন্ধ করলে বা ৩০ দিন পরে এটি আর কাজ করবে না।',
+    kWitness:'সাক্ষী নিশ্চিত করবেন', kWitnessName:'সাক্ষীর নাম', kWitnessSaid:'তিনি যা বলেন (ইচ্ছা হলে)', kVoid:'এটা ভুল',
+    kVoided:'বাতিল', kWitnessed:'সাক্ষী', kSaved:'জমা', kRepaid:'কিস্তি', kWit:'সাক্ষীসহ', kViews:'{n} বার যাচাই হয়েছে',
+    kStats:'জমা · কিস্তি · সাক্ষীসহ', kHelp:'সিল কীভাবে কাজ করে', kHelpD:'প্রতিটি লেখায় তার নিজের আর আগের লেখার একটি আঙুলের ছাপ থাকে। কেউ একটি বদলালে বা মুছলে তার পরের সব ছাপ আর মেলে না, HerEvo সঙ্গে সঙ্গে দেখায়।',
+    kind_saving:'সঞ্চয়', kind_repayment:'কিস্তি', kind_loan:'ঋণ', kind_income:'আয়', kind_expense:'খরচ', kind_office_fee:'অফিসের ফি',
+    kind_bribe_ask:'ঘুষ চাওয়া', kind_promise:'প্রতিশ্রুতি', kind_threat:'হুমকি', kind_paper:'কাগজ', kind_health:'স্বাস্থ্য', kind_land:'জমি', kind_event:'ঘটনা', kind_void:'সংশোধন',
+    prH:'সহযোগীর যাচাই', prSub:'ঋণদাতা, আইনি সহায়তা বা প্রকল্প তাঁর দেওয়া কোডটি লেখেন।', prCode:'কোড, যেমন HE-7K3P-Q9WX', prCheck:'যাচাই',
+    prActive:'বৈধ প্রমাণ', prOff:'এই কোড আর বৈধ নয়: তিনি বন্ধ করেছেন বা মেয়াদ শেষ।', prSealOk:'সিল ঠিক: কিছু বদলানো হয়নি', prSealBad:'সিল ভাঙা: হিসাব বদলানো হয়েছে',
+    prPeriod:'সময়কাল', prEntries:'লেখা', prWitnessed:'সাক্ষীসহ', prMonths:'মাসে সঞ্চয় বা কিস্তি', prNoWords:'নাম নেই, কথা নেই, অন্য কারও পরিচয় নেই: শুধু যা তিনি অনুমতি দিয়েছেন।',
+    sysH:'HerEvo: কাগজ ছাড়া বাঁচা নারীদের হিসাবরক্ষক',
+    sysSub:'আদালত, ভূমি অফিস আর ঋণদাতা শুধু কাগজ বিশ্বাস করে। HerEvo তাঁর বলা, দেখানো আর করা কাজকে সিল করা হিসাবে বদলে দেয়, যার মালিক তিনি নিজে, আর সেই হিসাব তাঁর হয়ে কাজ করে।',
+    s_cap:'ধরা', s_capD:'কথা · কাগজের ছবি · অফিস · সমিতির সভা · চ্যাট', s_sense:'HerEvo Sense', s_senseD:'আমাদের নিজের মডেল: কোন মুহূর্ত, কত জরুরি, কী লিখতে হবে',
+    s_khata:'তাঁর খাতা', s_khataD:'সিল করা লেখা · সাক্ষী · বাতিল', s_act:'কাজ', s_actD:'সহযোগীর প্রমাণ · ফোন কল · সহায়তাকর্মী · সতর্ক-মানচিত্র',
+    sTraining:'প্রশিক্ষণ চলছে', sReady:'প্রস্তুত', liveDemo:'লাইভ: তাঁর খাতা আর ঋণদাতা যা দেখেন',
+    momentsFeed:'চারটি মুহূর্ত যা তাঁর খাতায় যোগ হয়',
+  },
+  sw: {
+    kH:'Khata yangu', kSub:'Kumbukumbu ya yanayokupata, imefungwa ili mtu asiibadilishe. Wewe unaamua nani aone.',
+    kSealOk:'Maingizo {n} · muhuri ni salama', kSealBad:'Muhuri umevunjika kwenye ingizo {n}: mtu amebadilisha', kEmpty:'Khata yako bado haina kitu.',
+    kEmptyD:'Sema kilichotokea: akiba, malipo, ahadi, tishio, karatasi. HerEvo itaandika na kufunga.',
+    kSample:'Onyesha khata ya mfano', kSay:'Nini kimetokea? Sema', kSayD:'au andika, au piga picha ya karatasi',
+    kCheck:'Je, ni sahihi?', kCheckD:'Hakuna kinachoandikwa hadi useme ndiyo. Ondoa alama kwenye kisicho sahihi.', kSeal:'Ndiyo, funga',
+    kComingH:'Yanayokuja', kComingD:'HerEvo inakupigia simu kabla ya kila moja', kCall:'Sikiliza simu ya HerEvo', kCalling:'HerEvo inapiga simu…',
+    kAnswer:'Pokea', kDecline:'Kataa', kRecordH:'Kumbukumbu yangu', kWhoH:'Nani anaweza kuona', kWhoD:'Mshirika anaona uthibitisho tu ukiruhusu: jumla na tarehe, si maneno yako.',
+    kGive:'Ruhusu mshirika', kRevoke:'Simamisha', kPartner:'Ni nani? (mkopeshaji, msaada wa kisheria, programu)', kPurpose:'Kwa nini?',
+    p_credit:'Mkopo (pesa tu)', p_legal:'Msaada wa kisheria (matukio na tarehe)', p_programme:'Programu (hesabu tu)',
+    kCodeH:'Mpe mshirika nambari hii', kCodeD:'Wanaithibitisha kwenye herevo.onrender.com/#proof. Inaacha kufanya kazi ukisimamisha, au baada ya siku 30.',
+    kWitness:'Shahidi athibitishe', kWitnessName:'Jina la shahidi', kWitnessSaid:'Anachosema (si lazima)', kVoid:'Hii si sahihi',
+    kVoided:'imefutwa', kWitnessed:'shahidi', kSaved:'akiba', kRepaid:'marejesho', kWit:'na shahidi', kViews:'imethibitishwa mara {n}',
+    kStats:'Akiba · marejesho · na shahidi', kHelp:'Muhuri unavyofanya kazi', kHelpD:'Kila ingizo lina alama ya kidole yake na ya lililotangulia. Mtu akibadilisha au kufuta moja, alama zote zinazofuata haziendani, na HerEvo inaonyesha.',
+    kind_saving:'Akiba', kind_repayment:'Marejesho', kind_loan:'Mkopo', kind_income:'Mapato', kind_expense:'Matumizi', kind_office_fee:'Ada ya ofisi',
+    kind_bribe_ask:'Hongo iliombwa', kind_promise:'Ahadi', kind_threat:'Tishio', kind_paper:'Karatasi', kind_health:'Afya', kind_land:'Ardhi', kind_event:'Tukio', kind_void:'Marekebisho',
+    prH:'Ukaguzi wa mshirika', prSub:'Mkopeshaji, msaada wa kisheria au programu huandika nambari aliyowapa.', prCode:'Nambari, mf. HE-7K3P-Q9WX', prCheck:'Kagua',
+    prActive:'Uthibitisho halali', prOff:'Nambari hii haifanyi kazi tena: ameisimamisha au muda umeisha.', prSealOk:'Muhuri ni salama: hakuna kilichobadilishwa', prSealBad:'Muhuri umevunjika: kumbukumbu imebadilishwa',
+    prPeriod:'Kipindi', prEntries:'maingizo', prWitnessed:'na shahidi', prMonths:'miezi yenye akiba au marejesho', prNoWords:'Hakuna jina, maneno wala watu wengine: ni kile alichoruhusu tu.',
+    sysH:'HerEvo: mtunza kumbukumbu wa wanawake wanaoishi bila karatasi',
+    sysSub:'Mahakama, ofisi za ardhi na wakopeshaji huamini karatasi tu. HerEvo inageuza anachosema, kuonyesha na kufanya kuwa kumbukumbu iliyofungwa anayoimiliki, na inamfanyia kazi.',
+    s_cap:'Kunasa', s_capD:'sauti · picha ya karatasi · ofisi · mkutano · gumzo', s_sense:'HerEvo Sense', s_senseD:'modeli yetu: wakati gani, dharura kiasi gani, nini cha kuandika',
+    s_khata:'Khata yake', s_khataD:'maingizo yaliyofungwa · mashahidi · marekebisho', s_act:'Hatua', s_actD:'uthibitisho kwa washirika · simu · msaidizi · ramani',
+    sTraining:'inafunzwa', sReady:'tayari', liveDemo:'Moja kwa moja: khata yake na anachoona mkopeshaji',
+    momentsFeed:'Nyakati nne zinazojaza khata yake',
+  },
+  es: {
+    kH:'Mi khata', kSub:'El registro de lo que te pasa, sellado para que nadie lo cambie. Tú decides quién lo ve.',
+    kSealOk:'{n} registros · sello intacto', kSealBad:'Sello roto en el registro {n}: alguien lo cambió', kEmpty:'Tu khata está vacía.',
+    kEmptyD:'Di lo que pasó: un ahorro, un pago, una promesa, una amenaza, un papel. HerEvo lo anota y lo sella.',
+    kSample:'Ver una khata de ejemplo', kSay:'¿Qué pasó? Dilo', kSayD:'o escríbelo, o toma foto de un papel',
+    kCheck:'¿Está bien?', kCheckD:'No se escribe nada hasta que digas que sí. Quita la marca de lo que esté mal.', kSeal:'Sí, sellar',
+    kComingH:'Lo que viene', kComingD:'HerEvo te llama antes de cada uno', kCall:'Escuchar la llamada de HerEvo', kCalling:'HerEvo está llamando…',
+    kAnswer:'Contestar', kDecline:'Rechazar', kRecordH:'Mi registro', kWhoH:'Quién puede verlo', kWhoD:'Una institución ve una prueba solo mientras tú lo permitas: totales y fechas, nunca tus palabras.',
+    kGive:'Permitir a alguien', kRevoke:'Detener', kPartner:'¿Quién es? (prestamista, ayuda legal, programa)', kPurpose:'¿Para qué?',
+    p_credit:'Un préstamo (solo dinero)', p_legal:'Ayuda legal (hechos con fecha)', p_programme:'Un programa (solo conteos)',
+    kCodeH:'Da este código a la institución', kCodeD:'Lo verifican en herevo.onrender.com/#proof. Deja de servir cuando pulses Detener, o en 30 días.',
+    kWitness:'Una testigo confirma', kWitnessName:'Nombre de la testigo', kWitnessSaid:'Lo que dice (opcional)', kVoid:'Esto está mal',
+    kVoided:'anulado', kWitnessed:'testigo', kSaved:'ahorrado', kRepaid:'abonado', kWit:'con testigo', kViews:'verificado {n} veces',
+    kStats:'Ahorrado · abonado · con testigo', kHelp:'Cómo funciona el sello', kHelpD:'Cada registro lleva una huella de sí mismo y del anterior. Si alguien cambia o borra uno, todas las huellas siguientes dejan de coincidir, y HerEvo lo muestra.',
+    kind_saving:'Ahorro', kind_repayment:'Abono', kind_loan:'Préstamo', kind_income:'Ingreso', kind_expense:'Gasto', kind_office_fee:'Tarifa oficial',
+    kind_bribe_ask:'Pidieron mordida', kind_promise:'Promesa', kind_threat:'Amenaza', kind_paper:'Papel', kind_health:'Salud', kind_land:'Tierra', kind_event:'Hecho', kind_void:'Corrección',
+    prH:'Verificación', prSub:'Un prestamista, ayuda legal o programa escribe el código que ella le dio.', prCode:'Código, p. ej. HE-7K3P-Q9WX', prCheck:'Verificar',
+    prActive:'Prueba válida', prOff:'Este código ya no sirve: ella lo detuvo o venció.', prSealOk:'Sello intacto: nada cambió', prSealBad:'Sello roto: el registro fue cambiado',
+    prPeriod:'Periodo', prEntries:'registros', prWitnessed:'con testigo', prMonths:'meses con ahorro o abonos', prNoWords:'Sin nombre, sin palabras, sin otras personas: solo lo que ella permitió.',
+    sysH:'HerEvo: el registro de las mujeres que viven sin papeles',
+    sysSub:'Juzgados, oficinas de tierras y prestamistas solo creen en papeles. HerEvo convierte lo que ella dice, muestra y hace en un registro sellado que es suyo, y lo pone a trabajar para ella.',
+    s_cap:'Captura', s_capD:'voz · foto de papel · oficina · reunión · chat', s_sense:'HerEvo Sense', s_senseD:'nuestro propio modelo: qué momento, qué tan urgente, qué registrar',
+    s_khata:'Su khata', s_khataD:'registros sellados · testigos · correcciones', s_act:'Acción', s_actD:'pruebas · llamadas · acompañante · mapa de alertas',
+    sTraining:'entrenando', sReady:'listo', liveDemo:'En vivo: su khata y lo que ve un prestamista',
+    momentsFeed:'Cuatro momentos que alimentan su khata',
+  },
+};
+for (const k of Object.keys(KT2)) Object.assign(T[k], KT2[k]);
+const KIND_LOOK = {saving:['coin', '#16A05C'], repayment:['check', '#21894A'], loan:['coin', '#E07A00'], income:['sprout', '#1F8A70'],
+  expense:['coin', '#8A6D3B'], office_fee:['scale', '#0E7C86'], bribe_ask:['alert', '#DF3A1F'], promise:['hand', '#7A3FB8'], threat:['shield', '#C2267A'],
+  paper:['book', '#2F6BFF'], health:['heart', '#D6336C'], land:['land', '#21894A'], event:['info', '#5B5784'], void:['x', '#8F89A3']};
+const khataCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+const fmtD = (d, opt) => { try{ return new Date(d.length <= 10 ? d + 'T12:00:00' : d).toLocaleDateString({bn:'bn-BD', sw:'sw-KE', es:'es-MX'}[S.lang] || 'en-GB', opt || {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return d; } };
+const kMoney = (a, cur) => a == null ? '' : cMoney(a, {BDT:'BD', KES:'KE', MXN:'MX'}[cur] || khataCC());
+
+// The call HerEvo makes before a date: on a real phone through a voice provider; here, on her screen.
+function playCall(rem){
+  let ended = false;
+  const close = sheet(h('div', {class:'kcall'},
+    h('div', {class:'kring'}, h('span', null, logo())), h('b', null, t('kCalling')), h('p', null, rem.what),
+    h('div', {class:'kcallbtns'},
+      h('button', {type:'button', class:'no', onclick: () => { ended = true; stopSpeech(); close(); }}, icon('x'), t('kDecline')),
+      h('button', {type:'button', class:'yes', onclick: async (e) => {
+        const box = e.currentTarget.closest('.kcall');
+        try{
+          const r = await api('/v1/reminders/' + rem.id + '/call', {session_id:S.sid, lang:S.lang}, 20000);
+          if (ended) return;
+          fill(box, h('div', {class:'kring on'}, h('span', null, logo())), h('b', null, 'HerEvo'), h('p', {class:'kscript'}, r.script),
+            h('button', {type:'button', class:'btn', onclick: () => { stopSpeech(); close(); }}, icon('x'), t('kDecline')));
+          speak(r.script);
+        }catch(err){ close(); }
+      }}, icon('phone'), t('kAnswer')))));
+}
+
+function proofCard(p){
+  if (!p.active) return h('div', {class:'kproof off'}, icon('alert'), h('b', null, t('prOff')));
+  const sealOk = p.seal && p.seal.ok;
+  const bk = p.by_kind || {};
+  const rows = Object.entries(bk).map(([k, v]) => h('tr', null, h('td', null, h('span', {class:'kk', style:`--c:${(KIND_LOOK[k] || KIND_LOOK.event)[1]}`}, icon((KIND_LOOK[k] || KIND_LOOK.event)[0])), t('kind_' + k)),
+    h('td', null, num(String(v.n))), h('td', null, v.total ? kMoney(v.total, v.currency) : '')));
+  return h('div', {class:'kproof'},
+    h('div', {class:'kprow'}, h('span', {class:'kpok'}, icon('check'), t('prActive')), h('span', {class:'kmono'}, p.token)),
+    h('div', {class:'kpseal ' + (sealOk ? 'ok' : 'bad')}, icon(sealOk ? 'lock' : 'alert'), sealOk ? t('prSealOk') : t('prSealBad')),
+    h('div', {class:'kpmeta'}, h('span', null, t('p_' + p.purpose)), h('span', null, p.partner),
+      p.period && p.period[0] ? h('span', null, t('prPeriod') + ': ' + fmtD(p.period[0]) + ' – ' + fmtD(p.period[1])) : null),
+    h('div', {class:'kpnums'}, h('div', null, h('b', null, num(String(p.entries))), h('small', null, t('prEntries'))),
+      h('div', null, h('b', null, num(String(p.witnessed))), h('small', null, t('prWitnessed'))),
+      p.months_saving_or_repaying != null ? h('div', null, h('b', null, num(String(p.months_saving_or_repaying))), h('small', null, t('prMonths'))) : null),
+    rows.length ? h('table', {class:'kptable'}, h('tbody', null, rows)) : null,
+    (p.timeline || []).length ? h('ol', {class:'kptl'}, p.timeline.map((x) => h('li', null, h('span', {class:'kmono'}, fmtD(x.date)), h('b', null, t('kind_' + x.kind)), h('span', null, x.title),
+      x.witnessed ? h('em', null, icon('user'), num(String(x.witnessed))) : null))) : null,
+    h('p', {class:'kpnote'}, icon('lock'), t('prNoWords')));
+}
+
+function ProofView(code){
+  const root = h('div', {class:'hl'});
+  const out = h('div');
+  const inp = h('input', {type:'text', placeholder: t('prCode'), value: code || '', autocapitalize:'characters', 'aria-label': t('prCode')});
+  const check = async () => {
+    const c = inp.value.trim().toUpperCase(); if (!c) return;
+    fill(out, h('span', {class:'spinner'}));
+    try{ const r = await fetch('/v1/proof/' + encodeURIComponent(c)); fill(out, r.ok ? proofCard(await r.json()) : h('div', {class:'kproof off'}, icon('alert'), h('b', null, t('prOff')))); }
+    catch(e){ fill(out, h('p', {class:'sub'}, t('busy'))); }
+  };
+  fill(root, h('header', {class:'hlhead'}, h('h1', null, t('prH')), h('p', null, t('prSub'))),
+    h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); check(); }}, icon('lock'), inp, h('button', {type:'submit'}, t('prCheck'))), out);
+  if (code) check();
+  return root;
+}
+
+// The khata panel: used on her phone home, on the khata page and live on the console.
+function KhataPanel(opts){
+  opts = opts || {};
+  const root = h('div', {class:'kpanel' + (opts.compact ? ' compact' : '')});
+  let data = null;
+  const load = async () => {
+    try{ data = await cApi('GET', '/v1/khata'); draw(); }catch(e){ fill(root, h('p', {class:'sub'}, t('busy'))); }
+  };
+  function capture(){
+    const inp = h('input', {type:'text', placeholder: t('kSayD'), 'aria-label': t('kSay'), enterkeyhint:'send'});
+    const go = async (text) => {
+      text = (text || '').trim(); if (!text) return;
+      inp.value = '';
+      const busy = toast(t('kSaving'));
+      try{ const p = await cApi('POST', '/v1/khata/understand', {session_id:S.sid, text, lang:S.lang, country:khataCC()}); confirmSheet(p); }catch(e){}
+    };
+    const mic = h('button', {type:'button', class:'kmic', 'aria-label': t('kSay'), onclick: () => hear(mic, (x) => { inp.value = x; }, (x) => go(x || inp.value))}, icon('mic'));
+    return h('div', {class:'kcap'}, mic, h('div', {class:'kcapr'}, h('b', null, t('kSay')),
+      h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); go(inp.value); }}, inp, h('a', {class:'kcam', href:'#lens', 'aria-label': t('lensH')}, icon('camera')), h('button', {type:'submit'}, t('askBtn')))));
+  }
+  function confirmSheet(p){
+    const picks = (p.entries || []).map((e) => ({e, on:true}));
+    const cpicks = (p.coming || []).map((c) => ({c, on:true}));
+    const row = (x, body) => h('label', {class:'kconf'}, h('input', {type:'checkbox', checked:true, onchange: (ev) => { x.on = ev.target.checked; }}), body);
+    const close = sheet(h('h2', null, t('kCheck')), h('p', {class:'sub'}, t('kCheckD')),
+      h('div', {class:'kconfs'}, picks.map((x) => row(x, h('span', {class:'kent'}, kindChip(x.e.kind), h('b', null, x.e.title),
+          h('small', null, [x.e.amount ? kMoney(x.e.amount, x.e.currency) : null, fmtD(x.e.happened_on)].filter(Boolean).join(' · '))))),
+        cpicks.map((x) => row(x, h('span', {class:'kent'}, h('span', {class:'kk', style:'--c:#E07A00'}, icon('phone')), h('b', null, x.c.what), h('small', null, fmtD(x.c.due_at) + ' · ' + t('kComingD')))))),
+      h('button', {class:'btn block', type:'button', onclick: async () => {
+        const body = {session_id:S.sid, lang:S.lang, country:khataCC(), entries: picks.filter((x) => x.on).map((x) => Object.assign({source:'voice'}, x.e)),
+          coming: cpicks.filter((x) => x.on).map((x) => x.c)};
+        if (!body.entries.length && !body.coming.length){ close(); return; }
+        try{ await cApi('POST', '/v1/khata', body); close(); toast(t('kSaved')); load(); }catch(e){}
+      }}, icon('lock'), t('kSeal')));
+  }
+  const kindChip = (k) => { const [ic, c] = KIND_LOOK[k] || KIND_LOOK.event; return h('span', {class:'kk', style:`--c:${c}`, title: t('kind_' + k)}, icon(ic)); };
+  function entrySheet(e){
+    const nm = h('input', {type:'text', placeholder: t('kWitnessName'), maxlength:'40'});
+    const sd = h('input', {type:'text', placeholder: t('kWitnessSaid'), maxlength:'300'});
+    const close = sheet(h('h2', null, e.title), h('p', {class:'sub'}, t('kind_' + e.kind) + ' · ' + fmtD(e.happened_on) + (e.amount ? ' · ' + kMoney(e.amount, e.currency) : '')),
+      h('p', {class:'kseal'}, icon('lock'), 'seal ' + e.seal),
+      e.witnesses.length ? h('ul', {class:'kwits'}, e.witnesses.map((w) => h('li', null, icon('user'), h('b', null, w.name), w.said ? ' “' + w.said + '”' : ''))) : null,
+      h('h3', null, t('kWitness')), nm, sd,
+      h('button', {class:'btn block', type:'button', onclick: async () => { if (!nm.value.trim()) return nm.focus();
+        try{ await cApi('POST', `/v1/khata/${e.seq}/witness`, {session_id:S.sid, name:nm.value, said:sd.value || null}); close(); load(); }catch(err){} }}, icon('user'), t('kWitness')),
+      h('button', {class:'btn ghost block', type:'button', style:'margin-top:8px', onclick: async () => {
+        try{ await cApi('POST', `/v1/khata/${e.seq}/void`, {session_id:S.sid}); close(); load(); }catch(err){} }}, icon('x'), t('kVoid')));
+  }
+  function giveSheet(){
+    const pn = h('input', {type:'text', placeholder: t('kPartner'), maxlength:'80'});
+    let purpose = 'credit';
+    const opts2 = h('div', {class:'kpurp'}, ['credit', 'legal', 'programme'].map((k) => h('label', null, h('input', {type:'radio', name:'kp', value:k, checked: k === 'credit', onchange: () => { purpose = k; }}), t('p_' + k))));
+    const body = h('div', null, pn, h('h3', null, t('kPurpose')), opts2,
+      h('button', {class:'btn block', type:'button', onclick: async () => { if (pn.value.trim().length < 2) return pn.focus();
+        try{ const c = await cApi('POST', '/v1/khata/consent', {session_id:S.sid, partner:pn.value, purpose});
+          fill(body, h('h3', null, t('kCodeH')), h('div', {class:'kcode'}, c.token), h('p', {class:'sub'}, t('kCodeD')),
+            h('a', {class:'btn ghost block', href:'#proof/' + c.token}, icon('lock'), t('prH'))); load(); }catch(err){} }}, icon('check'), t('kGive')));
+    sheet(h('h2', null, t('kGive')), h('p', {class:'sub'}, t('kWhoD')), body);
+  }
+  function draw(){
+    const d = data, live = d.entries;
+    const by = (d.totals && d.totals.by_kind) || {};
+    const cur = (live.find((e) => e.currency) || {}).currency;
+    const seal = d.seal || {};
+    const head = h('div', {class:'khead2'},
+      h('div', {class:'kh2t'}, h('span', {class:'kbook'}, icon('book')), h('div', null, h('h2', null, t('kH')), h('p', null, t('kSub')))),
+      live.length ? h('span', {class:'kseal2 ' + (seal.ok ? 'ok' : 'bad')}, icon(seal.ok ? 'lock' : 'alert'), (seal.ok ? t('kSealOk') : t('kSealBad')).replace('{n}', num(String(seal.ok ? seal.entries : seal.broken_at)))) : null,
+      live.length ? h('div', {class:'kstats'}, h('div', null, h('b', null, kMoney((by.saving || {}).total || 0, cur)), h('small', null, t('kSaved'))),
+        h('div', null, h('b', null, kMoney((by.repayment || {}).total || 0, cur)), h('small', null, t('kRepaid'))),
+        h('div', null, h('b', null, num(String(d.totals.witnessed || 0))), h('small', null, t('kWit')))) : null);
+    const coming = d.coming.length ? h('section', {class:'ksec2'}, h('h3', null, icon('phone'), t('kComingH'), h('small', null, t('kComingD'))),
+      h('ul', {class:'kcoming'}, d.coming.map((c) => h('li', null, h('span', {class:'kdate'}, h('b', null, fmtD(c.due_at, {day:'numeric'})), h('small', null, fmtD(c.due_at, {month:'short'}))),
+        h('span', {class:'kwhat'}, c.what), h('button', {type:'button', class:'kcallb', onclick: () => playCall(c)}, icon('phone'), opts.compact ? null : t('kCall')))))) : null;
+    const months = {};
+    live.forEach((e) => { const m = e.happened_on.slice(0, 7); (months[m] = months[m] || []).push(e); });
+    const record = live.length ? h('section', {class:'ksec2'}, h('h3', null, icon('book'), t('kRecordH')),
+      Object.entries(months).slice(0, opts.compact ? 2 : 24).map(([m, es]) => h('div', {class:'kmonth'}, h('div', {class:'kmh'}, fmtD(m + '-15', {month:'long', year:'numeric'})),
+        h('ol', {class:'kents'}, es.slice(0, opts.compact ? 5 : 99).map((e) => h('li', {class: (e.voided ? 'voided ' : '') + (e.kind === 'void' ? 'isvoid' : ''), tabindex:'0', role:'button', onclick: () => e.kind !== 'void' && !e.voided && entrySheet(e)},
+          kindChip(e.kind), h('span', {class:'kbody'}, h('b', null, e.title), h('small', null, [t('kind_' + e.kind), fmtD(e.happened_on, {day:'numeric', month:'short'}), e.voided ? t('kVoided') : null].filter(Boolean).join(' · '),
+            e.witnesses.length ? h('em', null, icon('user'), e.witnesses.map((w) => w.name).join(', ')) : null)),
+          e.amount ? h('span', {class:'kamt' + (['saving', 'income', 'repayment'].includes(e.kind) ? ' in' : '')}, kMoney(e.amount, e.currency)) : null,
+          h('span', {class:'kmono kseal3'}, '#' + num(String(e.seq)) + ' ' + e.seal.slice(0, 6)))))))) : null;
+    const who = h('section', {class:'ksec2'}, h('h3', null, icon('lock'), t('kWhoH')), h('p', {class:'sub'}, t('kWhoD')),
+      d.consents.length ? h('ul', {class:'kconsents'}, d.consents.map((c) => h('li', {class: c.active ? '' : 'off'}, h('span', {class:'kmono'}, c.token),
+        h('span', null, h('b', null, c.partner), h('small', null, t('p_' + c.purpose) + ' · ' + t('kViews').replace('{n}', num(String(c.views))))),
+        c.active ? h('button', {type:'button', class:'btn ghost', onclick: async () => { try{ await cApi('DELETE', '/v1/khata/consent/' + c.token); load(); }catch(e){} }}, t('kRevoke')) : h('em', null, t('kVoided'))))) : null,
+      h('button', {class:'btn ghost', type:'button', onclick: giveSheet}, icon('check'), t('kGive')));
+    if (!live.length){
+      fill(root, head, capture(), h('div', {class:'kempty'}, h('b', null, t('kEmpty')), h('p', null, t('kEmptyD')),
+        h('button', {class:'btn', type:'button', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/khata/sample', {session_id:S.sid, country:khataCC(), lang:S.lang}); }catch(err){} load(); }}, icon('book'), t('kSample'))), coming);
+      return;
+    }
+    fill(root, head, capture(), coming, record, opts.compact ? h('a', {class:'kmore', href:'#khata'}, t('openL2')) : who,
+      opts.compact ? null : h('details', {class:'knowbox'}, h('summary', null, t('kHelp')), h('p', null, t('kHelpD'))));
+  }
+  fill(root, h('p', {class:'sub'}, h('span', {class:'spinner'})));
+  load();
+  root.reload = load;
+  return root;
+}
+function KhataView(){ return h('div', {class:'hl'}, KhataPanel()); }
+
+// Her phone's home: the khata first, the four moments one tap away.
+function KhataHome(){
+  const root = h('div', {class:'lhome'});
+  fill(root, KhataPanel(),
+    h('h2', {class:'lmh'}, t('momentsFeed')),
+    h('div', {class:'kmoms'}, MOMENTS.map((m) => h('a', {href: m.href, style:`--c:${m.c}`}, h('i', null, icon(m.icon)), h('b', null, t('m_' + m.key))))),
+    h('h2', {class:'lmh'}, t('hH')), healthTiles(),
+    h('h2', {class:'lmh'}, t('moreH')), h('div', {class:'lscroll'}, FEATURES.map(featureTile)));
+  return root;
+}
+
+// The system at the top of the console: what goes in, our model, her record, what it does for her.
+function systemFlow(d){
+  const k = (d && d.khata) || {}, sn = (d && d.sense) || {};
+  const box = (ic, c, title, desc, stat, badge) => h('div', {class:'sysbox', style:`--c:${c}`}, h('span', {class:'sbi'}, icon(ic)),
+    h('b', null, title), h('small', null, desc), stat ? h('span', {class:'sbs kmono'}, stat) : null, badge ? h('span', {class:'sbb'}, badge) : null);
+  const arrow = () => h('span', {class:'sysarr', 'aria-hidden':'true'}, icon('arrow'));
+  return h('div', {class:'sysflow'},
+    box('mic', '#2F6BFF', t('s_cap'), t('s_capD'), d ? num(String(d.impact.answers || 0)) + ' · 30d' : null),
+    arrow(),
+    box('grid', '#7A3FB8', t('s_sense'), t('s_senseD'), sn.accuracy ? num((sn.accuracy * 100).toFixed(1)) + '%' : null, sn.loaded ? t('sReady') : t('sTraining')),
+    arrow(),
+    box('book', '#E5508F', t('s_khata'), t('s_khataD'), d ? num(String((k.entries || 0) + (k.sample_entries || 0))) + ' · ' + num(String(k.witnessed || 0)) + ' ✓' : null),
+    arrow(),
+    box('check', '#16A05C', t('s_act'), t('s_actD'), d ? num(String(k.proof_checks || 0)) + ' · ' + num(String(k.calls || 0)) + ' · ' + num(String(d.impact.helpers || 0)) : null));
 }
 
 // ---------------------------------------------------------------- the Lens home (phones): a camera for her rights

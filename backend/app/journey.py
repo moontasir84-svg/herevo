@@ -277,6 +277,16 @@ def command() -> dict:
             "goals_done": one("SELECT count(*) FROM goals WHERE status = 'done'"),
             "accounts": one("SELECT count(*) FROM accounts"),
         }
+        khata = {
+            "women": one("SELECT count(DISTINCT owner) FROM khata WHERE NOT sample"),
+            "entries": one("SELECT count(*) FROM khata WHERE NOT sample AND kind <> 'void'"),
+            "witnessed": one("SELECT count(*) FROM khata WHERE NOT sample AND jsonb_array_length(witnesses) > 0"),
+            "sample_entries": one("SELECT count(*) FROM khata WHERE sample"),
+            "consents_active": one("SELECT count(*) FROM khata_consents WHERE NOT revoked AND expires_at > now()"),
+            "proof_checks": one("SELECT coalesce(sum(views), 0) FROM khata_consents"),
+            "coming": one("SELECT count(*) FROM reminders WHERE status = 'planned' AND due_at > now()"),
+            "calls": one("SELECT count(*) FROM reminders WHERE status IN ('called', 'done')"),
+        }
         fallback = one("SELECT count(*) FROM turns WHERE answered_by = 'fallback' AND created_at > now() - interval '30 days'")
         p90 = one("SELECT coalesce(percentile_cont(0.9) WITHIN GROUP (ORDER BY latency_ms), 0) FROM turns WHERE latency_ms IS NOT NULL AND created_at > now() - interval '30 days'")
     return {
@@ -286,7 +296,15 @@ def command() -> dict:
             {"name": m, "status": "resting" if sick.get(m, 0) > now else "ready"} for m in models if m],
                "last_model": getattr(llm, "last_model", None), "answers_30d": imp["answers"],
                "fallback_30d": fallback, "median_ms": imp["median_ms"], "p90_ms": p90},
-        "packs": packs, "impact": imp, "circle": circle,
+        "packs": packs, "impact": imp, "circle": circle, "khata": khata, "sense": _sense_status(),
         "privacy": {"stores_phone_numbers": False, "pin_hashing": "pbkdf2-sha256", "warning_map_min_count": 3,
                     "free_ai_for_made_up_data_only": s.data_mode == "test"},
     }
+
+
+def _sense_status() -> dict:
+    try:
+        from . import sense
+        return sense.status()
+    except Exception:  # noqa: BLE001
+        return {"loaded": False}
