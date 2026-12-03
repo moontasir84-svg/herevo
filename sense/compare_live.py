@@ -9,7 +9,7 @@ import time
 import urllib.request
 
 BASE = sys.argv[1].rstrip("/")
-rows = [json.loads(l) for l in open("sense/testset.jsonl")]
+rows = [json.loads(l) for l in open("sense/testset2.jsonl")]
 say = [r for r in rows if r["task"] == "say"]
 pap = [r for r in rows if r["task"] == "paper"]
 
