@@ -5226,11 +5226,26 @@ function senseLocal(){
     const index = new Map(vocab.map((c, i) => [c, i]));
     const soft = (a) => { const m = Math.max(...a); const e = a.map((x) => Math.exp(x - m)); const s = e.reduce((p, q) => p + q, 0); return e.map((x) => x / s); };
     const best = (a, names) => { const p = soft(Array.from(a)); let i = 0; p.forEach((x, j) => { if (x > p[i]) i = j; }); return [names[i], p[i]]; };
+    const B = labels.buckets || 65536;
+    // The word pieces, exactly as sense/model.py grams() makes them: 2 to 5 characters inside each word, FNV-1a hashed.
+    const grams = (chars) => {
+      const out = [];
+      for (const w of chars.join('').toLowerCase().split(/\s+/).filter(Boolean)){
+        const x = [0, ...Array.from(w).map((c) => index.has(c) ? index.get(c) : 1), 0];
+        for (let n = 2; n <= 5; n++) for (let i = 0; i + n <= x.length; i++){
+          let h = (2166136261 ^ n) >>> 0;
+          for (let j = i; j < i + n; j++) h = Math.imul(h ^ x[j], 16777619) >>> 0;
+          out.push(1 + h % (B - 1));
+        }
+      }
+      return out.length ? out.slice(0, 768) : [0];
+    };
     return async (text) => {
       const chars = Array.from(text).slice(0, 191);
       const ids = BigInt64Array.from([2, ...chars.map((c) => index.has(c) ? index.get(c) : 1)].map(BigInt));
+      const g = BigInt64Array.from(grams(chars).map(BigInt));
       const t0 = performance.now();
-      const out = await sess.run({ids: new ort.Tensor('int64', ids, [1, ids.length])});
+      const out = await sess.run({ids: new ort.Tensor('int64', ids, [1, ids.length]), gids: new ort.Tensor('int64', g, [1, g.length])});
       const ms = performance.now() - t0;
       const tags = out.tags.data, nt = labels.tags.length, spans = [];
       let cur = null;

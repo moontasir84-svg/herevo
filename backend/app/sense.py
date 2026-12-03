@@ -49,6 +49,20 @@ def _load():
         return _state.get("sess")
 
 
+def grams(text: str, index: dict, buckets: int) -> list[int]:
+    """The word pieces, the same as sense/model.py grams() (kept here so the server needs no torch)."""
+    out = []
+    for w in text[: MAXLEN - 1].lower().split():
+        w = [0] + [index.get(c, 1) for c in w] + [0]
+        for n in (2, 3, 4, 5):
+            for i in range(len(w) - n + 1):
+                h = 2166136261 ^ n
+                for x in w[i:i + n]:
+                    h = ((h ^ x) * 16777619) & 0xFFFFFFFF
+                out.append(1 + h % (buckets - 1))
+    return out[:768] or [0]
+
+
 def _softmax(z):
     z = z - z.max()
     e = np.exp(z)
@@ -81,7 +95,8 @@ def read(text: str) -> dict | None:
         return None
     idx, L = _state["index"], _state["labels"]
     ids = np.array([[2] + [idx.get(c, 1) for c in text[: MAXLEN - 1]]], dtype=np.int64)
-    m, u, k, p, tg = sess.run(None, {"ids": ids})
+    gids = np.array([grams(text, idx, L.get("buckets", 1 << 16))], dtype=np.int64)
+    m, u, k, p, tg = sess.run(None, {"ids": ids, "gids": gids})
     pm, pu, pk, pp = _softmax(m[0]), _softmax(u[0]), _softmax(k[0]), _softmax(p[0])
     res = {"moment": L["moments"][int(pm.argmax())], "moment_p": round(float(pm.max()), 3),
            "urgency": L["urgency"][int(pu.argmax())], "urgency_p": round(float(pu.max()), 3),

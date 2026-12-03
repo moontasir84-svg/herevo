@@ -14,7 +14,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from model import KINDS, MOMENTS, PAPER, TAGS, URGENCY, Vocab  # noqa: E402
+from model import KINDS, MOMENTS, PAPER, TAGS, URGENCY, Vocab, grams  # noqa: E402
 
 
 def spans_from_tags(text, tags):
@@ -47,17 +47,19 @@ class Runner:
             import torch
             from model import Sense
             self.torch = torch
-            self.m = Sense(len(self.vocab.chars))
+            cfg = os.path.join(os.path.dirname(model_path), "config.json")
+            self.m = Sense(len(self.vocab.chars), **(json.load(open(cfg)) if os.path.exists(cfg) else {}))
             self.m.load_state_dict(torch.load(model_path, map_location="cpu"))
             self.m.eval()
 
     def __call__(self, text):
         ids = np.array([self.vocab.encode(text)], dtype=np.int64)
+        gids = np.array([grams(text, self.vocab.index)], dtype=np.int64)
         if self.torch is None:
-            outs = self.sess.run(None, {"ids": ids})
+            outs = self.sess.run(None, {"ids": ids, "gids": gids})
         else:
             with self.torch.no_grad():
-                outs = [o.numpy() for o in self.m(self.torch.tensor(ids))]
+                outs = [o.numpy() for o in self.m(self.torch.tensor(ids), self.torch.tensor(gids))]
         sm = lambda z: np.exp(z - z.max()) / np.exp(z - z.max()).sum()  # noqa: E731
         m, u, k, p, tg = outs
         return {"moment": sm(m[0]), "urgency": sm(u[0]), "kind": sm(k[0]), "paper": sm(p[0]),
@@ -101,6 +103,7 @@ def main():
     ap.add_argument("--model", default=os.path.join(HERE, "out", "sense.pt"))
     ap.add_argument("--onnx", default=None)
     ap.add_argument("--test", default=os.path.join(HERE, "testset.jsonl"))
+    ap.add_argument("--out", default=os.path.join(HERE, "results.json"))
     a = ap.parse_args()
     run = Runner(None if a.onnx else a.model, a.onnx)
     rows = [json.loads(l) for l in open(a.test)]
@@ -136,7 +139,7 @@ def main():
     res["mistakes"] = [{"text": r["text"], "gold": [r["moment"], r["urgency"], r["kind"]],
                         "got": [MOMENTS[int(pred[r["text"]]["moment"].argmax())], URGENCY[int(pred[r["text"]]["urgency"].argmax())], KINDS[int(pred[r["text"]]["kind"].argmax())]]}
                        for r in say if MOMENTS[int(pred[r["text"]]["moment"].argmax())] != r["moment"] or URGENCY[int(pred[r["text"]]["urgency"].argmax())] != r["urgency"]]
-    json.dump(res, open(os.path.join(HERE, "results.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1)
     show = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res.items() if k != "mistakes"}
     print(json.dumps(show, ensure_ascii=False, indent=1))
     print(len(res["mistakes"]), "items with a wrong moment or urgency")

@@ -13,23 +13,26 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from model import KINDS, MOMENTS, PAPER, TAGS, URGENCY, Sense, Vocab  # noqa: E402
+from model import BUCKETS, KINDS, MOMENTS, PAPER, TAGS, URGENCY, Sense, Vocab, grams  # noqa: E402
 
 
 def main():
     out = os.path.join(HERE, "out")
     vocab = Vocab.load(os.path.join(out, "vocab.json"))
-    m = Sense(len(vocab.chars))
+    cfg = os.path.join(out, "config.json")
+    m = Sense(len(vocab.chars), **(json.load(open(cfg)) if os.path.exists(cfg) else {}))
     m.load_state_dict(torch.load(os.path.join(out, "sense.pt"), map_location="cpu"))
     m.eval()
-    ids = torch.tensor([vocab.encode("আজ সমিতিতে ৫০ টাকা জমা দিলাম")])
+    text = "আজ সমিতিতে ৫০ টাকা জমা দিলাম"
+    ids = torch.tensor([vocab.encode(text)])
+    gids = torch.tensor([grams(text, vocab.index)])
     path = os.path.join(out, "sense.onnx")
-    torch.onnx.export(m, (ids,), path, input_names=["ids"], output_names=["moment", "urgency", "kind", "paper", "tags"],
-                      dynamic_axes={"ids": {0: "b", 1: "n"}, "tags": {0: "b", 1: "n"}}, opset_version=17, dynamo=False)
+    torch.onnx.export(m, (ids, gids), path, input_names=["ids", "gids"], output_names=["moment", "urgency", "kind", "paper", "tags"],
+                      dynamic_axes={"ids": {0: "b", 1: "n"}, "gids": {0: "b", 1: "g"}, "tags": {0: "b", 1: "n"}}, opset_version=17, dynamo=False)
     from onnxruntime.quantization import QuantType, quantize_dynamic
     q = os.path.join(out, "sense.int8.onnx")
     quantize_dynamic(path, q, weight_type=QuantType.QInt8)
-    labels = {"moments": MOMENTS, "urgency": URGENCY, "kinds": KINDS, "paper": PAPER, "tags": TAGS}
+    labels = {"moments": MOMENTS, "urgency": URGENCY, "kinds": KINDS, "paper": PAPER, "tags": TAGS, "buckets": BUCKETS}
     json.dump(labels, open(os.path.join(out, "labels.json"), "w"))
     results = os.path.join(HERE, "results.json")
     for dest in (os.path.join(HERE, "..", "backend", "app", "sense_model"), os.path.join(HERE, "..", "web", "sense")):

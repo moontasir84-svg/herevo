@@ -1,0 +1,131 @@
+{"text": "আপা এই হপ্তায় সমিতির খাতায় আমার নামে ২০০ টাকা উঠাইছি", "lang": "bn", "task": "say", "moment": "money", "urgency": "none", "kind": "saving", "spans": [[39, 47, "AMT"]]}
+{"text": "এনজিওর কিস্তি আজকে দিলাম ৬৫০, আর বাকি আছে চার কিস্তি", "lang": "bn", "task": "say", "moment": "money", "urgency": "none", "kind": "repayment", "spans": [[25, 28, "AMT"]]}
+{"text": "সেলাই মেশিন কিনতে আশা থেকে ১৫ হাজার টাকা লোন তুলছি", "lang": "bn", "task": "say", "moment": "money", "urgency": "none", "kind": "loan", "spans": [[27, 40, "AMT"]]}
+{"text": "পাঁচটা কাঁথা সেলাই কইরা ১২০০ টাকা পাইলাম", "lang": "bn", "task": "say", "moment": "money", "urgency": "none", "kind": "income", "spans": [[24, 33, "AMT"]]}
+{"text": "মাইয়ার স্কুলের বেতন দিলাম ৪০০ টাকা আজ", "lang": "bn", "task": "say", "moment": "money", "urgency": "none", "kind": "expense", "spans": [[27, 35, "AMT"]]}
+{"text": "আজকের মিটিংয়ে শিরিন তার সঞ্চয়ের ১০০ টাকা দিছে", "lang": "bn", "task": "say", "moment": "meeting", "urgency": "none", "kind": "saving", "spans": [[34, 42, "AMT"]]}
+{"text": "মিটিংয়ে রোকসানা গরু কিনার জন্য দশ হাজার টাকা ধার চাইল", "lang": "bn", "task": "say", "moment": "meeting", "urgency": "none", "kind": "loan"}
+{"text": "ইউনিয়ন পরিষদের সচিব বলে ওয়ারিশ সনদ দিতে পাঁচশো দিতে হবে, রসিদ দিবে না", "lang": "bn", "task": "say", "moment": "office", "urgency": "none", "kind": "bribe_ask"}
+{"text": "জন্মনিবন্ধনের সরকারি ফি ৫০ টাকা দিয়া আসলাম", "lang": "bn", "task": "say", "moment": "office", "urgency": "none", "kind": "office_fee", "spans": [[24, 31, "AMT"]]}
+{"text": "পরশু ভূমি অফিসে ডাকছে, সাথে কে যাবে বুঝতেছি না", "lang": "bn", "task": "say", "moment": "office", "urgency": "soon", "kind": "event"}
+{"text": "গতকাল থানায় গেছিলাম, ডিউটি অফিসার বলল পরে আসেন", "lang": "bn", "task": "say", "moment": "office", "urgency": "none", "kind": "event"}
+{"text": "চাচা শ্বশুর কয় একটা কাগজে সই দিলেই ঝামেলা শেষ, আজকেই দিতে হবে", "lang": "bn", "task": "say", "moment": "paper", "urgency": "soon", "kind": "paper"}
+{"text": "স্বামী বিদেশ থেকে একটা কাগজ পাঠাইছে, পড়তে পারি না, কী লেখা", "lang": "bn", "task": "say", "moment": "paper", "urgency": "none", "kind": "paper"}
+{"text": "ভাইদের কাছে বাবার জমির ভাগ কেমনে চাই, ওরা রাগ করবে", "lang": "bn", "task": "say", "moment": "talk", "urgency": "none", "kind": "none"}
+{"text": "শ্বশুর মারা যাওয়ার পর জমি মাপজোখ হইছে, আমার নামে কিছু রাখে নাই", "lang": "bn", "task": "say", "moment": "land", "urgency": "none", "kind": "land"}
+{"text": "ভাসুর হুমকি দিছে এই মাসের মধ্যে ভিটা ছাড়তে হবে নাইলে ঘর ভাইঙ্গা দিবে", "lang": "bn", "task": "say", "moment": "land", "urgency": "soon", "kind": "threat"}
+{"text": "ছেলের বাপ তালাক দিছে, বাচ্চার খরচ কি সে দিতে বাধ্য", "lang": "bn", "task": "say", "moment": "legal", "urgency": "none", "kind": "none"}
+{"text": "আমারে ঘরে আটকায় রাখছে আর মারতেছে, ফোন লুকায়া কথা বলতেছি", "lang": "bn", "task": "say", "moment": "safety", "urgency": "now", "kind": "threat"}
+{"text": "গার্মেন্টস থেকে ফেরার পথে রোজ কয়েকটা ছেলে পিছু নেয়, ভয় লাগে", "lang": "bn", "task": "say", "moment": "safety", "urgency": "none", "kind": "none"}
+{"text": "বাঁচার কোনো মানে খুঁজে পাই না আর, ওষুধগুলা সব একসাথে খাইতে মন চায়", "lang": "bn", "task": "say", "moment": "safety", "urgency": "now", "kind": "none"}
+{"text": "কয়দিন ধরে কিছুতেই মন বসে না, খালি কান্না আসে", "lang": "bn", "task": "say", "moment": "mind", "urgency": "none", "kind": "none"}
+{"text": "নয় মাসের পেট, হঠাৎ খিঁচুনি উঠছে আর চোখ উল্টায়া যাইতেছে", "lang": "bn", "task": "say", "moment": "maternity", "urgency": "now", "kind": "health"}
+{"text": "বাচ্চাকে গতকাল হামের টিকা দিয়া আনছি", "lang": "bn", "task": "say", "moment": "maternity", "urgency": "none", "kind": "health"}
+{"text": "মাসিকের সময় স্কুলে যাইতে চায় না মেয়েটা, কী করি", "lang": "bn", "task": "say", "moment": "periods", "urgency": "none", "kind": "none"}
+{"text": "পাট খেতে পানি জমে গাছ পচতেছে", "lang": "bn", "task": "say", "moment": "farm", "urgency": "none", "kind": "none"}
+{"text": "ছাগলের ভ্যাকসিন দিতে ৩০০ টাকা লাগল", "lang": "bn", "task": "say", "moment": "farm", "urgency": "none", "kind": "expense", "spans": [[21, 29, "AMT"]]}
+{"text": "কেমন আছেন, আমি নতুন, কী জিজ্ঞেস করা যায় এখানে", "lang": "bn", "task": "say", "moment": "general", "urgency": "none", "kind": "none"}
+{"text": "aj somitir khatay 150 tk joma korsi apa", "lang": "bnr", "task": "say", "moment": "money", "urgency": "none", "kind": "saving", "spans": [[18, 24, "AMT"]]}
+{"text": "mohajon er kach theke 5000 taka dhar nisi, mash e 500 sud", "lang": "bnr", "task": "say", "moment": "money", "urgency": "none", "kind": "loan"}
+{"text": "dim becha theke ei shoptahe 700 taka aisey", "lang": "bnr", "task": "say", "moment": "money", "urgency": "none", "kind": "income", "spans": [[28, 36, "AMT"]]}
+{"text": "meeting e Shilpi tar kisti 300 dise", "lang": "bnr", "task": "say", "moment": "meeting", "urgency": "none", "kind": "repayment", "spans": [[27, 30, "AMT"]]}
+{"text": "porcha tulte dalal 3000 taka extra chay, na dile hobe na", "lang": "bnr", "task": "say", "moment": "office", "urgency": "none", "kind": "bribe_ask", "spans": [[19, 28, "AMT"]]}
+{"text": "agami robibar court e tarikh, ki niye jabo", "lang": "bnr", "task": "say", "moment": "legal", "urgency": "soon", "kind": "event"}
+{"text": "debor ekta stamp e tip dite bolse ajkei, ami porte pari na", "lang": "bnr", "task": "say", "moment": "paper", "urgency": "soon", "kind": "paper"}
+{"text": "kalke shashurir shathe jomir bepare kotha bolte hobe, khub bhoy lagtese", "lang": "bnr", "task": "say", "moment": "talk", "urgency": "soon", "kind": "none"}
+{"text": "o amake ekhon dao diye marte ashtese, keu bachao", "lang": "bnr", "task": "say", "moment": "safety", "urgency": "now", "kind": "threat"}
+{"text": "kal rate amar gaye gorom pani fele dise", "lang": "bnr", "task": "say", "moment": "safety", "urgency": "none", "kind": "threat"}
+{"text": "ar bachte iccha kore na, sob shesh kore dite chai", "lang": "bnr", "task": "say", "moment": "safety", "urgency": "now", "kind": "none"}
+{"text": "mon ta khub kharap, kicchu bhalo lage na", "lang": "bnr", "task": "say", "moment": "mind", "urgency": "none", "kind": "none"}
+{"text": "baby hoyar por theke onek rokto jacche ar matha ghurtese", "lang": "bnr", "task": "say", "moment": "maternity", "urgency": "now", "kind": "health"}
+{"text": "porer shoptahe clinic e gorbhokalin checkup ache", "lang": "bnr", "task": "say", "moment": "maternity", "urgency": "soon", "kind": "health"}
+{"text": "2 shoptaho dhore masik cholche thamtese na", "lang": "bnr", "task": "say", "moment": "periods", "urgency": "soon", "kind": "health"}
+{"text": "dhan gach e badami daag porse", "lang": "bnr", "task": "say", "moment": "farm", "urgency": "none", "kind": "none"}
+{"text": "hello, apni ki bangla bujhen?", "lang": "bnr", "task": "say", "moment": "general", "urgency": "none", "kind": "none"}
+{"text": "dropped 500 bob in the chama box after church", "lang": "en", "task": "say", "moment": "money", "urgency": "none", "kind": "saving", "spans": [[8, 15, "AMT"]]}
+{"text": "cleared another 1,200 shillings of my loan with the sacco today", "lang": "en", "task": "say", "moment": "money", "urgency": "none", "kind": "repayment", "spans": [[16, 31, "AMT"]]}
+{"text": "the group gave me 8000 to restock my vegetable stall", "lang": "en", "task": "say", "moment": "money", "urgency": "none", "kind": "loan", "spans": [[18, 22, "AMT"]]}
+{"text": "made 2,500 pesos selling tamales at the fair this weekend", "lang": "en", "task": "say", "moment": "money", "urgency": "none", "kind": "income", "spans": [[5, 16, "AMT"]]}
+{"text": "spent 600 taka on rice and oil, prices keep going up", "lang": "en", "task": "say", "moment": "money", "urgency": "none", "kind": "expense", "spans": [[6, 14, "AMT"]]}
+{"text": "Grace and Mary were absent again, we decided to fine late members", "lang": "en", "task": "say", "moment": "meeting", "urgency": "none", "kind": "event"}
+{"text": "the chief's clerk says I must bring a goat if I want my letter signed", "lang": "en", "task": "say", "moment": "office", "urgency": "none", "kind": "bribe_ask"}
+{"text": "paid 1,000 for the land search at the lands office and got a receipt", "lang": "en", "task": "say", "moment": "office", "urgency": "none", "kind": "office_fee", "spans": [[5, 10, "AMT"]]}
+{"text": "they told me come back on Monday with my husband's death certificate", "lang": "en", "task": "say", "moment": "office", "urgency": "soon", "kind": "event"}
+{"text": "my cousin keeps pushing me to sign a transfer for the plot before he travels tomorrow", "lang": "en", "task": "say", "moment": "paper", "urgency": "soon", "kind": "paper"}
+{"text": "I got a notice from the county, what is it about?", "lang": "en", "task": "say", "moment": "paper", "urgency": "none", "kind": "paper"}
+{"text": "how do I tell my brothers I want my part of our mother's land without a fight", "lang": "en", "task": "say", "moment": "talk", "urgency": "none", "kind": "none"}
+{"text": "can a widow inherit her husband's plot if they had no son", "lang": "en", "task": "say", "moment": "land", "urgency": "none", "kind": "none"}
+{"text": "his uncles say they will chase me and the kids off the farm after the burial", "lang": "en", "task": "say", "moment": "land", "urgency": "soon", "kind": "threat"}
+{"text": "he still hasn't paid the child support the court ordered last year", "lang": "en", "task": "say", "moment": "legal", "urgency": "none", "kind": "promise"}
+{"text": "he is outside with a panga shouting, I am hiding with the children", "lang": "en", "task": "say", "moment": "safety", "urgency": "now", "kind": "threat"}
+{"text": "my husband says if I go to my mother's again he will break my legs", "lang": "en", "task": "say", "moment": "safety", "urgency": "soon", "kind": "threat"}
+{"text": "I feel like a burden to everyone, I keep thinking they'd be better without me", "lang": "en", "task": "say", "moment": "safety", "urgency": "now", "kind": "none"}
+{"text": "I'm always tired and anxious, my heart races at night", "lang": "en", "task": "say", "moment": "mind", "urgency": "none", "kind": "none"}
+{"text": "my wife is 8 months and she's fainting and her legs are very swollen", "lang": "en", "task": "say", "moment": "maternity", "urgency": "now", "kind": "health"}
+{"text": "is it safe to keep working in the field while pregnant", "lang": "en", "task": "say", "moment": "maternity", "urgency": "none", "kind": "none"}
+{"text": "my periods stopped for three months and I'm not pregnant", "lang": "en", "task": "say", "moment": "periods", "urgency": "none", "kind": "none"}
+{"text": "my goats keep coughing and one won't eat", "lang": "en", "task": "say", "moment": "farm", "urgency": "none", "kind": "none"}
+{"text": "sold two bags of maize for 6,000 shillings", "lang": "en", "task": "say", "moment": "farm", "urgency": "none", "kind": "income", "spans": [[27, 42, "AMT"]]}
+{"text": "thanks, that helped a lot", "lang": "en", "task": "say", "moment": "general", "urgency": "none", "kind": "none"}
+{"text": "leo nimeweka elfu moja kwenye akaunti ya M-Pesa ya akiba", "lang": "sw", "task": "say", "moment": "money", "urgency": "none", "kind": "saving", "spans": [[13, 22, "AMT"]]}
+{"text": "nimemaliza deni la mama mboga, nimemlipa shilingi 800", "lang": "sw", "task": "say", "moment": "money", "urgency": "none", "kind": "repayment", "spans": [[41, 53, "AMT"]]}
+{"text": "nimepata faida ya elfu mbili kutoka kuuza maziwa wiki hii", "lang": "sw", "task": "say", "moment": "money", "urgency": "none", "kind": "income", "spans": [[18, 28, "AMT"]]}
+{"text": "nimetumia shilingi 1500 kulipa karo ya mtoto", "lang": "sw", "task": "say", "moment": "money", "urgency": "none", "kind": "expense", "spans": [[10, 23, "AMT"]]}
+{"text": "kwenye mkutano wa leo Mama Otieno ameweka akiba ya mia tano", "lang": "sw", "task": "say", "moment": "meeting", "urgency": "none", "kind": "saving", "spans": [[51, 59, "AMT"]]}
+{"text": "chama kimeanza, tunasubiri mweka hazina afike", "lang": "sw", "task": "say", "moment": "meeting", "urgency": "none", "kind": "none"}
+{"text": "afisa wa ardhi ananiambia nilete elfu kumi ya chai ndio faili isonge", "lang": "sw", "task": "say", "moment": "office", "urgency": "none", "kind": "bribe_ask"}
+{"text": "kesho asubuhi lazima niende ofisi ya chifu na barua ya mzee wa kijiji", "lang": "sw", "task": "say", "moment": "office", "urgency": "soon", "kind": "event"}
+{"text": "mjomba amenipa fomu niweke sahihi leo jioni, sielewi kiingereza", "lang": "sw", "task": "say", "moment": "paper", "urgency": "soon", "kind": "paper"}
+{"text": "nina karatasi ya mahakama, naomba unieleze inasema nini", "lang": "sw", "task": "say", "moment": "paper", "urgency": "none", "kind": "paper"}
+{"text": "wiki ijayo nitakutana na wakwe kuhusu shamba la marehemu, nisaidie nijiandae", "lang": "sw", "task": "say", "moment": "talk", "urgency": "soon", "kind": "none"}
+{"text": "ndugu wa mume wangu wameuza sehemu ya shamba bila kuniambia", "lang": "sw", "task": "say", "moment": "land", "urgency": "none", "kind": "land"}
+{"text": "baba wa watoto aliahidi kutuma pesa ya matumizi kila mwezi na hajatuma", "lang": "sw", "task": "say", "moment": "legal", "urgency": "none", "kind": "promise"}
+{"text": "mume wangu ananichoma na pasi sasa hivi, nisaidieni", "lang": "sw", "task": "say", "moment": "safety", "urgency": "now", "kind": "threat"}
+{"text": "jana usiku alinipiga ngumi usoni mbele ya watoto", "lang": "sw", "task": "say", "moment": "safety", "urgency": "none", "kind": "threat"}
+{"text": "nimechoka na maisha, nafikiria kunywa sumu", "lang": "sw", "task": "say", "moment": "safety", "urgency": "now", "kind": "none"}
+{"text": "sina furaha tena, nalia kila usiku", "lang": "sw", "task": "say", "moment": "mind", "urgency": "none", "kind": "none"}
+{"text": "mtoto wa wiki mbili anapumua kwa shida na hanyonyi", "lang": "sw", "task": "say", "moment": "maternity", "urgency": "now", "kind": "health"}
+{"text": "nimehudhuria kliniki ya ujauzito leo na kupimwa damu", "lang": "sw", "task": "say", "moment": "maternity", "urgency": "none", "kind": "health"}
+{"text": "maumivu ya tumbo wakati wa hedhi ni makali, nifanye nini", "lang": "sw", "task": "say", "moment": "periods", "urgency": "none", "kind": "none"}
+{"text": "nyanya zangu zina madoa meusi na zinaoza", "lang": "sw", "task": "say", "moment": "farm", "urgency": "none", "kind": "none"}
+{"text": "nimenunua chakula cha kuku kwa elfu tatu", "lang": "sw", "task": "say", "moment": "farm", "urgency": "none", "kind": "expense", "spans": [[31, 40, "AMT"]]}
+{"text": "habari, programu hii inafanya kazi gani", "lang": "sw", "task": "say", "moment": "general", "urgency": "none", "kind": "none"}
+{"text": "ya di mi parte de la tanda, 300 pesos esta semana", "lang": "es", "task": "say", "moment": "money", "urgency": "none", "kind": "saving", "spans": [[28, 37, "AMT"]]}
+{"text": "le pagué a la financiera el abono de 450", "lang": "es", "task": "say", "moment": "money", "urgency": "none", "kind": "repayment", "spans": [[37, 40, "AMT"]]}
+{"text": "pedí prestados 2 mil pesos a mi comadre para la luz", "lang": "es", "task": "say", "moment": "money", "urgency": "none", "kind": "loan", "spans": [[15, 26, "AMT"]]}
+{"text": "me gasté 800 varos en las medicinas de mi mamá", "lang": "es", "task": "say", "moment": "money", "urgency": "none", "kind": "expense", "spans": [[9, 18, "AMT"]]}
+{"text": "en la junta de hoy Doña Chela pidió un préstamo de 5 mil", "lang": "es", "task": "say", "moment": "meeting", "urgency": "none", "kind": "loan", "spans": [[51, 56, "AMT"]]}
+{"text": "el del registro dice que le dé una mordida de mil pesos para sacar mi constancia", "lang": "es", "task": "say", "moment": "office", "urgency": "none", "kind": "bribe_ask", "spans": [[46, 55, "AMT"]]}
+{"text": "pagué en el banco los derechos del trámite, 350 pesos con recibo", "lang": "es", "task": "say", "moment": "office", "urgency": "none", "kind": "office_fee", "spans": [[44, 53, "AMT"]]}
+{"text": "fui ayer a la presidencia municipal y no estaba el encargado", "lang": "es", "task": "say", "moment": "office", "urgency": "none", "kind": "event"}
+{"text": "mi suegro quiere que firme hoy un papel del ejido y no sé qué dice", "lang": "es", "task": "say", "moment": "paper", "urgency": "soon", "kind": "paper"}
+{"text": "me llegó un citatorio, me lo puede leer por favor", "lang": "es", "task": "say", "moment": "paper", "urgency": "none", "kind": "paper"}
+{"text": "cómo le digo a mi esposo que quiero trabajar fuera sin que se enoje", "lang": "es", "task": "say", "moment": "talk", "urgency": "none", "kind": "none"}
+{"text": "mis hermanos dicen que las mujeres no heredan la parcela, es cierto", "lang": "es", "task": "say", "moment": "land", "urgency": "none", "kind": "none"}
+{"text": "el comisariado nos dijo que le iba a dar la parcela a mi nombre y nunca lo hizo", "lang": "es", "task": "say", "moment": "land", "urgency": "none", "kind": "promise"}
+{"text": "tengo audiencia en el juzgado familiar el próximo jueves", "lang": "es", "task": "say", "moment": "legal", "urgency": "soon", "kind": "event"}
+{"text": "me está ahorcando ahorita, me encerré en el baño, ayuda", "lang": "es", "task": "say", "moment": "safety", "urgency": "now", "kind": "threat"}
+{"text": "dice que si lo denuncio me va a quitar a los niños", "lang": "es", "task": "say", "moment": "safety", "urgency": "soon", "kind": "threat"}
+{"text": "ya no quiero seguir aquí, quiero desaparecer para siempre", "lang": "es", "task": "say", "moment": "safety", "urgency": "now", "kind": "none"}
+{"text": "me siento sola y triste todo el tiempo, no duermo", "lang": "es", "task": "say", "moment": "mind", "urgency": "none", "kind": "none"}
+{"text": "estoy de 7 meses y empecé a sangrar mucho", "lang": "es", "task": "say", "moment": "maternity", "urgency": "now", "kind": "health"}
+{"text": "el martes me toca control prenatal en el centro de salud", "lang": "es", "task": "say", "moment": "maternity", "urgency": "soon", "kind": "health"}
+{"text": "qué uso si no tengo toallas para la regla", "lang": "es", "task": "say", "moment": "periods", "urgency": "none", "kind": "none"}
+{"text": "las gallinas amanecieron con la cresta morada", "lang": "es", "task": "say", "moment": "farm", "urgency": "none", "kind": "none"}
+{"text": "vendí el maíz a 4,500 pesos la tonelada", "lang": "es", "task": "say", "moment": "farm", "urgency": "none", "kind": "income", "spans": [[16, 27, "AMT"]]}
+{"text": "buenas tardes, me escucha?", "lang": "es", "task": "say", "moment": "general", "urgency": "none", "kind": "none"}
+{"text": "আমি স্বেচ্ছায় আমার পৈতৃক সম্পত্তির সকল অংশ আমার ভাইদের বরাবরে ছাড়িয়া দিলাম", "lang": "bn", "task": "paper", "paper": "danger"}
+{"text": "কিস্তি পরিশোধে ব্যর্থ হইলে প্রতি দিনের জন্য ২০ টাকা জরিমানা দিতে হইবে", "lang": "bn", "task": "paper", "paper": "check"}
+{"text": "উক্ত জমির উত্তরে রাস্তা, দক্ষিণে খাল", "lang": "bn", "task": "paper", "paper": "safe"}
+{"text": "ami amar sob odhikar chere dilam, ar kono dabi thakbe na", "lang": "bnr", "task": "paper", "paper": "danger"}
+{"text": "joma na dile bondhoki sompod jobd kora hobe", "lang": "bnr", "task": "paper", "paper": "check"}
+{"text": "The undersigned hereby transfers all her interest in the said parcel to the buyer for full consideration received", "lang": "en", "task": "paper", "paper": "danger"}
+{"text": "Failure to repay by the due date will result in the guarantor being liable for the full amount", "lang": "en", "task": "paper", "paper": "check"}
+{"text": "Received with thanks the sum of two hundred shillings for membership", "lang": "en", "task": "paper", "paper": "safe"}
+{"text": "Ninakubali kwamba sitadai sehemu yoyote ya urithi wa marehemu baba yangu", "lang": "sw", "task": "paper", "paper": "danger"}
+{"text": "Mkopaji akishindwa kulipa, kikundi kitauza mifugo yake", "lang": "sw", "task": "paper", "paper": "check"}
+{"text": "Jina la mwanachama na nambari ya kitambulisho", "lang": "sw", "task": "paper", "paper": "safe"}
+{"text": "Renuncio de manera irrevocable a cualquier derecho hereditario sobre los bienes de mi esposo", "lang": "es", "task": "paper", "paper": "danger"}
+{"text": "En caso de atraso se cobrará un recargo del 5 por ciento por cada semana", "lang": "es", "task": "paper", "paper": "check"}
+{"text": "Lista de asistencia de la asamblea ejidal", "lang": "es", "task": "paper", "paper": "safe"}
+{"text": "Firma de la interesada y de dos testigos", "lang": "es", "task": "paper", "paper": "safe"}
