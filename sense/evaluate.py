@@ -104,13 +104,24 @@ def main():
     ap.add_argument("--onnx", default=None)
     ap.add_argument("--test", default=os.path.join(HERE, "testset.jsonl"))
     ap.add_argument("--out", default=os.path.join(HERE, "results.json"))
+    ap.add_argument("--also", default=None, help="a second test file, scored and stored under 'also'")
     a = ap.parse_args()
     run = Runner(None if a.onnx else a.model, a.onnx)
-    rows = [json.loads(l) for l in open(a.test)]
+    res = score(run, a.test)
+    if a.also:
+        res["also"] = {k: v for k, v in score(run, a.also).items() if k != "mistakes"}
+    json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1)
+    show = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res.items() if k != "mistakes"}
+    print(json.dumps(show, ensure_ascii=False, indent=1))
+    print(len(res["mistakes"]), "items with a wrong moment or urgency")
+
+
+def score(run, path):
+    rows = [json.loads(l) for l in open(path)]
     say = [r for r in rows if r["task"] == "say"]
     pap = [r for r in rows if r["task"] == "paper"]
     pred = {r["text"]: run(r["text"]) for r in rows}
-    res = {"n_say": len(say), "n_paper": len(pap)}
+    res = {"test_set": os.path.basename(path), "n_say": len(say), "n_paper": len(pap)}
     for head, labels in (("moment", MOMENTS), ("urgency", URGENCY), ("kind", KINDS)):
         g = [r[head] for r in say]
         p = [labels[int(pred[r["text"]][head].argmax())] for r in say]
@@ -139,10 +150,7 @@ def main():
     res["mistakes"] = [{"text": r["text"], "gold": [r["moment"], r["urgency"], r["kind"]],
                         "got": [MOMENTS[int(pred[r["text"]]["moment"].argmax())], URGENCY[int(pred[r["text"]]["urgency"].argmax())], KINDS[int(pred[r["text"]]["kind"].argmax())]]}
                        for r in say if MOMENTS[int(pred[r["text"]]["moment"].argmax())] != r["moment"] or URGENCY[int(pred[r["text"]]["urgency"].argmax())] != r["urgency"]]
-    json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1)
-    show = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res.items() if k != "mistakes"}
-    print(json.dumps(show, ensure_ascii=False, indent=1))
-    print(len(res["mistakes"]), "items with a wrong moment or urgency")
+    return res
 
 
 if __name__ == "__main__":
