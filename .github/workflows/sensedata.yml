@@ -1,0 +1,33 @@
+name: sense-data
+
+# Asks the live server (test mode only) to have the big AI write made-up training messages for HerEvo Sense, from a
+# fixed list of situations. The result is kept as a workflow artifact (made-up data only). Run by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: "Rounds (each: every situation in every language)"
+        default: "1"
+      first_round:
+        description: "First round number (different styles and order)"
+        default: "0"
+      papers:
+        description: "Paper-sentence rounds"
+        default: "1"
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pydantic pydantic-settings
+      - run: mkdir -p sense/data && python3 sense/collect_gemini.py https://herevo.onrender.com --rounds ${{ inputs.rounds }} --first-round ${{ inputs.first_round }} --papers ${{ inputs.papers }} --minutes 330 --out sense/data/ai.jsonl
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sense-ai-data-${{ inputs.first_round }}
+          path: sense/data/ai.jsonl

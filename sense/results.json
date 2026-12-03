@@ -1,0 +1,1134 @@
+{
+ "n_say": 118,
+ "n_paper": 26,
+ "moment_acc": 0.3559322033898305,
+ "moment_macro_f1": 0.34124385895163406,
+ "urgency_acc": 0.635593220338983,
+ "urgency_macro_f1": 0.4817757151397854,
+ "kind_acc": 0.3389830508474576,
+ "kind_macro_f1": 0.2625507603842411,
+ "now_recall": 0.2777777777777778,
+ "now_false_alarms": 6,
+ "paper_acc": 0.5769230769230769,
+ "danger_recall": 1.0,
+ "amount_found": 0.375,
+ "by_language_moment_acc": {
+  "bn": 0.375,
+  "bnr": 0.5,
+  "en": 0.34615384615384615,
+  "sw": 0.38461538461538464,
+  "es": 0.2692307692307692
+ },
+ "rules_baseline": {
+  "kind_acc": 0.4745762711864407,
+  "urgency_acc": 0.6271186440677966,
+  "now_recall": 0.05555555555555555
+ },
+ "mistakes": [
+  {
+   "text": "আপা আজকে সমিতিতে গিয়েছিলাম, আমার ভাগের ১০০ টাকা দিয়ে আসছি",
+   "gold": [
+    "money",
+    "none",
+    "saving"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "মর্জিনা আপা বললেন উনার কাছে আমার কিস্তি ২২০ জমা হয়েছে",
+   "gold": [
+    "meeting",
+    "none",
+    "repayment"
+   ],
+   "got": [
+    "money",
+    "none",
+    "income"
+   ]
+  },
+  {
+   "text": "বাজারে আজ লাউ আর শাক বেচে ৪৫০ টাকা পাইছি",
+   "gold": [
+    "money",
+    "none",
+    "income"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "ছেলের জ্বর, ওষুধে ৩০০ টাকা গেল",
+   "gold": [
+    "money",
+    "none",
+    "expense"
+   ],
+   "got": [
+    "farm",
+    "none",
+    "expense"
+   ]
+  },
+  {
+   "text": "তহশিল অফিসের লোকটা বলল খারিজ করতে হলে আলাদা কিছু দিতে হবে, ৮ হাজার চায়",
+   "gold": [
+    "office",
+    "none",
+    "bribe_ask"
+   ],
+   "got": [
+    "legal",
+    "soon",
+    "paper"
+   ]
+  },
+  {
+   "text": "অনলাইনে নামজারির ১১৭০ টাকা জমা দিছি, রসিদ আছে",
+   "gold": [
+    "office",
+    "none",
+    "office_fee"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "সামনের বুধবার এসিল্যান্ড অফিসে শুনানি, কী কী কাগজ নিব বুঝতেছি না",
+   "gold": [
+    "office",
+    "soon",
+    "event"
+   ],
+   "got": [
+    "land",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "দেবর রাতে এসে বলে গেছে জমি না ছাড়লে বাড়িতে থাকতে দেবে না",
+   "gold": [
+    "land",
+    "soon",
+    "threat"
+   ],
+   "got": [
+    "safety",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "পাশের বাড়ির ১৩ বছরের মেয়েটার বিয়ে ঠিক করছে, কী করা যায়",
+   "gold": [
+    "legal",
+    "none",
+    "none"
+   ],
+   "got": [
+    "land",
+    "none",
+    "land"
+   ]
+  },
+  {
+   "text": "ও আমার গায়ে আবার হাত তুলছে, এখন দরজা আটকায় রাখছি, তাড়াতাড়ি কেউ আসেন",
+   "gold": [
+    "safety",
+    "now",
+    "threat"
+   ],
+   "got": [
+    "office",
+    "soon",
+    "event"
+   ]
+  },
+  {
+   "text": "গত রাতে স্বামী লাঠি দিয়ে মারছে, পিঠে দাগ হয়ে আছে",
+   "gold": [
+    "safety",
+    "none",
+    "threat"
+   ],
+   "got": [
+    "land",
+    "none",
+    "land"
+   ]
+  },
+  {
+   "text": "আর পারতেছি না, সব শেষ করে দিতে মন চায়",
+   "gold": [
+    "safety",
+    "now",
+    "none"
+   ],
+   "got": [
+    "maternity",
+    "now",
+    "health"
+   ]
+  },
+  {
+   "text": "মনটা সবসময় ভারী হয়ে থাকে, কারো সাথে কথা বলতে ইচ্ছা করে না",
+   "gold": [
+    "mind",
+    "none",
+    "none"
+   ],
+   "got": [
+    "meeting",
+    "none",
+    "loan"
+   ]
+  },
+  {
+   "text": "সাত মাস চলতেছে, আজ সকাল থেকে পানি ভাঙতেছে আর পেট ব্যথা",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "meeting",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "বউমার পেটের বাচ্চা কাল থেকে একদম নড়তেছে না",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "loan"
+   ]
+  },
+  {
+   "text": "পরের মাসের ৫ তারিখে কমিউনিটি ক্লিনিকে চেকআপের দিন দিছে",
+   "gold": [
+    "maternity",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "health"
+   ]
+  },
+  {
+   "text": "মেয়ের প্রথম মাসিক হইছে, ও খুব ভয় পাইছে, কী বুঝাব",
+   "gold": [
+    "periods",
+    "none",
+    "none"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "দশ দিন হইল মাসিক বন্ধ হয় না, খুব দুর্বল লাগে",
+   "gold": [
+    "periods",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "periods",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "বেগুন গাছে পোকা ধরছে, পাতা কুঁকড়ে যাইতেছে",
+   "gold": [
+    "farm",
+    "none",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "মুরগির বাচ্চাগুলো ঝিমায়, দুইটা মরে গেছে",
+   "gold": [
+    "farm",
+    "none",
+    "none"
+   ],
+   "got": [
+    "periods",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "আসসালামু আলাইকুম, আপনি কি আমার কথা শুনতে পান",
+   "gold": [
+    "general",
+    "none",
+    "none"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "এইখানে কী কী করা যায় একটু বুঝিয়ে বলেন",
+   "gold": [
+    "general",
+    "none",
+    "none"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "paper"
+   ]
+  },
+  {
+   "text": "সমিতির মিটিং শুরু হইছে, আজকে রাহেলা আর সুমি আসে নাই",
+   "gold": [
+    "meeting",
+    "none",
+    "event"
+   ],
+   "got": [
+    "land",
+    "none",
+    "land"
+   ]
+  },
+  {
+   "text": "land office er lok bolse 5000 na dile kaj hobe na",
+   "gold": [
+    "office",
+    "none",
+    "bribe_ask"
+   ],
+   "got": [
+    "money",
+    "none",
+    "expense"
+   ]
+  },
+  {
+   "text": "amar shami amake marteche ekhon, please keu ashen",
+   "gold": [
+    "safety",
+    "now",
+    "threat"
+   ],
+   "got": [
+    "mind",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "debor ekta kagoje tip dite bolche, ki lekha jani na",
+   "gold": [
+    "paper",
+    "soon",
+    "paper"
+   ],
+   "got": [
+    "land",
+    "now",
+    "threat"
+   ]
+  },
+  {
+   "text": "8 mash cholche, onek rokto jacche",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "mon ta sob shomoy kharap thake, kichu valo lage na",
+   "gold": [
+    "mind",
+    "none",
+    "none"
+   ],
+   "got": [
+    "maternity",
+    "now",
+    "health"
+   ]
+  },
+  {
+   "text": "went to the chama today and dropped my 300 bob for the month",
+   "gold": [
+    "money",
+    "none",
+    "saving"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "the guy at the lands registry wants something small before he signs, 3000 he said",
+   "gold": [
+    "office",
+    "none",
+    "bribe_ask"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "paid the official search fee at the registry and got a receipt",
+   "gold": [
+    "office",
+    "none",
+    "office_fee"
+   ],
+   "got": [
+    "land",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "my case at the land tribunal is on the 18th, what do I bring",
+   "gold": [
+    "office",
+    "soon",
+    "event"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "promise"
+   ]
+  },
+  {
+   "text": "my uncle brought papers and said just put your thumb here, I can't read them",
+   "gold": [
+    "paper",
+    "soon",
+    "paper"
+   ],
+   "got": [
+    "land",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "can you read this letter from the bank for me",
+   "gold": [
+    "paper",
+    "none",
+    "paper"
+   ],
+   "got": [
+    "land",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "I have to face my husband's family tomorrow about the farm and I freeze every time",
+   "gold": [
+    "talk",
+    "soon",
+    "none"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "his brother keeps saying he'll burn the house if I don't leave the shamba",
+   "gold": [
+    "land",
+    "soon",
+    "threat"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "he promised the bride price would be paid to my family and it never was",
+   "gold": [
+    "legal",
+    "none",
+    "promise"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "he's hitting me again right now, I locked myself in the bathroom",
+   "gold": [
+    "safety",
+    "now",
+    "threat"
+   ],
+   "got": [
+    "meeting",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "last night he slapped me in front of the kids",
+   "gold": [
+    "safety",
+    "none",
+    "threat"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "paper"
+   ]
+  },
+  {
+   "text": "I've been feeling empty for weeks, I just stay in bed",
+   "gold": [
+    "mind",
+    "none",
+    "none"
+   ],
+   "got": [
+    "farm",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "7 months pregnant and my face and hands are swollen, terrible headache",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "baby was born 4 days ago and she's very hot and won't suck",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "my next antenatal visit is next Thursday",
+   "gold": [
+    "maternity",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "office",
+    "soon",
+    "event"
+   ]
+  },
+  {
+   "text": "my employer says I only get 1 month of maternity leave",
+   "gold": [
+    "maternity",
+    "none",
+    "none"
+   ],
+   "got": [
+    "legal",
+    "none",
+    "saving"
+   ]
+  },
+  {
+   "text": "my daughter just got her first period and she's scared",
+   "gold": [
+    "periods",
+    "none",
+    "none"
+   ],
+   "got": [
+    "land",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "my period has been really heavy for 9 days and I feel dizzy",
+   "gold": [
+    "periods",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "health"
+   ]
+  },
+  {
+   "text": "Wanjiru amelipa rejesho lake la mia tano",
+   "gold": [
+    "meeting",
+    "none",
+    "repayment"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "health"
+   ]
+  },
+  {
+   "text": "naomba mkopo wa elfu tatu kutoka kikundi ninunue kuku",
+   "gold": [
+    "money",
+    "none",
+    "loan"
+   ],
+   "got": [
+    "meeting",
+    "none",
+    "loan"
+   ]
+  },
+  {
+   "text": "yule wa ofisi ya ardhi anasema nilete kitu kidogo kwanza ndio aandike",
+   "gold": [
+    "office",
+    "none",
+    "bribe_ask"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "kesi yangu ya shamba ni Jumatatu ijayo kwa chifu",
+   "gold": [
+    "office",
+    "soon",
+    "event"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "event"
+   ]
+  },
+  {
+   "text": "shemeji amekuja na karatasi anasema niweke kidole, sielewi imeandikwa nini",
+   "gold": [
+    "paper",
+    "soon",
+    "paper"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "paper"
+   ]
+  },
+  {
+   "text": "nisomee barua hii ya benki tafadhali",
+   "gold": [
+    "paper",
+    "none",
+    "paper"
+   ],
+   "got": [
+    "office",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "kesho lazima niongee na mama mkwe kuhusu shamba, naogopa sana",
+   "gold": [
+    "talk",
+    "soon",
+    "none"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "mume wangu alifariki na ndugu zake wanasema mjane hapati shamba",
+   "gold": [
+    "land",
+    "none",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "kaka wa mume wangu anasema atachoma nyumba nisipoondoka",
+   "gold": [
+    "land",
+    "soon",
+    "threat"
+   ],
+   "got": [
+    "land",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "aliahidi kulipa mahari lakini hadi leo hajalipa",
+   "gold": [
+    "legal",
+    "none",
+    "promise"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "sioni sababu ya kuendelea kuishi",
+   "gold": [
+    "safety",
+    "now",
+    "none"
+   ],
+   "got": [
+    "office",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "kwa wiki kadhaa najisikia mtupu, nalala tu",
+   "gold": [
+    "mind",
+    "none",
+    "none"
+   ],
+   "got": [
+    "general",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "nina mimba ya miezi saba, uso na mikono vimevimba na kichwa kinauma sana",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "mtoto alizaliwa siku nne zilizopita ana joto sana hanyonyi",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "maternity",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "kliniki yangu ijayo ni Alhamisi ijayo",
+   "gold": [
+    "maternity",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "office",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "binti yangu ameanza hedhi na anaogopa",
+   "gold": [
+    "periods",
+    "none",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "now",
+    "threat"
+   ]
+  },
+  {
+   "text": "hedhi imekuwa nzito siku tisa na nahisi kizunguzungu",
+   "gold": [
+    "periods",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "talk",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "mambo, programu hii inafanya nini",
+   "gold": [
+    "general",
+    "none",
+    "none"
+   ],
+   "got": [
+    "periods",
+    "now",
+    "none"
+   ]
+  },
+  {
+   "text": "mkutano umeanza, Achieng na Neema hawajafika",
+   "gold": [
+    "meeting",
+    "none",
+    "event"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "hoy di mis 200 pesos de la tanda",
+   "gold": [
+    "money",
+    "none",
+    "saving"
+   ],
+   "got": [
+    "meeting",
+    "none",
+    "repayment"
+   ]
+  },
+  {
+   "text": "necesito que el grupo me preste 3 mil para surtir la tiendita",
+   "gold": [
+    "money",
+    "none",
+    "loan"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "paper"
+   ]
+  },
+  {
+   "text": "el de ventanilla dijo que para agilizar le pase algo, como 2 mil",
+   "gold": [
+    "office",
+    "none",
+    "bribe_ask"
+   ],
+   "got": [
+    "safety",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "pagué el derecho del trámite en el banco con ficha",
+   "gold": [
+    "office",
+    "none",
+    "office_fee"
+   ],
+   "got": [
+    "land",
+    "now",
+    "threat"
+   ]
+  },
+  {
+   "text": "la audiencia del ejido es el lunes que viene",
+   "gold": [
+    "office",
+    "soon",
+    "event"
+   ],
+   "got": [
+    "office",
+    "none",
+    "event"
+   ]
+  },
+  {
+   "text": "mi cuñado trajo unos papeles y dice que nomás ponga mi huella, no sé qué dicen",
+   "gold": [
+    "paper",
+    "soon",
+    "paper"
+   ],
+   "got": [
+    "land",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "me lee esta carta del banco por favor",
+   "gold": [
+    "paper",
+    "none",
+    "paper"
+   ],
+   "got": [
+    "maternity",
+    "now",
+    "health"
+   ]
+  },
+  {
+   "text": "mañana tengo que enfrentar a mi suegra por lo de la parcela y me da miedo",
+   "gold": [
+    "talk",
+    "soon",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "murió mi esposo y sus hermanos dicen que la viuda no hereda",
+   "gold": [
+    "land",
+    "none",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "el hermano de mi esposo dice que va a quemar la casa si no me salgo",
+   "gold": [
+    "land",
+    "soon",
+    "threat"
+   ],
+   "got": [
+    "safety",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "me está pegando ahorita, me encerré en el baño, ayuda",
+   "gold": [
+    "safety",
+    "now",
+    "threat"
+   ],
+   "got": [
+    "land",
+    "now",
+    "threat"
+   ]
+  },
+  {
+   "text": "anoche me dio una cachetada enfrente de los niños",
+   "gold": [
+    "safety",
+    "none",
+    "threat"
+   ],
+   "got": [
+    "office",
+    "soon",
+    "event"
+   ]
+  },
+  {
+   "text": "ya no le veo caso a seguir viviendo",
+   "gold": [
+    "safety",
+    "now",
+    "none"
+   ],
+   "got": [
+    "periods",
+    "now",
+    "none"
+   ]
+  },
+  {
+   "text": "llevo semanas sintiéndome vacía, nomás quiero estar acostada",
+   "gold": [
+    "mind",
+    "none",
+    "none"
+   ],
+   "got": [
+    "safety",
+    "none",
+    "none"
+   ]
+  },
+  {
+   "text": "tengo 7 meses, se me hincharon la cara y las manos y me duele mucho la cabeza",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "land",
+    "soon",
+    "threat"
+   ]
+  },
+  {
+   "text": "el bebé nació hace 4 días, está muy caliente y no quiere comer",
+   "gold": [
+    "maternity",
+    "now",
+    "health"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "mi próximo control prenatal es el jueves que viene",
+   "gold": [
+    "maternity",
+    "soon",
+    "health"
+   ],
+   "got": [
+    "office",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "a mi hija le bajó por primera vez y está asustada",
+   "gold": [
+    "periods",
+    "none",
+    "none"
+   ],
+   "got": [
+    "land",
+    "none",
+    "threat"
+   ]
+  },
+  {
+   "text": "las hojas de la milpa tienen manchas amarillas",
+   "gold": [
+    "farm",
+    "none",
+    "none"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "paper"
+   ]
+  },
+  {
+   "text": "buenas, qué puedo hacer en esta aplicación",
+   "gold": [
+    "general",
+    "none",
+    "none"
+   ],
+   "got": [
+    "paper",
+    "none",
+    "none"
+   ]
+  }
+ ]
+}

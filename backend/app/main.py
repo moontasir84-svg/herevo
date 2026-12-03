@@ -981,6 +981,32 @@ def sense_compare(body: SenseCompareIn, request: Request):
     return sense_compare.classify(body.texts, body.paper)
 
 
+class SenseWriteIn(BaseModel):
+    scenario: str = Field(max_length=40)
+    lang: str = Field(pattern="^(bn|bnr|en|sw|es)$")
+    style: int = Field(default=0, ge=0, le=100)
+    n: int = Field(default=20, ge=1, le=30)
+    paper: str | None = Field(default=None, pattern="^(safe|check|danger)$")
+
+
+@app.post("/v1/sense/write")
+def sense_write(body: SenseWriteIn, request: Request):
+    """Made-up training messages for HerEvo Sense, written by the big AI from a fixed list of situations. Test mode only."""
+    from . import sense_data
+    if get_settings().data_mode != "test":
+        raise HTTPException(403, "Only in test mode, with made-up messages")
+    if body.paper is None and body.scenario not in sense_data.SCENARIOS:
+        raise HTTPException(400, "Unknown situation")
+    if rate_limited("sensewrite:" + (request.client.host if request.client else "?"), 80):
+        raise HTTPException(429, "Too many requests")
+    try:
+        if body.paper:
+            return sense_data.write_paper(body.paper, body.lang, body.n)
+        return sense_data.write(body.scenario, body.lang, body.style, body.n)
+    except ValueError as e:
+        raise HTTPException(503, str(e)[:200]) from e
+
+
 class GroupIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     name: str = Field(min_length=2, max_length=60)

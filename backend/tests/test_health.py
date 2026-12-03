@@ -118,3 +118,12 @@ def test_a_resting_voice_says_so(monkeypatch):
     main._tts_cache.clear()
     r = client.post("/v1/tts", json={"text": "নতুন বাক্য", "lang": "bn", "session_id": "voice-test-0002"})
     assert r.status_code == 503 and r.json()["detail"] == "resting"
+
+
+def test_sense_write_is_test_mode_only_and_fixed_situations():
+    from app import sense_data
+    r = client.post("/v1/sense/write", json={"scenario": "nonsense", "lang": "bn"})
+    assert r.status_code in (400, 403)
+    r = client.post("/v1/sense/write", json={"scenario": "mind", "lang": "xx"})
+    assert r.status_code == 422
+    assert all(len(v) == 4 for v in sense_data.SCENARIOS.values())

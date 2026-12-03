@@ -30,3 +30,4 @@ def test_amount_words():
 def test_status_reports_the_test_scores():
     s = sense.status()
     assert s["loaded"] and s["name"] == "HerEvo Sense"
+
