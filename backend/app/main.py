@@ -981,6 +981,20 @@ def sense_compare(body: SenseCompareIn, request: Request):
     return sense_compare.classify(body.texts, body.paper)
 
 
+@app.get("/v1/llm/check")
+def llm_check(request: Request):
+    """Which AI models answer right now. Test mode only; shows model names and Google's status, never the key."""
+    from .llm import get_llm
+    if get_settings().data_mode != "test":
+        raise HTTPException(403, "Only in test mode")
+    if rate_limited("llmcheck:" + (request.client.host if request.client else "?"), 6):
+        raise HTTPException(429, "Too many requests")
+    llm = get_llm()
+    if llm is None or not hasattr(llm, "check"):
+        return {"provider": get_settings().llm_provider, "check": None}
+    return {"provider": "gemini", "check": llm.check()}
+
+
 class SenseWriteIn(BaseModel):
     scenario: str = Field(max_length=40)
     lang: str = Field(pattern="^(bn|bnr|en|sw|es)$")

@@ -1,0 +1,12 @@
+name: llm-check
+
+# Which AI models the live server can use right now (test mode only; model names and Google's status, never the key).
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: curl -s --max-time 120 https://herevo.onrender.com/v1/llm/check | python3 -m json.tool

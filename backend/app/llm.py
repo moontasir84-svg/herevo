@@ -341,7 +341,11 @@ class GeminiLLM:
         now = time.monotonic()
         sick = self.__dict__.setdefault("_sick", {})
         models.sort(key=lambda m: 1 if sick.get(m, 0) > now else 0)
-        for i, model in enumerate(models):
+        discovered = False
+        i = -1
+        while i + 1 < len(models):
+            i += 1
+            model = models[i]
             fast = self._fast(body, model)
             last = i == len(models) - 1
             attempt = 0
@@ -383,9 +387,50 @@ class GeminiLLM:
                     time.sleep(min(1.5, max(0.0, deadline - time.monotonic())))
             if data is not None:
                 break
+            if i == len(models) - 1 and not discovered and not any("429" in n for n in notes):
+                # Every named model refused (retired, renamed, or not on this key's tier): ask Google which models
+                # this key can use now, and try those too. Google renames and retires models often.
+                discovered = True
+                models += [m for m in self.available(httpx) if m not in models][:3]
         if data is None:
             raise ValueError("Gemini failed: " + "; ".join(notes))
+        if self.last_model not in self.models:
+            self.models.insert(0, self.last_model)  # found by asking Google: use it first from now on
         return data
+
+    def available(self, httpx) -> list[str]:
+        """Text models this key can call now, flash models first, previews last (cached for an hour)."""
+        now = time.monotonic()
+        if self.__dict__.get("_avail_until", 0) > now:
+            return self._avail
+        names = []
+        try:
+            r = httpx.get("https://generativelanguage.googleapis.com/v1beta/models", headers={"x-goog-api-key": self.key},
+                          params={"pageSize": 200}, timeout=10)
+            names = [m["name"].split("/", 1)[-1] for m in r.json().get("models", [])
+                     if "generateContent" in m.get("supportedGenerationMethods", [])]
+        except Exception as exc:  # noqa: BLE001 - the class name only, never the URL
+            log.warning("Gemini model list failed: %s", type(exc).__name__)
+        skip = ("image", "tts", "audio", "live", "embedding", "vision", "learnlm", "gemma", "robotics", "computer")
+        keep = [n for n in names if "flash" in n and not any(x in n for x in skip)]
+        keep.sort(key=lambda n: ("preview" in n or "exp" in n, "lite" not in n, n))
+        self._avail, self._avail_until = keep, now + 3600
+        return keep
+
+    def check(self) -> dict:
+        """Which models answer right now (for the test-mode check page): status per model, no secrets."""
+        import httpx
+        out = {"configured": list(self.models), "available": self.available(httpx), "tried": {}}
+        body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the word ok."}]}],
+                "generationConfig": {"maxOutputTokens": 50}}
+        for model in list(dict.fromkeys(self.models + out["available"]))[:8]:
+            try:
+                r = self._post(httpx, model, body, timeout=15)
+                err = {} if r.status_code == 200 else (r.json().get("error", {}) if r.headers.get("content-type", "").startswith("application/json") else {})
+                out["tried"][model] = f"{r.status_code} {err.get('status', '')} {str(err.get('message', ''))[:160]}".strip()
+            except Exception as exc:  # noqa: BLE001
+                out["tried"][model] = type(exc).__name__
+        return out
 
     def respond(self, language: str, passages: list[dict], message: str, history: list[dict] | None = None,
                 note: str | None = None) -> dict:
