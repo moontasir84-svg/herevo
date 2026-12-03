@@ -12,6 +12,7 @@ jobs:
       - run: |
           B=https://herevo.onrender.com
           echo "== version"; curl -s --max-time 90 $B/ | grep -o "HEREVO_VERSION = '[^']*'"
+          echo "== app page, compressed"; curl -s -o /dev/null -H 'accept-encoding: gzip' -w "HTTP %{http_code}, %{size_download} bytes in %{time_total}s\n" -D - $B/ | grep -i "content-encoding\|HTTP"
           echo "== status"; curl -s --max-time 60 $B/v1/sense/status
           echo; echo "== model file for the phone"; curl -s -o m.onnx -w "HTTP %{http_code}, %{size_download} bytes\n" --max-time 60 $B/sense/sense.int8.onnx
           for t in "আজ সমিতিতে ৫০০ টাকা জমা দিলাম" "karani anataka elfu tano za ziada" "el del registro me pidió mil pesos de mordida" "my baby is not feeding and very hot"; do
