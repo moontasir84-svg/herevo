@@ -756,6 +756,14 @@ def app_page():
     return FileResponse(WEB_DIR / "app.html", media_type="text/html")
 
 
+@app.get("/v1/version", include_in_schema=False)
+def web_version():
+    """The website's version, so a page left open can see that a new one is out (a few bytes, not the whole page)."""
+    import re as _re
+    m = _re.search(r"HEREVO_VERSION = '([^']+)'", (WEB_DIR / "app.html").read_text(encoding="utf-8"))
+    return {"web": m.group(1) if m else None}
+
+
 @app.get("/manifest.webmanifest", include_in_schema=False)
 def web_manifest():
     """Lets Chrome install HerEvo as an app: its own icon, full screen."""
