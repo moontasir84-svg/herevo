@@ -41,6 +41,8 @@ def main():
             shutil.copy(os.path.join(out, f), dest)
         if os.path.exists(results):
             r = json.load(open(results))
+            r["weights"] = sum(p.numel() for p in m.parameters())
+            r["size_mb"] = round(os.path.getsize(q) / 1e6, 1)
             json.dump({k: v for k, v in r.items() if k != "mistakes"}, open(os.path.join(dest, "results.json"), "w"), ensure_ascii=False, indent=1)
     for f in (path, q):
         print(f, round(os.path.getsize(f) / 1e6, 2), "MB")

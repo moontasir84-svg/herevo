@@ -147,4 +147,5 @@ def status() -> dict:
     r = _state.get("results") or {}
     return {"loaded": loaded, "name": "HerEvo Sense", "stage": "ready" if loaded else "training",
             "accuracy": r.get("moment_acc"), "now_recall": r.get("now_recall"), "test_items": (r.get("n_say") or 0) + (r.get("n_paper") or 0),
-            "weights": 1480680, "trained_on": dt.date(2026, 12, 3).isoformat()}
+            "weights": r.get("weights"), "size_mb": r.get("size_mb"), "test2": r.get("test2"),
+            "rules_baseline": r.get("rules_baseline"), "trained_on": dt.date(2026, 12, 3).isoformat()}

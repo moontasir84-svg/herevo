@@ -5316,7 +5316,7 @@ function senseScores(res){
   return h('div', {class:'kcard'}, h('h3', {class:'h3i'}, icon('chart'), t('sScores').replace('{n}', num(String((res.n_say || 0) + (res.n_paper || 0))))),
     h('div', {class:'tscroll'}, h('table', {class:'stable'}, h('thead', null, h('tr', null, h('th', null, t('sMetric')), h('th', null, t('sOurs')), h('th', null, t('sRules')), h('th', null, t('sBig') + (cmp.model ? ' (' + cmp.model + ')' : '')))),
       h('tbody', null, rows.map(([k, a, b, c]) => h('tr', null, h('td', null, t(k)), h('td', {class:'ours'}, pct(a)), h('td', null, pct(b)), h('td', null, pct(c))))))),
-    h('p', {class:'fine'}, t('sWeights').replace('{w}', num('1,480,680')).replace('{mb}', num('1.6'))),
+    h('p', {class:'fine'}, t('sWeights').replace('{w}', num((res.weights || 0).toLocaleString('en-US'))).replace('{mb}', num(String(res.size_mb || '')))),
     h('details', {class:'knowbox'}, h('summary', null, t('sLimits')), h('p', null, t('sLimitsD'))));
 }
 

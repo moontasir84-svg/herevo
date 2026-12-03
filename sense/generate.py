@@ -302,7 +302,7 @@ def noise(text: str, lang: str, rnd: random.Random) -> str:
     if rnd.random() < .3:
         text = rnd.choice(FILL[lang]) + text
     if rnd.random() < .25:
-        text += rnd.choice(["", "?", "!", ".", "...", " ।", " please"]) if lang == "en" else rnd.choice(["", "?", "!", ".", "...", " ।"])
+        text += rnd.choice(["", "?", "!", ".", "...", " ।"] if lang == "bn" else ["", "?", "!", ".", "..."])
     if lang in ("en", "sw", "es", "bnr") and rnd.random() < .4:
         text = text.lower()
     if rnd.random() < .12 and len(text) > 8:
@@ -339,8 +339,48 @@ def fill(template: str, lang: str, rnd: random.Random):
     return out, spans, future
 
 
-def example(rnd: random.Random) -> dict:
-    lang = rnd.choices(["bn", "bnr", "en", "sw", "es"], weights=[34, 10, 20, 18, 18])[0]
+_BANK = {}
+
+
+def bank_rows(split: str) -> dict:
+    """The hand-written practice messages (bank_*.py), by language. One message in eight is kept out of training
+    and used only to choose the best epoch (split="dev"), so that choice rewards understanding new sentences."""
+    if split not in _BANK:
+        import hashlib
+        import bank
+        by = {}
+        for r in bank.load():
+            dev = int(hashlib.md5(r["text"].encode()).hexdigest(), 16) % 8 == 0
+            if dev == (split == "dev"):
+                by.setdefault(r["lang"], []).append(r)
+        _BANK[split] = by
+    return _BANK[split]
+
+
+def from_bank(lang: str, rnd: random.Random, split: str) -> dict:
+    import bank
+    r = rnd.choice(bank_rows(split)[lang])
+    text, spans, _ = fill(r["text"], lang, rnd)
+    if rnd.random() < .25:  # a greeting before or a small question after changes nothing
+        pre = rnd.choice(bank.BEFORE[lang]) if rnd.random() < .6 else ""
+        post = rnd.choice(bank.AFTER[lang]) if rnd.random() < .6 else ""
+        spans = [[a + len(pre), b + len(pre), lab] for a, b, lab in spans]
+        text = pre + text + post
+    t2 = noise(text, lang, rnd)
+    out_spans, low = [], t2.lower()
+    for s, e, lab in spans:
+        frag = text[s:e].lower()
+        k = low.find(frag)
+        if k >= 0:
+            out_spans.append([k, k + len(frag), lab])
+    return {"text": t2, "lang": lang, "task": "say", "moment": r["moment"], "urgency": r["urgency"], "kind": r["kind"],
+            "spans": out_spans, "src": "bank"}
+
+
+def example(rnd: random.Random, split: str = "train", bank_share: float = .65) -> dict:
+    lang = rnd.choices(["bn", "bnr", "en", "sw", "es"], weights=[30, 12, 20, 19, 19])[0]
+    if rnd.random() >= .16 and rnd.random() < bank_share:
+        return from_bank(lang, rnd, split)
     if rnd.random() < .16:  # a sentence from a paper
         lab, tpl = rnd.choice(P[lang if lang in P else "bn"])
         text, spans, _ = fill(tpl, lang if lang in P else "bn", rnd)
@@ -368,6 +408,7 @@ def main():
     ap.add_argument("--n", type=int, default=40000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="sense/data/train.jsonl")
+    ap.add_argument("--split", default="train", choices=["train", "dev"])
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     import os
@@ -376,7 +417,7 @@ def main():
     with open(a.out, "w") as f:
         n = 0
         while n < a.n:
-            ex = example(rnd)
+            ex = example(rnd, a.split)
             key = (ex["text"], ex["task"])
             if key in seen and rnd.random() < .8:
                 continue
