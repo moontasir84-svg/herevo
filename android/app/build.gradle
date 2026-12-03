@@ -1,5 +1,5 @@
-// HerEvo for Android: a Trusted Web Activity. The app opens herevo.onrender.com in the phone's own Chrome, full screen,
-// so the microphone, camera, voice and offline cache work exactly as on the website. Built by .github/workflows/android.yml.
+// HerEvo for Android: its own app (a WebView with native microphone, camera, dialler and voice). Built by
+// .github/workflows/android.yml.
 plugins { id 'com.android.application' }
 
 android {
@@ -33,5 +33,5 @@ android {
 }
 
 dependencies {
-    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.core:core:1.13.1'
 }

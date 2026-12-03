@@ -764,8 +764,7 @@ def web_manifest():
 
 @app.get("/.well-known/assetlinks.json", include_in_schema=False)
 def asset_links():
-    """Tells Android that the HerEvo app (android/) belongs to this site, so it opens full screen without an
-    address bar. Holds only the public fingerprint of the app's signing certificate."""
+    """Digital asset links for an Android app that opens this site (empty unless web/assetlinks.json exists)."""
     import json as _json
     p = WEB_DIR / "assetlinks.json"
     return _json.loads(p.read_text()) if p.exists() else []

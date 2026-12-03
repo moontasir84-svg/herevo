@@ -1,11 +1,10 @@
 name: android
 
-# Builds HerEvo for Android (a Trusted Web Activity: herevo.onrender.com in the phone's own Chrome, full screen) and
-# publishes HerEvo.apk as a GitHub release for direct install. Run by hand.
+# Builds HerEvo for Android, its own app (android/: HerEvo's pages in the app's WebView, plus the phone's microphone,
+# camera, dialler and voice), and publishes HerEvo.apk as a GitHub release for direct install. Run by hand.
 #
-# The signing key is made fresh inside this run and never leaves it (no key in the repository). The run prints the
-# key's public fingerprint; it goes into web/assetlinks.json so Android lets the app open the site without an address
-# bar. A new build has a new key: uninstall the old app before installing the new one.
+# The signing key is made fresh inside this run and never leaves it (no key in the repository), so nobody can sign a
+# fake update. A new build has a new key: uninstall the old app before installing the new one.
 on:
   workflow_dispatch:
 
@@ -48,7 +47,7 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk HerEvo.apk
           ls -la HerEvo.apk
           gh release create "android-${{ github.run_number }}" HerEvo.apk --latest --title "HerEvo for Android (build ${{ github.run_number }})" \
-            --notes "Install on an Android phone: open this page on the phone, tap HerEvo.apk, then Open. If Android asks, allow your browser to install unknown apps. If you had an older HerEvo build, uninstall it first. HerEvo opens herevo.onrender.com in Chrome, full screen."
+            --notes "Install on an Android phone: open this page on the phone, tap HerEvo.apk, then Open. If Android asks, allow your browser to install unknown apps. If you had an older HerEvo build, uninstall it first. HerEvo is its own app: it asks for the microphone once, uses the camera for papers, and speaks with the phone's own voice."
       - uses: actions/upload-artifact@v4
         with:
           name: HerEvo-apk

@@ -1,8 +1,0 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.herevo.app",
-    "sha256_cert_fingerprints": ["4F:BB:A4:62:0D:89:C5:79:1A:A6:DE:65:06:F2:42:12:87:B6:7A:E8:B0:91:18:08:A9:AC:F8:42:18:9E:F4:BD"]
-  }
-}]
