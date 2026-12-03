@@ -27,7 +27,7 @@ import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pathlib import Path
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -941,6 +941,44 @@ def reminder_call(rid: int, body: CallIn, authorization: str | None = Header(def
     if r is None:
         raise HTTPException(404, "No such reminder")
     return r
+
+
+class SenseIn(BaseModel):
+    text: str = Field(min_length=1, max_length=600)
+
+
+class SenseCompareIn(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=20)
+    paper: bool = False
+
+
+@app.post("/v1/sense")
+def sense_read(body: SenseIn, request: Request):
+    """HerEvo Sense, our own model, on one message: moment, urgency, what to record, amounts, people, dates."""
+    from . import sense
+    if rate_limited("sense:" + (request.client.host if request.client else "?"), 120):
+        raise HTTPException(429, "Too many requests")
+    r = sense.read(body.text)
+    if r is None:
+        raise HTTPException(503, "HerEvo Sense is not loaded")
+    return r
+
+
+@app.get("/v1/sense/status")
+def sense_status():
+    from . import sense
+    return sense.status()
+
+
+@app.post("/v1/sense/compare")
+def sense_compare(body: SenseCompareIn, request: Request):
+    """The same made-up test sentences, asked of the big AI, to compare it with HerEvo Sense. Test mode only."""
+    from . import sense_compare
+    if get_settings().data_mode != "test":
+        raise HTTPException(403, "Only in test mode, with made-up sentences")
+    if rate_limited("sensecmp:" + (request.client.host if request.client else "?"), 20):
+        raise HTTPException(429, "Too many requests")
+    return sense_compare.classify(body.texts, body.paper)
 
 
 class GroupIn(BaseModel):

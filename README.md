@@ -5,6 +5,24 @@ HerEvo brings expert help for all of it into one AI system that works on any pho
 
 Finalist, International AI Builders Congress 2026 · Team Headless Chickens
 
+## The idea in one line
+
+Courts, land offices and lenders believe only paper; the women HerEvo serves live without it. **HerEvo is the
+record-keeper for women who live without paper**: what she says, shows and does becomes a sealed record she owns
+(her *khata*), and that record works for her.
+
+```
+CAPTURE                 HEREVO SENSE                 HER KHATA                    ACTION
+voice, paper photo,  →  our own model reads it    →  sealed entries (sha256  →   a lender's or legal aid's proof,
+office, group meeting   first: moment, urgency,      chain), witnesses by         only with her code, never her
+meeting, chat           what to record, amounts      voice, voids not edits       words; HerEvo calls her before
+                        (on her phone, offline)                                   each date; danger → a person
+```
+
+- [`backend/app/khata.py`](backend/app/khata.py): the khata, its seal, witnesses, consent proofs and reminders.
+- [`sense/`](sense/): **HerEvo Sense**, our own model (1.5M weights, trained from scratch on made-up data, tested on a
+  separate hand-written set): data generator, training, evaluation, export; [model card](sense/README.md).
+
 ## What is in this repo
 
 | Folder | What it is |

@@ -1,0 +1,14 @@
+name: sense-compare
+
+# Asks the live server's big AI the hand-written HerEvo Sense test items (made-up sentences, test mode only) and scores
+# its answers the same way as our own model's. Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 sense/compare_live.py https://herevo.onrender.com

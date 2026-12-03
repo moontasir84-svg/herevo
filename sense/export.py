@@ -1,0 +1,47 @@
+"""Export HerEvo Sense to ONNX (the server and the phone browser run the same file), then shrink it to 8-bit.
+
+Run: python3 sense/export.py   -> sense/out/sense.onnx, sense/out/sense.int8.onnx, copied to the app and the web.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+
+import torch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from model import KINDS, MOMENTS, PAPER, TAGS, URGENCY, Sense, Vocab  # noqa: E402
+
+
+def main():
+    out = os.path.join(HERE, "out")
+    vocab = Vocab.load(os.path.join(out, "vocab.json"))
+    m = Sense(len(vocab.chars))
+    m.load_state_dict(torch.load(os.path.join(out, "sense.pt"), map_location="cpu"))
+    m.eval()
+    ids = torch.tensor([vocab.encode("আজ সমিতিতে ৫০ টাকা জমা দিলাম")])
+    path = os.path.join(out, "sense.onnx")
+    torch.onnx.export(m, (ids,), path, input_names=["ids"], output_names=["moment", "urgency", "kind", "paper", "tags"],
+                      dynamic_axes={"ids": {0: "b", 1: "n"}, "tags": {0: "b", 1: "n"}}, opset_version=17, dynamo=False)
+    from onnxruntime.quantization import QuantType, quantize_dynamic
+    q = os.path.join(out, "sense.int8.onnx")
+    quantize_dynamic(path, q, weight_type=QuantType.QInt8)
+    labels = {"moments": MOMENTS, "urgency": URGENCY, "kinds": KINDS, "paper": PAPER, "tags": TAGS}
+    json.dump(labels, open(os.path.join(out, "labels.json"), "w"))
+    results = os.path.join(HERE, "results.json")
+    for dest in (os.path.join(HERE, "..", "backend", "app", "sense_model"), os.path.join(HERE, "..", "web", "sense")):
+        os.makedirs(dest, exist_ok=True)
+        for f in ("sense.int8.onnx", "vocab.json", "labels.json"):
+            shutil.copy(os.path.join(out, f), dest)
+        if os.path.exists(results):
+            r = json.load(open(results))
+            json.dump({k: v for k, v in r.items() if k != "mistakes"}, open(os.path.join(dest, "results.json"), "w"), ensure_ascii=False, indent=1)
+    for f in (path, q):
+        print(f, round(os.path.getsize(f) / 1e6, 2), "MB")
+
+
+if __name__ == "__main__":
+    main()
