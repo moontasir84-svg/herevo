@@ -421,6 +421,11 @@ class GeminiLLM:
         """Which models answer right now (for the test-mode check page): status per model, no secrets."""
         import httpx
         out = {"configured": list(self.models), "available": self.available(httpx), "tried": {}}
+        try:  # where Google thinks this server is: the free tier refuses some countries ("User location is not supported")
+            g = httpx.get("https://ipinfo.io/json", timeout=8).json()
+            out["server_seen_from"] = {k: g.get(k) for k in ("country", "region", "city", "org")}
+        except Exception as exc:  # noqa: BLE001
+            out["server_seen_from"] = type(exc).__name__
         body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the word ok."}]}],
                 "generationConfig": {"maxOutputTokens": 50}}
         for model in list(dict.fromkeys(self.models + out["available"]))[:8]:
