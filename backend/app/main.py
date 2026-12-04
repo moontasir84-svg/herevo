@@ -70,9 +70,27 @@ async def _purge_forever():
 
 
 @asynccontextmanager
+def _point_telegram_here():
+    """When this server takes over (TELEGRAM_SET_WEBHOOK=1, e.g. after moving it to another region), tell Telegram to
+    send helper messages here. Nobody has to paste the bot token into a browser. Best effort: never stops start-up."""
+    import os
+    s = get_settings()
+    base = os.environ.get("RENDER_EXTERNAL_URL", "").rstrip("/")
+    if os.environ.get("TELEGRAM_SET_WEBHOOK") != "1" or not base or not s.telegram_bot_token:
+        return
+    try:
+        import httpx
+        r = httpx.post(f"https://api.telegram.org/bot{s.telegram_bot_token}/setWebhook",
+                       data={"url": f"{base}/telegram/webhook/{s.telegram_webhook_secret}"}, timeout=10)
+        log.info("Telegram now sends to this server: %s", r.json().get("ok"))
+    except Exception as exc:  # noqa: BLE001 - the class name only: the URL holds the token
+        log.warning("Telegram webhook not set: %s", type(exc).__name__)
+
+
 async def lifespan(app: FastAPI):
     import asyncio
     db.init_schema()
+    _point_telegram_here()
     purger = asyncio.create_task(_purge_forever())  # at start-up, then every 6 hours
     yield
     purger.cancel()
@@ -80,6 +98,19 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="HerEvo API", version=__version__, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def moved(request, call_next):
+    """After HerEvo moves to another server (MOVED_TO=https://new-address), the old address sends every visitor there,
+    so old links, bookmarks and home-screen icons keep working."""
+    import os
+    to = os.environ.get("MOVED_TO", "").rstrip("/")
+    if to and request.method in ("GET", "HEAD") and not request.url.path.startswith("/health"):
+        from fastapi.responses import RedirectResponse
+        q = ("?" + request.url.query) if request.url.query else ""
+        return RedirectResponse(to + request.url.path + q, status_code=301)
+    return await call_next(request)
 
 
 @app.middleware("http")

@@ -6,7 +6,7 @@ services:
     dockerfilePath: backend/Dockerfile
     dockerContext: .
     plan: free
-    region: singapore
+    region: oregon  # Gemini refuses Render's Singapore servers ("User location is not supported")
     healthCheckPath: /health
     envVars:
       # Phase 1 (free): DATA_MODE=test with Gemini. Phase 2 (pilot): DATA_MODE=live, LLM_PROVIDER=claude,
