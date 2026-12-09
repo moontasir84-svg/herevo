@@ -1,0 +1,18 @@
+name: probe
+
+# Is each HerEvo address up, which version, and does its AI answer? Run by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for B in https://herevo.onrender.com https://herevo-us.onrender.com; do
+            echo "=== $B"
+            curl -s -o /dev/null -w "health HTTP %{http_code} in %{time_total}s\n" --max-time 120 $B/health
+            curl -s --max-time 60 $B/v1/version; echo
+            curl -s --max-time 90 $B/v1/llm/check | python3 -c "import sys,json; d=json.load(sys.stdin)['check']; print('seen from', d.get('server_seen_from')); [print(' ', k, v[:90]) for k,v in d['tried'].items()]" 2>&1 | head -8
+          done
