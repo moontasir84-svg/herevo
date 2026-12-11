@@ -2834,7 +2834,7 @@ function Home(id){
       const r = await api('/v1/ask', body, 60000);
       if (r.answered_by === 'helper_relay'){ her.toHelper = true; mine.replaceWith(bubble(her)); }
       const msg = {role:'herevo', text:r.reply, extra:{steps:r.steps || [], document:r.document || null, intent:r.intent || null,
-        by:r.answered_by || null, law:r.law_country || null, model:r.model, lang:r.reply_language,
+        by:r.answered_by || null, law:r.case_country || r.law_country || null, model:r.model, lang:r.reply_language,
         safety:r.safety, helper:r.helper_alerted, cites:(r.citations || []).slice(0, 4)}};
       wait.replaceWith(bubble(msg)); scrollDown();
       if (ACCOUNT !== account) return;

@@ -54,14 +54,15 @@ def verify_country(browser, index):
             data = request.post_data_json
             asks.append(data)
             selected = data.get("law_country", data["country"])
-            out = {"reply": "Synthetic response: " + data["text"], "law_country": selected, "reply_language": "en", "citations": [],
+            out = {"reply": "Synthetic response: " + data["text"], "case_country": selected,
+                   "law_country": data.get("law_country"), "reply_language": "en", "citations": [],
                    "answered_by": "fallback", "safety": "OK"}
             if state["ask"] == "ai":
                 out.update(answered_by="gemini", model="gemini-fixture",
                            citations=[{"title": "Fixture source", "source": "Fixture publisher", "review_status": "draft",
                                        "source_url": f"https://example.test/{selected}"}])
             elif state["ask"] == "safety":
-                out.update(answered_by="safety_rule", safety="ESCALATE", helper_alerted=False, law_country=None)
+                out.update(answered_by="safety_rule", safety="ESCALATE", helper_alerted=False, law_country=None, case_country=None)
             return route.fulfill(json=out)
         if url.path == "/v1/lens":
             saved = json.loads((WEB / "samples/samples.json").read_text(encoding="utf-8"))

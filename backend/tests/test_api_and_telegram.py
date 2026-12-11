@@ -137,9 +137,13 @@ def test_ai_health_check_reports_failure_without_the_key(fake_llm):
     assert r["ok"] is False and "quota" in r["verdict"] and "429" in r["error"]
     assert client.get("/health/ai").json()["cached"] is True
     m._ai_check.update(at=0.0, result=None)
-    fake_llm.next = {"intent": "ADVICE"}
+    fake_llm.next = {"intent": "ADVICE", "confidence": 0.8, "safety": "OK", "covered": True,
+                     "answer": "Rice needs water.", "answer_en": "Rice needs water.", "cited_ids": ["test#0"]}
     r = client.get("/health/ai").json()
-    assert r["ok"] is True and r["verdict"].startswith("The AI works")
+    assert r["ok"] is True and r["routing_ok"] and r["grounding_ok"]
+    m._ai_check.update(at=0.0, result=None)
+    fake_llm.next = {"intent": "ADVICE"}
+    assert client.get("/health/ai").json()["ok"] is False
     m._ai_check.update(at=0.0, result=None)
 
 
@@ -246,12 +250,16 @@ def test_helper_reply_formats_and_website_cases(fake_llm, recorder):
 
 
 def test_telegram_sends_steps_and_the_paper(fake_llm, recorder):
+    from app.retrieval import retrieve
+
     tg(448, "হ্যাঁ")
+    text = "দেনমোহর পাইনি, লিগ্যাল এইডের আবেদন লিখে দিন"
+    source = retrieve("BD", text)[0]["id"]
     fake_llm.next = {"intent": "RIGHTS", "confidence": 0.9, "safety": "OK", "covered": True,
-                     "answer": "আবেদনটি লিখে দিলাম।", "answer_en": "Here is the application.", "cited_ids": [],
+                     "answer": "আবেদনটি লিখে দিলাম।", "answer_en": "Here is the application.", "cited_ids": [source],
                      "steps": ["আবেদনটি চেয়ারম্যানকে দিন", "কপি রেখে দিন"],
                      "document": {"type": "legal_aid_request", "fields": [{"name": "issue", "value": "দেনমোহর পাইনি"}]}}
-    tg(448, "দেনমোহর পাইনি, লিগ্যাল এইডের আবেদন লিখে দিন")
+    tg(448, text)
     texts = [t for who, t in recorder.sent if who == "448"]
     assert "১. আবেদনটি চেয়ারম্যানকে দিন\n২. কপি রেখে দিন" in texts[-2]
     assert texts[-1].startswith("📄 বিনামূল্যে আইনি সহায়তার আবেদন") and "দেনমোহর পাইনি" in texts[-1]
@@ -424,12 +432,16 @@ def test_how_to_use_gets_the_app_guide_in_her_language(fake_llm, recorder):
 
 
 def test_a_number_picks_herevos_step_even_with_a_helper_on_the_case(fake_llm, recorder):
+    from app.retrieval import retrieve
+
+    text = "জমির বিষয়ে জানতে চাই"
+    source = retrieve("BD", text)[0]["id"]
     web = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "My husband is beating me"}).json()
     tg(int(HELPER), f"/reply {web['escalation_id']} I am here. What do you want to talk about?")
     client.get("/v1/inbox/s-web-0079")
     fake_llm.next = {"intent": "RIGHTS", "confidence": 0.9, "safety": "OK", "covered": True, "answer": "দুটি পথ আছে।",
-                     "answer_en": "Two ways.", "cited_ids": [], "steps": ["জমির প্রশ্ন বলুন", "নিয়ম ও সহায়তার পথ জানুন"]}
-    client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "জমির বিষয়ে জানতে চাই", "lang": "bn"})
+                     "answer_en": "Two ways.", "cited_ids": [source], "steps": ["জমির প্রশ্ন বলুন", "নিয়ম ও সহায়তার পথ জানুন"]}
+    client.post("/v1/ask", json={"session_id": "s-web-0079", "text": text, "lang": "bn"})
     n = len(fake_llm.calls)
     r = client.post("/v1/ask", json={"session_id": "s-web-0079", "text": "২", "lang": "bn"}).json()
     assert r["answered_by"] != "helper_relay"

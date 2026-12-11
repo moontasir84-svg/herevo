@@ -142,6 +142,7 @@ def test_her_land_can_be_in_another_country_than_where_she_lives():
     here = client.post("/v1/ask", json=body).json()
     there = client.post("/v1/ask", json=dict(body, session_id="law-country-0002", law_country="BD")).json()
     assert here["law_country"] is None and there["law_country"] == "BD"
+    assert here["case_country"] == "KE" and there["case_country"] == "BD"
     ids = [c["id"] for c in there["citations"]]
     assert not ids or all(i.startswith("bd-") for i in ids)
     assert "mutation" in there["reply_en"].lower() or "namjari" in there["reply_en"].lower() or ids

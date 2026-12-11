@@ -111,6 +111,7 @@ class TurnResult:
     law_country: str | None = None                       # whose law the answer used, when not where she lives
     latency_ms: int = 0
     model: str | None = None
+    case_country: str | None = None                      # selected pack, including where she lives
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -392,7 +393,8 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         gap = next((entry_gap(law_cc, i) for i in cited if entry_gap(law_cc, i)), "other")
         db.add_case(law_cc, district if law_cc == cc else None, "RIGHTS", gap)
         result.gap = gap
-    result.law_country = law_cc
+    result.law_country = law_cc if law_cc != cc else None
+    result.case_country = law_cc
     model = getattr(llm, "last_model", llm.model) if parsed is not None and result.answered_by != "fallback" else None
     return _finish(result, uid, channel, lang, text, t0, model=model)
 
@@ -619,5 +621,5 @@ def _finish(result: TurnResult, uid, channel, lang, text, t0, model) -> TurnResu
                  "confidence": result.confidence, "safety": result.safety,
                  "cited_ids": [c.id for c in result.citations], "answered_by": result.answered_by,
                  "model": model, "latency_ms": result.latency_ms, "message": text, "reply": result.reply,
-                 "steps": result.steps or None, "law_country": result.law_country})
+                 "steps": result.steps or None, "law_country": result.case_country})
     return result
