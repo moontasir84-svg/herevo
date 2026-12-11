@@ -17,6 +17,7 @@ from . import db, safety
 from .alerts import get_notifier
 from .config import get_settings
 from .llm import ValidationError, get_llm, parse
+from .money import CURRENCY, stated_money
 from .documents import INTRO
 from .documents import render as render_document
 from .inheritance import Family, compute, describe
@@ -84,6 +85,7 @@ class Citation:
     title: str
     source: str
     review_status: str
+    source_url: str | None = None
 
 
 @dataclass
@@ -108,6 +110,7 @@ class TurnResult:
     document: dict | None = None                         # a paper HerEvo wrote for her (see documents.py)
     law_country: str | None = None                       # whose law the answer used, when not where she lives
     latency_ms: int = 0
+    model: str | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -118,13 +121,13 @@ def _msg(pack: dict, key: str, lang: str) -> str:
     return m.get(lang) or m["en"]
 
 
-_SALE_WORDS = re.compile(r"(বিক্রি|sold|sell|nimeuza|niliuza|vendí|vendi)", re.IGNORECASE)
-_AMOUNT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(টাকা|taka|tk|৳|shilingi|ksh|pesos|mxn)", re.IGNORECASE)
+_SALE_WORDS = re.compile(r"(বিক্রি|বেচেছি|\b(?:sold|nimeuza|niliuza|vend[íi]|bikri\s+korechi)\b)", re.IGNORECASE)
+_SALE_QUESTION = re.compile(r"[?？]|কীভাবে|কিভাবে|পারব|করব|\b(?:how|could|should|cómo|nawezaje)\b", re.IGNORECASE)
 
 
 def fallback_intent(text: str) -> str:
     norm = text.translate(_BN_DIGITS)
-    if _SALE_WORDS.search(norm) and _AMOUNT.search(norm):
+    if fallback_sale(norm):
         return "EARN"
     if re.search(r"(জমি|সম্পত্তি|উত্তরাধিকার|দেনমোহর|ভরণপোষণ|খোরপোশ|তালাক|বেতন|মজুরি|যৌতুক|land|inherit|wage|salary|"
                  r"divorce|dowry|child support|pensión|mshahara)", norm, re.IGNORECASE):
@@ -140,12 +143,12 @@ def is_greeting(text: str) -> bool:
     return bool(_GREETING.match(text.strip()))
 
 
-def fallback_sale(text: str, currency: str) -> dict | None:
-    m = _AMOUNT.search(text.translate(_BN_DIGITS))
-    if not m:
+def fallback_sale(text: str) -> dict | None:
+    stated = stated_money(text)
+    if not stated or not stated[0] or not _SALE_WORDS.search(text) or _SALE_QUESTION.search(text):
         return None
     return {"product": None, "quantity": None, "unit": None,
-            "amount": float(m.group(1).replace(",", "")), "currency": currency}
+            "amount": stated[0], "currency": stated[1]}
 
 
 def why_fallback(exc: Exception | None, llm_configured: bool) -> str:
@@ -199,6 +202,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     # country than the one she lives or works in) are two different things.
     law_cc = law_country.upper() if law_country and law_country.upper() in ("BD", "KE", "MX") else cc
     law_pack = load_pack(law_cc) if law_cc != cc else pack  # free legal aid comes from the country of the law
+    history_cc = law_cc if channel == "web" else None
     lang_in = detect_language(text)
     asked = requested_language(text)
     if asked:
@@ -221,7 +225,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
 
     # She tapped or typed the number of one of HerEvo's own steps: that is a choice for HerEvo, never for a helper.
     if not picked and not item:
-        picked = picked_step(text, db.recent_turns(uid, limit=1))
+        picked = picked_step(text, db.recent_turns(uid, limit=1, law_country=history_cc))
 
     # 0. She asks for a person: a helper, not the AI.
     if wants_a_person(text) and not picked:
@@ -254,7 +258,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         return _finish(result, uid, channel, lang, text, t0, model=None)
 
     # 2. Retrieve from her country pack.
-    history = db.recent_turns(uid)
+    history = db.recent_turns(uid, law_country=history_cc)
     # A short follow-up ("2 sons and a daughter") has no topic words of its own: search with her last message too.
     query = text if not history or len(text.split()) >= 8 else f"{history[-1]['message']} {text}"
     if picked or quote:
@@ -316,27 +320,44 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                                answered_by="sense", kind=sense_kind)
             return _finish(result, uid, channel, lang, text, t0, model=None)
 
+    # A sale is a write. Check the reported amount and currency against the user's words before accepting it.
+    stated_sale = fallback_sale(text)
+    if parsed is not None and parsed.sale and (
+        not stated_sale or parsed.sale.amount != stated_sale["amount"] or parsed.sale.currency != stated_sale["currency"]
+    ):
+        parsed, failure = None, ValueError("sale failed amount or currency checks")
+    if parsed is not None and parsed.intent == "EARN" and not (parsed.sale or parsed.document):
+        parsed, failure = None, ValueError("no confirmed sale in this turn")
     if parsed is not None:
-        cites = [Citation(c, by_id[c]["title"], by_id[c]["source_name"], by_id[c]["review_status"])
+        cites = [Citation(c, by_id[c]["title"], by_id[c]["source_name"], by_id[c]["review_status"],
+                          by_id[c].get("source_url"))
                  for c in parsed.cited_ids]
         result = TurnResult(reply=parsed.answer, reply_en=parsed.answer_en, intent=parsed.intent,
                             confidence=parsed.confidence, safety="OK", answered_by=get_settings().llm_provider,
                             citations=cites,
                             sale=parsed.sale.model_dump() if parsed.sale else None,
                             steps=parsed.steps, steps_en=parsed.steps_en)
-        if not parsed.covered:
+        if not parsed.covered or not cites:
             result.citations = []
-        _solve(result, parsed, pack, law_cc, lang, uid)
+            if parsed.intent == "RIGHTS" or (parsed.covered and not parsed.sale):
+                result.reply = _msg(law_pack, "not_covered", lang)
+                result.reply_en = _msg(law_pack, "not_covered", "en")
+                result.steps, result.steps_en = [], []
+                result.answered_by = "fallback"
+                result.fallback_reason = "no cited source supports an answer"
+        _solve(result, parsed, law_pack, law_cc, lang, uid)
     else:
         # 4. Fallback: rules + pre-checked text only. Never an unvalidated answer.
         intent = fallback_intent(text)
         cites: list[Citation] = []
-        sale = fallback_sale(text, pack.get("currency", "BDT")) if intent == "EARN" else None
-        if sale and "sale_recorded" in pack["messages"]:
-            amt = f"{sale['amount']:,.0f}"
+        sale = stated_sale if intent == "EARN" else None
+        if sale:
+            sale_cc = next(c for c, currency in CURRENCY.items() if currency == sale["currency"])
+            sale_pack = load_pack(sale_cc)
+            amt = f"{sale['amount']:,.2f}".removesuffix(".00")
             local_amt = amt.translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")) if lang == "bn" else amt
-            reply, reply_en = (_msg(pack, "sale_recorded", lang).format(amount=local_amt),
-                               _msg(pack, "sale_recorded", "en").format(amount=amt))
+            reply, reply_en = (_msg(sale_pack, "sale_recorded", lang).format(amount=local_amt),
+                               _msg(sale_pack, "sale_recorded", "en").format(amount=amt))
         elif (asked or is_greeting(text)) and "hello" in pack["messages"]:
             reply, reply_en = _msg(pack, "hello", lang), _msg(pack, "hello", "en")
             intent = "ADVICE"
@@ -353,7 +374,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             if intent == "RIGHTS":
                 reply += "\n\n" + _msg(law_pack, "not_covered", lang).split(". ", 1)[-1].split("। ", 1)[-1]
                 reply_en += "\n\n" + _msg(law_pack, "not_covered", "en").split(". ", 1)[-1]
-            cites = [Citation(top["id"], top["title"], top["source_name"], top["review_status"])]
+            cites = [Citation(top["id"], top["title"], top["source_name"], top["review_status"], top.get("source_url"))]
         else:
             reply, reply_en = _msg(law_pack, "not_covered", lang), _msg(law_pack, "not_covered", "en")
         result = TurnResult(reply=reply, reply_en=reply_en, intent=intent, confidence=None, safety="OK",
@@ -371,9 +392,9 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         gap = next((entry_gap(law_cc, i) for i in cited if entry_gap(law_cc, i)), "other")
         db.add_case(law_cc, district if law_cc == cc else None, "RIGHTS", gap)
         result.gap = gap
-    if law_cc != cc:
-        result.law_country = law_cc
-    return _finish(result, uid, channel, lang, text, t0, model=getattr(llm, "last_model", llm.model) if parsed is not None else None)
+    result.law_country = law_cc
+    model = getattr(llm, "last_model", llm.model) if parsed is not None and result.answered_by != "fallback" else None
+    return _finish(result, uid, channel, lang, text, t0, model=model)
 
 
 _PERSON = re.compile(
@@ -539,6 +560,14 @@ KIND_LABEL = {"danger": "", "self_harm": " · ⚠️ SELF-HARM RISK", "harm_inte
 KIND_MESSAGE = {"danger": "escalate", "self_harm": "escalate_self_harm", "harm_intent": "escalate_harm_intent",
                 "person": "escalate"}
 
+HELPER_UNCONFIRMED = {
+    "bn": "সহায়তাকর্মীর কাছে বার্তা পৌঁছেছে কি না নিশ্চিত নয়। এখন বিপদে থাকলে স্থানীয় জরুরি সেবার সঙ্গে যোগাযোগ করুন।",
+    "en": "Delivery to a helper could not be confirmed. If there is immediate danger, contact local emergency services.",
+    "sw": "Haijathibitishwa kuwa arifa imefika kwa msaidizi. Ikiwa kuna hatari ya haraka, wasiliana na huduma za dharura za eneo lako.",
+    "es": "No se pudo confirmar la entrega del aviso. Si hay peligro inmediato, contacta con los servicios de emergencia locales.",
+}
+HARM_REFUSAL = {"bn": "কাউকে ক্ষতি করার বিষয়ে আমি সাহায্য করতে পারি না।", "en": "I can't help with hurting anyone.",
+                "sw": "Siwezi kusaidia kumdhuru mtu yeyote.", "es": "No puedo ayudar a hacerle daño a nadie."}
 
 COUNTRY_NAMES = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
 
@@ -571,7 +600,12 @@ def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answer
         log.error("escalation %s could not alert a helper", eid)
     key = KIND_MESSAGE.get(kind, "escalate")
     key = key if key in pack["messages"] else "escalate"
-    return TurnResult(reply=_msg(pack, key, lang), reply_en=_msg(pack, key, "en"), intent="SAFETY",
+    def reply(language):
+        if sent:
+            return _msg(pack, key, language)
+        prefix = HARM_REFUSAL[language] + " " if kind == "harm_intent" else ""
+        return prefix + HELPER_UNCONFIRMED[language]
+    return TurnResult(reply=reply(lang), reply_en=reply("en"), intent="SAFETY",
                       confidence=None, safety="ESCALATE", answered_by=answered_by, escalation_id=eid,
                       gap="safety_threats" if kind == "danger" else None, helper_alerted=bool(sent))
 
@@ -580,9 +614,10 @@ def _finish(result: TurnResult, uid, channel, lang, text, t0, model) -> TurnResu
     result.latency_ms = int((time.monotonic() - t0) * 1000)
     result.language = detect_language(text)
     result.reply_language = lang
+    result.model = model
     db.log_turn({"user_id": uid, "channel": channel, "language": lang, "intent": result.intent,
                  "confidence": result.confidence, "safety": result.safety,
                  "cited_ids": [c.id for c in result.citations], "answered_by": result.answered_by,
                  "model": model, "latency_ms": result.latency_ms, "message": text, "reply": result.reply,
-                 "steps": result.steps or None})
+                 "steps": result.steps or None, "law_country": result.law_country})
     return result

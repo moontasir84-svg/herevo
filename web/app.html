@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HerEvo</title>
 <meta name="description" content="HerEvo gets rural women ready for the moments where their rights are decided: reading a paper before she signs, seeing her share of the land, rehearsing the hard conversation, a whisper at the office desk, and a sealed diary of what happened.">
-<meta name="theme-color" content="#FFF6E5">
+<meta name="theme-color" content="#101511">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +13,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{
-  --paper:#FFF6E5; --surface:#FFFFFF; --ink:#1D1A3A; --muted:#6E6680; --line:#EEDFC4; --night:#1D1A3A;
-  --lens:#1F5FD0; --lens-2:#E3ECFC;
-  --share:#21894A; --share-2:#DDF2E3;
-  --rehearse:#C2267A; --rehearse-2:#FBE3EF;
-  --counter:#E07A00; --counter-2:#FFEFD6;
-  --witness:#0E7C86; --witness-2:#D9F0F1;
-  --danger:#DF3A1F; --danger-2:#FDE5DF; --warn:#B57400; --warn-2:#FFF1D2; --good:#21894A; --good-2:#DDF2E3;
-  --her:#FFB400; --shapla:#E5508F;
+  --paper:#EFF4E8; --surface:#FCFEF8; --ink:#142019; --muted:#4C5F51; --line:#758B76; --night:#142019;
+  --lens:#35634C; --lens-2:#DEEDDC;
+  --share:#226746; --share-2:#DDEFD9;
+  --rehearse:#386260; --rehearse-2:#E0EEEB;
+  --counter:#735827; --counter-2:#F5ECD2;
+  --witness:#2C645B; --witness-2:#DDEDE5;
+  --danger:#B32825; --danger-2:#F9E0DC; --danger-text:#94221E;
+  --warn:#80531A; --warn-2:#F5ECD2; --warning-text:#664113;
+  --good:#246A43; --good-2:#DDEFD9; --success-text:#1B5B35;
+  --accent:#B5F867; --accent-ink:#142019; --accent-dark:#81BD52; --signal:#32663E;
+  --accent-soft:#DDEFD0; --edge:#24382A; --hard-shadow:4px 4px 0 #24382A;
+  --her:#A2DC62; --shapla:var(--signal);
   --f-display:'Baloo Da 2','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
   --f-body:'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-sign:'Galada','Baloo Da 2','Noto Sans Bengali',cursive;
@@ -28,13 +32,13 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background-color:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(194,38,122,.07) 1.2px,transparent 0);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--lens);outline-offset:2px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 
 /* ---- shell: a real app on every screen. Laptop: side rail. Phone: bottom tabs. ---- */
 .shell{min-height:100vh;min-height:100dvh}
@@ -772,17 +776,16 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .okline{display:flex;gap:8px;align-items:center;font-weight:700;margin:0 0 10px}.mdot.ok{background:var(--good);animation:none}
 .priv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.priv li{display:flex;gap:8px;align-items:center}.priv svg{width:18px;height:18px;color:var(--good)}
 
-/* ---- Themes: light (default) and dark, switched in the header ---- */
-:root{--k-bg:var(--paper);--k-card:var(--surface);--k-card2:#FBF6EC;--k-line:var(--line);--k-text:var(--ink);--k-mute:var(--muted);--k-soft:#4A4560;--k-pink:#E5508F;--k-pink2:#B0175C;--k-ok:#148A4E;--k-warn:#9A6200;--k-bad:#C9301A;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --r-bg:var(--surface);--r-text:var(--ink);--r-soft:#3B3652;--r-mute:#7A7390;--r-hover:rgba(29,26,58,.05);--r-on:rgba(229,80,143,.10);--r-onb:rgba(229,80,143,.45);--r-box:rgba(29,26,58,.05);--r-evo:#21894A;
-  --stage:#17142F;--stage2:#221E3E;--shadow:0 1px 2px rgba(29,26,58,.05),0 10px 30px rgba(29,26,58,.06)}
+/* ---- Shared colors for the app shell, records and console ---- */
+:root{--k-bg:var(--paper);--k-card:var(--surface);--k-card2:var(--accent-soft);--k-line:var(--line);--k-text:var(--ink);--k-mute:var(--muted);--k-soft:var(--muted);--k-pink:var(--signal);--k-pink2:var(--signal);--k-ok:var(--success-text);--k-warn:var(--warning-text);--k-bad:var(--danger-text);--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r-bg:var(--surface);--r-text:var(--ink);--r-soft:var(--ink);--r-mute:var(--muted);--r-hover:var(--accent-soft);--r-on:var(--accent-soft);--r-onb:var(--signal);--r-box:var(--paper);--r-evo:var(--signal);
+  --stage:#18231B;--stage2:#283A2A;--shadow:var(--hard-shadow)}
 :root[data-theme="dark"]{color-scheme:dark;
-  --paper:#0C0A16;--surface:#15121F;--ink:#F3F0FA;--muted:#A39DBE;--line:#2A2540;--night:#262143;
-  --lens-2:#14213D;--share-2:#10281B;--rehearse-2:#2B1424;--counter-2:#2D2110;--witness-2:#0F2A2C;--danger-2:#331611;--warn-2:#2D2310;--good-2:#10281B;
-  --k-card2:#1B1728;--k-soft:#CFC9E6;--k-pink2:#FF7DB2;--k-ok:#3DDC97;--k-warn:#FFC24B;--k-bad:#FF6B6B;
-  --r-bg:#0F0C1A;--r-text:#F3F0FA;--r-soft:#D9D4EE;--r-mute:#8F89B3;--r-hover:rgba(255,255,255,.07);--r-on:rgba(229,80,143,.14);--r-box:rgba(255,255,255,.07);--r-evo:#9FD9B8;
-  --stage:#0A0814;--stage2:#1B1728;--shadow:none}
-:root[data-theme="dark"] body{background-image:radial-gradient(circle at 1px 1px,rgba(229,80,143,.08) 1.2px,transparent 0)}
+  --paper:#101511;--surface:#18231B;--ink:#F0F8E9;--muted:#B1C4B4;--line:#68836B;--night:#0A0F0B;
+  --lens-2:#20352A;--share-2:#223A29;--rehearse-2:#243635;--counter-2:#382F1E;--witness-2:#203529;
+  --danger-2:#381E1C;--danger-text:#FFAAA1;--warn-2:#382F1E;--warning-text:#F2D184;--good-2:#223A29;--success-text:#B0E8A0;
+  --signal:var(--accent);--accent-soft:#263A23;--edge:#779D6D;--hard-shadow:4px 4px 0 #435D40;
+  --r-bg:#121A14;--r-box:var(--surface)}
 .kmono{font-family:var(--f-mono)}
 /* side menu follows the theme */
 .rail{background:var(--r-bg)!important;color:var(--r-text)!important;border-right:1px solid var(--line)}
@@ -1488,6 +1491,144 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .radar .rows span{color:#CFC5B6}
 .radar .rows b{font-variant-numeric:tabular-nums}
 
+/* ---- Shared neobrutalist controls and surfaces ---- */
+.bar{background:var(--paper);border-bottom:2px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.bar .brand .wm .evo{color:var(--signal)}
+.bar .chip,.iconbtn,.menubtn{border:2px solid var(--line);border-radius:5px;background:var(--surface)}
+.bar .chip,.bar .sos,.bar .iconbtn,.bar .menubtn{min-height:44px}
+.bar .iconbtn,.bar .menubtn{flex:none;width:44px}
+.sos{background:var(--danger);border:2px solid var(--danger-text);border-radius:5px;box-shadow:2px 2px 0 var(--edge)}
+.rail{border-right:2px solid var(--line)}
+.rail a.it,.rail a.it i,.newchat,.accbox{border-radius:5px}
+.rail a.it i{background:var(--accent-soft);color:var(--signal);border:1px solid var(--line)}
+.rail a.it.on i,.rail a.it:hover i{background:var(--accent);color:var(--accent-ink)}
+#bnav{background:var(--surface);border-top:2px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;gap:4px}
+#bnav a{border-radius:5px;border:2px solid transparent}
+#bnav a.on{background:var(--accent-soft);border-color:var(--signal);color:var(--signal)}
+.btn,.kbtn,.startbtn,.ktype button,.cbtn,.filebtn,.listen,.act,.mini,.lawbar button,.kcallb,.hchip,.chip{
+  border-radius:5px
+}
+.btn,.kbtn.primary,.startbtn,.ktype button,.cbtn.send2,.cbtn.mic2,.kmic,.bigmic,.micbtn,.kbook,.filebtn,.orb{
+  background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-ink);box-shadow:var(--hard-shadow)
+}
+.btn:hover,.kbtn.primary:hover,.startbtn:hover,.ktype button:hover,.cbtn.send2:hover,.cbtn.mic2:hover,.kmic:hover{background:#CCFA9D}
+.btn:active,.kbtn:active,.startbtn:active,.ktype button:active,.cbtn:active,.kmic:active{
+  transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge)
+}
+.btn.ghost,.kbtn:not(.primary){background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:var(--hard-shadow)}
+.btn:disabled,.kbtn:disabled,.ktype button:disabled{opacity:.6;cursor:default}
+.card,.ask,.wchip,.crow,.kcap,.khead2,.kproof,.kstudio,.ksystem,.kcard,.kft,.kmini,.hlt,.answer,.ledger,.kbox,.hlhead.tone,.mindhead,.doc,.tool,.panel,.need,.viewfinder,.photo,.verdict{
+  border-radius:7px;border-width:2px;box-shadow:var(--hard-shadow)
+}
+.tool,.viewfinder,.panel,.photo,.verdict,.khead2{border:2px solid var(--line)}
+.kempty,.kents li,.kconsents li,.kcoming li,.kconf,.kpmeta span,.kpnums div,.kseal2,.kpseal,.fact,.flag,.sample img,.schip,.sspan,.sysbox,.sbi2,.chtop,.kchip,.kstats div{border-radius:5px}
+.ktype,.cbar,.typein textarea,.sensetry textarea,.sheet input:not([type=checkbox]):not([type=radio]),.sheet textarea{
+  border-radius:5px;border:2px solid var(--line);background:var(--surface);color:var(--ink)
+}
+.ktype:focus-within,.cbar:focus-within{border-color:var(--signal)}
+.ktype input::placeholder,.cfield textarea::placeholder{color:var(--muted)}
+.sheet{border:2px solid var(--line);border-radius:7px 7px 0 0}
+.sheet .x{border:2px solid var(--line);border-radius:5px}
+.sos-list a,.sos-list button,.cbar.rec,.toast{border-radius:5px}
+.toast{border:2px solid var(--line);box-shadow:var(--hard-shadow)}
+.sosnow{background:var(--danger-2);color:var(--danger-text);border:2px solid var(--danger-text);border-radius:7px;box-shadow:4px 4px 0 var(--danger)}
+.sosnow .calls a,.sosnow .more button,.sosnow .more a{
+  border:2px solid var(--danger-text);border-radius:5px;background:var(--surface);color:var(--danger-text)
+}
+.sosnow .calls a small{color:inherit}
+.sosnow .calls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.danger-link,.warnbtn,.flag.danger,.doc .tag.do_not_sign,.warn-others b,.warn-others .kinds button,.gap,.sample .tag{color:var(--danger-text)}
+.sample .tag{opacity:1}
+.flag.warn,.doc .tag.check_first,.livebox .live{color:var(--warning-text)}
+.flag.good,.doc .tag.keep_safe,.kamt.in,.kbody em,.kconsents .kmono,.kcode,.kpok,.kpseal.ok,.kptl em,.yours .frac,.stepper button,.kmini.grp small{color:var(--success-text)}
+.kpseal.bad,.schip.u-now b{color:var(--danger-text)}
+.warn-others .kinds button[aria-pressed="true"],.cbtn.mic2.on,.warn-others .btn,.sos-list .call{
+  background:var(--danger);color:#fff;border-color:var(--danger-text)
+}
+.cbar.rec{border-color:var(--danger-text)}
+.cbtn.cam,.kcam,.kcam svg,.sbi2,.stable td.ours,.sspan.s-DATE,.lawbar.away button{color:var(--signal)}
+.lenshint,.law,.kmini.champ small,.kft .op{color:var(--signal)}
+.sbi2,.kcam,.cbtn.cam{background:var(--accent-soft)}
+.stepper button{border:2px solid var(--line);border-radius:5px}
+.parcel .lbl,.parcel.her .you{padding:2px 5px;border-radius:3px;background:#142019;color:#F0F8E9;text-shadow:none}
+.parcel.her{box-shadow:0 0 0 2px var(--ink)}
+.moment{background:#142019;color:#F0F8E9;border-radius:5px}
+.hlt{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.hlt i,.kft .fi{background:var(--accent-soft);color:var(--signal);border:1px solid var(--line);border-radius:5px}
+.hlt p{color:var(--muted);opacity:1}
+.pflag.red,.pflag.blue{border-radius:5px;box-shadow:none}
+.pflag.red{background:var(--danger);color:#fff}
+.pflag.blue{background:var(--accent);color:var(--accent-ink)}
+.schip i{background:var(--signal)}
+.khead2{background:var(--stage);color:#F0F8E9}
+.kh2t p,.kstats small{color:#B1C4B4}
+.kstats div{background:var(--stage2);border:1px solid #68836B}
+.kmic,.bigmic,.cbtn,.micbtn,.kbook,.orb{border-radius:7px}
+.micbtn svg{filter:none}
+.micwrap .halo,.micwrap::before,.micwrap::after{display:none}
+[data-state=listening] .micbtn{background:var(--danger);color:#fff;box-shadow:var(--hard-shadow)}
+[data-state=thinking] .micbtn{background:var(--accent-soft);color:var(--ink)}
+.view-talk{background:var(--night)}
+.orb{animation:none}
+[data-state=thinking] .orb{background:var(--accent-soft)}
+.filebtn svg{color:currentColor}
+.msg.her .bub{background:var(--accent-soft);color:var(--ink);border:2px solid var(--line);border-radius:7px 7px 0 7px}
+.msg.herevo .bub,.msg.helper .bub{border-radius:7px 7px 7px 0;box-shadow:var(--hard-shadow)}
+.mini.playing,.savebanner button,.accbox .av{background:var(--accent);color:var(--accent-ink)}
+.doc .letter{background:var(--paper);color:var(--ink)}
+
+/* ---- Home: the record book and the emergency actions ---- */
+.chome{gap:22px;padding-top:14px}
+.home-intro{display:grid;gap:14px;min-width:0}
+.home-record{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:clamp(15px,3vw,26px);
+  background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-ink);border-radius:7px;box-shadow:var(--hard-shadow)}
+.home-record h1{margin:0;font-family:var(--f-display);font-size:clamp(26px,5.8vw,43px);font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+.home-record p{margin:8px 0 12px;font-size:15px;line-height:1.4;max-width:31ch}
+.home-record a{background:var(--accent-ink);color:#F0F8E9;border-radius:5px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.home-record a svg{width:18px;height:18px;flex:none}
+.home-record a:focus-visible{outline-color:var(--accent-ink)}
+.record-art{display:grid;place-items:center;width:clamp(50px,15vw,84px);aspect-ratio:1;background:var(--accent-ink);color:var(--accent);border-radius:6px;box-shadow:5px 5px 0 var(--accent-dark);transform:rotate(-8deg)}
+.record-art svg{width:53%;height:53%}
+.cq{font-size:clamp(23px,4vw,30px);font-weight:800;line-height:1.2}
+.ctile{min-height:134px;border:2px solid var(--edge);border-radius:7px;box-shadow:var(--hard-shadow);transition:transform .15s,box-shadow .15s}
+.ctile i,.crow i,.wchip .wi,.chead i{background:var(--accent-soft);color:var(--signal);border:1px solid var(--line);border-radius:5px}
+.ctile b{font-weight:800}
+.ctile small{font-size:14px}
+.ctile:hover,.crow:hover,.wchip:hover{border-color:var(--signal)}
+.ctile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--edge)}
+.origin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0;color:var(--muted);font-size:14px}
+.origin b{color:var(--signal)}
+.why a{color:var(--signal);text-underline-offset:3px}
+.lawbar{flex-wrap:wrap}
+.kconf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 10px}
+.kconf-fields label{min-width:0;display:grid;gap:3px;font-size:14px}
+.kconf-fields label:first-child{grid-column:1/-1}
+.kconf-fields :is(input,select){width:100%;min-width:0;min-height:44px;padding:6px 8px;background:var(--surface);border:2px solid var(--line);border-radius:5px}
+.kstats .amounts{display:flex;flex-wrap:wrap;gap:2px 10px;padding:0;border:0;background:none}
+.savelabel{display:block;margin-top:8px;color:var(--danger-text)}
+@media (min-width:1100px){
+  .home-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .sosnow{display:grid;align-content:center}
+}
+@media (max-width:479px){
+  .bar{gap:5px;padding-left:10px;padding-right:10px}
+  .bar .brand .wm{display:none}
+  .bar .back{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.2;padding-right:2px}
+  .bar .back svg{flex:none}
+  .bar .sos{padding-left:8px!important;padding-right:8px!important}
+  #bnav a{text-align:center;line-height:1.1;overflow-wrap:anywhere}
+}
+@media (max-width:359px){
+  .bar .langbtn svg,.bar .sos svg{display:none}
+  .sosnow .calls a{align-items:flex-start;gap:6px;padding:8px}
+  .sosnow .calls a svg{width:16px;height:16px;margin-top:2px}
+}
+@media print{
+  :root[data-theme="dark"]{color-scheme:light;--paper:#fff;--surface:#fff;--ink:#142019;--muted:#4C5F51;--line:#758B76}
+  #bnav,.rail{display:none!important}
+  .shell{display:block}
+  .doc{box-shadow:none}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1570,7 +1711,7 @@ bn:{
   money:'আয়ের খাতা', moneySub:'বিক্রি বা আয় মুখে বলুন, HerEvo লিখে রাখবে। নিয়মিত আয়ের খাতা দেখালে ঋণ পাওয়া সহজ হয়।', moneyTap:'চাপ দিয়ে বলুন কী বেচলেন',
   moneyEx:['আজ ৩০টা ডিম ৩৯০ টাকায় বেচলাম','২৫ কেজি আলু ৬০০ টাকায় বিক্রি করেছি','দুই দিন সেলাইয়ের কাজ করে ১২০০ টাকা পেলাম'],
   moneyEmpty:'এখনো কোনো বিক্রি লেখা নেই।', moneyTotal:'মোট আয়', moneyCount:(n)=>`${n}টি বিক্রি`, moneyLender:'ঋণদাতাকে দেখাতে রাজি, শুধু আমি হ্যাঁ বললে', moneyStatement:'আয়ের হিসাবপত্র তৈরি করুন', moneySaved:'খাতায় লেখা হলো',
-  world:'বিশ্বজুড়ে', worldH:'যেখানে HerEvo আছে', worldSub:'এক ব্যবস্থা, অনেক দেশ ও ভাষা। প্রতিটি দেশের আইন, অফিস আর সাহায্যের নম্বর আলাদা করে যাচাই করা।',
+  world:'বিশ্বজুড়ে', worldH:'HerEvo-র দেশের প্যাক', worldSub:'নমুনা প্যাকগুলোতে স্থানীয় উৎস ও পর্যালোচনার অবস্থা দেখুন।',
   wLive:'চালু', wPilot:'পাইলট', wPlanned:'পরিকল্পিত', wLangs:'ভাষা', wChannels:'যেভাবে পৌঁছায়', wEvidence:'যেখানে নারীর অধিকার আটকে যায়', wEvidenceSub:'নাম ছাড়া গণনা: HerEvo-তে আসা সমস্যা আর রাডারের সতর্কবার্তা',
   business:'ব্যবসা মডেল', businessNote:'এই পাতা বিচারক, সহযোগী ও বিনিয়োগকারীদের জন্য (ইংরেজিতে)।',
   champWho:'চ্যাম্পিয়ন কে?', champWhy:['গ্রামের একজন প্রশিক্ষিত নারী: এনজিও মাঠকর্মী, স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী।','যাঁদের স্মার্টফোন নেই বা যাঁরা পড়তে পারেন না, তিনি নিজের ফোনে তাঁদের হয়ে HerEvo চালান।','প্রত্যেক নারীর পথ, কাগজ আর গোপন ডায়েরি আলাদা থাকে; তালিকা বলে আজ কার খোঁজ নিতে হবে।','একজন চ্যাম্পিয়ন মাসে ৩০–৫০ জন নারীর পাশে থাকতে পারেন। এনজিও প্রতি চ্যাম্পিয়ন হিসেবে খরচ দেয়, তাই নারীর জন্য HerEvo বিনামূল্যে থাকে।'],
@@ -1662,7 +1803,7 @@ en:{
   money:'Income record', moneySub:'Say what you sold or earned; HerEvo writes it down. A regular income record makes a loan easier to get.', moneyTap:'Tap and say what you sold',
   moneyEx:['I sold 30 eggs for 390 taka today','I sold 25 kg of potatoes for 600 taka','I earned 1,200 taka for two days of tailoring'],
   moneyEmpty:'No sales written down yet.', moneyTotal:'Total earned', moneyCount:(n)=>`${n} sales`, moneyLender:'Share with a lender only when I say yes', moneyStatement:'Make my income statement', moneySaved:'Written in your record',
-  world:'Worldwide', worldH:'Where HerEvo works', worldSub:'One system, many countries and languages. Each country’s laws, offices and helplines are checked separately.',
+  world:'Worldwide', worldH:'HerEvo country packs', worldSub:'See the local sources and review status for each demo pack.',
   wLive:'Live', wPilot:'Pilot', wPlanned:'Planned', wLangs:'Languages', wChannels:'How it reaches her', wEvidence:'Where women’s rights get stuck', wEvidenceSub:'Counts with no names: problems brought to HerEvo, and Radar warnings',
   business:'Business model', businessNote:'',
   champWho:'Who is a champion?', champWhy:['A trained woman in the village: an NGO field worker, health worker or volunteer.','For women with no smartphone or who cannot read, she runs HerEvo on her own phone on their behalf.','Each woman’s path, papers and private diary stay separate; a list shows who to check on today.','One champion can stand beside 30–50 women a month. NGOs pay per champion, so HerEvo stays free for women.'],
@@ -1757,9 +1898,13 @@ const S = {
   country: store.get('country', 'BD'),
   sid: store.get('sid', null) || (() => { const id = 'app-' + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('sid', id); return id; })(),
   voice: store.get('voice', true),
-  theme: store.get('theme', 'light'),
+  theme: store.get('theme', 'dark'),
 };
-function applyTheme(){ document.documentElement.dataset.theme = S.theme; const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', S.theme === 'dark' ? '#0C0A16' : '#FFF6E5'); }
+function applyTheme(){
+  const root = document.documentElement;
+  root.dataset.theme = S.theme;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
+}
 applyTheme();
 let ACCOUNT = (() => { try{ return JSON.parse(localStorage.getItem('herevo.account') || 'null'); }catch(e){ return null; } })();
 if (ACCOUNT && ACCOUNT.sid) S.sid = ACCOUNT.sid;  // her path, income record and memory follow her account
@@ -2134,7 +2279,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.03g';
+const HEREVO_VERSION = '2026.12.11-chat';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2176,13 +2321,17 @@ function openDrawer(){ document.body.classList.add('drawer'); }
 function closeDrawer(){ document.body.classList.remove('drawer'); }
 function openPicker(){
   const close = sheet(h('h2', null, t('pickLang')),
-    h('div', {class:'pick'}, LANGS.map(([code, native, eng]) => h('button', {type:'button', 'aria-pressed': String(S.lang === code), onclick: () => { S.lang = code; store.set('lang', code); if (code === 'sw' && S.country === 'BD') S.country = 'KE'; if (code === 'es' && S.country === 'BD') S.country = 'MX'; if (code === 'bn') S.country = 'BD'; store.set('country', S.country); close(); route(); }}, h('b', null, native), h('small', null, eng)))),
-    h('h2', {class:'section'}, t('pickCountry')),
+    h('div', {class:'pick'}, LANGS.map(([code, native, eng]) => h('button', {type:'button', 'aria-pressed': String(S.lang === code), onclick: () => { S.lang = code; store.set('lang', code); close(); route(); }}, h('b', null, native), h('small', null, eng)))),
+    h('h2', {class:'section'}, t('locationPick')),
+    h('p', {class:'sub'}, t('locationUse')),
     h('div', {class:'pick'}, ['BD', 'KE', 'MX'].map((c) => h('button', {type:'button', 'aria-pressed': String(S.country === c), onclick: () => { S.country = c; store.set('country', c); close(); route(); }}, h('b', null, FLAG[c] + ' ' + t('cc')[c]), h('small', null, COUNTRY_SUB[c][S.lang] || COUNTRY_SUB[c].en)))),
+    h('h2', {class:'section'}, t('lawQ')),
+    h('div', {class:'pick'}, ['BD', 'KE', 'MX'].map((c) => h('button', {type:'button', 'aria-pressed': String(lawCountry() === c),
+      onclick: () => { store.set('lawCountry', c === S.country ? null : c); close(); route(); }}, t('cn_' + c)))),
     h('a', {class:'btn ghost block', href:'#world', style:'margin-top:14px', onclick: () => close()}, icon('globe'), t('world')));
 }
 const FLAG = {BD:'🇧🇩', KE:'🇰🇪', MX:'🇲🇽'};
-const COUNTRY_SUB = {BD:{bn:'বাংলা · পূর্ণ সংস্করণ', en:'Bangla · full version'}, KE:{bn:'কিসওয়াহিলি, ইংরেজি · পাইলট', en:'Swahili, English · pilot', sw:'Kiswahili, Kiingereza · majaribio'}, MX:{bn:'স্প্যানিশ · পাইলট', en:'Spanish · pilot', es:'Español · piloto'}};
+const COUNTRY_SUB = {BD:{bn:'বাংলা · নমুনা প্যাক', en:'Bangla · demo pack'}, KE:{bn:'কিসওয়াহিলি, ইংরেজি · নমুনা প্যাক', en:'Kiswahili, English · demo pack', sw:'Kiswahili, Kiingereza · kifurushi cha majaribio'}, MX:{bn:'স্প্যানিশ · নমুনা প্যাক', en:'Spanish · demo pack', es:'Español · paquete de demostración'}};
 function sheet(...content){
   const layer = $('#layer'); fill(layer);
   const close = () => fill(layer);
@@ -2193,7 +2342,12 @@ function openSOS(){
   const nums = HELP[S.country] || HELP.BD;
   sheet(h('h2', null, t('sosH')), h('div', {class:'sos-list'},
     nums.map(([n, label]) => h('a', {class:'call', href:'tel:' + n}, icon('phone'), h('span', null, label[S.lang] || label.en), h('span', {class:'num'}, num(n)))),
-    h('a', {class:'soft', href:'/chat'}, icon('person'), h('span', null, t('helper'), h('small', null, t('helperSub')))),
+    h('a', {class:'soft', href:'#chat', onclick: (event) => {
+      event.preventDefault();
+      helperDraft = t('helperRequest');
+      if (location.hash === '#chat') route();
+      else location.hash = '#chat';
+    }}, icon('person'), h('span', null, t('helper'), h('small', null, t('helperSend')))),
     h('button', {class:'exit', type:'button', onclick: quickExit}, icon('exit'), h('span', null, t('exit'), h('small', null, t('exitSub'))))));
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
@@ -2204,7 +2358,8 @@ function route(){
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
   fill($('#layer'));
   document.documentElement.lang = S.lang;
-  const [name, arg] = (location.hash.slice(1) || 'home').split('/');
+  const entry = ['/chat', '/chat/'].includes(location.pathname) ? 'chat' : 'home';
+  const [name, arg] = (location.hash.slice(1) || entry).split('/');
   const key = VIEWS[name] ? name : 'home';
   bar(key); navs(key); closeDrawer();
   bottomNav({home:'home', goals:'goals', chat:'chat', safety:'safety', profile:'profile'}[key] || '');
@@ -2229,8 +2384,7 @@ const Chats = {
     const c = this.local().find((x) => x.id === id); this.cur = c ? JSON.parse(JSON.stringify(c)) : null; return this.cur;
   },
   start(){ this.cur = {id:'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), title:'', messages:[]}; return this.cur; },
-  async add(msgs){
-    const c = this.cur || this.start();
+  async add(msgs, c = this.cur || this.start()){
     if (!c.title){ const first = msgs.find((m) => m.role === 'her'); if (first) c.title = first.text.slice(0, 60); }
     c.messages.push(...msgs);
     if (ACCOUNT){ try{ await authApi('/v1/chats/' + c.id, 'POST', {title:c.title, messages:msgs.map((m) => ({role:m.role, text:m.text, extra:m.extra || null}))}); }catch(e){} return; }
@@ -2247,6 +2401,7 @@ const Chats = {
     this.saveLocal([]);
   },
 };
+let helperDraft = '';
 function startNewChat(){ Chats.cur = null; if (location.hash === '#chat') route(); else location.hash = '#chat'; }
 
 /* ============================================================== home */
@@ -2268,7 +2423,7 @@ function More(){
         h('span', {class:'tdesc'}, t(id + 'Desc')),
         i === 0 ? h('div', {style:'margin-top:8px'}, listenBtn(() => t(id) + '। ' + t(id + 'Desc'), 'listen')) : null,
         art(id)))),
-    h('a', {class:'ask', href:'/chat'}, icon('chat'), h('span', null, t('ask')), icon('arrow')),
+    h('a', {class:'ask', href:'#chat'}, icon('chat'), h('span', null, t('ask')), icon('arrow')),
     radarSlot,
     h('div', {class:'foot'},
       h('select', {class:'chip', 'aria-label': t('country'), onchange: (e) => { S.country = e.target.value; store.set('country', S.country); }},
@@ -2473,27 +2628,113 @@ const WHY_T = {
        lawSame:'Donde vivo ({c})', cn_BD:'Bangladesh', cn_KE:'Kenia', cn_MX:'México'},
 };
 for (const k of Object.keys(WHY_T)) Object.assign(T[k], WHY_T[k]);
+const READINESS_T = {
+  en: {locationPick:'Where you are', locationUse:'This sets local help. You can choose a different case country in chat.',
+    usedPack:'Country pack', draftPack:'Draft guidance', demoPack:'Demo pack', reviewedPack:'Reviewed', noPackMatch:'The selected country pack could not support an answer.',
+    usedSources:'The model cited these passages. Open a source to check the original.', usedSaved:'An alternative response was used. Any supporting passages are shown below.',
+    helperSent:'The helper channel received an alert.', helperUnconfirmed:'Delivery to a helper is unconfirmed. Use the local Help options.',
+    differentCase:'Switch back to the original case country to continue this answer.', draftTitle:'Entry', draftAmount:'Amount', draftCurrency:'Currency', draftDate:'Date',
+    draftReview:'Check the details before saving. You can edit them or untick an entry.', noDraft:'No entry was suggested. Try describing one event.',
+    draftFailed:'Couldn’t prepare a draft. Your text is still here. Try again when connected.', saveUnconfirmed:'Save could not be confirmed. Reopen My khata and check the record before trying again.',
+    sourceAI:'Live AI', sourceSense:'HerEvo Sense', sourceRules:'HerEvo rules', sourceFallback:'Fallback response', sourceSaved:'Saved fictional reading', sourceOff:'Reading unavailable',
+    paperOnline:'A new photo needs a connection. You can open a fictional sample while offline.',
+    proofShares:'Shared fields', shareCredit:'Counts, totals by currency, date range, witness count and seal status.',
+    shareLegal:'Dated event types, counts, witness count and seal status.', shareProgramme:'Counts by entry type, date range, witness count and seal status.', expires:'Expires',
+    helperRequest:'I want to talk to a helper.', helperSend:'Review and send your request in chat.',
+    cachedSource:'Saved country pack', cachedUnsent:'This is an excerpt saved on this phone. Your message was not sent.'},
+  bn: {locationPick:'আপনি এখন যেখানে আছেন', locationUse:'এটি স্থানীয় সাহায্যের জন্য। চ্যাটে মামলার দেশ আলাদা করে বেছে নিতে পারেন।',
+    usedPack:'দেশের তথ্য', draftPack:'খসড়া তথ্য', demoPack:'নমুনা প্যাক', reviewedPack:'পর্যালোচিত', noPackMatch:'এই দেশের তথ্যে প্রশ্নটির উত্তর পাওয়া যায়নি।',
+    usedSources:'AI এই উৎসগুলো উল্লেখ করেছে। মূল তথ্য দেখতে উৎস খুলুন।', usedSaved:'বিকল্প উত্তর ব্যবহার করা হয়েছে। সংশ্লিষ্ট উৎস নিচে দেখানো হয়েছে।',
+    helperSent:'সহায়তা চ্যানেলে বার্তা পৌঁছেছে।', helperUnconfirmed:'সহায়তাকর্মীর কাছে বার্তা পৌঁছেছে কি না নিশ্চিত নয়। স্থানীয় সাহায্যের বিকল্প দেখুন।',
+    differentCase:'এই উত্তর নিয়ে কথা বলতে আগের দেশের তথ্য বেছে নিন।', draftTitle:'এন্ট্রি', draftAmount:'পরিমাণ', draftCurrency:'মুদ্রা', draftDate:'তারিখ',
+    draftReview:'রাখার আগে তথ্য দেখুন। বদলাতে বা টিক সরাতে পারেন।', noDraft:'কোনো এন্ট্রি তৈরি হয়নি। একটি ঘটনার কথা বলুন।',
+    draftFailed:'খসড়া তৈরি হয়নি। আপনার লেখা এখানেই আছে। সংযোগ এলে আবার চেষ্টা করুন।', saveUnconfirmed:'রাখা হয়েছে কি না নিশ্চিত নয়। আবার চেষ্টা করার আগে খাতা খুলে দেখুন।',
+    sourceAI:'লাইভ AI', sourceSense:'HerEvo Sense', sourceRules:'HerEvo-র নিয়ম', sourceFallback:'বিকল্প উত্তর', sourceSaved:'কাল্পনিক নমুনার সংরক্ষিত পাঠ', sourceOff:'পাঠ পাওয়া যায়নি',
+    paperOnline:'নতুন ছবি পড়তে ইন্টারনেট লাগবে। অফলাইনে কাল্পনিক নমুনা দেখতে পারেন।',
+    proofShares:'যা দেখানো হবে', shareCredit:'এন্ট্রির সংখ্যা, মুদ্রাভিত্তিক মোট, তারিখের সীমা, সাক্ষীর সংখ্যা ও সিলের অবস্থা।',
+    shareLegal:'তারিখসহ ঘটনার ধরন, এন্ট্রি ও সাক্ষীর সংখ্যা এবং সিলের অবস্থা।', shareProgramme:'ধরনভিত্তিক এন্ট্রির সংখ্যা, তারিখের সীমা, সাক্ষীর সংখ্যা ও সিলের অবস্থা।', expires:'মেয়াদ শেষ',
+    helperRequest:'আমি একজন সহায়তাকর্মীর সাথে কথা বলতে চাই।', helperSend:'চ্যাটে অনুরোধ দেখে পাঠান।',
+    cachedSource:'সংরক্ষিত দেশের তথ্য', cachedUnsent:'এই তথ্যটি ফোনে সংরক্ষিত ছিল। আপনার বার্তা পাঠানো হয়নি।'},
+  sw: {locationPick:'Uliko sasa', locationUse:'Chagua eneo la msaada wa karibu. Nchi ya kesi inaweza kuchaguliwa tofauti kwenye mazungumzo.',
+    usedPack:'Kifurushi cha nchi', draftPack:'Mwongozo wa rasimu', demoPack:'Kifurushi cha majaribio', reviewedPack:'Kimekaguliwa', noPackMatch:'Kifurushi cha nchi hii hakina jibu linalofaa.',
+    usedSources:'Modeli imetaja vifungu hivi. Fungua chanzo kuona taarifa asili.', usedSaved:'Jibu mbadala limetumika. Vyanzo vinavyohusika vinaonekana hapa chini.',
+    helperSent:'Arifa imefika kwenye njia ya wasaidizi.', helperUnconfirmed:'Haijathibitishwa kuwa arifa imefika kwa msaidizi. Tumia njia za msaada wa karibu.',
+    differentCase:'Chagua tena nchi ya awali ya kesi ili kuendelea na jibu hili.', draftTitle:'Ingizo', draftAmount:'Kiasi', draftCurrency:'Sarafu', draftDate:'Tarehe',
+    draftReview:'Kagua maelezo kabla ya kuhifadhi. Unaweza kuyahariri au kuondoa tiki.', noDraft:'Hakuna ingizo lililopendekezwa. Jaribu kueleza tukio moja.',
+    draftFailed:'Rasimu haikuandaliwa. Maandishi yako bado yapo. Jaribu tena ukiwa na muunganisho.', saveUnconfirmed:'Uhifadhi haujathibitishwa. Fungua khata yako uangalie kabla ya kujaribu tena.',
+    sourceAI:'AI ya moja kwa moja', sourceSense:'HerEvo Sense', sourceRules:'Kanuni za HerEvo', sourceFallback:'Jibu mbadala', sourceSaved:'Usomaji wa mfano wa kubuni uliohifadhiwa', sourceOff:'Usomaji haupatikani',
+    paperOnline:'Picha mpya inahitaji muunganisho. Unaweza kufungua mfano wa kubuni bila intaneti.',
+    proofShares:'Taarifa zitakazoshirikiwa', shareCredit:'Idadi, jumla kwa sarafu, kipindi, idadi ya mashahidi na hali ya muhuri.',
+    shareLegal:'Aina za matukio na tarehe, idadi, mashahidi na hali ya muhuri.', shareProgramme:'Idadi kwa aina, kipindi, mashahidi na hali ya muhuri.', expires:'Inaisha',
+    helperRequest:'Nataka kuzungumza na mtu aliyefunzwa.', helperSend:'Kagua ombi lako kisha litume kwenye mazungumzo.',
+    cachedSource:'Kifurushi cha nchi kilichohifadhiwa', cachedUnsent:'Hiki ni kifungu kilichohifadhiwa kwenye simu hii. Ujumbe wako haukutumwa.'},
+  es: {locationPick:'Dónde estás', locationUse:'Esto selecciona la ayuda local. Puedes elegir otro país para tu caso en el chat.',
+    usedPack:'Paquete del país', draftPack:'Orientación en borrador', demoPack:'Paquete de demostración', reviewedPack:'Revisado', noPackMatch:'El paquete de este país no contiene información suficiente para responder.',
+    usedSources:'El modelo citó estos pasajes. Abre una fuente para consultar el original.', usedSaved:'Se usó una respuesta alternativa. Abajo aparecen las fuentes disponibles.',
+    helperSent:'El canal de asistencia recibió el aviso.', helperUnconfirmed:'La entrega del aviso no está confirmada. Usa las opciones de ayuda local.',
+    differentCase:'Vuelve al país original del caso para continuar con esta respuesta.', draftTitle:'Registro', draftAmount:'Importe', draftCurrency:'Moneda', draftDate:'Fecha',
+    draftReview:'Revisa los datos antes de guardar. Puedes editarlos o desmarcar un registro.', noDraft:'No se propuso un registro. Intenta describir un solo hecho.',
+    draftFailed:'No se pudo preparar un borrador. Tu texto sigue aquí. Vuelve a intentar cuando tengas conexión.', saveUnconfirmed:'No se confirmó el guardado. Abre tu khata y comprueba el registro antes de reintentar.',
+    sourceAI:'IA en vivo', sourceSense:'HerEvo Sense', sourceRules:'Reglas de HerEvo', sourceFallback:'Respuesta alternativa', sourceSaved:'Lectura guardada de un ejemplo ficticio', sourceOff:'Lectura no disponible',
+    paperOnline:'Una foto nueva necesita conexión. Sin conexión puedes abrir un ejemplo ficticio.',
+    proofShares:'Datos compartidos', shareCredit:'Conteos, totales por moneda, periodo, cantidad de testigos y estado del sello.',
+    shareLegal:'Tipos de hechos con fecha, conteos, testigos y estado del sello.', shareProgramme:'Conteos por tipo, periodo, testigos y estado del sello.', expires:'Vence',
+    helperRequest:'Necesito hablar con alguien capacitado.', helperSend:'Revisa y envía tu solicitud en el chat.',
+    cachedSource:'Paquete del país guardado', cachedUnsent:'Este fragmento está guardado en el teléfono. Tu mensaje no se envió.'},
+};
+for (const lang of Object.keys(READINESS_T)) Object.assign(T[lang], READINESS_T[lang]);
 const lawCountry = () => { const c = store.get('lawCountry', null); return ['BD', 'KE', 'MX'].includes(c) ? c : S.country; };
+const origin = (kind, model, country, lang) => h('div', {class:'origin'},
+  h('b', null, t(kind)), model ? h('span', {class:'kmono'}, model) : null,
+  country ? h('span', null, t('usedPack') + ' · ' + t('cn_' + country)) : null,
+  lang && lang !== S.lang ? h('span', null, LANGS.find((l) => l[0] === lang)?.[1] || lang) : null);
+async function cachedCountryPack(country){
+  try{ const response = await caches.match('/v1/packs/' + country); return response ? await response.json() : null; }
+  catch(e){ return null; }
+}
+const packWords = (text) => (text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{M}\p{N}]+/gu) || []);
+async function cachedChatReply(text, country, lang){
+  const pack = await cachedCountryPack(country);
+  if (!pack) return null;
+  const query = [...new Set(packWords(text).filter((word) => word.length >= 4))];
+  let best = null, scoreToBeat = 1, tied = false;
+  for (const entry of pack.entries || []){
+    const local = entry.local?.[lang];
+    const words = new Set(packWords([entry.title, entry.topic, entry.keywords, local?.title].filter(Boolean).join(' ')));
+    const score = query.filter((word) => words.has(word)).length;
+    if (score > scoreToBeat){ best = entry; scoreToBeat = score; tied = false; }
+    else if (score === scoreToBeat){ tied = true; }
+  }
+  if (!best || tied) return null;
+  const local = best.local?.[lang];
+  return {role:'herevo', text:local?.text || best.text,
+    extra:{by:'cached', law:country, lang:local ? lang : 'en', cites:[{
+      title:local?.title || best.title, source:best.source, source_url:best.source_url, review_status:pack.review_status,
+    }]}};
+}
 function whoLabel(by){
-  return {gemini:'byAI', claude:'byAI', fallback:'bySaved', rule:'byRule', safety_rule:'bySafety', sense:'bySafety', helper_relay:'byRule'}[by] || 'aiLabel';
+  return {gemini:'sourceAI', claude:'sourceAI', fallback:'sourceFallback', cached:'cachedSource', rule:'byRule', safety_rule:'bySafety', sense:'sourceSense', helper_relay:'byRule'}[by] || 'aiLabel';
 }
 function whyBox(x){
   if (!x || !x.by) return null;
-  const key = {gemini:'why_ai', claude:'why_ai', fallback:'why_saved', rule:'why_rule', safety_rule:'why_safety', sense:'why_sense', helper_relay:'why_relay'}[x.by];
+  const key = {gemini:'why_ai', claude:'why_ai', fallback:'why_saved', cached:'cachedUnsent', rule:'why_rule', safety_rule:'why_safety', sense:'why_sense', helper_relay:'why_relay'}[x.by];
   if (!key) return null;
   const cites = x.cites || [];
-  const line = key === 'why_ai' && !cites.length ? t('why_aiNone') : t(key);
+  const line = x.safety === 'ESCALATE' ? t(x.helper === true ? 'helperSent' : 'helperUnconfirmed')
+    : key === 'why_ai' ? (cites.length ? t('usedSources') : t('noPackMatch'))
+    : key === 'why_saved' ? t(cites.length ? 'usedSaved' : 'noPackMatch') : t(key);
   return h('details', {class:'why'}, h('summary', null, icon('info'), t('whyQ')), h('p', {style:'margin:4px 0'}, line),
-    x.law ? h('p', {style:'margin:4px 0'}, t('lawUsed').replace('{c}', t('cn_' + x.law))) : null,
-    cites.length ? h('div', null, h('b', null, t('srcL')), h('ul', null, cites.map((c) => h('li', null, c.title, c.source_name ? ' · ' + c.source_name : '',
-      c.review_status === 'draft' ? h('span', {class:'draft'}, ' (' + t('draftL') + ')') : null)))) : null);
+    cites.length ? h('div', null, h('b', null, t('srcL')), h('ul', null, cites.map((c) => h('li', null,
+      /^https?:\/\//i.test(c.source_url || '') ? h('a', {href:c.source_url, target:'_blank', rel:'noopener noreferrer'}, c.title) : c.title,
+      c.source || c.source_name ? ' · ' + (c.source || c.source_name) : '', c.review_status === 'draft' ? h('span', {class:'draft'}, ' (' + t('draftPack') + ')') : null)))) : null);
 }
 function lawBar(){
   const bar = h('div', {class:'lawbar'});
   const draw = () => {
     const c = lawCountry();
     bar.classList.toggle('away', c !== S.country);
-    fill(bar, h('span', null, t('lawOf') + ':'), h('button', {type:'button', onclick: pick}, icon('scale'), t('cn_' + c)));
+    fill(bar, h('span', null, t('lawOf') + ':'), h('button', {type:'button', onclick: pick}, icon('scale'), t('cn_' + c)),
+      h('span', null, t('locationPick') + ' · ' + t('cn_' + S.country)));
   };
   function pick(){
     const close = sheet(h('h2', null, t('lawQ')), h('p', {class:'sub'}, t('lawSub')), h('div', {class:'clist'},
@@ -2529,9 +2770,9 @@ function Home(id){
     const say = [m.text, ...(x.steps || []).map((st, i) => (i + 1) + '. ' + st)].join(' ');
     const acts = (ACTIONS[x.intent] || []).map(([k, ic, href]) => h('a', {class:'act', href: href || '#', onclick: (e) => { if (!href){ e.preventDefault(); openSOS(); } }}, icon(ic), t(k)));
     return swipe(h('div', {class:'msg herevo'}, h('span', {class:'av'}, logo()),
-      h('div', {class:'bub'}, h('small', {class:'who'}, t(whoLabel(x.by))), h('p', null, m.text),
+      h('div', {class:'bub'}, origin(whoLabel(x.by), x.model, x.law, x.lang), h('p', {lang:x.lang || S.lang}, m.text),
         (x.steps || []).length ? h('ol', {class:'steps tap'}, x.steps.map((st) => h('li', {role:'button', tabindex:'0', title: t('tapStep'),
-          onclick: () => send(st, null, {picked: st}), onkeydown: (e) => { if (e.key === 'Enter') send(st, null, {picked: st}); }}, st))) : null,
+          onclick: () => send(st, null, {picked: st, law: x.law}), onkeydown: (e) => { if (e.key === 'Enter') send(st, null, {picked: st, law: x.law}); }}, st))) : null,
         x.document ? h('div', {class:'doccard'}, h('b', null, x.document.title || ''), h('pre', null, x.document.text || ''), h('button', {type:'button', class:'act', onclick: async () => { try{ await navigator.clipboard.writeText(x.document.text || ''); toast(t('copied2')); }catch(e){} }}, icon('copy'), t('copy'))) : null,
         whyBox(x),
         h('div', {class:'tools'}, listenBtn(say, 'mini'), h('button', {class:'mini', type:'button', 'aria-label': t('copy'), onclick: async () => { try{ await navigator.clipboard.writeText(say); toast(t('copied2')); }catch(e){} }}, icon('copy')), replyBtn(m), acts))), m);
@@ -2540,7 +2781,9 @@ function Home(id){
   let replyTo = null;
   const qbar = h('div', {class:'qbar', hidden:true});
   function setReply(m){
-    replyTo = m.role === 'helper' ? {who:'helper', text:m.text, id:m.id || null} : {who:'herevo', text:m.text};
+    const law = m.extra?.law;
+    if (law && law !== lawCountry()){ toast(t('differentCase')); return; }
+    replyTo = m.role === 'helper' ? {who:'helper', text:m.text, id:m.id || null} : {who:'herevo', text:m.text, law};
     fill(qbar, icon('reply'), h('div', null, h('b', null, t('replyingTo') + ' ' + (replyTo.who === 'helper' ? t('helperName') : 'HerEvo')), h('span', null, replyTo.text.slice(0, 120))),
       h('button', {type:'button', 'aria-label': t('cancel'), onclick: () => { replyTo = null; qbar.hidden = true; }}, icon('x')));
     qbar.hidden = false;
@@ -2569,42 +2812,59 @@ function Home(id){
   async function send(text, pending, opt){
     text = (text || '').trim(); if (!text) return;
     opt = opt || {};
-    if (!Chats.cur) Chats.start();
+    if (opt.law && opt.law !== lawCountry()){ toast(t('differentCase')); return; }
+    const chat = Chats.cur || Chats.start();
+    const account = ACCOUNT;
     if (log.querySelector('.welcome')) fill(log);
-    const rt = replyTo; replyTo = null; qbar.hidden = true;
+    const rt = replyTo && (!replyTo.law || replyTo.law === lawCountry()) ? replyTo : null;
+    replyTo = null; qbar.hidden = true;
     const her = {role:'her', text, quote: rt ? {who: rt.who, text: rt.text} : null};
-    if (pending) pending.replaceWith(bubble(her)); else log.append(bubble(her));
+    const mine = bubble(her);
+    if (pending) pending.replaceWith(mine); else log.append(mine);
     const wait = h('div', {class:'msg herevo'}, h('span', {class:'av'}, logo()), h('div', {class:'bub typing'}, h('span', {class:'dots'}, h('i'), h('i'), h('i')), h('small', null, t('typing'))));
     log.append(wait); scrollDown();
+    const body = {session_id:S.sid, text, country:S.country, lang:S.lang};
+    const selected = lawCountry();
+    if (selected !== body.country) body.law_country = selected;
     try{
-      const body = {session_id:S.sid, text, country:S.country, lang:S.lang};
-      if (lawCountry() !== S.country) body.law_country = lawCountry();
+      if (navigator.onLine === false) throw new Error('offline');
       if (opt.picked) body.picked = opt.picked;
       if (rt && rt.who === 'helper' && rt.id) body.reply_to = rt.id;
       else if (rt) body.quote = rt.text;
       const r = await api('/v1/ask', body, 60000);
-      if (r.answered_by === 'helper_relay'){ her.toHelper = true; const mine = [...log.querySelectorAll('.msg.her')].pop(); if (mine) mine.replaceWith(bubble(her)); }
+      if (r.answered_by === 'helper_relay'){ her.toHelper = true; mine.replaceWith(bubble(her)); }
       const msg = {role:'herevo', text:r.reply, extra:{steps:r.steps || [], document:r.document || null, intent:r.intent || null,
-        by:r.answered_by || null, law:r.law_country || null, cites:(r.citations || []).slice(0, 4).map((c) => ({title:c.title, source_name:c.source_name, review_status:c.review_status}))}};
+        by:r.answered_by || null, law:r.law_country || null, model:r.model, lang:r.reply_language,
+        safety:r.safety, helper:r.helper_alerted, cites:(r.citations || []).slice(0, 4)}};
       wait.replaceWith(bubble(msg)); scrollDown();
-      await Chats.add([her, msg]);
+      if (ACCOUNT !== account) return;
+      await Chats.add([her, msg], chat);
+      if (!root.isConnected || Chats.cur !== chat) return;
       if (S.voice) speak([r.reply, ...(r.steps || []).map((st, i) => (i + 1) + '. ' + st)].join(' '), log.lastElementChild.querySelector('.listen, .mini'));
-      if (Chats.cur.messages.length === 2) navs('chat');  // the new chat appears in the history list
+      if (chat.messages.length === 2) navs('chat');  // the new chat appears in the history list
     }catch(e){
-      wait.remove();
-      const mine = [...log.querySelectorAll('.msg.her')].pop();
-      if (mine && navigator.onLine === false) offlineDanger(text, mine.querySelector('.bub'));
-      if (mine && !mine.querySelector('.resend')) mine.querySelector('.bub').append(h('button', {class:'resend', type:'button', onclick: () => { mine.remove(); if (rt) replyTo = rt; send(text, null, opt); }}, icon('send'), t('resend')));
+      let saved = null;
+      if (navigator.onLine === false){
+        const danger = await offlineDanger(text, mine.querySelector('.bub'), body.country);
+        if (!danger && !rt && !opt.picked) saved = await cachedChatReply(text, selected, body.lang);
+      }
+      const savedBubble = saved ? bubble(saved) : null;
+      if (savedBubble) wait.replaceWith(savedBubble); else wait.remove();
+      mine.querySelector('.bub').append(h('button', {class:'resend', type:'button', onclick: () => {
+        mine.remove(); if (savedBubble) savedBubble.remove(); if (rt) replyTo = rt; send(text, null, opt);
+      }}, icon('send'), t('resend')));
+      scrollDown();
     }
   }
-  const bar0 = composer(send, (pendingText) => { if (log.querySelector('.welcome')) fill(log); const b = h('div', {class:'msg her'}, h('div', {class:'bub pending'}, h('span', {class:'spinner'}), ' ', pendingText)); log.append(b); scrollDown(); return b; });
+  const bar0 = composer(send, (pendingText) => { if (log.querySelector('.welcome')) fill(log); const b = h('div', {class:'msg her'}, h('div', {class:'bub pending'}, h('span', {class:'spinner'}), ' ', pendingText)); log.append(b); scrollDown(); return b; }, helperDraft);
+  helperDraft = '';
   fill(root, log, helperNote, qbar, lawBar(), bar0);
   draw().then(() => { const x = window.__askText; if (x){ window.__askText = null; send(x); } });
   watchHelpers(log, bubble);
   return root;
 }
 // The input bar: camera, text, and a mic that turns into a recording bar (cancel, live level, timer, send).
-function composer(onSend, onPending){
+function composer(onSend, onPending, draft = ''){
   const ta = h('textarea', {rows:'1', placeholder: t('ph'), 'aria-label': t('ph'), oninput: () => { grow(); swap(); }, onkeydown: (e) => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); go(); } }});
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; };
   const go = () => { const v = ta.value.trim(); if (!v) return; ta.value = ''; grow(); swap(); onSend(v); };
@@ -2640,6 +2900,7 @@ function composer(onSend, onPending){
         catch(e){ if (pend) pend.remove(); }
       }});
   }
+  ta.value = draft;
   swap();
   return h('div', {class:'composer2'}, normal, recbar);
 }
@@ -2649,7 +2910,9 @@ function watchHelpers(log, bubble){
   helperTimer = setInterval(async () => {
     if (!document.body.contains(log)){ clearInterval(helperTimer); return; }
     try{
-      const r = await (await fetch('/v1/inbox/' + S.sid)).json();
+      const sid = S.sid;
+      const r = await (await fetch('/v1/inbox/' + sid)).json();
+      if (!log.isConnected || S.sid !== sid) return;
       for (const m of r.messages || []){ const msg = {role:'helper', text:m.text, id:m.id}; log.append(bubble(msg)); await Chats.add([msg]); speak(m.text); log.lastElementChild.scrollIntoView({behavior:'smooth'}); const hn = log.parentElement && log.parentElement.querySelector('.helpernote'); if (hn) hn.hidden = false; }
     }catch(e){}
   }, 8000);
@@ -2694,7 +2957,7 @@ function firstVisitLanguage(){
   let chosen = false; try{ chosen = localStorage.getItem('herevo.lang') !== null; }catch(e){}
   if (chosen) return;
   const close = sheet(h('div', {class:'wlogo', style:'margin:4px auto 10px'}, logo()), h('h2', {style:'text-align:center'}, LANGS.map((l) => T[l[0]].welcomeLang).join(' · ')),
-    h('div', {class:'pick big'}, LANGS.map(([code, native, eng]) => h('button', {type:'button', onclick: () => { S.lang = code; store.set('lang', code); S.country = {bn:'BD', sw:'KE', es:'MX'}[code] || S.country; store.set('country', S.country); close(); route(); }}, h('b', null, native), h('small', null, eng)))));
+    h('div', {class:'pick big'}, LANGS.map(([code, native, eng]) => h('button', {type:'button', onclick: () => { S.lang = code; store.set('lang', code); close(); route(); }}, h('b', null, native), h('small', null, eng)))));
 }
 
 const NEEDS = [['nLand','sprout','var(--share)','#ask/farm'], ['nMoney','coin','#B57400','#money'], ['nRights','scale','var(--lens)','#ask/rights'], ['nHealth','heart','var(--rehearse)','#ask/health'], ['nSafety','shield','var(--danger)',null], ['nLearn','book','#5B5784',null,true]];
@@ -2815,16 +3078,25 @@ function Partner(){
 }
 
 /* ============================================================== worldwide */
-const WORLD = {live:{BD:'Bangladesh'}, pilot:{KE:'Kenya', MX:'Mexico'}, planned:{IN:'India', PK:'Pakistan', NG:'Nigeria', ET:'Ethiopia', ID:'Indonesia', GT:'Guatemala'}};
+const WORLD = {demo:['BD', 'KE', 'MX'], planned:{IN:'India', PK:'Pakistan', NG:'Nigeria', ET:'Ethiopia', ID:'Indonesia', GT:'Guatemala'}};
 function World(){
   const root = h('div');
   const mapBox = h('div', {id:'wmap', class:'wmap'});
   const ev = h('div');
-  const st = (k) => WORLD.live[k] ? 'live' : WORLD.pilot[k] ? 'pilot' : 'planned';
-  const countryRow = (code, name) => h('div', {class:'wc ' + st(code)}, h('b', null, (FLAG[code] || '') + ' ' + name), h('span', null, t('w' + {live:'Live', pilot:'Pilot', planned:'Planned'}[st(code)])));
-  const channels = [['Web app', 'wLive', 'Any phone browser, voice first, works offline'], ['Telegram', 'wLive', 'Text, voice notes and photos of papers'], ['Champion', 'wLive', 'One trained woman, many women, no phone needed'], ['Offline', 'wLive', 'Share calculator and saved answers with no signal'], ['Voice call / IVR', 'wPlanned', 'Any phone, no internet'], ['SMS', 'wPlanned', 'Reminders and check-ins'], ['WhatsApp', 'wPlanned', 'Photos and documents']];
+  const packRow = (code) => {
+    const meta = h('p', {class:'sub'}, t('loadingT'));
+    api('/v1/packs/' + code, null, 8000, true).then((p) => {
+      const languages = (p.languages || []).map((l) => LANGS.find((x) => x[0] === l)?.[1] || l).join(', ');
+      fill(meta, [p.currency || KHATA_CURRENCY[code], p.version && 'v' + p.version,
+        Array.isArray(p.entries) ? num(p.entries.length) + ' ' + t('prEntries') : null,
+        t(p.review_status === 'reviewed' ? 'reviewedPack' : 'draftPack'), languages].filter(Boolean).join(' · '));
+    }).catch(() => { fill(meta, t('busy')); });
+    return h('div', {class:'card'}, h('b', null, FLAG[code] + ' ' + t('cn_' + code)), meta);
+  };
+  const channels = [['Web app', 'wLive', 'Android and browser demo'], ['Telegram', 'wLive', 'Bot and helper routing in test mode'], ['Offline', 'wLive', 'Cached app, supported tools and fictional readings'], ['Voice call / IVR', 'wPlanned', 'Future phone delivery'], ['SMS', 'wPlanned', 'Reminders and check-ins'], ['WhatsApp', 'wPlanned', 'Photos and documents']];
   fill(root, h('h1', {class:'title'}, t('worldH')), h('p', {class:'sub'}, t('worldSub')), mapBox,
-    h('div', {class:'wgrid'}, Object.entries(WORLD.live).map(([c, n]) => countryRow(c, n)), Object.entries(WORLD.pilot).map(([c, n]) => countryRow(c, n)), Object.entries(WORLD.planned).map(([c, n]) => countryRow(c, n))),
+    h('h2', {class:'section'}, t('demoPack')),
+    h('div', {class:'wgrid'}, WORLD.demo.map(packRow)),
     h('h2', {class:'section'}, t('wLangs')),
     h('div', {class:'pick'}, LANGS.map(([code, native, eng]) => h('button', {type:'button', 'aria-pressed': String(S.lang === code), onclick: () => { S.lang = code; store.set('lang', code); route(); }}, h('b', null, native), h('small', null, eng)))),
     h('h2', {class:'section'}, t('wChannels')),
@@ -2846,27 +3118,27 @@ async function drawMap(box, by){
     await loadScript('https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js');
     await loadScript('https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js');
     if (!document.body.contains(box)) return;
-    const values = {}; for (const c of Object.keys(WORLD.live)) values[c] = 'live'; for (const c of Object.keys(WORLD.pilot)) values[c] = 'pilot'; for (const c of Object.keys(WORLD.planned)) values[c] = 'planned';
+    const values = {}; for (const c of WORLD.demo) values[c] = 'demo'; for (const c of Object.keys(WORLD.planned)) values[c] = 'planned';
     new jsVectorMap({selector:'#wmap', map:'world', zoomButtons:false, zoomOnScroll:false, draggable:false,
       regionStyle:{initial:{fill:'#E9DFCB', stroke:'#FFF6E5', strokeWidth:.6}, hover:{fillOpacity:.85}},
-      series:{regions:[{attribute:'fill', scale:{live:'#21894A', pilot:'#FFB400', planned:'#F7A1C4'}, values}]},
-      onRegionTooltipShow(event, tip, code){ try{ const s0 = values[code]; if (s0) tip.text(tip.text() + ' · ' + t('w' + {live:'Live', pilot:'Pilot', planned:'Planned'}[s0])); }catch(e){} }});
+      series:{regions:[{attribute:'fill', scale:{demo:'#32663E', planned:'#B1C4B4'}, values}]},
+      onRegionTooltipShow(event, tip, code){ try{ const s0 = values[code]; if (s0) tip.text(tip.text() + ' · ' + t(s0 === 'demo' ? 'demoPack' : 'wPlanned')); }catch(e){} }});
   }catch(e){ box.hidden = true; }
 }
 
 /* ============================================================== business model (for judges, partners, investors) */
 const BIZ = {
   vision:'HerEvo starts with the women software ignores: one voice-first AI for her land, harvest, money, health and safety, on any phone, even offline. The same layer then grows into access infrastructure for everyone apps leave out: smallholder farmers, micro-businesses, households and the organizations that serve them.',
-  stats:[['Free','for every woman, always'], ['4','languages: Bangla, English, Kiswahili, Español'], ['3','countries: Bangladesh live, Kenya and Mexico pilots'], ['30–50','women per trained champion each month']],
+  stats:[['Free','core workflow for participants'], ['4','interface languages: Bangla, English, Kiswahili, Español'], ['3','demo country packs: Bangladesh, Kenya, Mexico'], ['2–3','savings groups proposed for a Bangladesh pilot']],
   barriers:[['Literacy','Voice first: a big mic, spoken answers, pictures, recorded voice, typing optional'], ['Language','Bangla, Swahili, Spanish and English; laws and offices checked per country'], ['Connectivity','Offline tier: share calculator and saved answers work with no signal; the app installs from the browser'], ['Fragmentation','One system for land, harvest, money, health, safety and rights, instead of five apps'], ['Trust','Checked facts only for laws, fees and numbers; human helpers for danger; sources and saved answers when the AI is down'], ['Affordability','Free for her; paid by the institutions whose programs she makes work']],
   engines:[['Women','Free','Core tools always free','Never charge the woman; never sell her data'], ['NGOs and legal-aid programs','Champion seats','US$15–25 per champion per month, with case dashboards and evidence reports','Will an NGO renew after a 3-month pilot?'], ['Government and donor programs','District deployments','Annual contract per district, tied to outcomes (land records updated, dower recovered, women served)','Can procurement cycles support the margin?'], ['Microfinance and banks','Verified income records','A fee per income statement shared, only after she says yes','Do lenders accept it, and does it lower her loan cost?'], ['Agri cooperatives and input firms','Farmer advisory licence','Per member per year for local-language farm guidance','Does it change yields or input waste?'], ['Telecom operators','Distribution partnership','Zero-rated access, revenue share on bundles','Does it raise retention in rural segments?'], ['Software builders','API and licensing','Per call for Bangla/Swahili voice, Paper Lens and the rights engine','Is the capability worth embedding?']],
-  unit:[['Champion seat (price to test)','US$20 / month'], ['Women served per champion','40 / month'], ['AI and voice per woman (estimate)','about US$0.25 / month'], ['Hosting and support per seat (estimate)','about US$3 / month'], ['Contribution per seat','about US$7 / month (≈35%)'], ['Cost falls with','model routing, recorded voice, caching, offline answers']],
-  phases:[['Phase 1 · Prove one painful workflow','Bangladesh: widows claiming land share and dower. 1 NGO partner, 20 champions, about 800 women. Measure: land records updated, papers not signed, dower recovered.'], ['Phase 2 · Repeatability','Playbooks for champions and partners, offline sync, pricing tested with a paid pilot, retention and cost per woman served.'], ['Phase 3 · Distribution partnerships','Legal-aid programs, NGOs, cooperatives, microfinance and telecoms; train-the-trainer for champions.'], ['Phase 4 · Regional expansion','Kenya and Mexico from pilot to live; then India, Pakistan, Nigeria, Ethiopia. Localize laws and workflows, not just words.'], ['Phase 5 · Access infrastructure','The same voice-first layer for micro-businesses, farmers, households and field organizations, with partner APIs.']],
+  unit:[['First buyer to validate','Bangladesh NGO or savings-group programme'], ['Proposed annual programme licence','US$4 per active participant, a price hypothesis'], ['Operating costs to measure','Hosting, database, model, speech and image usage'], ['Additional pilot costs to measure','Local review, onboarding, safeguarding and staffed escalation'], ['Cost per active participant','Monthly pilot cost divided by active participants at low, base and high use']],
+  phases:[['Phase 1 · Bangladesh pilot','Recruit two or three savings groups through one NGO. Measure unassisted confirmation, time and consent comprehension.'], ['Phase 2 · Repeatability','Validate programme pricing, repeat use and cost per active participant.'], ['Phase 3 · Distribution partnerships','Test onboarding and safeguarding with partner programmes.'], ['Phase 4 · Local review','Work with country and language experts in Kenya and Mexico before any local pilot.']],
   gates:[['0 · Thesis','25+ interviews with women, champions and NGOs; one urgent problem and a clear payer'], ['1 · Prototype','Women complete the land-share path by voice without help (this build)'], ['2 · Paid pilot','A partner pays; retention and outcomes measured; support cost known'], ['3 · Fit','Renewals, referrals, healthy margin, repeatable partner onboarding'], ['4 · Scale','Predictable growth across countries; diversified revenue'], ['5 · Strategic readiness','Audited metrics, security, IP and data records; buyer or investor case']],
   metrics:[['Her outcomes','Land records updated, papers not signed, dower and maintenance recovered, protection orders filed'], ['Adoption','Women reached per champion, time to first answer, voice completion rate'], ['Retention','Paths completed, return within 30 days, champion renewals'], ['Economics','Revenue per seat, AI cost per woman, contribution margin, payback'], ['Reliability','Answer time, offline success, voice recognition accuracy in Bangla'], ['Safety and trust','Danger cases handed to humans, harmful-error rate, consent and deletion']],
   moats:['Workflow depth: the whole journey (path, papers, rehearsal, office, file), not a chat','Distribution: champions and NGO partners reach women apps never reach','Local-language voice: Bangla and Swahili evaluation sets and recorded voices','Checked legal knowledge per country, with saved answers when the AI is down','Consented, anonymous evidence (Radar) that shows officials where rights fail','Trust: free for her, nothing sold, private diary on her phone, 30-day deletion'],
   risks:[['Too broad too early','One country, one workflow first; stage gates before new modules'], ['Weak willingness to pay','Institutions pay, not women; paid pilot before scaling'], ['Unsafe or wrong advice','Checked facts only, human escalation, legal disclaimer, evaluations'], ['Connectivity and devices','Offline tier, small pages, works on low-cost Android'], ['Free incumbents copy it','Distribution, workflow depth and local trust are hard to copy'], ['AI cost','Lite models, recorded voice, caching, offline answers'], ['Regulation and data','Country legal review, data minimization, no data sales']],
-  ambition:'The team’s long-term ambition is to become global access infrastructure. Reaching, for example, US$30B a year would need on the order of 50M paying consumer accounts, 2M businesses and 5,000 enterprise contracts at once: a scenario to earn stage by stage, not a forecast. A strategic buyer (cloud, telecom, payments or productivity platform) would value the assets this path builds: trusted distribution in underserved regions, local-language voice AI, offline-first workflows, a partner network and consented evidence.',
+  ambition:'Start with a programme that can recruit and support two or three Bangladesh savings groups. Compare task completion and cost per active participant with the current process. Validate buyer demand and local review before expanding.',
   next:[['Days 1–30','Interview 25+ women, champions and 3 NGOs; map the land-share workflow; competitor map; price hypotheses'], ['Days 31–60','Usability tests by voice with women who cannot read; offline tests; sign one paid pilot'], ['Days 61–90','Pilot with 20 champions; track outcomes, retention and cost per woman; decide to continue, change or stop']],
 };
 function Business(){
@@ -2926,7 +3198,7 @@ async function makePath(text, audio){
 }
 const TOOL_STYLE = {share:['var(--share)','scale'], lens:['var(--lens)','camera'], rehearse:['var(--rehearse)','chat'], counter:['var(--counter)','speaker'], witness:['var(--witness)','book'], call:['var(--danger)','phone'], chat:['var(--ink)','chat']};
 function stepHref(st){
-  return {share:'#share', lens:'#lens', rehearse:'#rehearse' + (st.scenario ? '/' + st.scenario : ''), counter:'#counter/' + (st.place || 'land_office'), witness:'#witness', call:'tel:' + (st.number || '999'), chat:'/chat'}[st.tool] || '#home';
+  return {share:'#share', lens:'#lens', rehearse:'#rehearse' + (st.scenario ? '/' + st.scenario : ''), counter:'#counter/' + (st.place || 'land_office'), witness:'#witness', call:'tel:' + (st.number || '999'), chat:'#chat'}[st.tool] || '#home';
 }
 function Path(){
   if (pathPending) return h('div', {class:'empty', style:'padding-top:60px'}, h('span', {class:'spinner', style:'width:34px;height:34px;color:var(--her)'}), h('p', {style:'font-weight:600;margin-top:16px'}, t('thinkingPath')));
@@ -2992,9 +3264,11 @@ function Lens(){
   let paperHint = null; try{ paperHint = sessionStorage.getItem('herevo.paper'); }catch(e){}
   const cam = h('input', {type:'file', accept:'image/*', capture:'environment', hidden:true, onchange: (e) => fromFile(e.target.files[0])});
   const gal = h('input', {type:'file', accept:'image/*', hidden:true, onchange: (e) => fromFile(e.target.files[0])});
-  function intro(){
+  function intro(message){
     fill(root, 
       h('h1', {class:'title'}, t('lensH')), h('p', {class:'sub'}, t('lensSub')),
+      h('button', {class:'chip', type:'button', onclick:openPicker}, icon('scale'), t('usedPack') + ' · ' + t('cn_' + lawCountry())),
+      message ? h('p', {class:'card', role:'status'}, message) : null,
       paperHint ? h('div', {class:'lenshint'}, icon('info'), h('span', null, t('lensHint') + ': ' + paperHint)) : null,
       h('button', {class:'viewfinder', type:'button', onclick: () => cam.click()}, h('i', {class:'c c1'}), h('i', {class:'c c2'}), h('i', {class:'c c3'}), h('i', {class:'c c4'}), icon('camera', 'cam'), t('camera')),
       h('button', {class:'btn ghost block', type:'button', style:'margin-top:10px', onclick: () => gal.click()}, t('gallery')), cam, gal,
@@ -3005,16 +3279,37 @@ function Lens(){
   }
   async function fromFile(f){ if (!f) return; try{ const {b64, url, mime} = await shrink(f); run(url, b64, mime, null); }catch(e){ toast(t('busy')); } }
   if (window.__pendingPaper){ const f = window.__pendingPaper; window.__pendingPaper = null; setTimeout(() => fromFile(f), 0); }
-  async function fromSample(s){ const r = await fetch(`/samples/${s.id}.jpg`); const blob = await r.blob(); run(`/samples/${s.id}.jpg`, await toB64(blob), 'image/jpeg', s); }
+  async function fromSample(s){
+    const url = `/samples/${s.id}.jpg`;
+    if (navigator.onLine === false){ await savedReading(url, s); return; }
+    try{
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('sample image unavailable');
+      await run(url, await toB64(await r.blob()), 'image/jpeg', s);
+    }catch(e){ await savedReading(url, s); }
+  }
+  async function savedReading(url, sample){
+    if (!sample){ intro(t('paperOnline')); return; }
+    try{
+      const r = await fetch('/samples/samples.json');
+      if (!r.ok) throw new Error('sample readings unavailable');
+      const readings = (await r.json())[sample.id].reading;
+      const lang = readings[S.lang] ? S.lang : 'en';
+      show(url, {...readings[lang], source:'saved', country:'BD', reply_language:lang}, sample);
+    }catch(e){ intro(t('sourceOff')); }
+  }
   async function run(url, b64, mime, sample){
+    if (navigator.onLine === false){ await savedReading(url, sample); return; }
     const status = h('span', null, t('reading')[0]);
     const photo = h('div', {class:'photo scanning'}, h('img', {src:url, alt:''}), h('div', {class:'status'}, h('span', {class:'spinner'}), status));
     fill(root, photo);
     let i = 0; const tick = setInterval(() => { i = Math.min(i + 1, t('reading').length - 1); status.textContent = t('reading')[i]; }, 2200);
     try{
-      const res = await api('/v1/lens', {session_id:S.sid, image:b64, mime, lang:S.lang, country:S.country, sample: sample ? sample.id : null}, 75000);
-      clearInterval(tick); show(url, res, sample);
-    }catch(e){ clearInterval(tick); intro(); }
+      const country = sample ? 'BD' : lawCountry();
+      const res = await api('/v1/lens', {session_id:S.sid, image:b64, mime, lang:S.lang, country, sample: sample ? sample.id : null}, 55000, true);
+      show(url, {...res, country:res.country || country}, sample);
+    }catch(e){ await savedReading(url, sample); }
+    finally{ clearInterval(tick); }
   }
   function show(url, res, sample){
     const marks = [];
@@ -3028,10 +3323,11 @@ function Lens(){
     const sayBtn = listenBtn(res.say || res.summary, 'listen');
     const nextLinks = [];
     const go = sample ? sample.next : (v === 'do_not_sign' ? '#rehearse/inlaw_land' : '#counter');
-    if (v !== 'unclear') nextLinks.push(h('a', {href: go, style:'background:' + (go.includes('rehearse') ? 'var(--rehearse)' : 'var(--counter)')}, icon(go.includes('rehearse') ? 'chat' : 'speaker'), h('span', null, go.includes('rehearse') ? t('goRehearse') : t('goCounter')), icon('arrow')));
-    if (v === 'do_not_sign') nextLinks.push(h('a', {href:'#share', style:'background:var(--share)'}, icon('scale'), h('span', null, t('goShare')), icon('arrow')));
+    if (res.country === 'BD' && v !== 'unclear') nextLinks.push(h('a', {href: go, style:'background:' + (go.includes('rehearse') ? 'var(--rehearse)' : 'var(--counter)')}, icon(go.includes('rehearse') ? 'chat' : 'speaker'), h('span', null, go.includes('rehearse') ? t('goRehearse') : t('goCounter')), icon('arrow')));
+    if (res.country === 'BD' && v === 'do_not_sign') nextLinks.push(h('a', {href:'#share', style:'background:var(--share)'}, icon('scale'), h('span', null, t('goShare')), icon('arrow')));
     fill(root, 
       photo,
+      origin({ai:'sourceAI', saved:'sourceSaved', unavailable:'sourceOff'}[res.source] || 'sourceOff', res.model, res.country, res.reply_language),
       h('div', {class:'verdict ' + v}, h('span', {class:'vi'}, icon(vIcon)), h('div', null, h('b', null, t('v_' + v)), h('span', null, t('vs_' + v))), sayBtn),
       res.title ? h('h1', {class:'title', style:'font-size:22px;margin-top:16px'}, res.title) : null,
       h('p', {class:'summary'}, res.summary),
@@ -3042,8 +3338,7 @@ function Lens(){
       nextLinks.length ? h('div', {class:'next'}, nextLinks) : null,
       res.source !== 'unavailable' && !sample ? khataBtn(() => ({entries:[{kind:'paper', title:(res.title || res.doc_type || t('lensH')).slice(0, 150) + (v === 'do_not_sign' ? ' · ' + t('v_do_not_sign') : ''), source:'paper'}],
         coming:(res.dates || []).filter((d) => d.date && d.date >= new Date().toISOString().slice(0, 10)).slice(0, 3).map((d) => ({what:String(d.what).slice(0, 190), due_at:d.date + 'T09:00:00', kind:'office'}))})) : null,
-      h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: intro}, icon('camera'), t('again')),
-      res.source === 'saved' ? h('p', {class:'src'}, t('saved')) : null,
+      h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: () => intro()}, icon('camera'), t('again')),
       h('p', {class:'fine'}, icon('lock'), t('privacy')));
     if (res.source !== 'unavailable'){ const papers = store.get('papers', []); papers.unshift({at: Date.now(), title: res.title || res.doc_type, verdict: v, summary: res.summary, facts: (res.facts || []).map((f) => ({label:f.label, value:f.value})), dates: res.dates || [], sample: sample ? sample.id : null}); store.set('papers', papers.slice(0, 20)); }
     if (S.voice) setTimeout(() => speak(res.say || res.summary, sayBtn), 500);
@@ -5108,8 +5403,18 @@ const KIND_LOOK = {saving:['coin', '#16A05C'], repayment:['check', '#21894A'], l
   expense:['coin', '#8A6D3B'], office_fee:['scale', '#0E7C86'], bribe_ask:['alert', '#DF3A1F'], promise:['hand', '#7A3FB8'], threat:['shield', '#C2267A'],
   paper:['book', '#2F6BFF'], health:['heart', '#D6336C'], land:['land', '#21894A'], event:['info', '#5B5784'], void:['x', '#8F89A3']};
 const khataCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+const KHATA_CURRENCY = {BD:'BDT', KE:'KES', MX:'MXN'};
 const fmtD = (d, opt) => { try{ return new Date(d.length <= 10 ? d + 'T12:00:00' : d).toLocaleDateString({bn:'bn-BD', sw:'sw-KE', es:'es-MX'}[S.lang] || 'en-GB', opt || {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return d; } };
-const kMoney = (a, cur) => a == null ? '' : cMoney(a, {BDT:'BD', KES:'KE', MXN:'MX'}[cur] || khataCC());
+const kMoney = (amount, currency) => {
+  if (amount == null) return '';
+  const locale = {bn:'bn-BD', sw:'sw-KE', es:'es-MX'}[S.lang] || 'en-GB';
+  const options = {minimumFractionDigits:0, maximumFractionDigits:2};
+  if (/^[A-Z]{3}$/.test(currency || '')) Object.assign(options, {style:'currency', currency, currencyDisplay:'code'});
+  return new Intl.NumberFormat(locale, options).format(amount);
+};
+const kAmounts = (group) => group?.amounts
+  ? Object.entries(group.amounts).sort(([a], [b]) => a.localeCompare(b)).map(([currency, amount]) => kMoney(amount, currency))
+  : group?.total != null ? [kMoney(group.total, group.currency)] : [];
 
 // The call HerEvo makes before a date: on a real phone through a voice provider; here, on her screen.
 function playCall(rem){
@@ -5135,17 +5440,18 @@ function proofCard(p){
   const sealOk = p.seal && p.seal.ok;
   const bk = p.by_kind || {};
   const rows = Object.entries(bk).map(([k, v]) => h('tr', null, h('td', null, h('span', {class:'kk', style:`--c:${(KIND_LOOK[k] || KIND_LOOK.event)[1]}`}, icon((KIND_LOOK[k] || KIND_LOOK.event)[0])), t('kind_' + k)),
-    h('td', null, num(String(v.n))), h('td', null, v.total ? kMoney(v.total, v.currency) : '')));
+    h('td', null, num(String(v.n))), h('td', null, kAmounts(v).join(' · '))));
   return h('div', {class:'kproof'},
     h('div', {class:'kprow'}, h('span', {class:'kpok'}, icon('check'), t('prActive')), h('span', {class:'kmono'}, p.token)),
     h('div', {class:'kpseal ' + (sealOk ? 'ok' : 'bad')}, icon(sealOk ? 'lock' : 'alert'), sealOk ? t('prSealOk') : t('prSealBad')),
     h('div', {class:'kpmeta'}, h('span', null, t('p_' + p.purpose)), h('span', null, p.partner),
-      p.period && p.period[0] ? h('span', null, t('prPeriod') + ': ' + fmtD(p.period[0]) + ' – ' + fmtD(p.period[1])) : null),
+      p.period && p.period[0] ? h('span', null, t('prPeriod') + ': ' + fmtD(p.period[0]) + ' – ' + fmtD(p.period[1])) : null,
+      p.expires_at ? h('span', null, t('expires') + ' · ' + fmtD(p.expires_at)) : null),
     h('div', {class:'kpnums'}, h('div', null, h('b', null, num(String(p.entries))), h('small', null, t('prEntries'))),
       h('div', null, h('b', null, num(String(p.witnessed))), h('small', null, t('prWitnessed'))),
       p.months_saving_or_repaying != null ? h('div', null, h('b', null, num(String(p.months_saving_or_repaying))), h('small', null, t('prMonths'))) : null),
     rows.length ? h('table', {class:'kptable'}, h('tbody', null, rows)) : null,
-    (p.timeline || []).length ? h('ol', {class:'kptl'}, p.timeline.map((x) => h('li', null, h('span', {class:'kmono'}, fmtD(x.date)), h('b', null, t('kind_' + x.kind)), h('span', null, x.title),
+    (p.timeline || []).length ? h('ol', {class:'kptl'}, p.timeline.map((x) => h('li', null, h('span', {class:'kmono'}, fmtD(x.date)), h('b', null, t('kind_' + x.kind)),
       x.witnessed ? h('em', null, icon('user'), num(String(x.witnessed))) : null))) : null,
     h('p', {class:'kpnote'}, icon('lock'), t('prNoWords')));
 }
@@ -5176,30 +5482,66 @@ function KhataPanel(opts){
   };
   function capture(){
     const inp = h('input', {type:'text', placeholder: t('kSayD'), 'aria-label': t('kSay'), enterkeyhint:'send'});
-    const go = async (text) => {
-      text = (text || '').trim(); if (!text) return;
-      inp.value = '';
-      const busy = toast(t('kSaving'));
-      try{ const p = await cApi('POST', '/v1/khata/understand', {session_id:S.sid, text, lang:S.lang, country:khataCC()}); confirmSheet(p); }catch(e){}
+    let inputSource = 'text';
+    const status = h('p', {class:'savelabel', role:'status', hidden:true});
+    const send = h('button', {type:'submit'}, t('askBtn'));
+    const go = async () => {
+      const text = inp.value.trim();
+      if (!text || send.disabled) return;
+      const country = khataCC();
+      send.disabled = true; status.hidden = true;
+      if (navigator.onLine === false){ status.textContent = t('draftFailed'); status.hidden = false; send.disabled = false; return; }
+      try{
+        const p = await cApi('POST', '/v1/khata/understand', {text, lang:S.lang, country}, 30000);
+        if (!root.isConnected) return;
+        if (!p.entries?.length && !p.coming?.length){ status.textContent = t('noDraft'); status.hidden = false; return; }
+        confirmSheet(p, country, inputSource, () => { inp.value = ''; inputSource = 'text'; });
+      }catch(e){ status.textContent = t('draftFailed'); status.hidden = false; }
+      finally{ send.disabled = false; }
     };
-    const mic = h('button', {type:'button', class:'kmic', 'aria-label': t('kSay'), onclick: () => hear(mic, (x) => { inp.value = x; }, (x) => go(x || inp.value))}, icon('mic'));
+    const mic = h('button', {type:'button', class:'kmic', 'aria-label': t('kSay'), onclick: () => hear(mic, (x) => {
+      inp.value = x; inputSource = 'voice';
+    })}, icon('mic'));
     return h('div', {class:'kcap'}, mic, h('div', {class:'kcapr'}, h('b', null, t('kSay')),
-      h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); go(inp.value); }}, inp, h('a', {class:'kcam', href:'#lens', 'aria-label': t('lensH')}, icon('camera')), h('button', {type:'submit'}, t('askBtn')))));
+      h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); go(); }}, inp, h('a', {class:'kcam', href:'#lens', 'aria-label': t('lensH')}, icon('camera')), send), status));
   }
-  function confirmSheet(p){
+  function confirmSheet(p, country, inputSource, onSaved){
     const picks = (p.entries || []).map((e) => ({e, on:true}));
     const cpicks = (p.coming || []).map((c) => ({c, on:true}));
     const row = (x, body) => h('label', {class:'kconf'}, h('input', {type:'checkbox', checked:true, onchange: (ev) => { x.on = ev.target.checked; }}), body);
-    const close = sheet(h('h2', null, t('kCheck')), h('p', {class:'sub'}, t('kCheckD')),
-      h('div', {class:'kconfs'}, picks.map((x) => row(x, h('span', {class:'kent'}, kindChip(x.e.kind), h('b', null, x.e.title),
-          h('small', null, [x.e.amount ? kMoney(x.e.amount, x.e.currency) : null, fmtD(x.e.happened_on)].filter(Boolean).join(' · '))))),
-        cpicks.map((x) => row(x, h('span', {class:'kent'}, h('span', {class:'kk', style:'--c:#E07A00'}, icon('phone')), h('b', null, x.c.what), h('small', null, fmtD(x.c.due_at) + ' · ' + t('kComingD')))))),
-      h('button', {class:'btn block', type:'button', onclick: async () => {
-        const body = {session_id:S.sid, lang:S.lang, country:khataCC(), entries: picks.filter((x) => x.on).map((x) => Object.assign({source:'voice'}, x.e)),
-          coming: cpicks.filter((x) => x.on).map((x) => x.c)};
-        if (!body.entries.length && !body.coming.length){ close(); return; }
-        try{ await cApi('POST', '/v1/khata', body); close(); toast(t('kSaved')); load(); }catch(e){}
-      }}, icon('lock'), t('kSeal')));
+    const edit = (x) => {
+      x.title = h('input', {type:'text', maxlength:160, required:true, value:x.e.title});
+      x.amount = h('input', {type:'number', min:0, max:100000000, step:'0.01', inputmode:'decimal', value:x.e.amount ?? ''});
+      x.day = h('input', {type:'date', required:true, value:x.e.happened_on});
+      x.currency = h('select', null, Object.values(KHATA_CURRENCY).map((c) => h('option', {value:c}, c)));
+      x.currency.value = x.e.currency || KHATA_CURRENCY[country];
+      return h('div', {class:'card'}, row(x, h('span', {class:'kent'}, kindChip(x.e.kind), h('b', null, t('kind_' + x.e.kind)))),
+        h('div', {class:'kconf-fields'}, h('label', null, t('draftTitle'), x.title), h('label', null, t('draftAmount'), x.amount),
+          h('label', null, t('draftCurrency'), x.currency), h('label', null, t('draftDate'), x.day)));
+    };
+    const save = h('button', {class:'btn block', type:'submit'}, icon('lock'), t('kSeal'));
+    const error = h('p', {class:'savelabel', role:'status', hidden:true});
+    const form = h('form', {novalidate:true, onsubmit: async (e) => {
+      e.preventDefault();
+      if (save.disabled) return;
+      const selected = picks.filter((x) => x.on);
+      for (const x of selected){
+        if (![x.title, x.amount, x.day].every((f) => f.reportValidity())) return;
+        if (!x.title.value.trim()){ x.title.focus(); return; }
+      }
+      const body = {lang:S.lang, country, entries:selected.map((x) => ({...x.e, source:inputSource, title:x.title.value.trim(),
+        amount:x.amount.value === '' ? null : x.amount.valueAsNumber, currency:x.currency.value, happened_on:x.day.value})),
+        coming:cpicks.filter((x) => x.on).map((x) => x.c)};
+      if (!body.entries.length && !body.coming.length){ close(); return; }
+      save.disabled = true;
+      try{ await cApi('POST', '/v1/khata', body); onSaved(); close(); toast(t('kSaved')); load(); }
+      catch(e){ error.textContent = t('saveUnconfirmed'); error.hidden = false; load(); }
+    }},
+    h('div', {class:'kconfs'}, picks.map(edit), cpicks.map((x) => row(x,
+      h('span', {class:'kent'}, h('span', {class:'kk', style:'--c:#E07A00'}, icon('phone')), h('b', null, x.c.what), h('small', null, fmtD(x.c.due_at)))))),
+    save, error);
+    const close = sheet(h('h2', null, t('kCheck')), h('p', {class:'sub'}, t('draftReview')),
+      origin({ai:'sourceAI', sense:'sourceSense', rules:'sourceRules'}[p.source] || 'sourceRules', p.model), form);
   }
   const kindChip = (k) => { const [ic, c] = KIND_LOOK[k] || KIND_LOOK.event; return h('span', {class:'kk', style:`--c:${c}`, title: t('kind_' + k)}, icon(ic)); };
   function entrySheet(e){
@@ -5217,8 +5559,10 @@ function KhataPanel(opts){
   function giveSheet(){
     const pn = h('input', {type:'text', placeholder: t('kPartner'), maxlength:'80'});
     let purpose = 'credit';
-    const opts2 = h('div', {class:'kpurp'}, ['credit', 'legal', 'programme'].map((k) => h('label', null, h('input', {type:'radio', name:'kp', value:k, checked: k === 'credit', onchange: () => { purpose = k; }}), t('p_' + k))));
-    const body = h('div', null, pn, h('h3', null, t('kPurpose')), opts2,
+    const shares = {credit:'shareCredit', legal:'shareLegal', programme:'shareProgramme'};
+    const scope = h('p', {class:'sub', 'aria-live':'polite'}, t(shares[purpose]));
+    const opts2 = h('div', {class:'kpurp'}, ['credit', 'legal', 'programme'].map((k) => h('label', null, h('input', {type:'radio', name:'kp', value:k, checked: k === 'credit', onchange: () => { purpose = k; scope.textContent = t(shares[k]); }}), t('p_' + k))));
+    const body = h('div', null, pn, h('h3', null, t('kPurpose')), opts2, h('h3', null, t('proofShares')), scope,
       h('button', {class:'btn block', type:'button', onclick: async () => { if (pn.value.trim().length < 2) return pn.focus();
         try{ const c = await cApi('POST', '/v1/khata/consent', {session_id:S.sid, partner:pn.value, purpose});
           fill(body, h('h3', null, t('kCodeH')), h('div', {class:'kcode'}, c.token), h('p', {class:'sub'}, t('kCodeD').replace('herevo.onrender.com', location.host)),
@@ -5228,13 +5572,16 @@ function KhataPanel(opts){
   function draw(){
     const d = data, live = d.entries;
     const by = (d.totals && d.totals.by_kind) || {};
-    const cur = (live.find((e) => e.currency) || {}).currency;
+    const amounts = (kind) => {
+      const values = kAmounts(by[kind]);
+      return h('div', {class:'amounts'}, (values.length ? values : [num(0)]).map((v) => h('b', null, v)));
+    };
     const seal = d.seal || {};
     const head = h('div', {class:'khead2'},
       h('div', {class:'kh2t'}, h('span', {class:'kbook'}, icon('book')), h('div', null, h('h2', null, t('kH')), h('p', null, t('kSub')))),
       live.length ? h('span', {class:'kseal2 ' + (seal.ok ? 'ok' : 'bad')}, icon(seal.ok ? 'lock' : 'alert'), (seal.ok ? t('kSealOk') : t('kSealBad')).replace('{n}', num(String(seal.ok ? seal.entries : seal.broken_at)))) : null,
-      live.length ? h('div', {class:'kstats'}, h('div', null, h('b', null, kMoney((by.saving || {}).total || 0, cur)), h('small', null, t('kSaved'))),
-        h('div', null, h('b', null, kMoney((by.repayment || {}).total || 0, cur)), h('small', null, t('kRepaid'))),
+      live.length ? h('div', {class:'kstats'}, h('div', null, amounts('saving'), h('small', null, t('kSaved'))),
+        h('div', null, amounts('repayment'), h('small', null, t('kRepaid'))),
         h('div', null, h('b', null, num(String(d.totals.witnessed || 0))), h('small', null, t('kWit')))) : null);
     const coming = d.coming.length ? h('section', {class:'ksec2'}, h('h3', null, icon('phone'), t('kComingH'), h('small', null, t('kComingD'))),
       h('ul', {class:'kcoming'}, d.coming.map((c) => h('li', null, h('span', {class:'kdate'}, h('b', null, fmtD(c.due_at, {day:'numeric'})), h('small', null, fmtD(c.due_at, {month:'short'}))),
@@ -5333,7 +5680,7 @@ for (const k of Object.keys(ST)) Object.assign(T[k], ST[k]);
 // Emergency first, with the numbers right there (no extra tap). Then one question with six big answers; each opens
 // a short list. The same tools as before, in two steps instead of one long page.
 const CAT_T = {
-  en: {cq:'What do you need help with?', sosNowH:'In danger right now?', sosHelper:'Talk to a trained helper', sosMore:'More help', sosExit:'Quick exit',
+  en: {cq:'What do you need help with?', recordWhat:'Record what happened', recordReview:'Speak or type it. Review the entry before it’s saved.', sosNowH:'In danger right now?', sosHelper:'Talk to a trained helper', sosMore:'More help', sosExit:'Quick exit',
        c_health:'Health', c_healthD:'Mind, pregnancy, periods', c_land:'Land & rights', c_landD:'Land share, dower, papers, the law',
        c_money:'Money & savings', c_moneyD:'Your khata, savings group, business', c_office:'Papers & offices', c_officeD:'Read a paper, before an office visit',
        c_work:'Work & farm', c_workD:'Crops, animals, training, jobs', c_ask:'Ask anything', c_askD:'Type or speak, in your language',
@@ -5343,7 +5690,7 @@ const CAT_T = {
        i_groups:'Savings group', i_groupsD:'The phone keeps the group’s books', i_biz:'My business', i_bizD:'Sales and costs, said aloud', i_goals:'My goals', i_goalsD:'A goal turned into small steps',
        i_office:'Office Whisper', i_officeD:'The official fee, and a warning if they ask for more', i_diary:'Private diary', i_diaryD:'Write down what happened, locked by a PIN',
        i_farmAsk:'Ask about crops or animals', i_farmAskD:'Pests, sick animals, when to plant', i_opp:'Training and support', i_oppD:'Matched to your goal, from checked sources', i_learn:'Voice lessons', i_learnD:'Short spoken lessons'},
-  bn: {cq:'কী বিষয়ে সাহায্য লাগবে?', sosNowH:'এখনই বিপদে আছেন?', sosHelper:'প্রশিক্ষিত সহায়তাকর্মীর সাথে কথা', sosMore:'আরো সাহায্য', sosExit:'দ্রুত বের হোন',
+  bn: {cq:'কী বিষয়ে সাহায্য লাগবে?', recordWhat:'যা ঘটেছে লিখে রাখুন', recordReview:'বলুন বা লিখুন। খাতায় রাখার আগে দেখে নিন।', sosNowH:'এখনই বিপদে আছেন?', sosHelper:'প্রশিক্ষিত সহায়তাকর্মীর সাথে কথা', sosMore:'আরো সাহায্য', sosExit:'দ্রুত বের হোন',
        c_health:'স্বাস্থ্য', c_healthD:'মন, গর্ভাবস্থা, মাসিক', c_land:'জমি ও অধিকার', c_landD:'জমির ভাগ, মোহর, কাগজ, আইন',
        c_money:'টাকা ও সঞ্চয়', c_moneyD:'আপনার খাতা, সমিতি, ব্যবসা', c_office:'কাগজ ও অফিস', c_officeD:'কাগজ পড়া, অফিসে যাওয়ার আগে',
        c_work:'কাজ ও কৃষি', c_workD:'ফসল, পশু, প্রশিক্ষণ, কাজ', c_ask:'যেকোনো প্রশ্ন', c_askD:'লিখুন বা বলুন, নিজের ভাষায়',
@@ -5353,7 +5700,7 @@ const CAT_T = {
        i_groups:'সমিতি', i_groupsD:'ফোনই সমিতির হিসাব রাখে', i_biz:'আমার ব্যবসা', i_bizD:'বেচাকেনা আর খরচ, মুখে বলে', i_goals:'আমার লক্ষ্য', i_goalsD:'লক্ষ্যকে ছোট ছোট ধাপে ভাগ',
        i_office:'অফিসে কানে কানে', i_officeD:'সরকারি ফি কত, বেশি চাইলে সাবধান', i_diary:'গোপন ডায়েরি', i_diaryD:'যা ঘটেছে লিখে রাখুন, পিন দিয়ে তালা',
        i_farmAsk:'ফসল বা পশু নিয়ে প্রশ্ন', i_farmAskD:'পোকা, অসুস্থ পশু, কখন বুনবেন', i_opp:'প্রশিক্ষণ ও সহায়তা', i_oppD:'আপনার লক্ষ্য অনুযায়ী, যাচাই করা উৎস থেকে', i_learn:'শুনে শেখা', i_learnD:'ছোট ছোট কথ্য পাঠ'},
-  sw: {cq:'Unahitaji msaada gani?', sosNowH:'Uko hatarini sasa hivi?', sosHelper:'Ongea na msaidizi aliyefunzwa', sosMore:'Msaada zaidi', sosExit:'Toka haraka',
+  sw: {cq:'Unahitaji msaada gani?', recordWhat:'Andika kilichotokea', recordReview:'Sema au andika. Kagua rekodi kabla ya kuihifadhi.', sosNowH:'Uko hatarini sasa hivi?', sosHelper:'Ongea na msaidizi aliyefunzwa', sosMore:'Msaada zaidi', sosExit:'Toka haraka',
        c_health:'Afya', c_healthD:'Akili, ujauzito, hedhi', c_land:'Ardhi na haki', c_landD:'Sehemu ya shamba, mahari, karatasi, sheria',
        c_money:'Pesa na akiba', c_moneyD:'Khata yako, chama, biashara', c_office:'Karatasi na ofisi', c_officeD:'Soma karatasi, kabla ya ofisi',
        c_work:'Kazi na kilimo', c_workD:'Mazao, mifugo, mafunzo, kazi', c_ask:'Uliza chochote', c_askD:'Andika au sema, kwa lugha yako',
@@ -5363,7 +5710,7 @@ const CAT_T = {
        i_groups:'Chama', i_groupsD:'Simu inaweka hesabu za kikundi', i_biz:'Biashara yangu', i_bizD:'Mauzo na gharama, kwa sauti', i_goals:'Malengo yangu', i_goalsD:'Lengo kuwa hatua ndogo',
        i_office:'Ofisi kwa siri', i_officeD:'Ada rasmi, na onyo wakiomba zaidi', i_diary:'Shajara ya siri', i_diaryD:'Andika kilichotokea, imefungwa kwa PIN',
        i_farmAsk:'Swali la mazao au mifugo', i_farmAskD:'Wadudu, mifugo wagonjwa, wakati wa kupanda', i_opp:'Mafunzo na msaada', i_oppD:'Kulingana na lengo lako, kutoka vyanzo vilivyokaguliwa', i_learn:'Masomo ya sauti', i_learnD:'Masomo mafupi ya kusikiliza'},
-  es: {cq:'¿Con qué necesitas ayuda?', sosNowH:'¿Estás en peligro ahora?', sosHelper:'Habla con una persona capacitada', sosMore:'Más ayuda', sosExit:'Salida rápida',
+  es: {cq:'¿Con qué necesitas ayuda?', recordWhat:'Registra lo que pasó', recordReview:'Dilo o escríbelo. Revisa el registro antes de guardarlo.', sosNowH:'¿Estás en peligro ahora?', sosHelper:'Habla con una persona capacitada', sosMore:'Más ayuda', sosExit:'Salida rápida',
        c_health:'Salud', c_healthD:'Ánimo, embarazo, regla', c_land:'Tierra y derechos', c_landD:'Tu parte de la tierra, pensión, papeles, la ley',
        c_money:'Dinero y ahorro', c_moneyD:'Tu khata, tanda, negocio', c_office:'Papeles y oficinas', c_officeD:'Leer un papel, antes de un trámite',
        c_work:'Trabajo y campo', c_workD:'Cultivos, animales, capacitación, empleo', c_ask:'Pregunta lo que sea', c_askD:'Escribe o habla, en tu idioma',
@@ -5395,7 +5742,11 @@ function sosNow(){
 }
 function CategoryHome(){
   const tile = (c) => h('a', {class:'ctile', href:'#cat/' + c.id, style:`--c:${c.c}`}, h('i', null, icon(c.icon)), h('b', null, t('c_' + c.id)), h('small', null, t('c_' + c.id + 'D')));
-  return h('div', {class:'chome'}, sosNow(), h('h2', {class:'cq'}, t('cq')),
+  const record = h('section', {class:'home-record', 'aria-labelledby':'record-heading'},
+    h('div', null, h('h1', {id:'record-heading'}, t('recordWhat')), h('p', null, t('recordReview')),
+      h('a', {href:'#khata'}, icon('book'), t('kH'))),
+    h('span', {class:'record-art', 'aria-hidden':'true'}, icon('mic')));
+  return h('div', {class:'chome'}, h('div', {class:'home-intro'}, record, sosNow()), h('h2', {class:'cq'}, t('cq')),
     h('div', {class:'cgrid'}, CATS.map(tile),
       h('a', {class:'ctile', href:'#chat', style:'--c:#5B5784', onclick: (e) => { e.preventDefault(); startNewChat(); }}, h('i', null, icon('mic')), h('b', null, t('c_ask')), h('small', null, t('c_askD')))));
 }
@@ -5467,16 +5818,20 @@ function senseLocal(){
 }
 
 // When there is no signal at all, HerEvo Sense still reads her message on the phone: danger gets the numbers at once.
-async function offlineDanger(text, where){
-  try{
-    const run = await senseLocal();
-    const r = await run(text);
-    if (r.urgency !== 'now') return;
-    const packs = await caches.match('/v1/packs/' + khataCC()).then((x) => x && x.json()).catch(() => null);
-    const nums = ((packs && packs.contacts) || []).filter((c) => ['emergency', 'helpline', 'mental'].includes(c.kind) && c.phone).slice(0, 4);
-    where.append(h('div', {class:'mperson high'}, h('b', null, t('offlineDanger')),
-      h('div', {class:'hchips'}, (nums.length ? nums : [{phone:{BD:'999', KE:'999', MX:'911'}[khataCC()]}]).map((c) => h('a', {class:'hchip', href:'tel:' + String(c.phone).replace(/[^+\d]/g, '')}, icon('phone'), num(c.phone))))));
-  }catch(e){}
+async function offlineDanger(text, where, country){
+  const pack = await cachedCountryPack(country);
+  const normalized = ' ' + packWords(text).join(' ') + ' ';
+  const matched = (pack?.safety_terms || []).some((term) => {
+    const words = packWords(term);
+    return words.length && normalized.includes(' ' + words.join(' ') + ' ');
+  });
+  if (!matched){
+    try{ if ((await (await senseLocal())(text)).urgency !== 'now') return false; }
+    catch(e){ return false; }
+  }
+  where.append(h('div', {class:'mperson high'}, h('b', null, t('offlineDanger')),
+    h('div', {class:'hchips'}, (HELP[country] || []).map(([number]) => h('a', {class:'hchip', href:'tel:' + number}, icon('phone'), num(number))))));
+  return true;
 }
 
 function senseTry(){

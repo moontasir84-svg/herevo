@@ -1,31 +1,38 @@
 <title>HerEvo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101511">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+try {
+  if (JSON.parse(localStorage.getItem('herevo.theme')) === 'light'){
+    document.documentElement.dataset.theme = 'light';
+    document.querySelector('meta[name="theme-color"]').content = '#EFF4E8';
+  }
+} catch (error) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,400..600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600&display=swap">
 <style>
 /* Layout: a live call on the left, the AI's visible reasoning and her records on the right; stacks on phones. */
 :root{
-  --bg:#F3F5F0; --surface:#FFFFFF; --sunk:#E9EDE6; --ink:#1D231F; --muted:#5B675F; --line:#D7DED5;
-  --accent:#B87D07; --accent-soft:rgba(201,138,11,.14); --accent-ink:#7A5200;
-  --leaf:#2E6A4E; --leaf-soft:rgba(46,106,78,.12); --alert:#B3261E; --alert-soft:rgba(179,38,30,.10);
-  --call:#16201B; --call-ink:#E9F0EA; --call-muted:#9FB2A6;
-  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --bg:#101511; --surface:#18231B; --sunk:#121A14; --ink:#F0F8E9; --muted:#B1C4B4; --line:#68836B;
+  --accent:#B5F867; --accent-soft:#263A23; --accent-ink:#B5F867;
+  --leaf:#B0E8A0; --leaf-soft:#223A29; --alert:#FFAAA1; --alert-soft:#381E1C;
+  --call:#0A0F0B; --call-ink:#F0F8E9; --call-muted:#B1C4B4; --shadow:4px 4px 0 #435D40;
+  --display:"Inter", "Noto Sans Bengali", system-ui, sans-serif;
   --body:"Inter", "Noto Sans Bengali", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#111513; --surface:#1A1F1C; --sunk:#151A17; --ink:#E6EBE6; --muted:#9CA89F; --line:#2B3430;
-  --accent:#E3A92B; --accent-soft:rgba(227,169,43,.16); --accent-ink:#F2C766;
-  --leaf:#72C29A; --leaf-soft:rgba(114,194,154,.14); --alert:#F28B82; --alert-soft:rgba(242,139,130,.14);
-  --call:#0B100D; --call-ink:#E9F0EA; --call-muted:#8FA297; color-scheme:dark }}
-:root[data-theme="dark"]{
-  --bg:#111513; --surface:#1A1F1C; --sunk:#151A17; --ink:#E6EBE6; --muted:#9CA89F; --line:#2B3430;
-  --accent:#E3A92B; --accent-soft:rgba(227,169,43,.16); --accent-ink:#F2C766;
-  --leaf:#72C29A; --leaf-soft:rgba(114,194,154,.14); --alert:#F28B82; --alert-soft:rgba(242,139,130,.14);
-  --call:#0B100D; --call-ink:#E9F0EA; --call-muted:#8FA297; color-scheme:dark }
+:root[data-theme="light"]{
+  --bg:#EFF4E8; --surface:#FCFEF8; --sunk:#E6EFDF; --ink:#142019; --muted:#4C5F51; --line:#758B76;
+  --accent-soft:#DDEFD0; --accent-ink:#32663E; --leaf:#1B5B35; --leaf-soft:#DDEFD9;
+  --alert:#94221E; --alert-soft:#F9E0DC; --shadow:4px 4px 0 #24382A;
+  color-scheme:light;
+}
 
 *{box-sizing:border-box}
-body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
+body{margin:0;background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
   padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:24px 48px}
 .wrap{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:24px}
 header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px}
@@ -33,11 +40,10 @@ h1{margin:0; line-height:1}
 .brand{display:inline-flex; align-items:center; gap:14px}
 .mark{width:clamp(44px,6vw,56px); height:auto; flex:none; display:block; border-radius:28%; box-shadow:0 6px 18px -8px rgba(31,77,56,.55)}
 .wordmark{font-family:var(--display); font-size:clamp(34px,5.4vw,50px); font-optical-sizing:auto; letter-spacing:-.025em; line-height:1}
-.wordmark .her{font-style:italic; font-weight:500; color:var(--ink)}
-.wordmark .evo{font-weight:800; background:linear-gradient(100deg,var(--accent) 10%,var(--leaf) 120%); -webkit-background-clip:text; background-clip:text; color:transparent; padding-right:.04em}
-@media (forced-colors:active){ .wordmark .evo{color:CanvasText; background:none} }
+.wordmark .her{font-weight:800; color:var(--ink)}
+.wordmark .evo{font-weight:800; color:var(--accent-ink)}
 .tag{color:var(--muted); max-width:56ch; margin:8px 0 0; text-wrap:balance}
-.mode{font-family:var(--mono); font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); white-space:nowrap}
+.mode{font-family:var(--mono); font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); max-width:100%; overflow-wrap:anywhere}
 .mode b{color:var(--leaf); font-weight:500}
 .grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:24px; align-items:start}
 @media (max-width:860px){ .grid{grid-template-columns:minmax(0,1fr)} }
@@ -71,8 +77,8 @@ h2{font-family:var(--display); font-weight:600; font-size:18px; margin:0}
 .doc button{font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--sunk); color:var(--ink); cursor:pointer}
 @media print{ body.printing-doc > *{display:none !important} body.printing-doc #printArea{display:block !important; color:#000; background:#fff; padding:24px; font:14px/1.6 'Noto Sans Bengali', Inter, sans-serif; white-space:pre-wrap} }
 #printArea{display:none}
-.her .bubble{background:#2B3A31; border-bottom-right-radius:4px}
-.ai .bubble{background:#F5EBD3; color:#2A2109; border-bottom-left-radius:4px}
+.her .bubble{background:#263A23; border-bottom-right-radius:0}
+.ai .bubble{background:#DDEFD0; color:#142019; border-bottom-left-radius:0}
 .ai .bubble.thinking{font-style:italic; opacity:.75; animation:think 1.4s ease-in-out infinite}
 @keyframes think{50%{opacity:.4}}
 @media (prefers-reduced-motion: reduce){.ai .bubble.thinking{animation:none}}
@@ -93,12 +99,12 @@ h2{font-family:var(--display); font-weight:600; font-size:18px; margin:0}
 .chips{display:flex; flex-wrap:wrap; gap:8px}
 .chip{background:rgba(255,255,255,.06); color:var(--call-ink); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:7px 12px; font:inherit; font-size:13px; cursor:pointer}
 .chip:hover{border-color:var(--accent)}
-.chip b{color:#F2C766; font-weight:600; margin-right:4px}
+.chip b{color:var(--accent); font-weight:600; margin-right:4px}
 .free{display:flex; gap:8px}
 .free input{flex:1; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); color:var(--call-ink); border-radius:12px; padding:10px 12px; font:inherit}
 .free input::placeholder{color:var(--call-muted)}
-.btn{border:0; border-radius:12px; padding:10px 14px; font:inherit; font-weight:600; cursor:pointer; background:#E3A92B; color:#1E1600}
-.btn.ghost{background:rgba(255,255,255,.08); color:var(--call-ink); border:1px solid rgba(255,255,255,.16); font-weight:500}
+.btn{border:2px solid #142019; border-radius:5px; padding:10px 14px; min-height:44px; font:inherit; font-weight:800; cursor:pointer; background:var(--accent); color:#142019;box-shadow:var(--shadow)}
+.btn.ghost{background:#18231B; color:var(--call-ink); border:2px solid var(--line); font-weight:600; box-shadow:none}
 .btn:disabled{opacity:.5; cursor:default}
 .hint{font-size:12px; color:var(--call-muted); margin:0}
 
@@ -145,6 +151,15 @@ tr.new td{background:var(--accent-soft)}
 .ch.live{border-color:var(--leaf); box-shadow:inset 0 0 0 1px var(--leaf)}
 .ch em{font-style:normal; font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
 .ch.live em{color:var(--leaf)}
+.call,.panel,.caller,.ch{border:2px solid var(--line);border-radius:7px;box-shadow:var(--shadow)}
+.caller[aria-pressed="true"]{border-color:var(--leaf);box-shadow:var(--shadow)}
+.mark,.mode,.pill,.doc,.doc button,.bubble,.replybar,.replybtn,.turn.helper .replybtn,.chip,.speak,.free input,#worldmap{border-radius:5px}
+.mark{box-shadow:var(--shadow)}
+.mode{border-width:2px}
+.free{flex-wrap:wrap}
+.free input{min-width:120px}
+.speak:focus-visible,.chip:focus-visible,.caller:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.call :focus-visible{outline-color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){ .turn{animation:rise .25s ease-out both} @keyframes rise{from{transform:translateY(6px); opacity:.4} to{transform:none; opacity:1}} }
 </style>
 
@@ -462,9 +477,7 @@ function renderLedger(){
 }
 
 function isDark(){
-  const t = document.documentElement.getAttribute('data-theme');
-  if (t) return t === 'dark';
-  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  return document.documentElement.dataset.theme !== 'light';
 }
 let map = null, mapKey = '', worldLoaded = false;
 function mapReady(){ worldLoaded = true; mapKey = ''; renderMap(); }  // called when the deferred map data has loaded
@@ -473,7 +486,7 @@ function renderMap(){
   if (!worldLoaded || typeof jsVectorMap === 'undefined'){ box.hidden = true; return; }
   box.hidden = false;
   const dark = isDark();
-  const levels = dark ? ['#3A3424','#6B5520','#A87A1E','#E3A92B'] : ['#F1E2BC','#E2C27A','#C9930F','#8A5E00'];
+  const levels = dark ? ['#2B4330','#477042','#7DB453','#B5F867'] : ['#DDEFD0','#B0D78E','#71A565','#32663E'];
   ['lg1','lg2','lg3','lg4'].forEach((id,i) => $(id).style.background = levels.at(i));
   const totals = {}; for (const g of Object.values(gaps)) totals[g.code] = g.v.reduce((a,b)=>a+b,0);
   const vals = Object.values(totals), lo = Math.min(...vals), hi = Math.max(...vals);
