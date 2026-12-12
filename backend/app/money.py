@@ -37,3 +37,28 @@ def stated_money(text: str) -> tuple[float, str] | None:
             return None
     amount = float("".join(integer) + fraction)
     return (amount, _UNITS[unit.lower()]) if 0 <= amount <= 100_000_000 else None
+
+
+def numbers_in(text: str) -> set[float]:
+    """Every number written in the text (Bangla digits too), e.g. {5.0, 300.0} for "5 kg rice for 300"."""
+    out = set()
+    for raw in re.findall(_NUMBER, text.translate(BN_DIGITS)):
+        try:
+            out.add(float(raw.replace(",", "")))
+        except ValueError:
+            pass
+    return out
+
+
+def sale_backed(amount: float | None, currency: str | None, text: str, home_currency: str | None) -> bool:
+    """Does her own message back the amount and currency the AI wants to write down?
+    A named currency must match exactly. With no currency named, the amount must be one of her numbers and the
+    currency must be her country's. A missing amount invents nothing, so it passes."""
+    if amount is None:
+        return True
+    stated = stated_money(text)
+    if stated:
+        return stated == (float(amount), currency)
+    if _AMOUNT.search(text.translate(BN_DIGITS)):
+        return False  # several amounts with currencies: ambiguous, ask her
+    return currency == home_currency and float(amount) in numbers_in(text)

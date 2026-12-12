@@ -17,7 +17,7 @@ from . import db, safety
 from .alerts import get_notifier
 from .config import get_settings
 from .llm import ValidationError, get_llm, parse
-from .money import CURRENCY, stated_money
+from .money import CURRENCY, sale_backed, stated_money
 from .documents import INTRO
 from .documents import render as render_document
 from .inheritance import Family, compute, describe
@@ -323,9 +323,8 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
 
     # A sale is a write. Check the reported amount and currency against the user's words before accepting it.
     stated_sale = fallback_sale(text)
-    if parsed is not None and parsed.sale and (
-        not stated_sale or parsed.sale.amount != stated_sale["amount"] or parsed.sale.currency != stated_sale["currency"]
-    ):
+    if parsed is not None and parsed.sale and (_SALE_QUESTION.search(text) or not sale_backed(
+            parsed.sale.amount, parsed.sale.currency, text, CURRENCY.get(cc))):
         parsed, failure = None, ValueError("sale failed amount or currency checks")
     if parsed is not None and parsed.intent == "EARN" and not (parsed.sale or parsed.document):
         parsed, failure = None, ValueError("no confirmed sale in this turn")

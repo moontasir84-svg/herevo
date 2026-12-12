@@ -78,3 +78,19 @@ def test_model_cannot_invent_a_legal_source_or_record_an_advice_question(fake_ll
                      "sale": {"amount": 100, "currency": "MXN"}}
     r = handle(uid=uid, channel="web", text="¿Cómo puedo vender arroz a 100 pesos?", country="MX")
     assert r.intent != "EARN" and not db.ledger(uid)
+
+
+def test_a_sale_without_a_currency_word_is_still_recorded_in_her_currency(fake_llm, recorder):
+    from app.money import sale_backed
+    uid = db.user_id_for("web", "s-sale-plain-01")
+    db.upsert_user(uid, "web", "BD", "bn")
+    for text in ("আজ ৩০০ তে চাল বিক্রি করেছি", "I sold 5 kg rice for 300"):
+        fake_llm.next = {"intent": "EARN", "confidence": 0.9, "safety": "OK", "covered": True, "answer": "লিখে রাখলাম।",
+                         "answer_en": "Recorded.", "cited_ids": [],
+                         "sale": {"product": "rice", "quantity": None, "unit": None, "amount": 300, "currency": "BDT"}}
+        r = handle(uid=uid, channel="web", text=text, country="BD")
+        assert r.intent == "EARN" and r.sale["amount"] == 300 and "not available" not in r.reply_en, text
+    # an amount she never said, or another country's currency, is still refused
+    assert not sale_backed(350, "BDT", "আজ ৩০০ তে চাল বিক্রি করেছি", "BDT")
+    assert not sale_backed(300, "KES", "I sold rice for 300", "BDT")
+    assert not sale_backed(300, "BDT", "I sold rice for 300 pesos", "BDT")
