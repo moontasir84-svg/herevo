@@ -104,6 +104,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS address TEXT;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_language TEXT;
 ALTER TABLE turns ADD COLUMN IF NOT EXISTS reply TEXT;
 ALTER TABLE turns ADD COLUMN IF NOT EXISTS steps JSONB;
+ALTER TABLE turns ADD COLUMN IF NOT EXISTS law_country TEXT;
 -- Helper replies waiting for a woman who wrote on the website (picked up by her open page; deleted after 30 days)
 CREATE TABLE IF NOT EXISTS inbox (
     id            BIGSERIAL PRIMARY KEY,

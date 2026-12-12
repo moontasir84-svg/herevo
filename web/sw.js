@@ -1,9 +1,9 @@
 /* HerEvo offline support. Keeps the app, its libraries and the country packs on the phone, so HerEvo
    opens fast on a weak signal and still answers (from the reviewed pack, with emergency numbers for safety)
    without one. Personal data is never cached: /v1/ask, /v1/ledger and /v1/evidence always go to the network. */
-const CACHE = 'herevo-offline-v25';
-const PRECACHE = ['/', '/chat', '/health', '/v1/packs/BD', '/v1/packs/KE', '/v1/packs/MX', '/samples/heba.jpg', '/samples/notice.jpg', '/samples/kabin.jpg', '/v1/scenarios?lang=bn', '/v1/scenarios?lang=en'];
-const NEVER_CACHE = ['/v1/ask', '/v1/ledger', '/v1/evidence', '/v1/inbox', '/v1/radar', '/telegram', '/health/ai', '/v1/khata', '/v1/proof', '/v1/mind', '/v1/sense', '/v1/reminders', '/v1/version'];
+const CACHE = 'herevo-offline-v27';
+const PRECACHE = ['/', '/health', '/v1/packs/BD', '/v1/packs/KE', '/v1/packs/MX', '/samples/samples.json', '/samples/heba.jpg', '/samples/notice.jpg', '/samples/kabin.jpg', '/v1/scenarios?lang=bn', '/v1/scenarios?lang=en'];
+const NEVER_CACHE = ['/v1/ask', '/v1/chats', '/v1/ledger', '/v1/evidence', '/v1/inbox', '/v1/radar', '/telegram', '/health/ai', '/v1/khata', '/v1/proof', '/v1/mind', '/v1/sense', '/v1/reminders', '/v1/version'];
 const NETWORK_WAIT_MS = 4000;  // on a weak signal, show the saved copy instead of a blank page
 
 self.addEventListener('install', (event) => {
@@ -46,7 +46,7 @@ function networkFirst(req) {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.headers.has('Authorization')) return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
   if (sameOrigin && NEVER_CACHE.some((p) => url.pathname === p || url.pathname.startsWith(p + '/'))) return;

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import time
+from threading import local
 
 from typing import Literal, Protocol
 
@@ -308,7 +309,11 @@ class GeminiLLM:
         self.models = [model] + [m for m in backups if m and m != model]
         self._sick: dict[str, float] = {}  # model -> time until which it is tried last (timed out, busy, no quota)
         self.max_tokens = max_tokens
-        self.last_model = model
+        self._request = local()
+
+    @property
+    def last_model(self) -> str:
+        return getattr(self._request, "model", self.model)
 
     def _post(self, httpx, model: str, body: dict, timeout: float = 20):
         url = self.URL.format(model=model)
@@ -362,7 +367,7 @@ class GeminiLLM:
                     continue
                 if r.status_code == 200:
                     data = r.json()
-                    self.last_model = model
+                    self._request.model = model
                     sick.pop(model, None)
                     break
                 try:

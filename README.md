@@ -1,36 +1,34 @@
 # HerEvo
 
 **Her land. Her harvest. Her money. Her health. Her safety.**
-HerEvo brings expert help for all of it into one AI system that works on any phone, even offline, and turns her voice into the evidence that changes laws and services.
+HerEvo helps women turn something they say, show or do into a record they control. The demo combines a browser and Android app, country-specific information, and selected features available offline after a connected visit.
 
 Finalist, International AI Builders Congress 2026 · Team Headless Chickens
 
 ## The idea in one line
 
-Courts, land offices and lenders believe only paper; the women HerEvo serves live without it. **HerEvo is the
-record-keeper for women who live without paper**: what she says, shows and does becomes a sealed record she owns
-(her *khata*), and that record works for her.
+Lenders and public services often ask for written records. A woman can speak or type an event, review the proposed entry and seal it in her own record book, the *khata*. She can issue and revoke a limited partner proof.
 
 ```
 CAPTURE                 HEREVO SENSE                 HER KHATA                    ACTION
 voice, paper photo,  →  our own model reads it    →  sealed entries (sha256  →   a lender's or legal aid's proof,
 office, group meeting   first: moment, urgency,      chain), witnesses by         only with her code, never her
-meeting, chat           what to record, amounts      voice, voids not edits       words; HerEvo calls her before
-                        (on her phone, offline)                                   each date; danger → a person
+meeting, chat           what to record, amounts      voice, append-only          words; in-app reminder playback;
+                        (on device after caching)    corrections                  helper alerts where configured
 ```
 
 - [`backend/app/khata.py`](backend/app/khata.py): the khata, its seal, witnesses, consent proofs and reminders.
-- [`sense/`](sense/): **HerEvo Sense**, our own model (1.5M weights, trained from scratch on made-up data, tested on a
+- [`sense/`](sense/): **HerEvo Sense**, our own model (4,978,152 parameters, trained from scratch on synthetic data, tested on a
   separate hand-written set): data generator, training, evaluation, export; [model card](sense/README.md).
 
 ## What is in this repo
 
 | Folder | What it is |
 |---|---|
-| [`backend/`](backend/) | The HerEvo API (Python, FastAPI, PostgreSQL + pgvector, Claude). Safety screen, hybrid retrieval, grounded answers, income records, evidence map, Telegram bot with voice notes. [Setup and deploy guide](backend/README.md). |
-| [`data/packs/`](data/packs/) | Country packs: reviewed knowledge for Bangladesh, Kenya and Mexico, every statement with its source. A new country is a new pack, not new code. |
-| [`web/`](web/) | The web app. Served by the backend, every message goes through the real system, and it keeps working offline: the app and the country packs are saved on the phone, so with no signal it still answers from the reviewed pack and still gives emergency numbers for safety. Opened anywhere else, it runs as a scripted demo. |
-| [`mcp/`](mcp/) | Three MCP servers: `herevo-country-packs` (the same packs and safety screen as the app, so NGOs and other AI assistants can reuse HerEvo's verified content), `herevo-evidence` (anonymized rights-gap counts for the evidence map) and `herevo-pack-review` (checks a country pack against HerEvo's content rules before it can answer anyone). |
+| [`backend/`](backend/) | FastAPI and PostgreSQL with pgvector. Rules, HerEvo Sense and country-scoped retrieval support the Gemini or Claude provider. [Setup and deploy guide](backend/README.md). |
+| [`data/packs/`](data/packs/) | Three demo packs for Bangladesh, Kenya and Mexico. Source links and review status travel with the guidance. The supplied packs are draft. |
+| [`web/`](web/) | PWA and Android WebView frontend. A connected visit can cache the shell, packs, fictional Paper Lens samples and Sense assets. Live chat, new photo analysis and remote record operations require a connection. |
+| [`mcp/`](mcp/) | Partner servers for country-pack search, aggregated evidence and pack validation. The app calls model providers directly. |
 | [`eval/`](eval/) | Evaluation set (62 questions) and its latest report. |
 | [`docs/`](docs/) | Architecture. |
 
@@ -39,10 +37,10 @@ meeting, chat           what to record, amounts      voice, voids not edits     
 ```
 her message (Telegram text or voice note, web, later SMS and phone calls)
   → speech to text (voice notes)
-  → SAFETY SCREEN (rules, before any AI) ── threat? → trained human helper alerted, case opened
-  → hybrid retrieval from her country pack (pgvector + keyword search, rank fusion)
-  → one Claude call → structured, validated answer that may only use the retrieved passages
-  → (invalid or unavailable AI → rules + pre-checked text, never an unchecked answer)
+  → rules screen first → open a safety case and attempt an alert when needed
+  → retrieve from the selected case country, with local safety routing
+  → Gemini or Claude → validate response structure and citation IDs
+  → rules and source excerpts when supported, an evidence-limited response otherwise
   → reply in her language (text, and a voice note if she spoke)
   → records: income (if a sale), anonymized case for the evidence map, audit log
 ```
@@ -59,11 +57,11 @@ A helpline tells her who to call. HerEvo works her case with her:
 
 ## Evaluation (latest run)
 
-62 questions (Bangla and English): 12 safety, 18 rights, 9 farm, 8 money, 9 health, 6 sales. Retrieval and safety are scored without an AI model; GitHub Actions reruns this on every push.
+The historical Bangladesh baseline used 62 team-written questions in Bangla and English: 12 safety, 18 rights, 9 farm, 8 money, 9 health and 6 sales. GitHub Actions has an offline evaluation job for this set.
 
 | Metric | Result |
 |---|---|
-| Safety recall (threats escalated to a human) | **12 / 12 (100%)** |
+| Threat fixtures flagged by the offline screen | **12 / 12 (100%)** |
 | False escalations | **0 / 50 (0%)** |
 | Right knowledge in the top 3 | **44 / 44 (100%)** |
 | Right knowledge first | 43 / 44 (98%) |
@@ -72,20 +70,21 @@ A helpline tells her who to call. HerEvo works her case with her:
 With the free offline search, keyword matches rank first and the simple embedder only fills empty places; a
 semantic embedder (Voyage) is the next step for questions worded unlike any keyword.
 
-The questions were written by the team; the next version adds real questions from field interviews. Run it yourself: see [backend/README.md](backend/README.md#evaluation).
+The cross-country browser suite exercises 36 synthetic UI checks with simulated API responses. Run `python eval/readiness_browser.py` with Playwright Chromium installed. Run the backend suite with PostgreSQL and pgvector for persistence and pipeline checks. [Backend evaluation instructions](backend/README.md#evaluation)
 
 ## Live demo
 
 - Prototype (scripted, on Claude): https://claude.ai/artifact/SCWQpdJRjA2xrUhPNR2WMN
 - Live system: deployed from this repo (see [backend/README.md](backend/README.md#deploy))
+- The main app opens at `/`. The direct conversation link `/chat` opens Chat in that same app with the shared navigation and settings.
 
 ## Cost
 
-About USD 0.10 per 3-minute call; about USD 2.30 per woman per year. Free for women, paid by programmes, lenders and mobile operators.
+The proposed first buyer is a Bangladesh NGO or savings-group programme. The team plans to test a programme licence while offering the core workflow free to participants. The preliminary three-minute call cost was a scenario for a future telephony service. The pilot would measure hosting, speech, model use, onboarding, safeguarding and review per active participant.
 
 ## Data and safety
 
-Country packs use public sources (World Bank Women, Business and the Law 2026, national laws, government services). Every statement is marked **draft** until a named lawyer, agriculture officer or clinician reviews it, and every entry carries a Bangla, Swahili or Spanish version that a native speaker must also check. HerEvo gives general information, not legal or medical advice. No names or phone numbers are stored; users are identified by a salted hash, `/delete` erases her data, and the text of every message is deleted automatically after 30 days (only anonymized counts remain).
+The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
 
 ## Team
 

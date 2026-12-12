@@ -57,7 +57,7 @@ def main(path: str) -> dict:
             sale = res.sale
         else:
             row["fallback_intent"] = fallback_intent(q["text"])
-            sale = fallback_sale(q["text"], "BDT") if row["fallback_intent"] == "EARN" else None
+            sale = fallback_sale(q["text"]) if row["fallback_intent"] == "EARN" else None
         if exp.get("amount"):
             n_amt += 1
             amt_ok += bool(sale) and abs(float(sale["amount"]) - exp["amount"]) < 0.01
