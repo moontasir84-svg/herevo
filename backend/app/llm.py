@@ -248,9 +248,13 @@ class ClaudeLLM:
                 note: str | None = None) -> dict:
         system = SYSTEM_PROMPT.format(language_name=LANGUAGE_NAMES.get(language, "the caller's language"))
         user = f"{format_history(history)}{(note + chr(10) + chr(10)) if note else ''}Knowledge passages:\n{format_passages(passages)}\n\nCaller says now:\n{message}"
-        msg = self.client.messages.create(
+        # She is waiting: one try within the Ask deadline (the SDK would otherwise retry and wait up to minutes),
+        # then the pipeline shows its checked fallback.
+        from .config import get_settings
+        msg = self.client.with_options(max_retries=0).messages.create(
             model=self.model,
             max_tokens=self.max_tokens,
+            timeout=get_settings().ask_seconds,
             # The persona and tool are identical on every call: cache them.
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             tools=[RESPOND_TOOL],
@@ -342,7 +346,7 @@ class GeminiLLM:
         `seconds` so the caller can use its checked fallback. prefer_lite: HerEvo's tools ask the lite model first
         (answers in a few seconds and has a much larger free quota)."""
         data, notes = None, []
-        deadline = time.monotonic() + seconds  # she is waiting: give up and use the checked fallback after 25 s
+        deadline = time.monotonic() + seconds  # she is waiting: give up and use the checked fallback after `seconds`
         models = sorted(self.models, key=lambda m: 0 if "lite" in m else 1) if prefer_lite else list(self.models)
         # A model that just timed out or said "overloaded" is tried last for a while, so one busy model at
         # Google does not make every answer wait for its timeout first.
@@ -363,7 +367,8 @@ class GeminiLLM:
                 if left < 3:
                     break
                 try:
-                    r = self._post(httpx, model, fast, timeout=min(12.0 if not last else 20.0, left))
+                    per_model = min(12.0, max(5.0, seconds / 2)) if not last else 20.0  # a 12 s Ask: 6 s a model
+                    r = self._post(httpx, model, fast, timeout=min(per_model, left))
                 except httpx.HTTPError as exc:  # network trouble: class name only, never the URL (it may hold the key)
                     notes.append(f"{model} network {type(exc).__name__}")
                     sick[model] = time.monotonic() + 120
@@ -462,7 +467,8 @@ class GeminiLLM:
             # so leave generous room or the function call gets cut off.
             "generationConfig": {"maxOutputTokens": max(self.max_tokens, 8192), "temperature": 0.2},
         }
-        data = self._run(httpx, body)
+        from .config import get_settings
+        data = self._run(httpx, body, get_settings().ask_seconds)
         cand = (data.get("candidates") or [{}])[0]
         for part in (cand.get("content") or {}).get("parts") or []:
             call = part.get("functionCall")

@@ -39,5 +39,7 @@ services:
         sync: false
       - key: ID_SALT
         generateValue: true
+      - key: CONTACT_KEY  # phone/email fingerprint key, kept out of the database
+        generateValue: true
       - key: DEFAULT_COUNTRY
         value: BD

@@ -1313,6 +1313,58 @@ def group_consent(gid: str, body: ConsentIn, authorization: str | None = Header(
     return groups.board(groups.group_row(g["owner"], gid))
 
 
+class PartnerInviteIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    partner: str = Field(min_length=2, max_length=80)
+
+
+class PartnerJoinIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    code: str = Field(min_length=8, max_length=20)
+
+
+@app.post("/v1/groups/{gid}/partners")
+def group_partner_invite(gid: str, body: PartnerInviteIn, authorization: str | None = Header(default=None)):
+    """The group's leader makes a one-time code for an NGO or programme officer (shown once, works for 7 days)."""
+    from . import groups
+    g = _group(gid, body.session_id, authorization)
+    if rate_limited("invite:" + g["owner"], 20):
+        raise HTTPException(429, "Please wait a few minutes.")
+    return groups.invite_partner(gid, body.partner)
+
+
+@app.get("/v1/groups/{gid}/partners")
+def group_partner_list(gid: str, session_id: str, authorization: str | None = Header(default=None)):
+    from . import groups
+    _group(gid, session_id, authorization)
+    return {"partners": groups.partner_links(gid)}
+
+
+@app.delete("/v1/groups/{gid}/partners/{link_id}")
+def group_partner_end(gid: str, link_id: int, session_id: str, authorization: str | None = Header(default=None)):
+    """The leader ends a partner's access at once."""
+    from . import groups
+    _group(gid, session_id, authorization)
+    if not groups.end_link(gid, link_id):
+        raise HTTPException(404, "No such partner")
+    return {"partners": groups.partner_links(gid)}
+
+
+@app.post("/v1/programme/join")
+def programme_join(body: PartnerJoinIn, authorization: str | None = Header(default=None)):
+    """A partner enters a group leader's code. Partners need an account, so a lost phone does not lose the link."""
+    from . import groups
+    owner = _owner(body.session_id, authorization)
+    if not owner.startswith("acct-"):
+        raise HTTPException(403, "Log in with an account to follow a group.")
+    if rate_limited("join:" + owner, 10):
+        raise HTTPException(429, "Too many tries. Please wait a few minutes.")
+    joined = groups.join_with_code(owner, body.code)
+    if not joined:
+        raise HTTPException(404, "This code is not valid. Ask the group's leader for a new one.")
+    return joined
+
+
 @app.get("/v1/programme")
 def programme_view(session_id: str, authorization: str | None = Header(default=None)):
     """All of this owner's groups: numbers only, no member names."""

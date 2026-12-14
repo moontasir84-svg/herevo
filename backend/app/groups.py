@@ -118,6 +118,54 @@ def owner_groups(owner: str) -> list[dict]:
     return _q("SELECT * FROM groups WHERE owner = %s ORDER BY created_at", (owner,)) or []
 
 
+# ---------------------------------------------------------------- partners who follow a group (with the leader's code)
+INVITE_DAYS = 7
+_CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+def _code_hash(code: str) -> str:
+    import hashlib
+    return hashlib.sha256(re.sub(r"[^A-Z0-9]", "", code.upper()).encode()).hexdigest()
+
+
+def invite_partner(gid: str, partner_name: str) -> dict:
+    """A one-time code the group's leader gives to an NGO or programme officer. It works once, for 7 days."""
+    code = "HG-" + "".join(secrets.choice(_CODE_ABC) for _ in range(4)) + "-" + "".join(secrets.choice(_CODE_ABC) for _ in range(4))
+    name = " ".join(partner_name.split())[:80]
+    _q("INSERT INTO group_invites (code_hash, group_id, partner_name) VALUES (%s, %s, %s)", (_code_hash(code), gid, name))
+    return {"code": code, "partner": name, "days": INVITE_DAYS}
+
+
+def join_with_code(partner: str, code: str) -> dict | None:
+    """A partner's account follows the group the code was made for. The code is used up. None if unknown or old."""
+    inv = _q("DELETE FROM group_invites WHERE code_hash = %s AND created_at > now() - make_interval(days => %s) "
+             "RETURNING group_id, partner_name", (_code_hash(code), INVITE_DAYS), one=True)
+    if not inv:
+        return None
+    g = _q("SELECT id, name, owner FROM groups WHERE id = %s", (inv["group_id"],), one=True)
+    if not g or g["owner"] == partner:
+        return None
+    _q("INSERT INTO group_links (group_id, partner, partner_name) VALUES (%s, %s, %s) "
+       "ON CONFLICT (group_id, partner) DO NOTHING", (g["id"], partner, inv["partner_name"]))
+    return {"group": g["name"], "partner": inv["partner_name"]}
+
+
+def partner_links(gid: str) -> list[dict]:
+    """Who follows this group, for its leader."""
+    rows = _q("SELECT id, partner_name, created_at FROM group_links WHERE group_id = %s ORDER BY created_at", (gid,)) or []
+    return [{"id": r["id"], "partner": r["partner_name"], "since": r["created_at"].date().isoformat()} for r in rows]
+
+
+def end_link(gid: str, link_id: int) -> bool:
+    return bool(_q("DELETE FROM group_links WHERE group_id = %s AND id = %s RETURNING id", (gid, link_id), one=True))
+
+
+def followed_groups(partner: str) -> list[dict]:
+    """Groups whose leaders gave this partner a code (and have not ended it)."""
+    return _q("SELECT g.* FROM groups g JOIN group_links l ON l.group_id = g.id WHERE l.partner = %s "
+              "ORDER BY g.created_at", (partner,)) or []
+
+
 def delete_group(owner: str, gid: str) -> None:
     _q("DELETE FROM groups WHERE id = %s AND owner = %s", (gid, owner))
 
@@ -629,8 +677,12 @@ def close_meeting(g: dict) -> dict:
 
 # ------------------------------------------------------------------------------------------------- programme view
 def programme(owner: str) -> dict:
-    """Everything a programme (an NGO or a champion with many groups) sees: numbers only, no member names."""
-    gs = owner_groups(owner)
+    """Everything a programme (an NGO or a champion with many groups) sees: numbers only, no member names. Her own
+    groups, and the groups whose leaders gave her a code (marked followed: she can read their numbers, not open them)."""
+    own = owner_groups(owner)
+    followed = [g for g in followed_groups(owner) if g["id"] not in {x["id"] for x in own}]
+    gs = own + followed
+    followed_ids = {g["id"] for g in followed}
     rows, pipeline, kinds, offices = [], {s: 0 for s in CASE_STAGES}, {}, {}
     month_ago = dt.date.today() - dt.timedelta(days=30)
     tot = {"groups": 0, "members": 0, "saved_month": 0, "ready": 0, "open_cases": 0, "due": 0, "on_time_w": 0}
@@ -657,7 +709,8 @@ def programme(owner: str) -> dict:
                      "came": f"{len(b['members']) - absent} / {len(b['members'])}" if last else "—",
                      "saved_month": saved_month, "on_time": cr["on_time"], "weeks": cr["weeks"], "credit": cr["state"],
                      "open_cases": sum(1 for c in allc if c["status"] != "resolved"), "fund": cr["fund"],
-                     "consent": cr["consent"], "members": cr["members"], "shareable": cr["shareable"]})
+                     "consent": cr["consent"], "members": cr["members"], "shareable": cr["shareable"],
+                     "followed": g["id"] in followed_ids})
         tot["groups"] += 1
         tot["members"] += len(b["members"])
         tot["saved_month"] += saved_month

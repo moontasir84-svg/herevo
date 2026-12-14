@@ -85,3 +85,30 @@ def test_a_login_expires():
     db.purge_old_messages(30)
     with db.pool().connection() as conn:
         assert conn.execute("SELECT count(*) AS n FROM account_tokens").fetchone()["n"] == 0
+
+
+def test_contact_key_moves_out_of_the_database(monkeypatch):
+    """An account made with the old in-database key keeps working after CONTACT_KEY is set, and is re-keyed at her
+    next phone login; new accounts use the environment key only."""
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "contact_key", "")
+    r = client.post("/v1/account", json={"name": "Keya Rekey", "pin": "8642", "create": True,
+                                         "contact": "01755-000111", "country": "BD"})
+    assert r.status_code == 200
+    old = db.contact_key("01755-000111", "BD")
+
+    monkeypatch.setattr(get_settings(), "contact_key", "fixture-contact-key-not-a-secret")
+    assert db.contact_key("01755-000111", "BD") != old
+    before = db.legacy_contact_keys()
+    assert before >= 1
+    # Old fingerprint still finds her; the login moves her to the new key.
+    r = client.post("/v1/account", json={"name": "01755-000111", "pin": "8642", "country": "BD"})
+    assert r.status_code == 200 and r.json()["name"] == "Keya Rekey"
+    assert db.legacy_contact_keys() == before - 1
+    # The same number cannot open a second account under either key.
+    r = client.post("/v1/account", json={"name": "Keya Two", "pin": "1357", "create": True,
+                                         "contact": "+880 1755 000111", "country": "BD"})
+    assert r.status_code == 409
+    # Logging in again works with the new key alone.
+    r = client.post("/v1/account", json={"name": "+8801755000111", "pin": "8642", "country": "BD"})
+    assert r.status_code == 200

@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     # Retrieval
     top_k: int = 5
 
+    # She is waiting: the longest an Ask answer may take before HerEvo shows its checked fallback instead.
+    # The 30 days to 14 Dec 2026 (test mode, 25 s limit) had a median of 4.6 s but a p90 of 18.1 s. Watch the
+    # fallback count in /v1/command after changing it.
+    ask_seconds: float = 12.0
+
     # Telegram
     telegram_bot_token: str = ""
     telegram_webhook_secret: str = "change-me"
@@ -58,6 +63,9 @@ class Settings(BaseSettings):
 
     # Privacy: salt for hashing user ids (never store raw phone numbers or Telegram ids)
     id_salt: str = "change-me-too"
+    # Key for the fingerprint of her phone number or email (login by phone). Set it as an environment secret so the
+    # key is not in the same database as the fingerprints. Empty: the old key kept in the database is used.
+    contact_key: str = ""
 
     default_country: str = "BD"
     packs_dir: str = "../data/packs"

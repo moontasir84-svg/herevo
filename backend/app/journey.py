@@ -206,9 +206,13 @@ def drop_goal(owner: str, gid: int) -> None:
 # ------------------------------------------------------------------------------------------------- expert portal
 def portal(owner: str) -> dict:
     """Cases raised in this owner's group meetings, for lawyers, legal aid and helpers to work on."""
-    rows = _q("""SELECT c.*, g.name AS group_name, g.place AS group_place, g.country, g.sample, m.name AS member
+    # Her own groups' cases, and the cases of groups whose leaders gave her a partner code. For a followed group the
+    # member's name is not shown: a partner reaches her through the group's leader.
+    rows = _q("""SELECT c.*, g.name AS group_name, g.place AS group_place, g.country, g.sample,
+                        CASE WHEN g.owner = %s THEN m.name END AS member
                  FROM group_cases c JOIN groups g ON g.id = c.group_id LEFT JOIN group_members m ON m.id = c.member_id
-                 WHERE g.owner = %s ORDER BY (c.status = 'resolved'), c.next_date NULLS LAST, c.created_at DESC""", (owner,)) or []
+                 WHERE g.owner = %s OR g.id IN (SELECT group_id FROM group_links WHERE partner = %s)
+                 ORDER BY (c.status = 'resolved'), c.next_date NULLS LAST, c.created_at DESC""", (owner, owner, owner)) or []
     today = dt.date.today()
     cases, waits = [], []
     for r in rows:
@@ -233,8 +237,8 @@ def portal(owner: str) -> dict:
 
 def case_note(owner: str, cid: int, text: str | None, next_date: dt.date | None, assigned: str | None,
               status: str | None) -> bool:
-    r = _q("SELECT c.id, c.notes FROM group_cases c JOIN groups g ON g.id = c.group_id WHERE c.id = %s AND g.owner = %s",
-           (cid, owner), one=True)
+    r = _q("SELECT c.id, c.notes FROM group_cases c JOIN groups g ON g.id = c.group_id WHERE c.id = %s AND "
+           "(g.owner = %s OR g.id IN (SELECT group_id FROM group_links WHERE partner = %s))", (cid, owner, owner), one=True)
     if not r:
         return False
     notes = r["notes"] or []
