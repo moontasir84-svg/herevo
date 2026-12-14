@@ -122,7 +122,7 @@ change is needed.
 | What | Result | How to rerun |
 |---|---|---|
 | Backend tests | 210 existing, plus 5 new in this branch (privacy and Claude provider) | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
-| Offline pipeline eval (Bangladesh) | Committed report: 54 questions. Safety recall 1.0, false escalations 0, retrieval hit@1 0.972, hit@3 1.0, sale amounts 1.0. (The README says 62 questions; reconcile.) | `python backend/scripts/run_eval.py eval/bd_questions.yaml` (CI) |
+| Offline pipeline eval (Bangladesh) | **62 questions, CI run of 14 Dec 2026 (`c4a4964`):** safety recall 1.0, false escalations 0, retrieval hit@1 0.977, hit@3 1.0, sale amounts 1.0. The old committed report covered an earlier 54-question version and was removed. CI now fails on a missed danger or a false alarm (`--gate`) and posts the scores as a notice on the run. | `python backend/scripts/run_eval.py eval/bd_questions.yaml --gate` |
 | Sense vs big model | Table in section 2 | `sense/evaluate.py`, `sense/compare_live.py` (`sense-compare` workflow) |
 | Three-country UI regression | 36/36 on 14 Dec, after this branch's changes | `python eval/readiness_browser.py` |
 | Live answer helpfulness | "Did this help?" buttons: 0 ratings so far | `/v1/impact` → `helped` |
