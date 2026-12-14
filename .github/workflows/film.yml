@@ -8,7 +8,7 @@ permissions:
 jobs:
   film:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,17 +22,23 @@ jobs:
       - run: |
           B=https://herevo.onrender.com
           python3 - <<'PY'
-          import json, subprocess
+          import json, subprocess, time
           lines = json.load(open('.github/video/narration.json'))
-          for k, text in lines.items():
-              body = json.dumps({"text": text, "lang": "en", "session_id": "film-voiceover-01", "voice": "her"})
-              out = subprocess.run(["curl", "-s", "-o", f"raw/n_{k}.wav", "-w", "%{http_code} %{size_download}", "--max-time", "120",
-                                    "-H", "content-type: application/json", "-d", body, "https://herevo.onrender.com/v1/tts"], capture_output=True, text=True)
-              print("voice", k, out.stdout)
-          op = json.load(open('/dev/stdin')) if False else None
+          OPEN = subprocess.run(["curl", "-s", "https://herevo.onrender.com/v1/scenarios?lang=bn"], capture_output=True, text=True).stdout
+          opening = [s for s in json.loads(OPEN)["scenarios"] if s["id"] == "inlaw_land"][0]["opening"]
+          jobs = [(f"n_{k}", text, "en", "her") for k, text in lines.items()] + [("devor", opening, "bn", "man")]
+          for name, text, lang, voice in jobs:
+              body = json.dumps({"text": text, "lang": lang, "session_id": "film-voiceover-01", "voice": voice})
+              for attempt in range(5):  # the free voice allows only a few requests a minute
+                  out = subprocess.run(["curl", "-s", "-o", f"raw/{name}.wav", "-w", "%{http_code} %{size_download}", "--max-time", "120",
+                                        "-H", "content-type: application/json", "-d", body, "https://herevo.onrender.com/v1/tts"],
+                                       capture_output=True, text=True).stdout
+                  print("voice", name, attempt, out, flush=True)
+                  if out.startswith("200"):
+                      break
+                  time.sleep(140)
+              time.sleep(20)
           PY
-          OPEN=$(curl -s "$B/v1/scenarios?lang=bn" | python3 -c "import sys,json; print([s for s in json.load(sys.stdin)['scenarios'] if s['id']=='inlaw_land'][0]['opening'])")
-          curl -s -o raw/devor.wav -w "devor %{http_code} %{size_download}\n" --max-time 120 -H 'content-type: application/json' -d "{\"text\":\"$OPEN\",\"lang\":\"bn\",\"session_id\":\"film-voiceover-01\",\"voice\":\"man\"}" $B/v1/tts
           ls -la raw
       - env:
           GH_TOKEN: ${{ github.token }}

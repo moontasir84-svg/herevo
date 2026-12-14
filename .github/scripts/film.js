@@ -8,12 +8,11 @@ async function scene(name, fn){
   const b = await chromium.launch();
   const ctx = await b.newContext({viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true,
     colorScheme:'dark', locale:'bn-BD', recordVideo:{dir:'raw', size:{width:780, height:1688}}});
+  await ctx.addInitScript(() => { try{ localStorage.setItem('herevo.lang', '"bn"'); localStorage.setItem('herevo.voice', 'false'); }catch(e){} });
   const p = await ctx.newPage(); const t0 = Date.now();
   const m = {mark: (k) => { (marks[name] = marks[name] || {})[k] = (Date.now() - t0) / 1000; }};
   try{
     await p.goto(B + '/#home', {waitUntil:'load', timeout:120000}); await wait(1500);
-    const bn = p.locator('button:has-text("বাংলা")').first(); if (await bn.isVisible().catch(() => false)) { await bn.click(); await wait(700); }
-    const v = p.locator('.bar .iconbtn[aria-pressed="true"]').first(); if (await v.isVisible().catch(() => false)) { await v.click(); await wait(300); }  // sound off: the voice-over is added later
     await fn(p, m);
   }catch(e){ console.log('SCENE', name, 'ERROR', e.message.split('\n')[0]); }
   await p.screenshot({path:`raw/${name}_end.png`}).catch(() => {});
