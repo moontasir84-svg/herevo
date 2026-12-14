@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     # "test": building and demoing with made-up messages; users are told not to share real information.
     # "live": real women. Only providers that do not train on our data are allowed.
     data_mode: str = "test"
+    # Set GEMINI_PAID_TIER=1 only once billing is on for the Gemini key's Google project: Google's paid tier does not
+    # use submitted content to improve its products, so real women's messages may then go to Gemini.
+    gemini_paid_tier: bool = False
 
     # Database (Supabase / any Postgres with the pgvector extension)
     database_url: str = "postgresql://herevo:herevo@localhost:5432/herevo"
@@ -73,11 +76,13 @@ def check_safe(s: "Settings") -> None:
     if s.data_mode not in ("test", "live"):
         raise UnsafeConfiguration("DATA_MODE must be 'test' or 'live'")
     if s.data_mode == "live":
-        bad = {s.llm_provider, s.speech_provider} & FREE_TIER_PROVIDERS
+        free = FREE_TIER_PROVIDERS - ({"gemini"} if s.gemini_paid_tier else set())
+        bad = {s.llm_provider, s.speech_provider} & free
         if bad:
             raise UnsafeConfiguration(
                 f"DATA_MODE=live cannot use free-tier provider(s) {sorted(bad)}: their terms allow using submitted "
-                "content to improve their products. Use LLM_PROVIDER=claude and SPEECH_PROVIDER=google for real users.")
+                "content to improve their products. Turn on billing for the Gemini key and set GEMINI_PAID_TIER=1, or use "
+                "LLM_PROVIDER=claude and SPEECH_PROVIDER=google for real users.")
 
 
 @lru_cache

@@ -174,3 +174,9 @@ def test_read_aloud_uses_gemini_tts_and_returns_wav(monkeypatch):
     assert "gemini-x-flash-preview-tts" in calls[0]
     TestClient(m.app).post("/v1/tts", json={"text": "আপনি একা নন।", "lang": "bn", "session_id": "s-tts-0001"})
     assert len(calls) == 1  # the same text is served from the cache
+
+
+def test_live_mode_accepts_gemini_only_on_the_paid_tier():
+    check_safe(Settings(data_mode="live", llm_provider="gemini", speech_provider="gemini", gemini_paid_tier=True))
+    with pytest.raises(UnsafeConfiguration, match="GEMINI_PAID_TIER"):
+        check_safe(Settings(data_mode="live", llm_provider="gemini", gemini_paid_tier=False))
