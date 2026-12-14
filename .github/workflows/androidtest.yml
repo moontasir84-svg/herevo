@@ -38,10 +38,14 @@ jobs:
             adb shell input tap 540 1200 || true
             sleep 3
             adb shell pidof com.herevo.app && echo "STILL RUNNING" || echo "STOPPED"
+            echo "shortcuts registered: $(adb shell dumpsys shortcut | grep -c 'com.herevo.app')"
+            adb shell am start -a android.intent.action.VIEW -d "https://herevo.onrender.com/#safety" -n com.herevo.app/.MainActivity
+            sleep 20
+            adb exec-out screencap -p > screen2.png
       - name: Screenshot
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls -la screen1.png || exit 0
-          gh release upload "$(gh release view --repo ${{ github.repository }} --json tagName -q .tagName)" screen1.png --repo ${{ github.repository }} --clobber
+          gh release upload "$(gh release view --repo ${{ github.repository }} --json tagName -q .tagName)" screen1.png screen2.png --repo ${{ github.repository }} --clobber
