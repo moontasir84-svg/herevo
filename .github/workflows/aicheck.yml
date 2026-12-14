@@ -21,3 +21,6 @@ jobs:
           echo "== about en"; ask '{"session_id":"aicheck-about-0001","country":"BD","text":"What is HerEvo?"}'
           echo "== about bn"; ask '{"session_id":"aicheck-about-0002","country":"BD","lang":"bn","text":"HerEvo কী?"}'
           echo "== free en"; ask '{"session_id":"aicheck-about-0003","country":"KE","text":"Is HerEvo free?"}'
+          echo "== voices (a fixed line, stored after its first run)"
+          for V in her man; do curl -s -o v_$V.wav -w "$V [HTTP %{http_code} in %{time_total}s, %{size_download} bytes]\n" --max-time 120 -H 'content-type: application/json' -d "{\"text\":\"জমি পরিবারের, ভাবি।\",\"lang\":\"bn\",\"session_id\":\"aicheck-voice-01\",\"voice\":\"$V\"}" $B/v1/tts; done
+          cmp -s v_her.wav v_man.wav && echo "SAME CLIP: the man's voice is not used" || echo "different clips: ok"
