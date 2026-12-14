@@ -2318,7 +2318,7 @@ function navs(key){
     [['lens', 'camera', '#2F6BFF', 'm_lens', 'bVision'], ['counter', 'ear', '#E8A200', 'm_office', 'bLive'], ['rehearse', 'chat', '#C2267A', 'm_talk', 'bVoice'], ['groups', 'person', '#16A05C', 'm_meet', 'bLive']]
       .map((n) => item(n, n[0] === 'counter' ? '#counter/land_office' : null)),
     h('div', {class:'grp'}, t('gHer')),
-    [['khata', 'book', '#E5508F', 'kH'], ['goals', 'check', '#B57400', 'nCases'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
+    [['khata', 'book', '#E5508F', 'kH'], ['goals', 'check', '#B57400', 'goalsH'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
     h('div', {class:'grp'}, t('gHealth')),
     item(['mind', 'heart', '#C2267A', 'nMind']), item([key === 'health' && location.hash.includes('maternity') ? 'health' : 'h-mat', 'baby', '#E07A00', 'nMat'], '#health/maternity'),
     item([key === 'health' && location.hash.includes('periods') ? 'health' : 'h-per', 'drop', '#D6336C', 'nPer'], '#health/periods'),

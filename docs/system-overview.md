@@ -151,7 +151,7 @@ pages. Changes in this branch:
 |---|---|---|
 | Start a live session | microphone | Keep: the primary action |
 | Moments | Paper Lens, Office Whisper, Rehearsal, Group meeting | Keep: the four "in the moment" tools |
-| Her | My khata, Her cases, Land share, Private diary | Keep. My khata is the core of the demo. |
+| Her | My khata, My goals, Land share, Private diary | Keep. My khata is the core of the demo. "Her cases" opened the goals page, so it was renamed **My goals** to match the page (cases live in the partner Portal). |
 | Her health | Mind, Maternity, Periods | Keep. This is Meftahul's area and must carry the draft-review label. |
 | Ask HerEvo | new chat + history | Keep |
 | Partners & system | 8 links | Folded on phones (above) |
@@ -176,6 +176,11 @@ partner login. On a shared phone they also show that the phone runs HerEvo.
 3. **Privacy & my data.** Erasure now lives in the account sheet. A short "What HerEvo keeps about me" page linked
    from there would support the ethical-AI score.
 4. **Urgent help and quick exit** are in the top bar on every screen. That is correct, so no sidebar link is needed.
+5. **Pages reachable but not in the sidebar:** Learn, Opportunities, Rights, My business and the income record open
+   from Home and from answers; Safety plan and Profile from the bottom bar and Help. That keeps the sidebar to 19 links.
+   If judges should find Learn and My business directly, add them to "Her" rather than a new group.
+6. **Fixed in this round:** the "Did this help?" buttons were styled only on small phones, so on laptops they were
+   squashed circles with overlapping text; and overlapping on-device Sense runs threw "Session already started".
 
 ## 5. Running and checking it
 
