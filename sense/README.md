@@ -22,20 +22,25 @@ Languages: Bangla, Bangla typed in Latin letters ("ami 500 taka joma dilam"), En
 116 messages and 15 paper sentences (`testset2.jsonl`). "Rules" is HerEvo without the model: the word rules in
 `backend/app/khata.py` and the safety screen in `backend/app/safety.py`.
 
-| What is tested | HerEvo Sense | Rules |
-|---|---|---|
-| Which moment (13 kinds) | **83%** | — |
-| Urgency (none, soon, now) | **91%** | 71% |
-| What goes in the khata (14 kinds) | **89%** | 50% |
-| Spots a "danger right now" message | **87%** (13 of 15) | 0% |
-| False "danger now" alarms | 3 of 101 | — |
-| Paper sentence: safe, check, danger | 73% (every "danger" sentence caught) | — |
-| Finds the amount | 61% | — |
+| What is tested | HerEvo Sense | Big AI (Gemini Flash Lite) | Rules |
+|---|---|---|---|
+| Which moment (13 kinds) | **83%** | 87% | — |
+| Urgency (none, soon, now) | **91%** | 83% | 71% |
+| What goes in the khata (14 kinds) | **89%** | 81% | 50% |
+| Spots a "danger right now" message | **87%** (13 of 15) | 100% (15 of 15) | 0% |
+| False "danger now" alarms | 3 of 101 | 3 of 101 | — |
+| Paper sentence: safe, check, danger | 73% (every "danger" sentence caught) | 100% (15 of 15) | — |
+| Finds the amount | 61% | not asked | — |
 
 By language (moment): Bangla 81%, Bangla in Latin letters 94%, English 60%, Kiswahili 96%, Spanish 88%. English is
 weakest because its test messages mix three countries' words. On test set 1 (see below) the same model scores 84%,
-93%, 87% and 89% on the first four rows. The big AI will be scored on test set 2 too (`compare_live.py`, test mode)
-and shown next to these numbers; that run waits for the AI quota.
+93%, 87% and 89% on the first four rows. The big AI column is the live server's Gemini Flash Lite on the same 116 + 15
+items, in test mode, scored the same way (`compare_live.py`, run on 14 Dec 2026; `results.json` under `compare`).
+
+What this shows: our 5 MB model reads urgency and what to record better than the big AI, and the big AI is better at
+papers and at catching every "danger now" message. So HerEvo uses both: both read every message on the server, and a
+"danger now" from either one brings a human helper. Sense also runs inside her phone, in milliseconds and offline,
+where the big AI cannot.
 
 Size: 4,978,152 weights, 5.2 MB as an 8-bit file. Reads a message in a few milliseconds on a phone.
 
