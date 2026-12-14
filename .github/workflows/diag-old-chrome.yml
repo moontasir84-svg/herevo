@@ -1,0 +1,20 @@
+name: diag-old-chrome
+on:
+  push:
+    branches: [diag-android]
+jobs:
+  old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: |
+          cd .github/diag && npm init -y >/dev/null && npm i playwright@1.33.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          node old.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: old
+          path: .github/diag/old.png
