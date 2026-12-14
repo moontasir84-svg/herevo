@@ -1613,7 +1613,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 @media (max-width:479px){
   .bar{gap:5px;padding-left:10px;padding-right:10px}
   .bar .brand .wm{display:none}
-  .bar .back{flex:1;min-width:0;white-space:nowrap;line-height:1.2;padding-right:2px}.bar .back .bt{min-width:0;overflow:hidden;text-overflow:ellipsis}.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;opacity:.85}.fb .fbb{width:auto;padding:0 12px;min-height:34px}
+  .bar .back{flex:1;min-width:0;white-space:nowrap;line-height:1.2;padding-right:2px}.bar .back .bt{min-width:0;overflow:hidden;text-overflow:ellipsis}@media (max-width:520px){.bar .back .bt{display:none}}.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;opacity:.85}.fb .fbb{width:auto;padding:0 12px;min-height:34px}
   .bar .back svg{flex:none}
   .bar .sos{padding-left:8px!important;padding-right:8px!important}
   #bnav a{text-align:center;line-height:1.1;overflow-wrap:anywhere}
@@ -2286,7 +2286,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.14-helped';
+const HEREVO_VERSION = '2026.12.14-bar';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
