@@ -29,3 +29,15 @@ jobs:
               print('  last 10 samples:', x[-10:])
           PY
           python3 look.py v_her.wav v_man.wav
+          python3 - <<'PY2'
+          import re
+          for f in ('v_her.wav', 'v_man.wav'):
+              b = open(f, 'rb').read()[44:]
+              runs = [(m.start(), m.group()[:60]) for m in re.finditer(rb'[ -~]{6,}', b)]
+              print(f, 'pcm bytes', len(b), 'text runs:', len(runs))
+              for o, t in runs[:6]: print('   at', o, '(%.2fs)' % (o / 48000), t)
+              for o, t in runs[-4:]: print('   at', o, '(%.2fs)' % (o / 48000), t)
+              for key in (b'jumb', b'c2pa', b'C2PA', b'JUMB', b'ID3', b'LIST', b'iXML', b'RIFF'):
+                  i = b.find(key)
+                  if i >= 0: print('   marker', key, 'at', i, '(%.2fs)' % (i / 48000))
+          PY2
