@@ -504,9 +504,46 @@ class GeminiLLM:
         raise ValueError(f"Gemini returned no answer (finishReason={cand.get('finishReason')})")
 
 
+def _forgiving(raw: dict) -> dict:
+    """Tidy the optional parts of a model reply so one wrong extra does not throw away a good, safe answer.
+    The parts that matter for her safety (intent, safety, covered, the answer itself) are still checked strictly by
+    Respond. An extra the model filled in wrongly (a sale of 0, inheritance facts with a 0 land amount, an unknown
+    paper type) is dropped, as if the model had left it out."""
+    r = dict(raw or {})
+    c = r.get("confidence")
+    try:
+        c = float(c)
+        r["confidence"] = min(1.0, max(0.0, c / 100 if 1 < c <= 100 else c))  # some models answer 90 for 0.9
+    except (TypeError, ValueError):
+        pass
+    if not r.get("answer_en") and isinstance(r.get("answer"), str):
+        r["answer_en"] = r["answer"]  # the English audit copy is missing: keep her answer rather than lose it
+    for k in ("answer", "answer_en"):
+        if isinstance(r.get(k), str) and len(r[k]) > 2000:
+            r[k] = r[k][:1990].rsplit(" ", 1)[0] + " …"
+    for k in ("steps", "steps_en"):
+        if r.get(k) is None:
+            r.pop(k, None)
+        elif isinstance(r[k], list):
+            r[k] = [x for x in r[k] if isinstance(x, str)][:8]
+    if r.get("cited_ids") is None:
+        r["cited_ids"] = []
+    for k in ("for_helper",):
+        if r.get(k) is None:
+            r.pop(k, None)
+    for k, model in (("sale", Sale), ("inheritance", InheritanceFacts), ("document", DocRequest)):
+        if r.get(k) is not None:
+            try:
+                model.model_validate(r[k])
+            except ValidationError:
+                log.info("dropped an invalid optional %s from the model reply", k)
+                r[k] = None
+    return r
+
+
 def parse(raw: dict, passage_ids: set[str]) -> Respond:
     """Validate the model's output. Citations to passages it was not given are dropped."""
-    r = Respond.model_validate(raw)
+    r = Respond.model_validate(_forgiving(raw))
     r.cited_ids = [c for c in r.cited_ids if c in passage_ids]
     if r.safety == "ESCALATE":
         r.intent = "SAFETY"
