@@ -541,6 +541,24 @@ def record_sale(body: SaleIn):
     return {"ok": True, "sale": sale}
 
 
+class FeedbackIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    helpful: bool
+    intent: str | None = Field(default=None, max_length=20)
+    answered_by: str | None = Field(default=None, max_length=20)
+    country: str | None = Field(default=None, max_length=2)
+    lang: str | None = Field(default=None, max_length=5)
+
+
+@app.post("/v1/feedback")
+def feedback(body: FeedbackIn):
+    """One tap under an answer: did it help? Stored with no words, no session and no person: only counts."""
+    if rate_limited("fb:" + body.session_id, 60):
+        raise HTTPException(429, "Too many ratings. Please wait a few minutes.")
+    db.add_feedback(body.helpful, body.intent, body.answered_by, (body.country or "").upper() or None, body.lang)
+    return {"ok": True}
+
+
 @app.get("/v1/impact")
 def partner_impact(days: int = 30):
     """Partner dashboard: anonymous counts for NGOs and programs (no names, messages or numbers)."""

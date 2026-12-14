@@ -378,3 +378,18 @@ def test_partner_impact_counts_only(fake_llm):
     r = client.get("/v1/impact").json()
     assert r["women"] >= 1 and r["answers"] >= 1 and r["sales"] == 1 and r["days"] == 30
     assert "message" not in str(r) and "ডিম" not in str(r)  # counts only, never what she said
+
+
+def test_did_this_help_is_counted_with_no_words_and_no_person():
+    from app import db as _db
+    with _db.pool().connection() as conn:
+        conn.execute("DELETE FROM feedback")
+    for helpful in (True, True, True, False):
+        r = client.post("/v1/feedback", json={"session_id": "fb-test-00001", "helpful": helpful, "intent": "RIGHTS",
+                                               "answered_by": "gemini", "country": "bd", "lang": "bn"})
+        assert r.status_code == 200
+    with _db.pool().connection() as conn:
+        cols = [c.name for c in conn.execute("SELECT * FROM feedback LIMIT 1").description]
+    assert "session_id" not in cols and "message" not in cols and "user_id" not in cols
+    helped = client.get("/v1/impact").json()["helped"]
+    assert helped == {"yes": 3, "no": 1, "rate": 0.75}

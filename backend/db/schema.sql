@@ -348,3 +348,14 @@ CREATE TABLE IF NOT EXISTS reminders (
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS reminders_owner ON reminders (owner, due_at);
+
+-- "Did this help?" under an answer: one tap, no words and no person, so outcomes can be counted in a pilot.
+CREATE TABLE IF NOT EXISTS feedback (
+    id          BIGSERIAL PRIMARY KEY,
+    helpful     BOOLEAN NOT NULL,
+    intent      TEXT,
+    answered_by TEXT,
+    country     TEXT,
+    language    TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

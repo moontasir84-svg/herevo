@@ -373,7 +373,18 @@ def impact(days: int = 30) -> dict:
         out["topics"] = {(r["intent"] if isinstance(r, dict) else r[0]): int(r["n"] if isinstance(r, dict) else r[1]) for r in rows}
         rows = conn.execute("SELECT country, count(*) AS n FROM users WHERE created_at > now() - make_interval(days => %s) GROUP BY country", (days,)).fetchall()
         out["countries"] = {(r["country"] if isinstance(r, dict) else r[0]): int(r["n"] if isinstance(r, dict) else r[1]) for r in rows}
+        # Outcome, not just activity: of the answers she rated, how many helped her.
+        yes = int(one("SELECT count(*) FROM feedback WHERE helpful AND created_at > now() - make_interval(days => %s)", days) or 0)
+        no = int(one("SELECT count(*) FROM feedback WHERE NOT helpful AND created_at > now() - make_interval(days => %s)", days) or 0)
+        out["helped"] = {"yes": yes, "no": no, "rate": round(yes / (yes + no), 2) if yes + no else None}
     return out
+
+
+def add_feedback(helpful: bool, intent: str | None, answered_by: str | None, country: str | None,
+                 language: str | None) -> None:
+    with pool().connection() as conn:
+        conn.execute("INSERT INTO feedback (helpful, intent, answered_by, country, language) VALUES (%s, %s, %s, %s, %s)",
+                     (helpful, intent, answered_by, country, language))
 
 
 # --- Accounts and chat history ---------------------------------------------------------------------------------
