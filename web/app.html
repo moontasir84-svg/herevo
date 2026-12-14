@@ -1610,10 +1610,13 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
   .home-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .sosnow{display:grid;align-content:center}
 }
+/* "Did this help?": at every width (it was inside the small-phone block, so on laptops the buttons were 36 px circles) */
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;opacity:.9}
+.fb .fbb{width:auto;height:auto;min-height:34px;padding:0 14px;border-radius:999px;white-space:nowrap;font-weight:600}
 @media (max-width:479px){
   .bar{gap:5px;padding-left:10px;padding-right:10px}
   .bar .brand .wm{display:none}
-  .bar .back{flex:1;min-width:0;white-space:nowrap;line-height:1.2;padding-right:2px}.bar .back .bt{min-width:0;overflow:hidden;text-overflow:ellipsis}@media (max-width:520px){.bar .back .bt{display:none}}.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;opacity:.85}.fb .fbb{width:auto;padding:0 12px;min-height:34px}
+  .bar .back{flex:1;min-width:0;white-space:nowrap;line-height:1.2;padding-right:2px}.bar .back .bt{min-width:0;overflow:hidden;text-overflow:ellipsis}@media (max-width:520px){.bar .back .bt{display:none}}
   .bar .back svg{flex:none}
   .bar .sos{padding-left:8px!important;padding-right:8px!important}
   #bnav a{text-align:center;line-height:1.1;overflow-wrap:anywhere}
@@ -5921,7 +5924,9 @@ function senseLocal(){
       }
       return out.length ? out.slice(0, 768) : [0];
     };
-    return async (text) => {
+    // One ONNX session runs one call at a time ("Session already started" otherwise), so calls wait in line.
+    let line = Promise.resolve();
+    const runOnce = async (text) => {
       const chars = Array.from(text).slice(0, 191);
       const ids = BigInt64Array.from([2, ...chars.map((c) => index.has(c) ? index.get(c) : 1)].map(BigInt));
       const g = BigInt64Array.from(grams(chars).map(BigInt));
@@ -5942,6 +5947,7 @@ function senseLocal(){
       return {moment, mp, urgency, up, kind, kp, ms, spans: spans.map((x) => ({text: chars.slice(x.s, x.e).join('').trim(), label: x.l}))
         .filter((x) => Array.from(x.text).length >= 3 && (x.label !== 'AMT' || /[0-9০-৯]|elfu|mia|mil|হাজার|শো|শ/.test(x.text)))};
     };
+    return (text) => { const job = line.then(() => runOnce(text)); line = job.catch(() => {}); return job; };
   })();
   senseLocalP.catch(() => { senseLocalP = null; });
   return senseLocalP;
