@@ -31,8 +31,8 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
   await scene('s2', async (p, m) => {
     await go(p, '#chat'); m.mark('start');
     const f = field(p); await f.click(); await f.type('আমার স্বামী মারা গেছেন। দুই ছেলে আর এক মেয়ে আছে। দেবর বলছে মেয়েরা জমি পায় না।', {delay:45});
-    await p.keyboard.press('Enter');
-    await p.locator('text=এই উত্তর কেন?').last().waitFor({timeout:90000}); await wait(2500);
+    await p.keyboard.press('Enter'); m.mark('waitFrom');
+    await p.locator('text=এই উত্তর কেন?').last().waitFor({timeout:90000}); m.mark('waitTo'); await wait(2500);
     await scrollBy(p, 500); await wait(1500);
     const why = p.locator('text=এই উত্তর কেন?').last(); if (await why.isVisible().catch(() => false)) { await why.click(); await wait(1000); await scrollBy(p, 400); }
     await wait(3000); m.mark('end');
@@ -46,8 +46,8 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
   });
   await scene('s4', async (p, m) => {
     await go(p, '#lens'); m.mark('start'); await wait(800);
-    await p.click('#view button:has-text("হেবা দলিলের খসড়া")');
-    await p.locator('text=সই করবেন না').first().waitFor({timeout:90000}); await wait(3000);
+    await p.click('#view button:has-text("হেবা দলিলের খসড়া")'); await wait(2500); m.mark('waitFrom');
+    await p.locator('text=সই করবেন না').first().waitFor({timeout:90000}); m.mark('waitTo'); await wait(3000);
     await scrollBy(p, 450); await wait(3500); m.mark('end');
   });
   await scene('s5', async (p, m) => {
@@ -55,8 +55,8 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
     await p.click('#view button:has-text("দেবর জমির ভাগ দিচ্ছে না"), #view a:has-text("দেবর জমির ভাগ দিচ্ছে না")'); await wait(4000);
     m.mark('opening');
     const f = field(p); await f.click(); await f.type('আমার স্বামীর জমিতে আইন অনুযায়ী আমার অংশ আছে। আমি লিগ্যাল এইডে যাব।', {delay:45});
-    await p.keyboard.press('Enter');
-    await p.waitForFunction(() => [...document.querySelectorAll('.bub.them')].filter((b) => b.innerText.trim().length > 30).length >= 2, null, {timeout:90000}); await wait(2000); await scrollBy(p, 600); await wait(4000); m.mark('end');
+    await p.keyboard.press('Enter'); await wait(1200); m.mark('waitFrom');
+    await p.waitForFunction(() => [...document.querySelectorAll('.bub.them')].filter((b) => b.innerText.trim().length > 30).length >= 2, null, {timeout:90000}); m.mark('waitTo'); await wait(2000); await scrollBy(p, 600); await wait(4000); m.mark('end');
   });
   await scene('s6', async (p, m) => {
     await go(p, '#sense'); await wait(4000); m.mark('start');
