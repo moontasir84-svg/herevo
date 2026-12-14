@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HerEvo</string>
+    <string name="sc_help">Help now</string>
+    <string name="sc_help_long">Help now: emergency numbers</string>
+    <string name="sc_ask">Ask HerEvo</string>
+    <string name="sc_khata">My khata</string>
+    <string name="sc_lens">Read a paper</string>
 </resources>

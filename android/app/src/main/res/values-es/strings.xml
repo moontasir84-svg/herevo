@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_help">Ayuda ya</string>
+    <string name="sc_help_long">Ayuda ya: números de emergencia</string>
+    <string name="sc_ask">Preguntar a HerEvo</string>
+    <string name="sc_khata">Mi libreta</string>
+    <string name="sc_lens">Leer un papel</string>
+</resources>

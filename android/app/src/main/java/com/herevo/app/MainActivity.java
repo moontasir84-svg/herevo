@@ -132,6 +132,15 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** A shortcut or a link tapped while HerEvo is already open: go straight to that page. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        Uri link = intent != null ? intent.getData() : null;
+        if (link != null && HOST.equals(link.getHost()) && web != null) web.loadUrl(link.toString());
+    }
+
     private void open(Uri u) {
         Intent i = "tel".equals(u.getScheme()) ? new Intent(Intent.ACTION_DIAL, u) : new Intent(Intent.ACTION_VIEW, u);
         try { startActivity(i); } catch (ActivityNotFoundException ignored) {}

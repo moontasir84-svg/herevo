@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the HerEvo icon: straight to help, without opening the app and finding the page. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="help" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_help" android:shortcutLongLabel="@string/sc_help_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.herevo.app"
+            android:targetClass="com.herevo.app.MainActivity" android:data="https://herevo.onrender.com/#safety" />
+    </shortcut>
+    <shortcut android:shortcutId="ask" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_ask" android:shortcutLongLabel="@string/sc_ask">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.herevo.app"
+            android:targetClass="com.herevo.app.MainActivity" android:data="https://herevo.onrender.com/#chat" />
+    </shortcut>
+    <shortcut android:shortcutId="khata" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_khata" android:shortcutLongLabel="@string/sc_khata">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.herevo.app"
+            android:targetClass="com.herevo.app.MainActivity" android:data="https://herevo.onrender.com/#khata" />
+    </shortcut>
+    <shortcut android:shortcutId="lens" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_lens" android:shortcutLongLabel="@string/sc_lens">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.herevo.app"
+            android:targetClass="com.herevo.app.MainActivity" android:data="https://herevo.onrender.com/#lens" />
+    </shortcut>
+</shortcuts>

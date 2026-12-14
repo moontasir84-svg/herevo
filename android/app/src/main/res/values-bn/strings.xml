@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_help">এখনই সাহায্য</string>
+    <string name="sc_help_long">এখনই সাহায্য: জরুরি নম্বর</string>
+    <string name="sc_ask">HerEvo-কে জিজ্ঞাসা</string>
+    <string name="sc_khata">আমার খাতা</string>
+    <string name="sc_lens">কাগজ পড়ুন</string>
+</resources>
