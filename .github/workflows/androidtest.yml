@@ -30,8 +30,10 @@ jobs:
           script: |
             adb install -r HerEvo.apk
             adb logcat -c
+            adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
             adb shell am start -n com.herevo.app/.MainActivity
-            sleep 45
+            sleep 75
+            echo "--- web console"; adb logcat -d | grep -iE "chromium|Console|cr_|WebView" | grep -v "^--" | tail -40 || true
             adb shell pidof com.herevo.app && echo "APP RUNNING" || echo "APP NOT RUNNING"
             adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime|com.herevo.app" | head -40 || true
             adb exec-out screencap -p > screen1.png
