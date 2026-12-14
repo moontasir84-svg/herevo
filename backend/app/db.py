@@ -115,6 +115,24 @@ def delete_user(uid: str) -> None:
         conn.execute("DELETE FROM users WHERE id = %s", (uid,))
 
 
+# Tables whose rows belong to one web session or account session id (the `owner` column).
+OWNER_TABLES = ("khata", "khata_consents", "reminders", "goals", "groups")
+
+
+def erase_owner(sid: str) -> dict[str, int]:
+    """Right to be forgotten for one web session or account session id ("app-..." or "acct-..."), in one transaction:
+    her sealed khata, every proof code she gave a partner (so an old code stops working at once), her reminders and
+    goals, the savings groups this phone or account ran (members, meetings, loans and cases go with them), and her web
+    user row with its sales, escalations, message log and helper inbox (cascade). Anonymous counts (cases, radar,
+    feedback, activity) hold no session id and stay. Returns how many rows were removed from each table."""
+    out: dict[str, int] = {}
+    with pool().connection() as conn:
+        for table in OWNER_TABLES:  # fixed names from the tuple above, never from input
+            out[table] = conn.execute(f"DELETE FROM {table} WHERE owner = %s", (sid,)).rowcount
+        out["users"] = conn.execute("DELETE FROM users WHERE id = %s", (user_id_for("web", sid),)).rowcount
+    return out
+
+
 # ---------- knowledge ----------
 
 def upsert_chunk(row: dict) -> None:
@@ -315,6 +333,7 @@ def purge_old_messages(days: int = 30) -> int:
         cur = conn.execute("UPDATE turns SET message = NULL, reply = NULL WHERE (message IS NOT NULL OR reply IS NOT NULL) "
                            "AND created_at < now() - make_interval(days => %s)", (days,))
         conn.execute("DELETE FROM inbox WHERE created_at < now() - make_interval(days => %s)", (days,))
+        conn.execute("DELETE FROM account_tokens WHERE created_at < now() - make_interval(days => %s)", (TOKEN_DAYS,))
         return cur.rowcount
 
 
@@ -499,10 +518,15 @@ def new_token(account_id: str) -> str:
     return token
 
 
+# A login lasts this many days on a phone. A shared phone should not stay logged in to her records for ever.
+TOKEN_DAYS = 90
+
+
 def account_for_token(token: str) -> dict | None:
     with pool().connection() as conn:
         r = conn.execute("SELECT a.id, a.display_name FROM account_tokens t JOIN accounts a ON a.id = t.account_id "
-                         "WHERE t.token_hash = %s", (_token_hash(token),)).fetchone()
+                         "WHERE t.token_hash = %s AND t.created_at > now() - make_interval(days => %s)",
+                         (_token_hash(token), TOKEN_DAYS)).fetchone()
     if not r:
         return None
     return {"id": r["id"], "name": r["display_name"]} if isinstance(r, dict) else {"id": r[0], "name": r[1]}

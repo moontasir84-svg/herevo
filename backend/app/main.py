@@ -27,7 +27,7 @@ import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from pathlib import Path
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -278,7 +278,8 @@ def _logged(tool: str, lang: str | None, country: str | None, fn):
             log.debug("activity log failed", exc_info=True)
 
 @app.post("/v1/ask")
-def ask(body: AskIn):
+def ask(body: AskIn, authorization: str | None = Header(default=None)):
+    _owner(body.session_id, authorization)  # an account's conversation memory needs its login
     country = body.country.upper()
     if country not in available_countries():
         raise HTTPException(404, f"No country pack for {country}")
@@ -371,15 +372,15 @@ def speech_to_text(body: HearIn):
 
 
 @app.get("/v1/inbox/{session_id}")
-def inbox(session_id: str):
+def inbox(session_id: str, authorization: str | None = Header(default=None)):
     """Messages from a trained helper for a woman on the website (polled by her open page)."""
+    _owner(session_id, authorization)
     rows = db.take_inbox(db.user_id_for("web", session_id))
     return {"messages": [{"id": r["id"], "case": r["escalation_id"], "text": r["text"], "quote": r["quote"],
                           "at": r["created_at"].isoformat()} for r in rows]}
 
 
 # --- Accounts (name + PIN) and chat history ----------------------------------------------------------------------
-from fastapi import Header  # noqa: E402
 
 
 class AccountIn(BaseModel):
@@ -443,9 +444,25 @@ def account_logout(authorization: str | None = Header(default=None)):
 
 @app.delete("/v1/account")
 def account_delete(authorization: str | None = Header(default=None)):
-    """Deletes her account and all her chats, for good."""
-    db.delete_account(_account(authorization)["id"])
+    """Deletes her account for good: her chats, her khata and every proof code she gave a partner, her reminders,
+    goals and groups, and the message log and sales kept under her account (see db.erase_owner)."""
+    acc = _account(authorization)
+    db.erase_owner(_sid(acc))
+    db.delete_account(acc["id"])
     return {"ok": True}
+
+
+@app.delete("/v1/me")
+def erase_me(session_id: str, authorization: str | None = Header(default=None)):
+    """Without an account: erase everything HerEvo's server keeps for this phone's session (her khata and proof
+    codes, reminders, goals, groups, sales, message log and helper inbox). With an account, use DELETE /v1/account."""
+    if not (8 <= len(session_id) <= 100):
+        raise HTTPException(422, "Bad session id")
+    if session_id.startswith("acct-"):
+        raise HTTPException(409, "Use DELETE /v1/account to delete an account")
+    if rate_limited("erase:" + session_id, 5):
+        raise HTTPException(429, "Please wait a few minutes.")
+    return {"ok": True, "erased": db.erase_owner(_owner(session_id, authorization))}
 
 
 class ChatMsg(BaseModel):
@@ -529,10 +546,11 @@ class SaleIn(BaseModel):
 
 
 @app.post("/v1/sale")
-def record_sale(body: SaleIn):
+def record_sale(body: SaleIn, authorization: str | None = Header(default=None)):
     """Her income record: a sale written down at once, no AI needed. Not understood -> ok=false (ask again)."""
     if rate_limited("sale:" + body.session_id, 60):
         raise HTTPException(429, "Too many entries. Please wait a few minutes.")
+    _owner(body.session_id, authorization)
     sale = parse_sale(body.text)
     if not sale:
         return {"ok": False}
@@ -568,8 +586,8 @@ def partner_impact(days: int = 30):
 
 
 @app.get("/v1/ledger/{session_id}")
-def ledger(session_id: str):
-    rows = db.ledger(db.user_id_for("web", session_id))
+def ledger(session_id: str, authorization: str | None = Header(default=None)):
+    rows = db.ledger(db.user_id_for("web", _owner(session_id, authorization)))
     return {"sales": rows, "total": sum(float(r["amount"]) for r in rows)}
 
 

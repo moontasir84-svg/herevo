@@ -1,0 +1,87 @@
+"""Erasure and access: deleting an account or a guest session removes everything kept under it, a partner's old
+proof code stops working, an account's records need its login, and a login does not last for ever."""
+import datetime as dt
+
+from fastapi.testclient import TestClient
+
+from app import db, khata
+from app.main import app
+
+client = TestClient(app)
+
+
+def auth(token):
+    return {"Authorization": "Bearer " + token}
+
+
+def _fill(sid):
+    """A khata entry, a partner proof, a reminder and a recorded sale under one session id. Returns the proof code."""
+    khata.add(sid, {"kind": "saving", "title": "Saved 100", "amount": 100})
+    code = khata.give_consent(sid, "Test lender", "credit")["token"]
+    khata.add_reminder(sid, dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3), "Land office", "office", None, "bn")
+    db.upsert_user(db.user_id_for("web", sid), "web", "BD", "bn")
+    db.add_sale(db.user_id_for("web", sid), {"product": "eggs", "quantity": 30, "unit": None, "amount": 390, "currency": "BDT"})
+    return code
+
+
+def _left(sid):
+    with db.pool().connection() as conn:
+        n = {t: conn.execute(f"SELECT count(*) AS n FROM {t} WHERE owner = %s", (sid,)).fetchone()["n"]
+             for t in db.OWNER_TABLES}
+        n["users"] = conn.execute("SELECT count(*) AS n FROM users WHERE id = %s",
+                                  (db.user_id_for("web", sid),)).fetchone()["n"]
+        n["sales"] = conn.execute("SELECT count(*) AS n FROM sales WHERE user_id = %s",
+                                  (db.user_id_for("web", sid),)).fetchone()["n"]
+    return n
+
+
+def test_deleting_an_account_erases_her_khata_and_kills_her_proof_codes():
+    r = client.post("/v1/account", json={"name": "Rina Test", "pin": "2468", "create": True}).json()
+    sid, token = r["sid"], r["token"]
+    code = _fill(sid)
+    other = "app-other-phone-0001"
+    other_code = _fill(other)
+    assert client.get(f"/v1/proof/{code}").json()["active"] is True
+
+    assert client.delete("/v1/account", headers=auth(token)).json() == {"ok": True}
+
+    assert client.get(f"/v1/proof/{code}").status_code == 404           # the lender's old code is dead at once
+    assert all(v == 0 for v in _left(sid).values())
+    assert client.get("/v1/account", headers=auth(token)).status_code == 401
+    assert client.get(f"/v1/proof/{other_code}").json()["active"] is True  # nobody else's record is touched
+    assert _left(other)["khata"] == 1 and _left(other)["sales"] == 1
+
+
+def test_a_guest_can_erase_what_the_server_keeps_for_her_phone():
+    sid = "app-guest-erase-0001"
+    code = _fill(sid)
+    r = client.delete("/v1/me", params={"session_id": sid})
+    assert r.status_code == 200 and r.json()["erased"]["khata"] == 1 and r.json()["erased"]["users"] == 1
+    assert all(v == 0 for v in _left(sid).values())
+    assert client.get(f"/v1/proof/{code}").status_code == 404
+    assert client.get("/v1/khata", params={"session_id": sid}).json()["entries"] == []
+
+
+def test_an_account_session_cannot_be_erased_or_read_without_its_login():
+    r = client.post("/v1/account", json={"name": "Amina Test", "pin": "1357", "create": True}).json()
+    sid = r["sid"]
+    _fill(sid)
+    assert client.delete("/v1/me", params={"session_id": sid}).status_code == 409
+    assert client.get(f"/v1/ledger/{sid}").status_code == 401
+    assert client.get(f"/v1/inbox/{sid}").status_code == 401
+    assert client.post("/v1/sale", json={"session_id": sid, "text": "sold 10 eggs for 150 taka"}).status_code == 401
+    assert client.post("/v1/ask", json={"session_id": sid, "text": "hello", "country": "BD"}).status_code == 401
+    # with her login it works
+    assert client.get(f"/v1/ledger/{sid}", headers=auth(r["token"])).json()["total"] == 390
+    assert client.get(f"/v1/inbox/{sid}", headers=auth(r["token"])).status_code == 200
+
+
+def test_a_login_expires():
+    r = client.post("/v1/account", json={"name": "Lucia Test", "pin": "9753", "create": True}).json()
+    assert client.get("/v1/account", headers=auth(r["token"])).status_code == 200
+    with db.pool().connection() as conn:
+        conn.execute("UPDATE account_tokens SET created_at = now() - make_interval(days => %s)", (db.TOKEN_DAYS + 1,))
+    assert client.get("/v1/account", headers=auth(r["token"])).status_code == 401
+    db.purge_old_messages(30)
+    with db.pool().connection() as conn:
+        assert conn.execute("SELECT count(*) AS n FROM account_tokens").fetchone()["n"] == 0
