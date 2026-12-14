@@ -4,7 +4,9 @@ const fs = require('fs');
 const B = 'https://herevo.onrender.com';
 const marks = {};
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const ONLY = (process.env.SCENES || '').split(',').filter(Boolean);
 async function scene(name, fn){
+  if (ONLY.length && !ONLY.includes(name)) return;
   const b = await chromium.launch();
   const ctx = await b.newContext({viewport:{width:390, height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true,
     colorScheme:'dark', locale:'bn-BD', recordVideo:{dir:'raw', size:{width:780, height:1688}}});
@@ -30,7 +32,7 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
     await go(p, '#chat'); m.mark('start');
     const f = field(p); await f.click(); await f.type('আমার স্বামী মারা গেছেন। দুই ছেলে আর এক মেয়ে আছে। দেবর বলছে মেয়েরা জমি পায় না।', {delay:45});
     await p.keyboard.press('Enter');
-    await p.locator('.msg.herevo .bub p').last().waitFor({timeout:90000}); await wait(2500);
+    await p.locator('text=এই উত্তর কেন?').last().waitFor({timeout:90000}); await wait(2500);
     await scrollBy(p, 500); await wait(1500);
     const why = p.locator('text=এই উত্তর কেন?').last(); if (await why.isVisible().catch(() => false)) { await why.click(); await wait(1000); await scrollBy(p, 400); }
     await wait(3000); m.mark('end');
@@ -44,7 +46,8 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
   });
   await scene('s4', async (p, m) => {
     await go(p, '#lens'); m.mark('start'); await wait(800);
-    await p.click('#view button:has-text("হেবা দলিলের খসড়া")'); await wait(7000);
+    await p.click('#view button:has-text("হেবা দলিলের খসড়া")');
+    await p.locator('text=সই করবেন না').first().waitFor({timeout:90000}); await wait(3000);
     await scrollBy(p, 450); await wait(3500); m.mark('end');
   });
   await scene('s5', async (p, m) => {
@@ -53,7 +56,7 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
     m.mark('opening');
     const f = field(p); await f.click(); await f.type('আমার স্বামীর জমিতে আইন অনুযায়ী আমার অংশ আছে। আমি লিগ্যাল এইডে যাব।', {delay:45});
     await p.keyboard.press('Enter');
-    await p.locator('.bub.them').nth(1).waitFor({timeout:90000}); await wait(2000); await scrollBy(p, 600); await wait(4000); m.mark('end');
+    await p.waitForFunction(() => [...document.querySelectorAll('.bub.them')].filter((b) => b.innerText.trim().length > 30).length >= 2, null, {timeout:90000}); await wait(2000); await scrollBy(p, 600); await wait(4000); m.mark('end');
   });
   await scene('s6', async (p, m) => {
     await go(p, '#sense'); await wait(4000); m.mark('start');
@@ -61,5 +64,5 @@ const field = (p) => p.locator('#view textarea:visible, #view input[type="text"]
     await wait(3500); await scrollBy(p, 650); await wait(4000); m.mark('end');
   });
   await scene('s7', async (p, m) => { await go(p, '#safety'); m.mark('start'); await wait(4000); await scrollBy(p, 400); await wait(3000); m.mark('end'); });
-  fs.writeFileSync('raw/marks.json', JSON.stringify(marks, null, 1));
+  fs.writeFileSync(`raw/marks${ONLY.length ? '-' + ONLY.join('-') : ''}.json`, JSON.stringify(marks, null, 1));
 })();

@@ -3,6 +3,11 @@ name: film
 # "video-assets" pre-release (never the latest app release). Run by hand.
 on:
   workflow_dispatch:
+    inputs:
+      scenes:
+        description: "Scenes to film again, e.g. s2,s4 (empty: all)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -18,7 +23,7 @@ jobs:
           sudo apt-get install -y -q fonts-noto-core >/dev/null 2>&1 || true
           cd .github/scripts && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
           cd ../.. && curl -s -o /dev/null --max-time 120 https://herevo.onrender.com/health
-          node .github/scripts/film.js
+          SCENES='${{ inputs.scenes }}' node .github/scripts/film.js
       - run: |
           B=https://herevo.onrender.com
           python3 - <<'PY'
@@ -26,7 +31,7 @@ jobs:
           lines = json.load(open('.github/video/narration.json'))
           OPEN = subprocess.run(["curl", "-s", "https://herevo.onrender.com/v1/scenarios?lang=bn"], capture_output=True, text=True).stdout
           opening = [s for s in json.loads(OPEN)["scenarios"] if s["id"] == "inlaw_land"][0]["opening"]
-          jobs = [(f"n_{k}", text, "en", "her") for k, text in lines.items()] + [("devor", opening, "bn", "man")]
+          jobs = [("devor", opening, "bn", "man")]  # the English voice-over is stored already
           for name, text, lang, voice in jobs:
               body = json.dumps({"text": text, "lang": lang, "session_id": "film-voiceover-01", "voice": voice})
               for attempt in range(5):  # the free voice allows only a few requests a minute
