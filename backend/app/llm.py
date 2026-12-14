@@ -267,8 +267,11 @@ class ClaudeLLM:
                  temperature: float = 0.4) -> dict:
         content = [{"type": "image", "source": {"type": "base64", "media_type": p["mime"], "data": p["image"]}}
                    if "image" in p else {"type": "text", "text": p["text"]} for p in parts]
+        # `temperature` stays in the signature for Gemini, but is not sent to Claude: current Claude models
+        # (Claude Haiku 5.5, the default here) reject any temperature other than 1 with a 400. The tool schema and the
+        # system prompt keep the answer on track instead.
         msg = self.client.messages.create(
-            model=self.model, max_tokens=max(self.max_tokens, 2000), temperature=temperature, timeout=seconds,
+            model=self.model, max_tokens=max(self.max_tokens, 2000), timeout=seconds,
             system=system, tools=[{"name": tool, "description": "Give your answer.", "input_schema": schema}],
             tool_choice={"type": "tool", "name": tool}, messages=[{"role": "user", "content": content}])
         for block in msg.content:
