@@ -48,7 +48,6 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         web = new WebView(this);
-        web.setBackgroundColor(getColor(R.color.nav_bar));
         setContentView(web);
 
         WebSettings s = web.getSettings();
