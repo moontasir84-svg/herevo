@@ -211,7 +211,7 @@ SAMPLE_READINGS: dict[str, dict] = {}  # filled from samples.json at the end of 
 
 SCENARIOS: dict[str, dict] = {
     "inlaw_land": {
-        "country": "BD", "tone": "land",
+        "voice": "man", "country": "BD", "tone": "land",
         "title": {"bn": "দেবর জমির ভাগ দিচ্ছে না", "en": "Brother-in-law refuses my land share"},
         "role": {"bn": "করিম, আপনার দেবর", "en": "Karim, your brother-in-law"},
         "setting": {"bn": "উঠানে, পরিবারের সামনে", "en": "In the courtyard, in front of the family"},
@@ -245,7 +245,7 @@ SCENARIOS: dict[str, dict] = {
                 "en": "Wife: 1/8 with children; a brother gets nothing while there is a son (Muslim inheritance law)"},
     },
     "land_office": {
-        "country": "BD", "tone": "money",
+        "voice": "man", "country": "BD", "tone": "money",
         "title": {"bn": "ভূমি অফিসে ঘুষ চাইছে", "en": "Land office clerk asks for a bribe"},
         "role": {"bn": "ভূমি অফিসের কেরানি", "en": "Clerk at the land office"},
         "setting": {"bn": "এসি ল্যান্ড অফিসের ডেস্কে", "en": "At the AC Land office desk"},
@@ -277,7 +277,7 @@ SCENARIOS: dict[str, dict] = {
                 "en": "Mutation fee Tk 1,170 total, paid online with a receipt · Land hotline 16122"},
     },
     "salish": {
-        "country": "BD", "tone": "rights",
+        "voice": "man", "country": "BD", "tone": "rights",
         "title": {"bn": "সালিশে খোরপোষ ও দেনমোহর", "en": "Maintenance and dower at the salish"},
         "role": {"bn": "ইউনিয়ন পরিষদের চেয়ারম্যান", "en": "The Union Parishad chairman"},
         "setting": {"bn": "ইউনিয়ন পরিষদের সালিশে, স্বামীর পরিবার উপস্থিত",
@@ -312,7 +312,7 @@ SCENARIOS: dict[str, dict] = {
                 "en": "Prompt dower is owed on demand · Arbitration Council (Muslim Family Laws Ordinance 1961) · Family Court fee Tk 200"},
     },
     "dowry": {
-        "country": "BD", "tone": "safety",
+        "voice": "woman", "country": "BD", "tone": "safety",
         "title": {"bn": "শাশুড়ি যৌতুক চাইছেন", "en": "Mother-in-law demands dowry"},
         "role": {"bn": "আপনার শাশুড়ি", "en": "Your mother-in-law"},
         "setting": {"bn": "শ্বশুরবাড়িতে, রান্নাঘরে", "en": "At your in-laws' house, in the kitchen"},
@@ -344,7 +344,7 @@ SCENARIOS: dict[str, dict] = {
                 "en": "Demanding dowry is a crime (Dowry Prohibition Act 2018) · Helpline 109 · Emergency 999"},
     },
     "ke_home": {
-        "country": "KE", "tone": "land",
+        "voice": "man", "country": "KE", "tone": "land",
         "title": {"bn": "কেনিয়া: শ্বশুরপক্ষ বাড়ি দখল করতে চায়", "en": "Kenya: in-laws want to take the family home"},
         "role": {"bn": "আপনার ভাসুর, জোসেফ", "en": "Joseph, your husband's elder brother"},
         "setting": {"bn": "আপনার বাড়ির সামনে, গ্রামের চিফ উপস্থিত", "en": "Outside your home, the village chief present"},
@@ -364,7 +364,7 @@ SCENARIOS: dict[str, dict] = {
         "law": {"en": "Law of Succession Act (Cap 160), s.45 intermeddling · Matrimonial Property Act 2013 · FIDA Kenya"},
     },
     "mx_ejido": {
-        "country": "MX", "tone": "land",
+        "voice": "man", "country": "MX", "tone": "land",
         "title": {"bn": "মেক্সিকো: এহিদোর জমি ছেলেকে দিতে চায়", "en": "Mexico: the ejido wants to give my parcel to my son"},
         "role": {"bn": "কমিসারিয়াদো এহিদাল", "en": "The comisariado ejidal"},
         "setting": {"bn": "এহিদোর সভায়", "en": "At the ejido assembly"},
@@ -389,7 +389,7 @@ def scenario_list(lang: str) -> list[dict]:
     out = []
     for sid, s in SCENARIOS.items():
         pick = lambda d: d.get(lang) or d.get("en") or ""  # noqa: E731
-        out.append({"id": sid, "country": s["country"], "tone": s["tone"], "title": pick(s["title"]),
+        out.append({"id": sid, "voice": s.get("voice", "man"), "country": s["country"], "tone": s["tone"], "title": pick(s["title"]),
                     "role": pick(s["role"]), "setting": pick(s["setting"]), "goal": pick(s["goal"]),
                     "opening": pick(s["opening"]), "law": pick(s["law"])})
     return out

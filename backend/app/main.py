@@ -272,6 +272,7 @@ class SpeakIn(BaseModel):
     text: str = Field(min_length=1, max_length=1500)
     lang: str = Field(default="bn", max_length=5)
     session_id: str = Field(default="anon-000", min_length=8, max_length=100)
+    voice: str = Field(default="her", pattern=r"^(her|man|woman)$")  # who is speaking (a practice talk's other person)
 
 
 _tts_cache: dict[tuple[str, str], bytes] = {}
@@ -279,15 +280,16 @@ _tts_cache: dict[tuple[str, str], bytes] = {}
 
 @app.post("/v1/tts")
 def tts(body: SpeakIn):
-    """Read an answer aloud (WAV) for browsers that have no voice for her language, such as Bangla on Windows.
-    Every clip is kept in the database, so the same sentence never spends the daily voice limit twice."""
+    """Read aloud (WAV) in HerEvo's natural voice, or a man's or woman's voice for the other person in a practice
+    talk. Every clip is kept in the database, so the same sentence never spends the daily voice limit twice."""
     import hashlib
 
     from fastapi.responses import Response
 
     from .speech import get_speech
     text = " ".join(body.text.split())
-    key = hashlib.sha1(f"{body.lang}|{text}".encode()).hexdigest()
+    who = "" if body.voice == "her" else f"{body.voice}|"  # HerEvo's own clips keep their old keys
+    key = hashlib.sha1(f"{who}{body.lang}|{text}".encode()).hexdigest()
     wav = _tts_cache.get(key)
     if wav is None:
         try:
@@ -299,7 +301,7 @@ def tts(body: SpeakIn):
             raise HTTPException(429, "Too many voice requests. Please wait a few minutes.")
         sp = get_speech()
         speak = getattr(sp, "speak_wav", None)
-        wav = speak(text, body.lang) if speak else None
+        wav = speak(text, body.lang, body.voice) if speak else None
         if not wav:
             resting = bool(sp and getattr(sp, "resting", lambda: False)())
             raise HTTPException(503, "resting" if resting else "Voice is not available right now.")

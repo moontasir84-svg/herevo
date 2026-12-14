@@ -203,7 +203,18 @@ public class MainActivity extends Activity {
             if (!ttsReady) return false;
             tts.setLanguage(locale(lang));
             tts.setSpeechRate(0.95f);
+            tts.setPitch(1.0f);
             return tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "herevo") == TextToSpeech.SUCCESS;
+        }
+
+        /** The same, with a pitch: lower for a man in a practice talk (0.7), 1.0 for HerEvo herself. */
+        @JavascriptInterface public boolean speakAs(String text, String lang, float pitch) {
+            if (!ttsReady) return false;
+            tts.setLanguage(locale(lang));
+            tts.setSpeechRate(0.95f);
+            tts.setPitch(Math.max(0.5f, Math.min(1.5f, pitch)));
+            boolean ok = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "herevo") == TextToSpeech.SUCCESS;
+            return ok;
         }
 
         @JavascriptInterface public void stop() { if (tts != null) tts.stop(); }

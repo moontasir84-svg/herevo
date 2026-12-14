@@ -88,7 +88,7 @@ def test_a_voice_clip_is_made_once_and_kept(monkeypatch):
     class FakeVoice:
         calls = 0
 
-        def speak_wav(self, text, lang):
+        def speak_wav(self, text, lang, voice="her"):
             FakeVoice.calls += 1
             return b"RIFF-fake-wav"
 
@@ -104,11 +104,36 @@ def test_a_voice_clip_is_made_once_and_kept(monkeypatch):
     assert FakeVoice.calls == 1
 
 
+def test_the_other_person_in_a_practice_talk_has_their_own_voice(monkeypatch):
+    from app import main, speech, tools
+
+    asked = []
+
+    class FakeVoice:
+        def speak_wav(self, text, lang, voice="her"):
+            asked.append(voice)
+            return f"RIFF-{voice}".encode()
+
+        def resting(self):
+            return False
+
+    monkeypatch.setattr(speech, "get_speech", lambda: FakeVoice())
+    main._tts_cache.clear()
+    line = {"text": "জমি পরিবারের, ভাবি।", "lang": "bn", "session_id": "voice-test-0003"}
+    assert client.post("/v1/tts", json={**line, "voice": "man"}).content == b"RIFF-man"
+    assert client.post("/v1/tts", json=line).content == b"RIFF-her"  # the same words in HerEvo's voice: a new clip
+    assert asked == ["man", "her"]
+    assert client.post("/v1/tts", json={**line, "voice": "robot"}).status_code == 422
+    voices = {s["id"]: s["voice"] for s in tools.scenario_list("bn")}
+    assert voices["inlaw_land"] == "man" and voices["dowry"] == "woman"  # দেবর is a man, the mother-in-law a woman
+    assert speech.GeminiSpeech.VOICES["man"] != speech.GeminiSpeech.VOICES["her"]
+
+
 def test_a_resting_voice_says_so(monkeypatch):
     from app import main, speech
 
     class Tired:
-        def speak_wav(self, text, lang):
+        def speak_wav(self, text, lang, voice="her"):
             return None
 
         def resting(self):

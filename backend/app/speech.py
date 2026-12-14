@@ -120,12 +120,16 @@ class GeminiSpeech:
         """True while every voice model has said its quota is used up; we stop asking for a while."""
         return time.monotonic() < self.__dict__.get("_rest_until", 0.0)
 
-    def speak_wav(self, text: str, language: str) -> bytes | None:
+    # Who is speaking: HerEvo herself (a warm woman's voice), or the other person in a practice talk.
+    VOICES = {"her": "Kore", "man": "Orus", "woman": "Gacrux"}
+
+    def speak_wav(self, text: str, language: str, voice: str = "her") -> bytes | None:
         if self.resting():
             return None
+        name = self.VOICES.get(voice, self.VOICES["her"])
         body = {"contents": [{"parts": [{"text": text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
-                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}}}
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": name}}}}}
         tried = quota = 0
         for model in self._tts_models()[:4]:
             tried += 1
