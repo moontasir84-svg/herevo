@@ -333,6 +333,8 @@ def tts(body: SpeakIn):
             db.tts_put(key, body.lang, wav)
         except Exception:  # noqa: BLE001
             pass
+    from .speech import clean_wav
+    wav = clean_wav(wav)  # clips stored before 14 Dec carried a label that played as static
     if len(_tts_cache) > 200:
         _tts_cache.clear()
     _tts_cache[key] = wav

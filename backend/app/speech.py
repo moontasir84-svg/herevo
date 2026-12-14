@@ -148,6 +148,11 @@ class GeminiSpeech:
             except (KeyError, IndexError, ValueError):
                 continue
             self._tts_model = model
+            if pcm[:4] == b"RIFF":
+                # Google now sends a whole WAV file with Content Credentials (C2PA: "Created by Google Generative
+                # AI", SynthID) after the sound. Pass it on untouched: players skip the label, and the clip keeps
+                # its AI provenance. Wrapping it again played the label as static at the end of every line.
+                return pcm
             rate = 24000
             m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
             if m:
@@ -156,6 +161,13 @@ class GeminiSpeech:
         if tried and quota == tried:
             self._rest_until = time.monotonic() + 120  # every model is out of quota: stop asking for two minutes
         return None
+
+
+def clean_wav(wav: bytes) -> bytes:
+    """A clip stored before the fix above is Google's WAV inside our own header: hand out the inner file."""
+    if wav[:4] == b"RIFF" and wav[44:48] == b"RIFF":
+        return wav[44:]
+    return wav
 
 
 def pcm_to_wav(pcm: bytes, rate: int = 24000) -> bytes:

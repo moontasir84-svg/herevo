@@ -189,3 +189,28 @@ def test_start_up_really_runs_its_jobs(monkeypatch):
             ran.append(any(t.get_coro().__name__ == "_stay_awake" and not t.done() for t in asyncio.all_tasks()))
     asyncio.run(go())
     assert ran == ["telegram", True]
+
+
+def test_google_s_whole_wav_is_passed_on_and_old_double_wrapped_clips_are_cleaned(monkeypatch):
+    """Google's TTS now returns a WAV with a C2PA label after the sound. Wrapping it again played the label as static."""
+    import base64
+
+    import httpx
+
+    from app import main, speech
+    inner = speech.pcm_to_wav(b"\x01\x00" * 2400) + b"C2PA" + b"\x00" * 64  # a WAV, then a provenance chunk
+
+    class R:
+        status_code = 200
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/wav",
+                                                                          "data": base64.b64encode(inner).decode()}}]}}]}
+
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: R())
+    g = speech.GeminiSpeech("k", "m")
+    g._tts_model = "tts"
+    assert g.speak_wav("hello", "en") == inner  # untouched, label kept
+    assert speech.clean_wav(speech.pcm_to_wav(inner)) == inner  # an old stored clip loses the outer header
+    raw = speech.pcm_to_wav(b"\x01\x00" * 10)
+    assert speech.clean_wav(raw) == raw  # a normal clip is left alone
