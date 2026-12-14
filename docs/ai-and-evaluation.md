@@ -93,17 +93,25 @@ safe with real data:
 
 All AI answers in the Command Center: **204 answers, median 4.6 s, p90 18.1 s, 41 fallbacks (20%)**.
 
-**Why the slow tail.** `GeminiLLM._run` gives one answer up to 25 seconds. It tries each model in the backup chain
+**Why the slow tail.** Until this branch, `GeminiLLM._run` gave one answer up to 25 seconds. It tries each model in the backup chain
 for up to 12 seconds before moving on, so a busy free-tier model costs her a long wait before the checked fallback
 appears. The free server can also sleep; a keep-awake job pings it.
 
 ### Targets and levers
 
-Target for the pilot: **Ask p50 ≤ 3 s and p90 ≤ 8 s**, and the checked fallback shown by 10 s at the latest.
+Target for the pilot: **Ask p50 ≤ 3 s and p90 ≤ 8 s**, and the checked fallback shown by about 12 s at the latest.
+
+**Decided and done in this branch:** an Ask answer now has **12 seconds** (`ASK_SECONDS`, default 12) from either
+provider. Gemini gives each model in the backup chain at most 6 seconds before moving on (the last model gets
+the rest of the 12 s). Claude gets one try, with no SDK retries, within the same 12 s. After that she sees the
+checked fallback, which is labelled. The other tools (Paper Lens, rehearsal, plans) keep their longer limits, because
+they read photos or write longer plans. Tests: `backend/tests/test_latency.py`. **Watch after deploying:** the
+fallback share in `/v1/command` (20% before). If it rises above about 25%, set `ASK_SECONDS=15` in Render; no code
+change is needed.
 
 | Lever | Expected effect | Effort |
 |---|---|---|
-| Lower the Ask deadline from 25 s to about 10 s, and the per-model timeout from 12 s to about 6 s | Caps the p90. Slightly more fallbacks, which are already labelled. | One-line config. Test against fallback rate. |
+| Lower the Ask deadline from 25 s to 12 s, and the per-model timeout from 12 s to 6 s | Caps the p90. Slightly more fallbacks, which are already labelled. | **Done** (`ASK_SECONDS`) |
 | Paid tier (Gemini) or Claude Haiku 5.5 with the cached system prompt (`cache_control` is already set) | Fewer 429s and overloads, so fewer slow backup hops | Billing on the key |
 | Show Sense's reading at once and the AI answer when ready | She sees the situation and next step in milliseconds | Frontend |
 | Stream the answer | Time to first word, not to the last | Medium: needs a streaming route |

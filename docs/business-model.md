@@ -65,7 +65,7 @@ example, a Sanchay Sathi group exporting to a member's khata), not to replace th
 
 | Stream | Who pays | Price hypothesis | Why they would pay | Validation needed |
 |---|---|---|---|---|
-| **Programme licence** (first) | NGO or MFI running savings groups | US$3 per active woman per year (test US$1.5–4) | Less paper and officer time per meeting; digital books; outcome counts for donors (`/v1/impact`) | 2–3 group pilot: time saved per meeting, unassisted completion, officer feedback |
+| **Programme licence** (first) | NGO or MFI running savings groups | US$3 per active woman per year (test US$1.5–4) | Less paper and officer time per meeting; digital books; outcome counts for donors (`/v1/impact`) | 2–3 group pilot: time saved per meeting, unassisted completion, officer feedback. The officer follows each group with the leader's code (Programme → Follow a group). |
 | **Proof fee** (second) | Lender or MFI credit team | Per opened proof she chose to share (test US$0.25–1) | A seal-checked savings and repayment history for a woman with no credit file | Lender letter of interest; later, whether proofs predict repayment |
 | **Pilot grants** | Donors, foundations | Per pilot | Women's financial inclusion and GBV-safety outcomes | Pilot design and scorecard (briefing pp. 33–34) |
 | **Diaspora sponsorship** (NRB) | Non-resident Bangladeshis | Sponsor a village's groups | Home-district impact | One sponsor pledge |
@@ -86,8 +86,10 @@ tool schema are about 8,400 characters, five retrieved passages are added, and r
 | **AI + speech per month** | **≈ US$0.02** | **≈ US$0.09** | **≈ US$0.36** | |
 | **Per year** | ≈ US$0.22 | ≈ US$1.10 | ≈ US$4.30 | |
 
-Fixed hosting for a pilot: a Render Starter web service (US$7/month) plus Basic Postgres (US$6–19/month), so
-**US$13–26 per month** ([Render pricing](https://render.com/pricing)). HerEvo Sense runs on the phone at no
+Fixed hosting for a pilot: a Render Starter web service (US$7/month) plus a paid Postgres with backups, for example
+Render Basic Postgres (US$6–19/month), so about **US$13–26 per month** ([Render pricing](https://render.com/pricing)).
+Today the database runs on Supabase's free plan (see the [system overview](system-overview.md)); a pilot with real
+data needs a paid plan with backups on either host. HerEvo Sense runs on the phone at no
 per-message cost.
 
 **What this shows.**

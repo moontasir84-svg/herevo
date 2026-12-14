@@ -8,7 +8,7 @@ Companion documents: [business model and global readiness](business-model.md) an
 ## 1. The system in one picture
 
 ```
- her phone (PWA or Android WebView)                     HerEvo API (FastAPI, one container on Render)
+ her phone (PWA or Android WebView)                     HerEvo API (FastAPI, Docker on Render, Oregon) 
  ┌──────────────────────────────────────┐               ┌─────────────────────────────────────────────────────┐
  │ web/app.html  one-file app, 4 langs  │  HTTPS JSON   │ main.py      routes, rate limits, ownership checks   │
  │ sw.js         offline shell + packs  │ ────────────► │ pipeline.py  safety → Sense → retrieval → AI → check │
@@ -20,8 +20,17 @@ Companion documents: [business model and global readiness](business-model.md) an
             │ helper replies (polled)                   └──────────────┬──────────────────────────────────────┘
  Telegram helpers' group ◄──── alerts.py / channels/telegram.py        │ SQL (psycopg pool)
                                                                        ▼
-                                                    PostgreSQL + pgvector (Render managed database)
+                                                    PostgreSQL 15+ with pgvector (managed: Supabase)
 ```
+
+**Stack.** Python FastAPI in one Docker container on Render (`render.yaml`: Oregon region, because Gemini refuses
+Render's Singapore servers). The database is **PostgreSQL with the `pgvector` extension**, reached through
+`psycopg` 3 with a connection pool. The deploy guide ([`backend/README.md`](../backend/README.md)) puts it on
+**Supabase** (Singapore region, session pooler), because the free plan includes pgvector. The live `DATABASE_URL` is a
+secret in the Render dashboard; check its host there to confirm. Both Supabase and Render Postgres encrypt disks and
+backups with AES-256 ([Supabase security](https://supabase.com/security),
+[Render docs](https://render.com/docs/postgresql-creating-connecting)). Search uses Postgres full text plus pgvector
+similarity in the same database, so there is no separate search or vector service.
 
 One container serves the API and the web app (`/`, `/app`, `/chat`). The Android app is a WebView around the same
 page with native microphone, camera and dialler hand-offs. Every push to `main` redeploys the live site.
@@ -61,6 +70,7 @@ Schema: [`backend/db/schema.sql`](../backend/db/schema.sql). It is idempotent an
 | `khata_consents` | partner proof codes: partner, purpose, expiry, revoked flag, view count | Yes | Until erased | Revoke stops it. Erasure deletes it (new). |
 | `reminders`, `goals` | dates she must not miss; her goals and steps | Yes | Until erased | Account deletion or guest erase (new) |
 | `groups` (+ members, meetings, loans, events, cases) | savings-group books kept by the phone that runs the group | Yes (member names) | Until erased | Group delete, or erasure of the owner (new) |
+| `group_invites`, `group_links` (new) | a leader's one-time partner code (hash only, 7 days); which partner accounts follow a group | Partner's account id | Until the leader ends it | Leader ends it, group delete, or the partner's account deletion |
 | `users` | salted hash of channel id, country, language, consent; Telegram chat id for replies | Pseudonymous | Until erased | Telegram `/delete`, erasure (new) |
 | `turns` | AI audit log: intent, safety, cited ids, model, latency; message and reply text | Text: yes | **Text purged after 30 days** | Purge job, erasure (cascade) |
 | `sales`, `escalations`, `inbox` | income records, safety escalations, helper replies | Yes | Inbox 30 days; others until erased | Erasure (cascade from `users`) |
@@ -97,18 +107,35 @@ Tests: [`backend/tests/test_privacy.py`](../backend/tests/test_privacy.py). The 
   (`config.check_safe`).
 - Helper messages are screened before she sees them. Quick exit replaces the page and clears `sessionStorage`.
 
+### Decided and fixed in this branch (second round)
+
+- **Phone-number key moved out of the database.** Set `CONTACT_KEY` as an environment secret (Render generates one
+  from `render.yaml`). New fingerprints use it. An existing account's fingerprint is re-keyed the next time she logs
+  in with her phone or email and PIN; the number is never stored, so there is no other way to re-key it.
+  `db.legacy_contact_keys()` counts accounts still on the old key. At 0, delete the `contact` row from
+  `app_secrets`. Without `CONTACT_KEY`, nothing changes. **Never change or lose `CONTACT_KEY` once set:** phone logins
+  would stop working (name logins would still work).
+- **"Encrypted and keyed to her PIN" is now true where a PIN guards data: the private diary.** It is AES-GCM encrypted on
+  her phone with a key made from her diary PIN (PBKDF2-SHA256, 210,000 rounds, random salt). No PIN hash is stored any
+  more; the old unsalted hash could be reversed in milliseconds. An older diary is moved to encryption the first time
+  she opens it. A 4-digit PIN has only 10,000 choices, so this stops a casual look at the phone's storage, not a
+  forensic expert. Server records cannot be keyed to her PIN: partners must check a proof without it, and guests have
+  no PIN. **Corrected wording for the briefing:** "Records are encrypted at rest (AES-256) by the database host. Her
+  private diary is encrypted on her phone with a key made from her PIN. Phone numbers are kept only as a keyed
+  fingerprint whose key is held outside the database. Only aggregated counts leave the records service."
+- **Partner access with consent.** See section 4.
+
 ### Gaps to close before real women use it
 
-These are known and not fixed in this branch. Each needs a decision or a migration.
+These are known and still open. Each needs a decision or a migration.
 
 | Gap | Risk | Recommendation |
 |---|---|---|
-| The HMAC key for phone/email fingerprints is stored in the **same database** (`app_secrets`) | Anyone with a database dump also has the key. Phone numbers are a small space, so they can be recovered by brute force. | Move the key to an environment secret (for example `CONTACT_KEY`). Re-key existing fingerprints in a one-off migration. |
 | 4–6 digit PINs | An offline attack on a stolen database can try all 10⁶ PINs per account | Keep the online limit, add a lockout that survives a restart (stored in Postgres), and offer a longer passphrase |
 | Rate limits are in memory and per process | They reset on every deploy or restart. Without `--proxy-headers` in the Dockerfile, IP-based limits (Sense, LLM check) see Render's proxy address, so all users share one bucket. | Move limits to Postgres or Redis. Run uvicorn with `--proxy-headers --forwarded-allow-ips` set to Render's proxy. |
-| Khata entries, her own words in `said`, and chat text are stored as plain text (encrypted at rest only by the provider's disk) | The briefing says "records are encrypted and keyed to her PIN". **The code does not do this.** | Either correct the claim, or add field-level encryption for `said` and chat text (a server key, envelope-encrypted per account). |
+| Khata entries, her own words in `said`, and chat text are plain text inside the database (the disk and backups are AES-256 encrypted by the host) | Someone with database access can read them | Before real data: field-level encryption of `said` and chat text with a key held outside the database, like `CONTACT_KEY` |
 | The guest session id sits in `localStorage` and travels as a URL query on GET and DELETE | It can appear in server access logs. Anyone holding the unlocked phone holds the record. | Send it in a header. Offer a PIN lock for guest data, or encourage an account. |
-| Bangladesh's Personal Data Protection Ordinance 2025 requires explicit consent, classes personal data, and keeps "confidential/restricted" data in the country | The server and database run outside Bangladesh, on Render. The briefing planned a move to Render's US Oregon region. | Classify khata and health data. Decide hosting with the pilot partner and counsel before real data. |
+| Bangladesh's Personal Data Protection Ordinance 2025 requires explicit consent, classes personal data, and keeps "confidential/restricted" data in the country | The server runs outside Bangladesh (Render, US Oregon), and the database too (Supabase, Singapore, per the deploy guide). | Classify khata and health data. Decide hosting with the pilot partner and counsel before real data. |
 
 ## 4. Sidebar review
 
@@ -135,9 +162,15 @@ partner login. On a shared phone they also show that the phone runs HerEvo.
 
 **Missing or misleading:**
 
-1. **No real partner login.** "Expert & Partner Portal" and "Programme" show the groups owned by *this* phone or
-   account (`_owner`). An NGO officer cannot see the groups she supports. A real NGO buyer needs organisation accounts
-   with roles (officer, supervisor) and consent-scoped access. This is the biggest product gap for the business model.
+1. **Partner access: fixed in this branch, first version.** Before, "Portal" and "Programme" showed only the groups
+   owned by *this* phone or account, so an NGO officer could not see the groups she supports. Now a group's leader
+   opens the group, writes the partner's name and makes a one-time code (`HG-XXXX-XXXX`, 7 days, only its hash is
+   stored). The officer, logged in to an account, enters it under **Programme → Follow a group**. The group then
+   appears in her Programme (numbers only, marked "Followed", books not openable) and its cases in her Portal,
+   **without member names**; she can add notes and move a case on. The leader sees every partner and can end access
+   at once. Deleting either side's account removes the link. Tests: `backend/tests/test_partners.py`.
+   Still missing for a large NGO: organisation accounts with roles (officer, supervisor), and one officer handing a
+   group to another.
 2. **Income record (`#money`) is not in the sidebar.** It is reachable from Home and Ask. Merge it into My khata
    rather than adding a link.
 3. **Privacy & my data.** Erasure now lives in the account sheet. A short "What HerEvo keeps about me" page linked
