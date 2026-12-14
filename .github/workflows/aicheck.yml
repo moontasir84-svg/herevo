@@ -18,3 +18,6 @@ jobs:
           echo "== ask en"; ask '{"session_id":"aicheck-en-0001","country":"BD","text":"My husband died. What is my share of the land?"}'
           echo "== ask sw"; ask '{"session_id":"aicheck-sw-0001","country":"KE","text":"Majani ya mahindi yanageuka manjano, nifanye nini?"}'
           echo "== ask es"; ask '{"session_id":"aicheck-es-0001","country":"MX","text":"Mi esposo murió. ¿Cuál es mi parte de la parcela?"}'
+          echo "== about en"; ask '{"session_id":"aicheck-about-0001","country":"BD","text":"What is HerEvo?"}'
+          echo "== about bn"; ask '{"session_id":"aicheck-about-0002","country":"BD","lang":"bn","text":"HerEvo কী?"}'
+          echo "== free en"; ask '{"session_id":"aicheck-about-0003","country":"KE","text":"Is HerEvo free?"}'
