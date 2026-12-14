@@ -30,7 +30,7 @@ meeting, chat           what to record, amounts      voice, append-only         
 | [`web/`](web/) | PWA and Android WebView frontend. A connected visit can cache the shell, packs, fictional Paper Lens samples and Sense assets. Live chat, new photo analysis and remote record operations require a connection. |
 | [`mcp/`](mcp/) | Partner servers for country-pack search, aggregated evidence and pack validation. The app calls model providers directly. |
 | [`eval/`](eval/) | Evaluation set (62 questions) and its latest report. |
-| [`docs/`](docs/) | Architecture. |
+| [`docs/`](docs/) | [Architecture](docs/architecture.md), [how the system, database and privacy work](docs/system-overview.md), [market scope, business model and global readiness](docs/business-model.md), [AI integration, training, response time and evaluation](docs/ai-and-evaluation.md). |
 
 ## How one message is handled
 
@@ -84,7 +84,7 @@ The proposed first buyer is a Bangladesh NGO or savings-group programme. The tea
 
 ## Data and safety
 
-The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
+The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Deleting an account, or erasing a guest phone's data, removes her khata, proof codes, reminders, goals, groups, sales and message log in one step. Logins expire after 90 days. [What is kept and how it is protected](docs/system-overview.md#3-the-database-what-is-kept-for-how-long-and-how-it-is-deleted) Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
 
 ## Team
 
