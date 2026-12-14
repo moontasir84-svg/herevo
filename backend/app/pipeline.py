@@ -13,7 +13,7 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
-from . import db, safety
+from . import about, db, safety
 from .alerts import get_notifier
 from .config import get_settings
 from .llm import ValidationError, get_llm, parse
@@ -250,6 +250,17 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         g = APP_GUIDE.get(lang, APP_GUIDE["en"])
         result = TurnResult(reply=g[0], reply_en=APP_GUIDE["en"][0], intent="ADVICE", confidence=None, safety="OK",
                             answered_by="rule", steps=list(g[1]), steps_en=list(APP_GUIDE["en"][1]))
+        return _finish(result, uid, channel, lang, text, t0, model=None)
+
+    # "What is HerEvo?", "Is it free?", "Who can see my khata?": HerEvo's own answer, in her language.
+    kind = about.about_question(text) if not picked and not quote else None
+    if kind:
+        reply, reply_en = about.answer(kind, lang)
+        if kind == "about" and "capabilities" in pack["messages"]:  # then what it covers in her country
+            reply += "\n\n" + _msg(pack, "capabilities", lang)
+            reply_en += "\n\n" + _msg(pack, "capabilities", "en")
+        result = TurnResult(reply=reply, reply_en=reply_en, intent="ADVICE", confidence=None, safety="OK",
+                            answered_by="rule")
         return _finish(result, uid, channel, lang, text, t0, model=None)
 
     # "What can you do?" has one right answer: HerEvo's own, not the AI's guess.

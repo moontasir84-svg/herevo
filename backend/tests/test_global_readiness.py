@@ -94,3 +94,21 @@ def test_a_sale_without_a_currency_word_is_still_recorded_in_her_currency(fake_l
     assert not sale_backed(350, "BDT", "আজ ৩০০ তে চাল বিক্রি করেছি", "BDT")
     assert not sale_backed(300, "KES", "I sold rice for 300", "BDT")
     assert not sale_backed(300, "BDT", "I sold rice for 300 pesos", "BDT")
+
+
+def test_questions_about_herevo_itself_get_herevo_s_own_answer(fake_llm, recorder):
+    uid = db.user_id_for("web", "s-about-herevo-01")
+    db.upsert_user(uid, "web", "BD", "en")
+    r = handle(uid=uid, channel="web", text="What is HerEvo?", country="BD")
+    assert r.answered_by == "rule" and r.reply.startswith("HerEvo is a free helper for women")
+    assert "I can help you with" in r.reply  # then the topics for her country
+    r = handle(uid=uid, channel="web", text="HerEvo কী?", country="BD", ui_lang="bn")
+    assert r.reply.startswith("HerEvo নারীদের জন্য") and r.reply_en.startswith("HerEvo is a free helper")
+    assert handle(uid=uid, channel="web", text="Is HerEvo free?", country="BD").reply.startswith("Yes. HerEvo is free")
+    assert "proof code" in handle(uid=uid, channel="web", text="Who can see my khata?", country="BD").reply
+    assert handle(uid=uid, channel="web", text="¿Qué es HerEvo?", country="MX", ui_lang="es").reply.startswith("HerEvo es")
+    # an ordinary question that mentions paying still goes to the real answer, not to this text
+    fake_llm.next = {"intent": "RIGHTS", "confidence": 0.9, "safety": "OK", "covered": True, "answer": "Fees vary.",
+                     "answer_en": "Fees vary.", "cited_ids": []}
+    r = handle(uid=uid, channel="web", text="Do I have to pay to register land?", country="BD")
+    assert not r.reply.startswith("Yes. HerEvo is free")
