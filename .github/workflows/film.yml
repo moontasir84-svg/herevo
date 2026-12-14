@@ -1,0 +1,41 @@
+name: film
+# Films the demo-video scenes on the live site and fetches the voice-over, then publishes them as the
+# "video-assets" pre-release (never the latest app release). Run by hand.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          sudo apt-get install -y -q fonts-noto-core >/dev/null 2>&1 || true
+          cd .github/scripts && npm init -y >/dev/null && npm i playwright@1.47.2 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cd ../.. && curl -s -o /dev/null --max-time 120 https://herevo.onrender.com/health
+          node .github/scripts/film.js
+      - run: |
+          B=https://herevo.onrender.com
+          python3 - <<'PY'
+          import json, subprocess
+          lines = json.load(open('.github/video/narration.json'))
+          for k, text in lines.items():
+              body = json.dumps({"text": text, "lang": "en", "session_id": "film-voiceover-01", "voice": "her"})
+              out = subprocess.run(["curl", "-s", "-o", f"raw/n_{k}.wav", "-w", "%{http_code} %{size_download}", "--max-time", "120",
+                                    "-H", "content-type: application/json", "-d", body, "https://herevo.onrender.com/v1/tts"], capture_output=True, text=True)
+              print("voice", k, out.stdout)
+          op = json.load(open('/dev/stdin')) if False else None
+          PY
+          OPEN=$(curl -s "$B/v1/scenarios?lang=bn" | python3 -c "import sys,json; print([s for s in json.load(sys.stdin)['scenarios'] if s['id']=='inlaw_land'][0]['opening'])")
+          curl -s -o raw/devor.wav -w "devor %{http_code} %{size_download}\n" --max-time 120 -H 'content-type: application/json' -d "{\"text\":\"$OPEN\",\"lang\":\"bn\",\"session_id\":\"film-voiceover-01\",\"voice\":\"man\"}" $B/v1/tts
+          ls -la raw
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view video-assets >/dev/null 2>&1 || gh release create video-assets --prerelease --title "Demo video raw clips (not the app)" --notes "Raw scenes and voice-over for the demo video." 
+          gh release upload video-assets raw/* --clobber
