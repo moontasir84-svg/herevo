@@ -15,7 +15,7 @@ jobs:
           B=https://herevo.onrender.com
           curl -s --max-time 90 $B/health; echo
           echo "== / is the new app: $(curl -s --max-time 60 $B/ | grep -c 'Paper Lens')"
-          echo "== /chat is the conversation: $(curl -s --max-time 60 $B/chat | grep -c 'askApi')"
+          echo "== /chat shares the app shell: $(curl -s --max-time 60 $B/chat | grep -c 'function composer')"
           post() { curl -s --max-time 90 -w "\n[HTTP %{http_code} in %{time_total}s]\n" -H 'content-type: application/json' -d @"$2" "$B$1"; }
           python3 - <<'PY'
           import base64, json

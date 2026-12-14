@@ -181,19 +181,24 @@ def read_paper(image_b64: str, mime: str, lang: str, country: str, sample: str |
                                "read_paper", LENS_SCHEMA, seconds=40, temperature=0.2)
             out = clean_lens(raw)
             if out["summary"]:
-                return {**out, "source": "ai"}
+                return {**out, "source": "ai", "model": getattr(llm, "last_model", llm.model),
+                        "country": country, "reply_language": lang}
             reason = "empty answer"
         except Exception as exc:
             reason = f"{type(exc).__name__}"
             log.warning("paper lens AI failed: %s", exc)
     saved = SAMPLE_READINGS.get(sample or "", {}).get(lang if lang == "bn" else "en")
     if saved:
-        return {**saved, "source": "saved", "note": reason}
+        return {**saved, "source": "saved", "note": reason, "model": None, "country": "BD",
+                "reply_language": "bn" if lang == "bn" else "en"}
     msg = {"bn": "এখন কাগজটি পড়তে পারছি না। একটু পরে আবার ছবি পাঠান। তার আগে কোনো কাগজে সই করবেন না।",
-           "en": "I can't read the paper right now. Please try again in a minute. Don't sign anything before then."}
-    m = msg["bn" if lang == "bn" else "en"]
+           "en": "I can't read the paper right now. Please try again in a minute. Don't sign anything before then.",
+           "sw": "Siwezi kusoma hati hii sasa. Jaribu tena baada ya muda mfupi. Usisaini kabla ya kuikagua.",
+           "es": "Ahora no puedo leer el documento. Vuelve a intentarlo en un momento. Revísalo antes de firmar."}
+    m = msg.get(lang, msg["en"])
     return {"is_document": True, "doc_type": "", "title": "", "summary": m, "say": m, "verdict": "unclear",
-            "facts": [], "flags": [], "steps": [], "source": "unavailable", "note": reason}
+            "facts": [], "flags": [], "steps": [], "source": "unavailable", "note": reason, "model": None,
+            "country": country, "reply_language": lang}
 
 
 # Saved readings of the three sample papers (made-up people, marked SAMPLE), used if the AI is down.

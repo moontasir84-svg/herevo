@@ -332,8 +332,8 @@ def test_gemini_switches_thinking_off_for_speed(monkeypatch):
             self.status_code, self._b = code, body
         def json(self):
             return self._b
-    g = L.GeminiLLM.__new__(L.GeminiLLM)
-    g.models, g._no_fast = ["gemini-flash-latest"], set()
+    g = L.GeminiLLM("fixture-key", "gemini-flash-latest", max_tokens=100)
+    g._no_fast = set()
     def post(httpx, model, body, timeout):
         sent.append(body.get("generationConfig", {}).get("thinkingConfig"))
         if len(sent) == 1:
@@ -343,6 +343,7 @@ def test_gemini_switches_thinking_off_for_speed(monkeypatch):
     import httpx
     assert g._run(httpx, {"generationConfig": {"temperature": 0}}) == {"ok": 1}
     assert sent == [{"thinkingBudget": 0}, None]  # tried fast first, then the normal way
+    assert g.last_model == "gemini-flash-latest"
 
 
 def test_tools_ask_the_lite_model_first(monkeypatch):
@@ -353,11 +354,12 @@ def test_tools_ask_the_lite_model_first(monkeypatch):
         status_code = 200
         def json(self):
             return {"candidates": [{"content": {"parts": [{"functionCall": {"name": "t", "args": {"x": 1}}}]}}]}
-    g = L.GeminiLLM.__new__(L.GeminiLLM)
-    g.models, g._no_fast = ["gemini-flash-latest", "gemini-flash-lite-latest"], set()
+    g = L.GeminiLLM("fixture-key", "gemini-flash-latest", max_tokens=100, backups=("gemini-flash-lite-latest",))
+    g._no_fast = set()
     monkeypatch.setattr(g, "_post", lambda httpx, model, body, timeout: order.append(model) or R())
     assert g.generate("s", [{"text": "x"}], "t", {"type": "object", "properties": {}}) == {"x": 1}
     assert order == ["gemini-flash-lite-latest"]
+    assert g.last_model == "gemini-flash-lite-latest"
 
 
 def test_sale_written_down_without_ai():

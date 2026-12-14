@@ -18,7 +18,7 @@
   POST /v1/minutes                   listen mode: the record of a meeting (who promised what)
   POST /v1/radar, GET /v1/radar/{cc} anonymous warnings (bribes, pressure to sign) and their counts
   GET  / and /app                    HerEvo app: the five tools (web/app.html)
-  GET  /chat                         the conversation with HerEvo (web/index.html), talking to this API
+  GET  /chat                         the conversation view in the same app shell (web/app.html)
 """
 from __future__ import annotations
 
@@ -149,11 +149,13 @@ def rate_limited(key: str, limit: int = _LIMIT) -> bool:
 @app.get("/health")
 def health():
     s = get_settings()
+    language_key = s.gemini_api_key if s.llm_provider == "gemini" else s.anthropic_api_key
+    speech_key = s.gemini_api_key if s.speech_provider == "gemini" else s.google_api_key
     return {"ok": True, "version": __version__, "countries": available_countries(), "data_mode": s.data_mode,
-            "llm": s.llm_provider if (s.anthropic_api_key or s.gemini_api_key) else None,
+            "llm": s.llm_provider if language_key else None,
             "model": (s.gemini_model if s.llm_provider == "gemini" else s.claude_model),
             "claude": bool(s.anthropic_api_key), "embeddings": s.embeddings_provider,
-            "speech": s.speech_provider if (s.google_api_key or s.gemini_api_key) else None,
+            "speech": s.speech_provider if speech_key else None,
             "telegram": bool(s.telegram_bot_token), "helper_alerts": bool(s.helper_chat_id)}
 
 
@@ -166,7 +168,7 @@ def health_ai():
     Never shows the key. Cached for 60 seconds so opening it repeatedly does not use up the free quota."""
     if _ai_check["result"] and time.monotonic() - _ai_check["at"] < 60:
         return {**_ai_check["result"], "cached": True}
-    from .llm import get_llm
+    from .llm import get_llm, parse
     s = get_settings()
     key = (s.gemini_api_key if s.llm_provider == "gemini" else s.anthropic_api_key) or ""
     out: dict = {"provider": s.llm_provider, "data_mode": s.data_mode,
@@ -182,8 +184,13 @@ def health_ai():
         try:
             raw = llm.respond("en", [{"id": "test#0", "title": "Test", "context": "", "body": "Rice needs water.",
                                       "source_name": "test", "review_status": "draft"}], "How do I grow rice?")
-            out.update(ok=True, model_used=getattr(llm, "last_model", llm.model),
-                       verdict="The AI works. HerEvo answers with it.", fields=sorted(raw))
+            parsed = parse(raw, {"test#0"})
+            routing_ok = parsed.intent == "ADVICE" and parsed.safety == "OK"
+            grounded = parsed.covered and parsed.cited_ids == ["test#0"]
+            out.update(ok=True, model_used=getattr(llm, "last_model", llm.model), fields=sorted(raw),
+                       routing_ok=routing_ok, grounding_ok=grounded, intent=parsed.intent,
+                       verdict="Provider and fixture checks passed." if routing_ok and grounded else
+                       "Provider responded. The fixture did not pass routing or citation checks.")
         except Exception as exc:  # report, never crash
             msg = str(exc)
             if s.llm_provider == "gemini":
@@ -240,7 +247,8 @@ def _logged(tool: str, lang: str | None, country: str | None, fn):
             src = out.get("source") if isinstance(out, dict) else None
             if isinstance(out, dict) and out.get("answered_by"):
                 src = out.get("answered_by")
-            db.add_activity(tool, lang, (country or "").upper() or None, getattr(llm, "last_model", None) if llm else None,
+            model = out.get("model") if isinstance(out, dict) and "model" in out else getattr(llm, "last_model", None)
+            db.add_activity(tool, lang, (country or "").upper() or None, model,
                             src, int((time.monotonic() - t0) * 1000), ok)
         except Exception:  # noqa: BLE001  the log must never break her answer
             log.debug("activity log failed", exc_info=True)
@@ -531,8 +539,7 @@ def contacts(country: str):
 
 @app.get("/v1/packs/{country}")
 def offline_pack(country: str):
-    """A country pack for offline use: reviewed entries, help contacts, messages and the safety terms,
-    so the app can still answer (and still escalate) with no signal. Public, reviewed content only."""
+    """Public content, source and review metadata for display and offline use."""
     from fastapi.responses import JSONResponse
 
     from . import safety
@@ -544,13 +551,15 @@ def offline_pack(country: str):
     pack = load_pack(cc)
     body = {
         "country": pack["country"], "name": pack["name"], "version": str(pack["version"]),
+        "currency": pack.get("currency"),
+        "languages": sorted({"en", *(lang for entry in pack["entries"] for lang in (entry.get("local") or {}))}),
         "review_status": "reviewed" if pack.get("reviewed_by") else "draft",
         "messages": pack["messages"], "contacts": pack["contacts"],
         "entries": [{"id": e["id"], "module": e["module"], "topic": e["topic"], "gap": e.get("gap"),
                      "title": e["title"], "text": " ".join(e["text"].split()), "keywords": e.get("keywords", ""),
                      "local": {k: {"title": v["title"], "text": " ".join(v["text"].split())}
                                for k, v in (e.get("local") or {}).items()},
-                     "source": e["source"]} for e in pack["entries"]],
+                     "source": e["source"], "source_url": e.get("source_url")} for e in pack["entries"]],
         "safety_terms": sorted({t for lists in (safety.TERMS, safety.SELF_HARM, safety.HARM_INTENT)
                                  for terms in lists.values() for t in terms}),
     }
@@ -580,7 +589,7 @@ class LensIn(BaseModel):
     image: str = Field(min_length=100, max_length=7_000_000)  # base64, no data: prefix
     mime: str = Field(default="image/jpeg", pattern=r"^image/(jpeg|png|webp)$")
     lang: str = "bn"
-    country: str = "BD"
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
     sample: str | None = Field(default=None, max_length=40)
 
 
@@ -781,8 +790,9 @@ def radar(country: str, days: int = 90):
 
 @app.get("/", include_in_schema=False)
 @app.get("/app", include_in_schema=False)
+@app.get("/chat", include_in_schema=False)
 def app_page():
-    """HerEvo's main app: the five tools for the moments her rights are decided."""
+    """The Home and direct Chat entry points share the HerEvo app shell."""
     from fastapi.responses import FileResponse
     return FileResponse(WEB_DIR / "app.html", media_type="text/html")
 
@@ -808,13 +818,6 @@ def asset_links():
     import json as _json
     p = WEB_DIR / "assetlinks.json"
     return _json.loads(p.read_text()) if p.exists() else []
-
-
-@app.get("/chat", include_in_schema=False)
-def chat_page():
-    """The conversation with HerEvo (typed or spoken questions, helper relay, evidence map)."""
-    from fastapi.responses import FileResponse
-    return FileResponse(WEB_DIR / "index.html", media_type="text/html")
 
 
 @app.post("/telegram/webhook/{secret}")
@@ -860,7 +863,8 @@ class KhataSay(BaseModel):
 class KhataEntry(BaseModel):
     kind: str = Field(max_length=20)
     title: str = Field(min_length=1, max_length=200)
-    amount: float | None = None
+    amount: float | None = Field(default=None, ge=0, le=100_000_000)
+    currency: str | None = Field(default=None, pattern="^(BDT|KES|MXN)$")
     person: str | None = Field(default=None, max_length=60)
     place: str | None = Field(default=None, max_length=80)
     happened_on: str | None = Field(default=None, max_length=10)

@@ -27,13 +27,14 @@ from psycopg.types.json import Jsonb
 
 from . import db
 from .llm import get_llm
+from .money import CURRENCY, stated_money
 
 log = logging.getLogger("herevo.khata")
 
 KINDS = ("saving", "repayment", "loan", "income", "expense", "office_fee", "bribe_ask", "promise", "threat", "paper",
          "health", "land", "event")
 MONEY_IN = ("saving", "income")
-CURRENCY = {"BD": "BDT", "KE": "KES", "MX": "MXN"}
+MONEY_KINDS = (*MONEY_IN, "repayment", "loan", "expense", "office_fee", "bribe_ask")
 PURPOSES = {
     "credit": ("saving", "repayment", "loan", "income", "expense"),
     "legal": ("promise", "threat", "paper", "land", "bribe_ask", "office_fee", "event"),
@@ -159,17 +160,28 @@ def entries(owner: str) -> list[dict]:
     return res
 
 
+def _currency_totals(rows: list[dict], amount_key: str) -> dict:
+    by_kind = {}
+    for row in rows:
+        group = by_kind.setdefault(row["kind"], {"n": 0, "amounts": {}})
+        group["n"] += row.get("n", 1)
+        amount, currency = row[amount_key], row["currency"]
+        if amount is not None and currency:
+            amounts = group["amounts"]
+            amounts[currency] = round(amounts.get(currency, 0) + float(amount), 2)
+    for group in by_kind.values():
+        amounts = group["amounts"]
+        group["currency"] = next(iter(amounts)) if len(amounts) == 1 else None
+        group["total"] = next(iter(amounts.values())) if len(amounts) == 1 else (None if amounts else 0.0)
+    return by_kind
+
+
 def totals(owner: str) -> dict:
     rows = _q("""SELECT kind, currency, sum(amount) AS total, count(*) AS n FROM khata
                  WHERE owner = %s AND kind <> 'void' AND seq NOT IN (SELECT voids FROM khata WHERE owner = %s AND voids IS NOT NULL)
                  GROUP BY kind, currency""", (owner, owner)) or []
-    by = {}
-    for r in rows:
-        by.setdefault(r["kind"], {"n": 0, "total": 0.0, "currency": r["currency"]})
-        by[r["kind"]]["n"] += r["n"]
-        by[r["kind"]]["total"] += float(r["total"] or 0)
     witnessed = _q("SELECT count(*) AS n FROM khata WHERE owner = %s AND jsonb_array_length(witnesses) > 0", (owner,), one=True)["n"]
-    return {"by_kind": by, "witnessed": witnessed}
+    return {"by_kind": _currency_totals(rows, "total"), "witnessed": witnessed}
 
 
 # ---------------------------------------------------------------- consent and proof
@@ -207,7 +219,11 @@ def proof(token: str) -> dict | None:
     co = consent_out(c)
     if not co["active"]:
         return {"token": c["token"], "active": False, "partner": c["partner"], "purpose": c["purpose"]}
-    _q("UPDATE khata_consents SET views = views + 1 WHERE token = %s", (c["token"],))
+    claimed = _q("""UPDATE khata_consents SET views = views + 1
+                   WHERE token = %s AND NOT revoked AND expires_at > now() RETURNING token""",
+                 (c["token"],), one=True)
+    if not claimed:
+        return {"token": c["token"], "active": False, "partner": c["partner"], "purpose": c["purpose"]}
     owner, kinds = c["owner"], PURPOSES[c["purpose"]]
     rows = [e for e in entries(owner) if e["kind"] in kinds and not e["voided"] and e["kind"] != "void"]
     seal = verify(owner)
@@ -215,17 +231,15 @@ def proof(token: str) -> dict | None:
     last = max((e["happened_on"] for e in rows), default=None)
     res = {"token": c["token"], "active": True, "partner": c["partner"], "purpose": c["purpose"],
            "expires_at": co["expires_at"], "seal": seal, "period": [first, last], "entries": len(rows),
-           "witnessed": sum(1 for e in rows if e["witnesses"]), "by_kind": {}}
-    for e in rows:
-        k = res["by_kind"].setdefault(e["kind"], {"n": 0, "total": 0.0, "currency": e["currency"]})
-        k["n"] += 1
-        k["total"] += e["amount"] or 0
+           "witnessed": sum(1 for e in rows if e["witnesses"]), "by_kind": _currency_totals(rows, "amount")}
     if c["purpose"] == "credit":
         months = sorted({e["happened_on"][:7] for e in rows if e["kind"] in ("saving", "repayment")})
         res["months_saving_or_repaying"] = len(months)
-    if c["purpose"] == "legal":  # legal aid needs the dated events, still without her words or other people's names
-        res["timeline"] = [{"date": e["happened_on"], "kind": e["kind"], "title": e["title"], "witnessed": len(e["witnesses"]),
-                            "seal": e["seal"]} for e in sorted(rows, key=lambda x: x["happened_on"])]
+    if c["purpose"] != "credit":
+        res["by_kind"] = {kind: {"n": group["n"]} for kind, group in res["by_kind"].items()}
+    if c["purpose"] == "legal":  # even a title may contain the person's words or a name
+        res["timeline"] = [{"date": e["happened_on"], "kind": e["kind"], "witnessed": len(e["witnesses"])}
+                           for e in sorted(rows, key=lambda x: x["happened_on"])]
     return res
 
 
@@ -320,14 +334,10 @@ _WORDS = {
 }
 _FUTURE = r"আগামী|কাল যাব|পরশু|তারিখে|next|tomorrow|on the \d|kesho|wiki ijayo|mañana|pr[óo]xim"
 _YESTERDAY = r"গতকাল|yesterday|jana|ayer"
-_BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-
-
 def rules_understand(text: str, lang: str, country: str) -> dict:
     """Without any AI: amounts by pattern, the kind by its words, yesterday or today. Good enough to be confirmed."""
-    plain = text.translate(_BN_DIGITS)
-    m = re.search(r"(\d[\d,]*(?:\.\d+)?)", plain)
-    amount = float(m.group(1).replace(",", "")) if m else None
+    money = stated_money(text)
+    amount = money[0] if money else None
     kind = next((k for k, rx in _WORDS.items() if re.search(rx, text, re.IGNORECASE)), "event")
     if re.search(_FUTURE, text, re.IGNORECASE) and kind in ("office_fee", "health", "paper", "event", "land"):
         return {"entries": [], "coming": [{"what": text[:120], "days_ahead": 1, "kind": "office" if kind in ("office_fee", "paper") else "health" if kind == "health" else "other"}], "source": "rules"}
@@ -349,7 +359,7 @@ def understand(text: str, lang: str, country: str) -> dict:
             log.info("sense not used: %s", e)
         return None
     short = len(text) <= 140 and not re.search(r"[.।?!]\s+\S", text.strip())
-    if short and (got := by_sense()):
+    if short and (got := by_sense()) and (got["entries"] or got["coming"]):
         return got
     llm = get_llm()
     if llm is not None and hasattr(llm, "generate"):
@@ -363,10 +373,11 @@ def understand(text: str, lang: str, country: str) -> dict:
                 e["days_ago"] = max(-60, min(int(e.get("days_ago") or 0), 3650))
             coming = [c for c in raw.get("coming") or [] if c.get("what")]
             if ents or coming:
-                return {"entries": ents[:6], "coming": coming[:4], "source": "ai"}
+                return {"entries": ents[:6], "coming": coming[:4], "source": "ai",
+                        "model": getattr(llm, "last_model", llm.model)}
         except Exception as e:  # noqa: BLE001
             log.warning("khata AI failed: %s", e)
-    if not short and (got := by_sense()):
+    if not short and (got := by_sense()) and (got["entries"] or got["coming"]):
         return got
     return rules_understand(text, lang, country)
 
@@ -375,16 +386,18 @@ def proposal(text: str, lang: str, country: str) -> dict:
     """Turn what she said into entries she can check and confirm. Nothing is written until she says yes."""
     u = understand(text, lang, country)
     today = dt.date.today()
+    money = stated_money(text)
     props = []
     for e in u["entries"]:
         ago = int(e.get("days_ago") or 0)
-        props.append({"kind": e["kind"], "title": e["title"], "amount": e.get("amount"), "person": e.get("person") or None,
+        amount, currency = money if money and len(u["entries"]) == 1 and e["kind"] in MONEY_KINDS else (None, CURRENCY.get(country))
+        props.append({"kind": e["kind"], "title": e["title"], "amount": amount, "person": e.get("person") or None,
                       "place": e.get("place") or None, "happened_on": str(today - dt.timedelta(days=max(ago, 0))),
-                      "currency": CURRENCY.get(country), "said": text[:600]})
+                      "currency": currency, "said": text[:600]})
     coming = [{"what": c["what"], "kind": c.get("kind") or "other",
                "due_at": (dt.datetime.combine(today + dt.timedelta(days=max(1, int(c.get("days_ahead") or 1))), dt.time(9))).isoformat()}
               for c in u["coming"]]
-    return {"entries": props, "coming": coming, "source": u["source"]}
+    return {"entries": props, "coming": coming, "source": u["source"], "model": u.get("model")}
 
 
 # ---------------------------------------------------------------- a sample khata, to see it working
