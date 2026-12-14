@@ -1,0 +1,16 @@
+name: tts-sample
+# Fetches stored voice clips from the live server and keeps them as a download, to check how they sound. Run by hand.
+on:
+  workflow_dispatch:
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          B=https://herevo.onrender.com
+          for V in her man; do curl -s -o v_$V.wav -w "$V HTTP %{http_code} %{size_download} bytes\n" --max-time 120 -H 'content-type: application/json' -d "{\"text\":\"জমি পরিবারের, ভাবি।\",\"lang\":\"bn\",\"session_id\":\"aicheck-voice-01\",\"voice\":\"$V\"}" $B/v1/tts; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clips
+          path: "*.wav"
