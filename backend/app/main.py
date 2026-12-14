@@ -69,7 +69,6 @@ async def _purge_forever():
         await asyncio.sleep(PURGE_EVERY_SECONDS)
 
 
-@asynccontextmanager
 def _point_telegram_here():
     """When this server takes over (TELEGRAM_SET_WEBHOOK=1, e.g. after moving it to another region), tell Telegram to
     send helper messages here. Nobody has to paste the bot token into a browser. Best effort: never stops start-up."""
@@ -87,13 +86,38 @@ def _point_telegram_here():
         log.warning("Telegram webhook not set: %s", type(exc).__name__)
 
 
+KEEP_AWAKE_SECONDS = 10 * 60  # the free server sleeps after 15 quiet minutes
+
+
+async def _stay_awake():
+    """Visit our own public address every 10 minutes, so a judge or a woman never waits ~30 s for a sleeping server.
+    GitHub's scheduled pings proved unreliable (8 runs in two days). Render's free 750 hours cover one service all
+    month. Off with KEEP_AWAKE=0, and off when not on Render."""
+    import asyncio
+    import os
+
+    import httpx
+    base = os.environ.get("RENDER_EXTERNAL_URL", "").rstrip("/")
+    if not base or os.environ.get("KEEP_AWAKE", "1") == "0":
+        return
+    while True:
+        await asyncio.sleep(KEEP_AWAKE_SECONDS)
+        try:
+            await asyncio.to_thread(httpx.get, f"{base}/health", timeout=30)
+        except Exception as exc:  # noqa: BLE001 - a missed visit only means one slower first load
+            log.warning("keep-awake visit failed: %s", type(exc).__name__)
+
+
+@asynccontextmanager
 async def lifespan(app: FastAPI):
     import asyncio
     db.init_schema()
     _point_telegram_here()
     purger = asyncio.create_task(_purge_forever())  # at start-up, then every 6 hours
+    awake = asyncio.create_task(_stay_awake())
     yield
     purger.cancel()
+    awake.cancel()
     db.close()
 
 

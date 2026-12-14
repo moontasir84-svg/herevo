@@ -171,3 +171,21 @@ def test_her_land_can_be_in_another_country_than_where_she_lives():
     ids = [c["id"] for c in there["citations"]]
     assert not ids or all(i.startswith("bd-") for i in ids)
     assert "mutation" in there["reply_en"].lower() or "namjari" in there["reply_en"].lower() or ids
+
+
+def test_start_up_really_runs_its_jobs(monkeypatch):
+    """The lifespan is a real context manager: the Telegram set-up runs, and the keep-awake task starts on Render."""
+    import asyncio
+
+    from app import main
+    ran = []
+    monkeypatch.setattr(main, "_point_telegram_here", lambda: ran.append("telegram"))
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://example.invalid")
+    monkeypatch.setattr(main, "KEEP_AWAKE_SECONDS", 3600)
+
+    async def go():
+        async with main.lifespan(main.app):
+            await asyncio.sleep(0)
+            ran.append(any(t.get_coro().__name__ == "_stay_awake" and not t.done() for t in asyncio.all_tasks()))
+    asyncio.run(go())
+    assert ran == ["telegram", True]
