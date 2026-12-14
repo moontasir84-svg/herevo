@@ -20,7 +20,7 @@ jobs:
       - name: Get the app
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download --repo ${{ github.repository }} --pattern HerEvo.apk --dir . && ls -la HerEvo.apk
+        run: gh release download android-3 --repo ${{ github.repository }} --pattern HerEvo.apk --dir . && ls -la HerEvo.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -46,4 +46,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls -la screen1.png || exit 0
-          gh release upload "$(gh release view --repo ${{ github.repository }} --json tagName -q .tagName)" screen1.png --repo ${{ github.repository }} --clobber
+          gh release upload android-3 screen1.png --repo ${{ github.repository }} --clobber
