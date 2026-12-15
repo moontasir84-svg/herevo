@@ -381,12 +381,43 @@ def speech_to_text(body: HearIn):
 
 
 @app.get("/v1/inbox/{session_id}")
-def inbox(session_id: str, authorization: str | None = Header(default=None)):
-    """Messages from a trained helper for a woman on the website (polled by her open page)."""
-    _owner(session_id, authorization)
-    rows = db.take_inbox(db.user_id_for("web", session_id))
+async def inbox(session_id: str, wait: float = 0, ack: int | None = None, authorization: str | None = Header(default=None)):
+    """Messages from a trained helper for a woman on the website. With ?wait=25 her page keeps the request open and
+    gets a helper's reply the moment it is saved (live.py), instead of at the next poll. With ?ack=<last id shown>
+    a message stays until her page confirms it showed it, so a request cut off on a weak signal never loses one;
+    the helper then gets "on her screen" under their message. Without ack (older pages) messages are taken at once."""
+    import asyncio
+
+    from fastapi.concurrency import run_in_threadpool
+
+    from . import live
+    await run_in_threadpool(_owner, session_id, authorization)
+    uid = db.user_id_for("web", session_id)
+    deadline = asyncio.get_running_loop().time() + max(0.0, min(wait, 25.0))
+    if ack is not None and ack > 0:
+        shown = await run_in_threadpool(db.ack_inbox, uid, ack)
+        if shown:
+            import threading
+            threading.Thread(target=_seen_receipts, args=(shown,), daemon=True).start()
+    take = db.take_inbox if ack is None else db.pending_inbox
+    while True:
+        rows = await run_in_threadpool(take, uid)
+        left = deadline - asyncio.get_running_loop().time()
+        if rows or left <= 0:
+            break
+        await live.wait(uid, min(2.0, left))  # woken at once by a new message; else re-check every 2 s
     return {"messages": [{"id": r["id"], "case": r["escalation_id"], "text": r["text"], "quote": r["quote"],
                           "at": r["created_at"].isoformat()} for r in rows]}
+
+
+def _seen_receipts(rows: list[dict]) -> None:
+    """Tell the helper, under their own message, that it is now on her screen."""
+    from .alerts import get_notifier
+    for r in rows:
+        try:
+            get_notifier().notify_helper(f"✓ On her screen now (case #{r['escalation_id']}).", reply_to=r.get("tg_message_id"))
+        except Exception as e:  # noqa: BLE001 - a receipt must never break her page
+            log.warning("seen receipt failed: %s", e)
 
 
 # --- Accounts (name + PIN) and chat history ----------------------------------------------------------------------

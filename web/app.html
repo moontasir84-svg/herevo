@@ -1628,6 +1628,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .ussdph{background:#1d2a20;border-radius:18px;padding:14px;margin:10px 0}.ussdscr{min-height:120px;margin:0;background:#b9d3a5;color:#152015;border-radius:8px;padding:12px;font:15px/1.4 ui-monospace,monospace;white-space:pre-wrap}
 .ptcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ptcol h3{margin:8px 0 4px}.ptcol p{margin:0 0 8px;color:var(--muted);font-size:15px}.ptprice{font-size:18px}.ptnotes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.ptnotes li{display:flex;gap:8px;align-items:flex-start}.ptnotes svg{width:18px;height:18px;flex:none;margin-top:2px;color:#B57400}.ptform input{margin:6px 0}.ptkey code{display:block;overflow-wrap:anywhere;padding:12px;background:var(--surface);border-radius:10px;margin:8px 0}.ptok{display:flex;gap:6px;align-items:center;color:#2F8F3A;font-weight:700}.ptok svg{width:18px;height:18px}.ptcode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--surface);padding:12px;border-radius:10px}.ptinv small{color:var(--muted)}
 .wind{text-align:center;font-weight:800;color:#2F8F3A;margin:4px 0}.wind.low{color:#C24A1E}
+.hlbanner{position:fixed;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top,0px));z-index:60;display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid #8fe3a6;background:#14301f;color:#fff;font:inherit;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;animation:hlin .3s ease}.hlbanner svg{width:24px;height:24px;flex:none}.hlbanner span{flex:1;min-width:0;display:grid}.hlbanner small{opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hlbanner em{font-style:normal;font-weight:800;padding:6px 12px;border-radius:10px;background:rgba(0,0,0,.2)}@keyframes hlin{from{transform:translateY(-20px);opacity:0}}
 .sdisp{border:1.5px solid #e0503c;border-radius:14px;padding:10px 14px;margin:8px 0}.sdisp b{display:flex;gap:6px;align-items:center}.sdisp svg{width:18px;height:18px;color:#e0503c}.sdisp ul{margin:6px 0 0;padding-left:18px}.stable{font-size:14px}
 .sphones li{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center}.sphones input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}.stable td,.stable th{padding:8px 6px;text-align:left}.stable small{color:var(--muted)}.tablewrap{overflow-x:auto}
 .psim{display:grid;gap:8px;margin:12px 0}.psms{background:var(--surface);border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}.psms p{margin:0}.psms small{color:var(--muted)}
@@ -2317,7 +2318,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.15-team2';
+const HEREVO_VERSION = '2026.12.15-live';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2805,6 +2806,9 @@ const PP_T = {
        i_pass:'Mi pasaporte de crédito', i_passD:'Su registro como puntaje de crédito, con su permiso'},
 };
 for (const k of Object.keys(PP_T)) Object.assign(T[k], PP_T[k]);
+const HL_T = {en:{hlNew:'Your helper replied', hlOpen:'Open'}, bn:{hlNew:'আপনার সহায়তাকর্মী উত্তর দিয়েছেন', hlOpen:'খুলুন'},
+  sw:{hlNew:'Msaidizi wako amejibu', hlOpen:'Fungua'}, es:{hlNew:'Su acompañante respondió', hlOpen:'Abrir'}};
+for (const k of Object.keys(HL_T)) Object.assign(T[k], HL_T[k]);
 const CF_T = {
   en: {cfH:'My files for legal help', cfSub:'Keep proof of what happened: notes, photos, recordings, papers. HerEvo gives each one a signed receipt with the time it was received, so anyone can check later it was not changed. Only you decide who sees a file.',
        cfNew:'Start a new file', cfTitle:'What is this file about? (e.g. "He threatened me on 12 Dec")', cfAbout:'About', cfKindE:'Evidence file', cfKindC:'Claim my share (inheritance)', cfMake:'Start',
@@ -3272,6 +3276,7 @@ function Home(id){
       else if (rt) body.quote = rt.text;
       const r = await api('/v1/ask', body, 60000);
       if (r.answered_by === 'helper_relay'){ her.toHelper = true; mine.replaceWith(bubble(her)); }
+      if (r.helper_alerted || r.escalation_id || r.answered_by === 'helper_relay') HelperLink.mark();
       const msg = {role:'herevo', text:r.reply, extra:{steps:r.steps || [], document:r.document || null, intent:r.intent || null,
         by:r.answered_by || null, law:r.case_country || r.law_country || null, model:r.model, lang:r.reply_language,
         safety:r.safety, helper:r.helper_alerted, cites:(r.citations || []).slice(0, 4)}};
@@ -3343,18 +3348,58 @@ function composer(onSend, onPending, draft = ''){
   swap();
   return h('div', {class:'composer2'}, normal, recbar);
 }
-let helperTimer = null;
+// A trained helper's replies reach her at once, on whatever screen she is on. Her page keeps one request open; the
+// server answers it the moment the helper's message is saved. A message stays on the server until this page has
+// shown it (ack), so a weak signal never loses one, and the helper sees "on her screen".
+const sleepMs = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const HelperLink = {
+  sink: null, running: false, seen: new Set(),
+  active(){ const at = store.get('helperCase', 0); return !!at && Date.now() - at < 48 * 3600e3; },
+  mark(){ store.set('helperCase', Date.now()); this.start(); },
+  start(){ if (this.running || !this.active()) return; this.running = true; this.loop(); },
+  async loop(){
+    while (this.running){
+      if (!this.active()){ this.running = false; return; }
+      const sid = S.sid, key = 'inboxAck:' + sid;
+      const ack = store.get(key, 0);
+      try{
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 35000);
+        const r = await fetch(`/v1/inbox/${encodeURIComponent(sid)}?wait=${document.hidden ? 20 : 25}&ack=${ack}`,
+          {headers: ACCOUNT ? {authorization:'Bearer ' + ACCOUNT.token} : {}, signal: ctl.signal, cache:'no-store'});
+        clearTimeout(tm);
+        if (!r.ok){ await sleepMs(5000); continue; }
+        const d = await r.json();
+        if (S.sid !== sid) continue;
+        let top = ack;
+        for (const m of d.messages || []){
+          top = Math.max(top, m.id);
+          if (this.seen.has(m.id)) continue;
+          this.seen.add(m.id);
+          await this.show({role:'helper', text:m.text, id:m.id});
+        }
+        if (top > ack) store.set(key, top);  // the next request tells the server these were shown
+      }catch(e){ await sleepMs(navigator.onLine === false ? 8000 : 3000); }
+    }
+  },
+  async show(msg){
+    try{ navigator.vibrate && navigator.vibrate([120, 60, 120]); }catch(e){}
+    if (this.sink && this.sink.log.isConnected){ this.sink.deliver(msg); return; }
+    await Chats.add([msg]);
+    if (S.voice) speak(t('hlNew') + '. ' + msg.text);
+    const old = document.getElementById('hlbanner'); if (old) old.remove();
+    const bar = h('button', {id:'hlbanner', type:'button', class:'hlbanner', onclick: () => { bar.remove(); location.hash = '#chat'; }},
+      icon('person'), h('span', null, h('b', null, t('hlNew')), h('small', null, msg.text.slice(0, 90) + (msg.text.length > 90 ? '…' : ''))), h('em', null, t('hlOpen')));
+    document.body.append(bar);
+  },
+};
 function watchHelpers(log, bubble){
-  clearInterval(helperTimer);
-  helperTimer = setInterval(async () => {
-    if (!document.body.contains(log)){ clearInterval(helperTimer); return; }
-    try{
-      const sid = S.sid;
-      const r = await (await fetch('/v1/inbox/' + sid, {headers: ACCOUNT ? {authorization:'Bearer ' + ACCOUNT.token} : {}})).json();
-      if (!log.isConnected || S.sid !== sid) return;
-      for (const m of r.messages || []){ const msg = {role:'helper', text:m.text, id:m.id}; log.append(bubble(msg)); await Chats.add([msg]); speak(m.text); log.lastElementChild.scrollIntoView({behavior:'smooth'}); const hn = log.parentElement && log.parentElement.querySelector('.helpernote'); if (hn) hn.hidden = false; }
-    }catch(e){}
-  }, 8000);
+  HelperLink.sink = {log, deliver: async (msg) => {
+    log.append(bubble(msg)); await Chats.add([msg]); speak(msg.text);
+    log.lastElementChild.scrollIntoView({behavior:'smooth'});
+    const hn = log.parentElement && log.parentElement.querySelector('.helpernote'); if (hn) hn.hidden = false;
+    const b = document.getElementById('hlbanner'); if (b) b.remove();
+  }};
+  HelperLink.start();
 }
 function openAccount(){
   closeDrawer();
@@ -5868,6 +5913,7 @@ function Mind(){
     try{
       const r = await api('/v1/mind', {session_id:S.sid, history: history.slice(-20), said:text, lang:S.lang, country: healthCC()}, 60000);
       history.push({who:'her', text}, {who:'them', text:r.reply});
+      if (r.helper_alerted) HelperLink.mark();
       const tags = (r.feeling || r.step) ? h('div', {class:'mtags'}, r.feeling ? h('span', {class:'mtag'}, t('feelL') + ': ' + r.feeling) : null, r.step ? h('span', {class:'mtag step'}, t('stepL') + ': ' + r.step) : null) : null;
       const person = r.risk === 'high' || r.suggest_person ? h('div', {class:'mperson' + (r.risk === 'high' ? ' high' : '')},
         h('b', null, r.helper_alerted ? t('alertedL') : t('personL')), h('span', null, t('personD')), helplineList(r.helplines || [], true),
@@ -6852,6 +6898,7 @@ function LensHome(){
 }
 
 route();
+HelperLink.start();  // a helper case in the last two days: listen for the helper's replies on every screen
 firstVisitLanguage();
 </script>
 </body>

@@ -35,7 +35,7 @@ def check_helper(message: str, her_last: str | None) -> str | None:
         return None
     try:
         out = llm.generate(SYSTEM, [{"text": f"Her last message: {her_last or '(none)'}\nHelper's message: {message}"}],
-                           "helpercheck", SCHEMA, seconds=12, temperature=0.0)
+                           "helpercheck", SCHEMA, seconds=6, temperature=0.0)  # she is waiting; the word check already ran
     except Exception as e:  # noqa: BLE001 - the word check already ran
         log.warning("helper check by AI failed: %s", e)
         return None

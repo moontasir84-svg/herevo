@@ -300,6 +300,9 @@ def add_inbox(uid: str, escalation_id: int, text: str, quote: str | None = None,
     with pool().connection() as conn:
         conn.execute("INSERT INTO inbox (user_id, escalation_id, text, quote, delivered, tg_message_id) "
                      "VALUES (%s, %s, %s, %s, %s, %s)", (uid, escalation_id, text, quote, delivered, tg_message_id))
+    if not delivered:  # her open page is waiting for it: wake it now
+        from . import live
+        live.notify(uid)
 
 
 def inbox_item(uid: str, item_id: int) -> dict | None:
@@ -321,6 +324,20 @@ def last_helper_message(uid: str, minutes: int = 30) -> dict | None:
             """SELECT text, created_at FROM inbox WHERE user_id = %s
                  AND created_at > now() - make_interval(mins => %s) ORDER BY id DESC LIMIT 1""",
             (uid, minutes)).fetchone()
+
+
+def pending_inbox(uid: str) -> list[dict]:
+    """Helper replies not yet confirmed as shown on her page (they stay until her page says it showed them)."""
+    with pool().connection() as conn:
+        return conn.execute("""SELECT id, escalation_id, text, quote, created_at FROM inbox
+                               WHERE user_id = %s AND NOT delivered ORDER BY id""", (uid,)).fetchall()
+
+
+def ack_inbox(uid: str, upto: int) -> list[dict]:
+    """Her page showed every message up to `upto`: mark them delivered. Returns them, for the helper's receipt."""
+    with pool().connection() as conn:
+        return conn.execute("""UPDATE inbox SET delivered = TRUE WHERE user_id = %s AND id <= %s AND NOT delivered
+                               RETURNING id, escalation_id, tg_message_id""", (uid, upto)).fetchall()
 
 
 def take_inbox(uid: str) -> list[dict]:
