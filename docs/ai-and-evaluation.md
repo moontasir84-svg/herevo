@@ -130,7 +130,7 @@ change is needed.
 ### Gaps, in order
 
 1. **Intent routing by the big model is not measured.** `intent_accuracy` is `null` in offline mode, and the "rice →
-   EARN" routing error is a known case. Run the 54-question set against the live provider and report it with its
+   EARN" routing error is a known case. Run the 62-question set against the live provider and report it with its
    date and model.
 2. **No grounding score.** Nobody yet checks whether each cited passage supports the claim. A team member other than
    the implementer should score 30 answers (10 per country): supported, partly supported, or not supported.
