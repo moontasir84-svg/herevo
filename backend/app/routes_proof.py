@@ -38,7 +38,7 @@ class PersonIn(BaseModel):
 
 class AskIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
-    kind: str = Field(pattern=r"^(khata|incident|claim|meeting)$")
+    kind: str = Field(pattern=r"^(khata|case|meeting)$")
     ref: str = Field(min_length=1, max_length=40)
     people: list[int] = Field(min_length=1, max_length=3)
     asker: str | None = Field(default=None, max_length=30)
@@ -47,7 +47,7 @@ class AskIn(BaseModel):
 
 class IssueIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
-    kind: str = Field(pattern=r"^(khata|incident|claim|meeting)$")
+    kind: str = Field(pattern=r"^(khata|case|meeting)$")
     ref: str = Field(min_length=1, max_length=40)
     holder: str | None = Field(default=None, max_length=40)
 

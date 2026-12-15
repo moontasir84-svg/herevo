@@ -160,6 +160,8 @@ from .routes_samity import router as _samity_router  # noqa: E402 - the samity c
 app.include_router(_samity_router)
 from .routes_passport import router as _passport_router  # noqa: E402 - credit passport, partners, lender API
 app.include_router(_passport_router)
+from .routes_cases import router as _cases_router  # noqa: E402 - the evidence file and the claim file
+app.include_router(_cases_router)
 
 # Simple per-user rate limit: 20 messages per 10 minutes (protects cost and stops abuse).
 _WINDOW, _LIMIT = 600, 20

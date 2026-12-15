@@ -461,3 +461,45 @@ CREATE TABLE IF NOT EXISTS passport_checks (
 );
 CREATE INDEX IF NOT EXISTS passport_checks_partner ON passport_checks (partner_id, at);
 CREATE INDEX IF NOT EXISTS passport_checks_token ON passport_checks (token);
+
+-- The evidence file and the claim file (cases.py). Every item has a receipt signed by HerEvo. Deleting a file
+-- deletes its items and its shares.
+CREATE TABLE IF NOT EXISTS case_files (
+    id          TEXT PRIMARY KEY,     -- CF-XXXX-XXXX
+    owner       TEXT NOT NULL,
+    kind        TEXT NOT NULL DEFAULT 'evidence',   -- evidence | claim
+    title       TEXT NOT NULL,
+    about       TEXT NOT NULL DEFAULT 'other',
+    country     TEXT NOT NULL DEFAULT 'BD',
+    lang        TEXT NOT NULL DEFAULT 'bn',
+    claim       JSONB,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS case_files_owner ON case_files (owner);
+CREATE TABLE IF NOT EXISTS case_items (
+    id          BIGSERIAL PRIMARY KEY,
+    case_id     TEXT NOT NULL REFERENCES case_files(id) ON DELETE CASCADE,
+    owner       TEXT NOT NULL,
+    kind        TEXT NOT NULL,        -- note | photo | audio | document | khata
+    mime        TEXT,
+    data        BYTEA,
+    sha256      TEXT NOT NULL,
+    size        INTEGER NOT NULL DEFAULT 0,
+    caption     TEXT,
+    text        TEXT,
+    khata_seq   INTEGER,
+    happened_on DATE,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    receipt     JSONB
+);
+CREATE INDEX IF NOT EXISTS case_items_case ON case_items (case_id, id);
+CREATE TABLE IF NOT EXISTS case_shares (
+    token       TEXT PRIMARY KEY,     -- EV-XXXX-XXXX: the code she gives legal aid
+    owner       TEXT NOT NULL,
+    case_id     TEXT NOT NULL REFERENCES case_files(id) ON DELETE CASCADE,
+    partner     TEXT,
+    views       INTEGER NOT NULL DEFAULT 0,
+    revoked     BOOLEAN NOT NULL DEFAULT false,
+    expires_at  TIMESTAMPTZ NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
