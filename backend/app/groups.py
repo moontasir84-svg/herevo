@@ -192,7 +192,7 @@ def _append_transcript(mid: int, line: dict) -> None:
 def fund(g: dict, evs: list[dict]) -> int:
     f = int(g["opening_fund"])
     for e in evs:
-        if e["kind"] in ("saving", "repayment", "fine"):
+        if e["kind"] in ("saving", "repayment", "fine", "dividend"):
             f += e["amount"]
         elif e["kind"] == "loan_out":
             f -= e["amount"]

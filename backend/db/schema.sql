@@ -420,3 +420,44 @@ CREATE INDEX IF NOT EXISTS sms_outbox_to ON sms_outbox (to_key, id);
 
 -- The samity confirmed by its members (samity.py): each member's phone is a person in the owner's circle.
 ALTER TABLE group_members ADD COLUMN IF NOT EXISTS circle_id BIGINT;
+
+-- Partners and the credit passport (partners.py, passport.py, pricing.py). The API key is stored only as a hash.
+CREATE TABLE IF NOT EXISTS partners (
+    id          TEXT PRIMARY KEY,       -- pt_xxxxxxxxxx
+    name        TEXT NOT NULL,
+    kind        TEXT NOT NULL,          -- lender | ngo | legal
+    country     TEXT NOT NULL DEFAULT 'BD',
+    email       TEXT,
+    plan        TEXT NOT NULL DEFAULT 'pilot',
+    key_hash    TEXT NOT NULL UNIQUE,
+    key_hint    TEXT NOT NULL,
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS passport_shares (
+    token        TEXT PRIMARY KEY,      -- CP-XXXX-XXXX: the code she gives a lender
+    owner        TEXT NOT NULL,
+    holder       TEXT NOT NULL DEFAULT 'self',   -- self | member
+    group_id     TEXT,
+    member_id    BIGINT,
+    partner      TEXT,                  -- who she meant it for, in her words
+    dividend_gid TEXT,                  -- the group that gets the proof dividend
+    revoked      BOOLEAN NOT NULL DEFAULT false,
+    expires_at   TIMESTAMPTZ NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS passport_shares_owner ON passport_shares (owner);
+CREATE TABLE IF NOT EXISTS passport_checks (
+    id           BIGSERIAL PRIMARY KEY,
+    token        TEXT NOT NULL,
+    partner_id   TEXT NOT NULL REFERENCES partners(id),
+    owner        TEXT NOT NULL,
+    fee          INTEGER NOT NULL,
+    dividend     INTEGER NOT NULL,
+    currency     TEXT NOT NULL,
+    dividend_gid TEXT,
+    score        INTEGER,
+    at           TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS passport_checks_partner ON passport_checks (partner_id, at);
+CREATE INDEX IF NOT EXISTS passport_checks_token ON passport_checks (token);
