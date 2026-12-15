@@ -1,6 +1,9 @@
 # HerEvo
 
 **Her land. Her harvest. Her money. Her health. Her safety.**
+
+*Let Her Bloom.* The name HerEvo comes from **Her Evolution**, and the flower in the logo stands for our motto: a woman who grows when her word counts.
+
 HerEvo helps women turn something they say, show or do into a record they control. The demo combines a browser and Android app, country-specific information, and selected features available offline after a connected visit.
 
 Finalist, International AI Builders Congress 2026 · Team Headless Chickens
