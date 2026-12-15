@@ -8,7 +8,7 @@ Companion documents: [business model and global readiness](business-model.md) an
 ## 1. The system in one picture
 
 ```
- her phone (PWA or Android WebView)                     HerEvo API (FastAPI, Docker on Render, Oregon) 
+ her phone (PWA or Android WebView)                     HerEvo API (FastAPI, Docker on Render, Singapore)
  ┌──────────────────────────────────────┐               ┌─────────────────────────────────────────────────────┐
  │ web/app.html  one-file app, 4 langs  │  HTTPS JSON   │ main.py      routes, rate limits, ownership checks   │
  │ sw.js         offline shell + packs  │ ────────────► │ pipeline.py  safety → Sense → retrieval → AI → check │
@@ -23,8 +23,10 @@ Companion documents: [business model and global readiness](business-model.md) an
                                                     PostgreSQL 15+ with pgvector (managed: Supabase)
 ```
 
-**Stack.** Python FastAPI in one Docker container on Render (`render.yaml`: Oregon region, because Gemini refuses
-Render's Singapore servers). The database is **PostgreSQL with the `pgvector` extension**, reached through
+**Stack.** Python FastAPI in one Docker container on Render. The live service runs in **Singapore**: it reports its own
+location as Singapore (`/v1/llm/check`, 15 Dec 2026). `render.yaml` says `region: oregon`, but that applies only to a
+service created from the blueprint; the planned move to a US service was not made, and Gemini answers from Singapore
+again. The database is **PostgreSQL with the `pgvector` extension**, reached through
 `psycopg` 3 with a connection pool. The deploy guide ([`backend/README.md`](../backend/README.md)) puts it on
 **Supabase** (Singapore region, session pooler), because the free plan includes pgvector. The live `DATABASE_URL` is a
 secret in the Render dashboard; check its host there to confirm. Both Supabase and Render Postgres encrypt disks and

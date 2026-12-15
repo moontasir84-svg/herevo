@@ -63,10 +63,32 @@ example, a Sanchay Sathi group exporting to a member's khata), not to replace th
 
 **Free for her. Paid by the organisations whose work gets cheaper or safer when her record exists.**
 
+### What the app charges today
+
+The prices below are built and served from one table ([`pricing.py`](../backend/app/pricing.py), `GET /v1/pricing`).
+The partner page, the lender API, invoices and the in-app Business model page all read it.
+
+| Payer | What they get | Price (BD / KE / MX) | In US$ (approx.) |
+|---|---|---|---|
+| Lender (MFI, bank, mobile lender) | A signed, explainable credit passport for a woman who shares her code | Tk 60 / KSh 70 / MXN 10 per check | about 0.50–0.55 per check |
+| NGO or savings-group programme | Group tools, member-confirmed books, impact numbers without names | Tk 25 / KSh 30 / MXN 4 per active woman per month | about 2.5–2.8 per woman per year |
+| Legal aid | An evidence or claim file she chooses to share | Free | |
+| The woman | Everything | Free | |
+
+- **Proof dividend:** 25% of every lender check fee goes back to the savings group of the woman who was checked and is
+  added to the group's fund.
+- **Pilot plan:** a new partner's first 3 months are free, for up to 300 active women and 50 passport checks.
+  Dividends are still paid during the pilot.
+
+These are the prices the hypotheses below are tested against. They sit inside the ranges in the next table, so a
+paid pilot tests them as they stand.
+
+### The hypotheses behind the prices
+
 | Stream | Who pays | Price hypothesis | Why they would pay | Validation needed |
 |---|---|---|---|---|
 | **Programme licence** (first) | NGO or MFI running savings groups | US$3 per active woman per year (test US$1.5–4) | Less paper and officer time per meeting; digital books; outcome counts for donors (`/v1/impact`) | 2–3 group pilot: time saved per meeting, unassisted completion, officer feedback. The officer follows each group with the leader's code (Programme → Follow a group). |
-| **Proof fee** (second) | Lender or MFI credit team | Per opened proof she chose to share (test US$0.25–1) | A seal-checked savings and repayment history for a woman with no credit file | Lender letter of interest; later, whether proofs predict repayment |
+| **Passport check fee** (second) | Lender or MFI credit team | Per credit passport check she chose to share (test US$0.25–1; built at about US$0.50) | A seal-checked savings and repayment history for a woman with no credit file | Lender letter of interest; later, whether proofs predict repayment |
 | **Pilot grants** | Donors, foundations | Per pilot | Women's financial inclusion and GBV-safety outcomes | Pilot design and scorecard (briefing pp. 33–34) |
 | **Diaspora sponsorship** (NRB) | Non-resident Bangladeshis | Sponsor a village's groups | Home-district impact | One sponsor pledge |
 

@@ -383,3 +383,22 @@ def test_the_widow_asking_is_counted_even_if_the_model_forgets_her(fake_llm, rec
                                      "land_unit": "decimal", "complete": True})
     r = handle(uid=_uid(), channel="web", text="My husband died. We have 1 son and 2 daughters and 100 decimals of land.")
     assert "1/8" in r.reply_en and "7/16" in r.reply_en and "7/32" in r.reply_en
+
+
+def test_a_money_question_labelled_earn_keeps_its_answer_and_records_nothing(fake_llm, recorder):
+    # Live, 15 Dec 2026: "How do I save money every week with my savings group?" always fell back ("the AI reply
+    # failed HerEvo's checks"): the model called it EARN with no sale, and the whole answer was thrown away.
+    uid = _uid()
+    fake_llm.next = _ai(intent="EARN", answer="Agree a fixed amount each week and record it at every meeting.",
+                        answer_en="Agree a fixed amount each week and record it at every meeting.",
+                        cited_ids=["bd-money-savings#0"])
+    r = handle(uid=uid, channel="web", text="How do I save money every week with my savings group?")
+    assert r.answered_by != "fallback" and r.intent == "ADVICE" and r.sale is None
+    assert r.reply.startswith("Agree a fixed amount") and db.ledger(uid) == []
+
+
+def test_a_stated_sale_without_the_models_sale_still_goes_to_the_rule(fake_llm, recorder):
+    uid = _uid()
+    fake_llm.next = _ai(intent="EARN", cited_ids=[])
+    r = handle(uid=uid, channel="web", text="আজ ধান বিক্রি করেছি ১২০০ টাকা")
+    assert r.answered_by == "fallback" and float(db.ledger(uid)[0]["amount"]) == 1200
