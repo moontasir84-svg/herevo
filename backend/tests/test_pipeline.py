@@ -362,3 +362,23 @@ def test_vague_help_during_an_open_case_stays_with_herevo(fake_llm, recorder):
                      "answer_en": "What do you need?", "cited_ids": [], "for_helper": True}
     r = handle(uid=uid, channel="web", text="I don't know what to do")
     assert r.answered_by != "helper_relay"  # the helper has not written yet, so nothing to answer
+
+
+def test_a_widows_question_for_a_missing_fact_is_not_replaced_by_no_answer(fake_llm, recorder):
+    # Live, 15 Dec 2026: "My husband died. How do I get my share of the land?" fell back to "I don't have a reliable
+    # answer" because the model, following rule 5, asked for a missing fact and cited nothing.
+    fake_llm.next = _ai(covered=False, cited_ids=[], answer="Are your husband's father and mother alive?",
+                        answer_en="Are your husband's father and mother alive?",
+                        inheritance={"deceased": "husband", "wives": 1, "sons": 1, "daughters": 2, "complete": False})
+    r = handle(uid=_uid(), channel="web", text="My husband died. How do I get my share of the land?")
+    assert r.answered_by != "fallback" and r.reply == "Are your husband's father and mother alive?"
+    assert r.calculation is None and all("inheritance" in c.id for c in r.citations)
+
+
+def test_the_widow_asking_is_counted_even_if_the_model_forgets_her(fake_llm, recorder):
+    # Live, 15 Dec 2026: the calculator showed son 1/2 and each daughter 1/4, leaving out the widow who asked.
+    fake_llm.next = _ai(inheritance={"deceased": "husband", "wives": 0, "sons": 1, "daughters": 2,
+                                     "father_alive": False, "mother_alive": False, "land_amount": 100,
+                                     "land_unit": "decimal", "complete": True})
+    r = handle(uid=_uid(), channel="web", text="My husband died. We have 1 son and 2 daughters and 100 decimals of land.")
+    assert "1/8" in r.reply_en and "7/16" in r.reply_en and "7/32" in r.reply_en
