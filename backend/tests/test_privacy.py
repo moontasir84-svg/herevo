@@ -135,3 +135,32 @@ def test_erasing_also_removes_her_witnesses_proofs_passport_codes_and_files():
     with db.pool().connection() as conn:
         assert conn.execute("SELECT count(*) AS n FROM case_items WHERE owner = %s", (sid,)).fetchone()["n"] == 0
     assert share["token"]
+
+
+def test_deleting_an_account_kills_her_legal_aid_link_and_proofs():
+    """The account path (the guest path is the test above): her records need her login, and a legal-aid share link or
+    a signed proof she handed out stops working the moment she deletes her account."""
+    from app import proofs, sms
+    r = client.post("/v1/account", json={"name": "Rina Erase Test", "pin": "1357", "create": True}).json()
+    sid, h = r["sid"], auth(r["token"])
+    e = khata.add(sid, {"kind": "saving", "title": "Paid into the group", "amount": 100, "happened_on": "2026-12-14"}, "en", "BD")
+    w = client.post("/v1/circle", json={"session_id": sid, "name": "Nasrin", "phone": "01711-000555", "relation": "sister"}, headers=h)
+    assert w.status_code == 200
+    client.post("/v1/witness/ask", json={"session_id": sid, "kind": "khata", "ref": str(e["seq"]), "people": [w.json()["id"]],
+                                          "asker": "Rina", "lang": "en"}, headers=h)
+    code = sms.outbox_for("01711000555")[-1]["body"].split("YES ")[1][:4]
+    assert proofs.answer_text("01711000555", f"YES {code}")["status"] == "yes"
+    proof = client.post("/v1/proofs", json={"session_id": sid, "kind": "khata", "ref": str(e["seq"])}, headers=h).json()
+    f = client.post("/v1/cases", json={"session_id": sid, "title": "Deed taken on 12 Dec", "about": "land", "lang": "en"}, headers=h).json()
+    client.post(f"/v1/cases/{f['id']}/items", json={"session_id": sid, "kind": "note", "text": "Fictional note."}, headers=h)
+    share = client.post(f"/v1/cases/{f['id']}/share", json={"session_id": sid, "partner": "Legal aid"}, headers=h).json()
+    assert client.post("/v1/passport/share", json={"session_id": sid}, headers=h).status_code == 200
+    assert client.get(f"/e/{share['token']}").status_code == 200 and client.get(f"/v1/proofs/{proof['id']}.json").status_code == 200
+    # someone else cannot reach these records without her login
+    assert client.get("/v1/cases", params={"session_id": sid}).status_code in (401, 403)
+
+    assert client.delete("/v1/account", headers=h).status_code == 200
+    left = _left(sid)
+    assert all(n == 0 for n in left.values()), left
+    assert client.get(f"/e/{share['token']}").status_code == 404
+    assert client.get(f"/v1/proofs/{proof['id']}.json").status_code == 404
