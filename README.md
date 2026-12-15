@@ -45,6 +45,42 @@ her message (Telegram text or voice note, web, later SMS and phone calls)
   → records: income (if a sale), anonymized case for the evidence map, audit log
 ```
 
+## Community-witnessed proof (the core)
+
+Savings-group apps, evidence apps and alternative credit scores for women already exist, but each one is separate,
+smartphone-only, and what it holds is still only her word. HerEvo's core is one proof engine used everywhere:
+
+1. She records something (voice or text, any phone).
+2. People she chooses confirm it **from their own phones**: an SMS reply (`YES 4821`), the USSD menu, or a one-time link.
+3. HerEvo issues an Ed25519-signed proof (`HP-XXXX-XXXX`) that she owns and can revoke. Anyone can check it at `/p/<id>`;
+   it shows if the record changed since, and flags a witness who confirms for many different women. It never contains
+   her words or the witnesses' numbers.
+
+The same engine powers:
+
+| Feature | What it does | Code |
+|---|---|---|
+| **Samity confirmed by its members** | After each meeting every member gets her own line by SMS and answers YES/NO; a NO is a dispute shown at once. Balances, share-out, texts of each share. | [`samity.py`](backend/app/samity.py) |
+| **Credit passport** | An explainable score out of 100 from her own record (time on record, regular saving, repaying, confirmed by others, record unchanged, savings group), with the one step that raises it most. She gives a lender a code she can cancel and sees every check. A member with a basic phone gets hers by SMS. | [`passport.py`](backend/app/passport.py) |
+| **Lender API** | `GET /v1/lender/passport/{code}` with an API key returns the passport signed (verify at `/v1/passport/verify`), never names or words. Metered per check. | [`routes_passport.py`](backend/app/routes_passport.py) |
+| **Evidence and claim files** | Notes, photos, recordings, papers and khata entries, each with a HerEvo-signed receipt (sha256 + time received). Witnesses confirm the file. A claim file adds her exact inheritance share and a claim letter (Bangla and English). Legal aid opens it by her code; anyone can check a copy against its receipt. | [`cases.py`](backend/app/cases.py) |
+| **Basic phones** | USSD menu (`/v1/ussd`, Africa's Talking protocol): savings, confirm a request, passport code, help numbers. SMS keywords BAL, HELP, CODE. Provider callbacks need a secret outside test mode. | [`ussd.py`](backend/app/ussd.py) |
+
+## Business model
+
+Women never pay. Partners pay by use, from one price table ([`pricing.py`](backend/app/pricing.py), `/v1/pricing`):
+
+| Who | Pays | For |
+|---|---|---|
+| Lender (MFI, bank, mobile lender) | per passport check (Tk 60 / KSh 70 / MXN 10) | a signed, explained passport instead of a field visit |
+| NGO or programme | per active woman per month (Tk 25 / KSh 30 / MXN 4) | group tools, member-confirmed books, impact numbers without names |
+| Legal aid | free | evidence and claim files opened by her code |
+
+**Proof dividend:** 25% of every check fee goes back to the savings group of the woman who was checked, added to its
+fund like a saving: her record earns for her group each time someone relies on it. Pilot: first 3 months free
+(300 women, 50 checks); dividends are still paid. Partners sign up, check passports, see usage and invoices at
+`/#partners`; NGO groups join with the programme code from their group board.
+
 ## What makes HerEvo different
 
 A helpline tells her who to call. HerEvo works her case with her:
@@ -80,7 +116,7 @@ The cross-country browser suite exercises 36 synthetic UI checks with simulated 
 
 ## Cost
 
-The proposed first buyer is a Bangladesh NGO or savings-group programme. The team plans to test a programme licence while offering the core workflow free to participants. The preliminary three-minute call cost was a scenario for a future telephony service. The pilot would measure hosting, speech, model use, onboarding, safeguarding and review per active participant.
+See the business model above. The pilot would measure hosting, SMS and USSD sessions, speech, model use, onboarding, safeguarding and review per active participant against the per-woman and per-check prices.
 
 ## Data and safety
 
