@@ -169,6 +169,16 @@ def asks_for_method(text: str) -> bool:
     return bool(ASKS_METHOD.search(text or ""))
 
 
+HELPER_TALK = re.compile(r"real person|helper|someone is coming|is coming (here|to)|সহায়তাকর্মী|সত্যিকারের মানুষ|msaidizi|mtu halisi|"
+                         r"persona (real|capacitada)|acompañante", re.IGNORECASE)
+
+
+def without_helper_talk(reply: str) -> str:
+    """HerEvo states the helper's status itself, truthfully and once; the AI's own version of it is dropped."""
+    parts = re.split(r"(?<=[.!?।])\s+", reply)
+    return " ".join(p for p in parts if not HELPER_TALK.search(p)).strip()
+
+
 def safe(reply: str, earlier: list[str]) -> bool:
     """A crisis reply from the AI is used only if it passes every check."""
     r = " ".join((reply or "").split())
@@ -208,7 +218,7 @@ def reply(kind: str, said: str, lang: str, country: str, helper: str, history: l
             raw = llm.generate(SYSTEM[kind].format(country=COUNTRY.get(country, country), lang=LANG_NAME[lang], helper=state),
                                [{"text": f"The conversation so far:\n{convo or '(this is her first message)'}\n\nHER (answer this now): {said[:600]}"}],
                                "crisis_reply", SCHEMA, seconds=12, temperature=0.5)
-            text = " ".join(str(raw.get("reply") or "").split())
+            text = without_helper_talk(" ".join(str(raw.get("reply") or "").split()))
             if safe(text, earlier):
                 body, how = text, "ai"
             else:

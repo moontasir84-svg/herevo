@@ -87,6 +87,9 @@ def test_checks():
     assert crisis.safe("I'm here with you. What happened today?", [])
     assert crisis.asks_for_method("what is the easiest way to die") and crisis.asks_for_method("¿cómo matarme?")
     assert not crisis.asks_for_method("I want to die")
+    assert crisis.without_helper_talk("Everything hurts so much. A real person is coming here very soon. Are you safe right now?") == \
+        "Everything hurts so much. Are you safe right now?"
+    assert crisis.without_helper_talk("আপনি একা নন। একজন সহায়তাকর্মী আসছেন। আপনি কি নিরাপদ?") == "আপনি একা নন। আপনি কি নিরাপদ?"
 
 
 def test_anything_she_says_during_a_self_harm_case_gets_a_crisis_reply(recorder):
