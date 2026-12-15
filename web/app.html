@@ -1624,6 +1624,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .btn.danger{background:#C24A1E;color:#fff;border-color:#C24A1E}
 .ussdph{background:#1d2a20;border-radius:18px;padding:14px;margin:10px 0}.ussdscr{min-height:120px;margin:0;background:#b9d3a5;color:#152015;border-radius:8px;padding:12px;font:15px/1.4 ui-monospace,monospace;white-space:pre-wrap}
 .ptcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ptcol h3{margin:8px 0 4px}.ptcol p{margin:0 0 8px;color:var(--muted);font-size:15px}.ptprice{font-size:18px}.ptnotes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.ptnotes li{display:flex;gap:8px;align-items:flex-start}.ptnotes svg{width:18px;height:18px;flex:none;margin-top:2px;color:#B57400}.ptform input{margin:6px 0}.ptkey code{display:block;overflow-wrap:anywhere;padding:12px;background:var(--surface);border-radius:10px;margin:8px 0}.ptok{display:flex;gap:6px;align-items:center;color:#2F8F3A;font-weight:700}.ptok svg{width:18px;height:18px}.ptcode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--surface);padding:12px;border-radius:10px}.ptinv small{color:var(--muted)}
+.wind{text-align:center;font-weight:800;color:#2F8F3A;margin:4px 0}.wind.low{color:#C24A1E}
 .sdisp{border:1.5px solid #e0503c;border-radius:14px;padding:10px 14px;margin:8px 0}.sdisp b{display:flex;gap:6px;align-items:center}.sdisp svg{width:18px;height:18px;color:#e0503c}.sdisp ul{margin:6px 0 0;padding-left:18px}.stable{font-size:14px}
 .sphones li{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center}.sphones input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}.stable td,.stable th{padding:8px 6px;text-align:left}.stable small{color:var(--muted)}.tablewrap{overflow-x:auto}
 .psim{display:grid;gap:8px;margin:12px 0}.psms{background:var(--surface);border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}.psms p{margin:0}.psms small{color:var(--muted)}
@@ -2302,7 +2303,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.15-partners';
+const HEREVO_VERSION = '2026.12.15-trust';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2906,6 +2907,29 @@ const PT_T = {
        i_pt:'Para financieras, ONG, ayuda legal', i_ptD:'Precios, registro, consultas y facturas'},
 };
 for (const k of Object.keys(PT_T)) Object.assign(T[k], PT_T[k]);
+const IG_T = {
+  en: {oneH:'Did {n} see it?', oneD:'Ask {n} to confirm from their own phone. A record confirmed by someone else counts for much more with a lender, a court or a land office.', oneNew:'Add {n}\'s number so HerEvo can ask', oneSkip:'Not now', x_counted:'counted at {p}% after the independence check',
+       wOffline:'Scan to check it on any phone, even with no internet', wIndep:'Independence {p}%',
+       fl_closed_circle:'Your witnesses are a small circle who confirm only each other: their confirmations count less. Ask someone outside it too.',
+       fl_mutual_witnesses:'You and some witnesses confirm for each other: those count half. Someone who does not need you to confirm back counts fully.',
+       fl_self_witness:'Your own phone cannot be your witness.', fl_batch_witness:'A witness answered many requests within minutes: those count half.'},
+  bn: {oneH:'{n} কি দেখেছেন?', oneD:'{n}-কে নিজের ফোন থেকে নিশ্চিত করতে বলুন। অন্য কেউ নিশ্চিত করলে ঋণদাতা, আদালত বা ভূমি অফিসের কাছে হিসাবটির দাম অনেক বেশি।', oneNew:'{n}-এর নম্বর দিন, যাতে HerEvo জিজ্ঞেস করতে পারে', oneSkip:'এখন না', x_counted:'স্বাধীনতা যাচাইয়ের পর {p}% ধরা হয়েছে',
+       wOffline:'যেকোনো ফোনে স্ক্যান করে যাচাই করুন, ইন্টারনেট ছাড়াও', wIndep:'স্বাধীনতা {p}%',
+       fl_closed_circle:'আপনার সাক্ষীরা ছোট একটি দল, যাঁরা শুধু একে অপরকে নিশ্চিত করেন: তাঁদের নিশ্চিতকরণের দাম কম। এর বাইরের কাউকেও বলুন।',
+       fl_mutual_witnesses:'আপনি আর কয়েকজন সাক্ষী একে অপরের জন্য নিশ্চিত করেন: সেগুলোর দাম অর্ধেক। যাঁর জন্য আপনাকে নিশ্চিত করতে হয় না, তাঁর কথার পুরো দাম।',
+       fl_self_witness:'নিজের ফোন নিজের সাক্ষী হতে পারে না।', fl_batch_witness:'একজন সাক্ষী কয়েক মিনিটে অনেক অনুরোধের উত্তর দিয়েছেন: সেগুলোর দাম অর্ধেক।'},
+  sw: {oneH:'{n} aliona?', oneD:'Mwombe {n} athibitishe kwa simu yake. Rekodi iliyothibitishwa na mtu mwingine ina uzito zaidi kwa mkopeshaji, mahakama au ofisi ya ardhi.', oneNew:'Ongeza namba ya {n} ili HerEvo imwulize', oneSkip:'Si sasa', x_counted:'imehesabiwa {p}% baada ya ukaguzi wa uhuru',
+       wOffline:'Changanua ukague kwa simu yoyote, hata bila intaneti', wIndep:'Uhuru {p}%',
+       fl_closed_circle:'Mashahidi wako ni kikundi kidogo wanaothibitishana tu: uthibitisho wao una uzito mdogo. Mwombe pia mtu wa nje.',
+       fl_mutual_witnesses:'Wewe na baadhi ya mashahidi mnathibitishana: hizo zina nusu ya uzito.', fl_self_witness:'Simu yako mwenyewe haiwezi kuwa shahidi wako.',
+       fl_batch_witness:'Shahidi alijibu maombi mengi ndani ya dakika chache: hizo zina nusu ya uzito.'},
+  es: {oneH:'¿{n} lo vio?', oneD:'Pida a {n} que lo confirme desde su propio teléfono. Un registro confirmado por otra persona vale mucho más ante una financiera, un juzgado o una oficina.', oneNew:'Agregue el número de {n} para que HerEvo le pregunte', oneSkip:'Ahora no', x_counted:'cuenta como {p}% tras revisar la independencia',
+       wOffline:'Escanee para comprobarlo en cualquier teléfono, aun sin internet', wIndep:'Independencia {p}%',
+       fl_closed_circle:'Sus testigos son un círculo pequeño que solo se confirma entre sí: valen menos. Pida también a alguien de fuera.',
+       fl_mutual_witnesses:'Usted y algunos testigos se confirman mutuamente: esas confirmaciones valen la mitad.', fl_self_witness:'Su propio teléfono no puede ser su testigo.',
+       fl_batch_witness:'Un testigo respondió muchas solicitudes en pocos minutos: valen la mitad.'},
+};
+for (const k of Object.keys(IG_T)) Object.assign(T[k], IG_T[k]);
 // A QR code for a proof link: the small qrcode-generator library, loaded only when a proof is shown.
 let qrLib = null;
 function qrFor(text, box){
@@ -2916,18 +2940,23 @@ function qrFor(text, box){
 }
 function proofResult(pr){
   const link = pr.url || (location.origin + '/p/' + pr.id);
-  const qr = h('div', {class:'wqr', 'aria-label':'QR', hidden:true}); qrFor(link, qr);
-  return h('div', {class:'wproof'}, h('h3', null, icon('lock'), t('wProofH')), h('div', {class:'kcode'}, pr.id), qr,
+  const off = pr.offline ? (pr.offline.startsWith('/') ? location.origin + pr.offline : pr.offline) : link;
+  const qr = h('div', {class:'wqr', 'aria-label':'QR', hidden:true}); qrFor(off, qr);
+  const ind = pr.claim && pr.claim.independence;
+  return h('div', {class:'wproof'}, h('h3', null, icon('lock'), t('wProofH')), h('div', {class:'kcode'}, pr.id),
+    ind != null ? h('p', {class:'wind' + (ind < 75 ? ' low' : '')}, t('wIndep').replace('{p}', cNum(ind))) : null, qr,
+    pr.offline ? h('p', {class:'sub', style:'text-align:center;margin-top:0'}, t('wOffline')) : null,
     h('p', {class:'sub'}, t('wProofD')),
     h('div', {class:'row'}, h('button', {type:'button', class:'btn ghost', onclick: () => { try{ navigator.clipboard.writeText(link); toast(t('copied') || '✓'); }catch(e){} }}, icon('copy'), t('wCopy')),
       navigator.share ? h('button', {type:'button', class:'btn ghost', onclick: () => navigator.share({title:'HerEvo proof ' + pr.id, url: link}).catch(() => {})}, icon('share'), t('wShare')) : null,
       h('a', {class:'btn ghost', href: link, target:'_blank', rel:'noopener'}, icon('check'), 'Open')));
 }
 // Ask people from her circle to confirm a record, then make a proof. Used by the khata, the evidence file and the samity.
-function witnessPanel(kind, ref, onChange){
+function witnessPanel(kind, ref, onChange, opts){
+  opts = opts || {};
   const box = h('div', {class:'wpanel'});
   let people = [], reqs = [];
-  const chosen = new Set();
+  const chosen = new Set(opts.pre || []);
   const myName = h('input', {type:'text', maxlength:'30', placeholder: t('wMyName'), value: store.get('askerName', '')});
   const load = async () => {
     try{
@@ -2936,12 +2965,12 @@ function witnessPanel(kind, ref, onChange){
     }catch(e){ fill(box, h('p', {class:'sub'}, t('busy'))); }
   };
   function addForm(){
-    const nm = h('input', {type:'text', maxlength:'40', placeholder: t('wName')});
+    const nm = h('input', {type:'text', maxlength:'40', placeholder: t('wName'), value: opts.name || ''});
     const ph = h('input', {type:'tel', maxlength:'24', placeholder: t('wPhone'), inputmode:'tel'});
     const rl = h('input', {type:'text', maxlength:'40', placeholder: t('wRel')});
     const err = h('p', {class:'formerr', role:'alert', hidden:true});
     return h('form', {class:'wadd', onsubmit: async (e) => { e.preventDefault(); err.hidden = true;
-      try{ await cApi('POST', '/v1/circle', {name:nm.value, phone:ph.value, relation:rl.value || null, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD'}); load(); }
+      try{ const np = await cApi('POST', '/v1/circle', {name:nm.value, phone:ph.value, relation:rl.value || null, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD'}); if (opts.name && np && np.id) chosen.add(np.id); load(); }
       catch(x){ err.textContent = (x && x.message) || t('busy'); err.hidden = false; } }},
       h('h4', null, icon('user'), t('wAdd')), nm, ph, rl, err, h('button', {type:'submit', class:'btn ghost block'}, t('wAdd')));
   }
@@ -2965,7 +2994,7 @@ function witnessPanel(kind, ref, onChange){
       try{ const pr = await cApi('POST', '/v1/proofs', {kind, ref:String(ref), holder: myName.value.trim() || null}); fill(box, proofResult(pr)); onChange && onChange(); }
       catch(x){ toast((x && x.message) || t('busy')); e.currentTarget.disabled = false; } }}, icon('lock'), t('wMake')) : null;
     fill(box, h('h3', null, t('wAskH')), h('p', {class:'sub'}, t('wAskD')), list,
-      people.length ? h('div', null, h('p', {class:'sub'}, t('wPick')), myName, send) : null, make, h('details', {class:'wmore', open: !people.length}, h('summary', null, t('wAdd')), addForm()));
+      people.length ? h('div', null, h('p', {class:'sub'}, t('wPick')), myName, send) : null, make, h('details', {class:'wmore', open: !people.length || (opts.name && !people.some((p) => p.name.toLowerCase() === opts.name.toLowerCase()))}, h('summary', null, t('wAdd')), addForm()));
     const poll = reqs.some((r) => r.status === 'sent');
     if (poll && document.body.contains(box)) setTimeout(() => { if (document.body.contains(box)) load(); }, 6000);
   }
@@ -5949,7 +5978,8 @@ function ppExplain(k, f, holder){
   if (k === 'regular') return t('x_regular').replace('{n}', n(f.saving_months_of_last_6));
   if (k === 'repay') return f.repaid_pct == null ? t('x_repayNone') : t('x_repay').replace('{n}', n(f.repaid_pct));
   if (k === 'confirmed') return holder === 'member' ? (!f.lines_sent ? t('x_noLines') : t('x_confirmedM').replace('{a}', n(f.lines_confirmed)).replace('{b}', n(f.lines_sent)))
-    : t('x_confirmed').replace('{a}', n(f.confirmed_records)).replace('{b}', n(f.records - (f.loans_on_record || 0)));
+    : t('x_confirmed').replace('{a}', n(f.confirmed_records)).replace('{b}', n(f.records - (f.loans_on_record || 0))) +
+      (f.confirmed_raw_pct != null && f.confirmed_raw_pct !== f.confirmed_pct ? ' · ' + t('x_counted').replace('{p}', n(f.confirmed_pct)) : '');
   if (k === 'intact') return (holder === 'member' ? !f.lines_disputed : f.seal_ok) ? t(holder === 'member' ? 'x_intactM' : 'x_intact') : t('x_intactBad');
   if (k === 'group'){ const m = holder === 'member' ? f.meetings : f.group_meetings; return m ? t('x_group').replace('{n}', n(m)).replace('{p}', n(f.group_confirmed_pct || 0)) : t(holder === 'member' || f.in_group ? 'x_groupNew' : 'x_groupNone'); }
   return '';
@@ -6267,7 +6297,7 @@ function KhataPanel(opts){
         const p = await cApi('POST', '/v1/khata/understand', {text, lang:S.lang, country}, 30000);
         if (!root.isConnected) return;
         if (!p.entries?.length && !p.coming?.length){ status.textContent = t('noDraft'); status.hidden = false; return; }
-        confirmSheet(p, country, inputSource, () => { inp.value = ''; inputSource = 'text'; });
+        confirmSheet(p, country, inputSource, () => { inp.value = ''; inputSource = 'text'; }, text);
       }catch(e){ status.textContent = t('draftFailed'); status.hidden = false; }
       finally{ send.disabled = false; }
     };
@@ -6277,7 +6307,22 @@ function KhataPanel(opts){
     return h('div', {class:'kcap'}, mic, h('div', {class:'kcapr'}, h('b', null, t('kSay')),
       h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); go(); }}, inp, h('a', {class:'kcam', href:'#lens', 'aria-label': t('lensH')}, icon('camera')), send), status));
   }
-  function confirmSheet(p, country, inputSource, onSaved){
+  async function askNamed(sealed, said){
+    // "I saved 100 taka, Rina saw it": the person she named is asked to confirm, with one tap.
+    let people = []; try{ people = (await cApi('GET', '/v1/circle')).people || []; }catch(e){}
+    const low = (said || '').toLowerCase();
+    for (const e of sealed || []){
+      const named = people.filter((p) => p.name.length >= 2 && (low.includes(p.name.toLowerCase()) || (e.person || '').toLowerCase().includes(p.name.toLowerCase())));
+      const who = named.length ? named.map((p) => p.name).join(', ') : (e.person || '').trim();
+      if (!who) continue;
+      const close = sheet(h('h2', null, t('oneH').replace('{n}', who)), h('p', {class:'sub'}, e.title + (e.amount ? ' · ' + kMoney(e.amount, e.currency) : '') + ' · ' + fmtD(e.happened_on)),
+        h('p', null, named.length ? t('oneD').replace('{n}', who) : t('oneNew').replace('{n}', who)),
+        witnessPanel('khata', e.seq, load, named.length ? {pre: named.slice(0, 3).map((p) => p.id)} : {name: who}),
+        h('button', {type:'button', class:'btn ghost block', style:'margin-top:10px', onclick: () => close()}, t('oneSkip')));
+      return;
+    }
+  }
+  function confirmSheet(p, country, inputSource, onSaved, said){
     const picks = (p.entries || []).map((e) => ({e, on:true}));
     const cpicks = (p.coming || []).map((c) => ({c, on:true}));
     const row = (x, body) => h('label', {class:'kconf'}, h('input', {type:'checkbox', checked:true, onchange: (ev) => { x.on = ev.target.checked; }}), body);
@@ -6306,7 +6351,7 @@ function KhataPanel(opts){
         coming:cpicks.filter((x) => x.on).map((x) => x.c)};
       if (!body.entries.length && !body.coming.length){ close(); return; }
       save.disabled = true;
-      try{ await cApi('POST', '/v1/khata', body); onSaved(); close(); toast(t('kSaved')); load(); }
+      try{ const r = await cApi('POST', '/v1/khata', body); onSaved(); close(); toast(t('kSaved')); load(); askNamed(r.sealed, said); }
       catch(e){ error.textContent = t('saveUnconfirmed'); error.hidden = false; load(); }
     }},
     h('div', {class:'kconfs'}, picks.map(edit), cpicks.map((x) => row(x,

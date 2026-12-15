@@ -173,7 +173,7 @@ def _items_html(f: dict, token: str | None) -> str:
             body += f"<pre>{html.escape(i['text'])}</pre>"
         out.append(f"""<div class=item><span class=tag>{html.escape(i['kind'])}</span><b>{html.escape(i.get('caption') or '')}</b>
 <div class=meta>{'Happened ' + i['happened_on'] + ' · ' if i['happened_on'] else ''}Received by HerEvo {i['received_at'].replace('T', ' ')} UTC</div>
-{body}<div class=meta>{status}</div><code data-sha="{i['sha256']}" data-item="{i['id']}" data-at="{i['received_at'][:10]}">sha256 {i['sha256']}</code></div>""")
+{body}<div class=meta>{status}{f" · <a style='color:#9be15d' href='{html.escape(i['offline'])}'>check this receipt offline</a>" if i.get('offline') else ''}</div><code data-sha="{i['sha256']}" data-item="{i['id']}" data-at="{i['received_at'][:10]}">sha256 {i['sha256']}</code></div>""")
     return "".join(out) or "<p class=muted>No items yet.</p>"
 
 

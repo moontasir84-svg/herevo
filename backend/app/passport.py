@@ -33,7 +33,9 @@ EXPLAIN = {  # for the lender, in English; the app says the same in her language
     "history": "Months with savings or repayments on record (full marks at 12).",
     "regular": "Of the last 6 months, how many have a saving on record.",
     "repay": "Instalments paid against instalments due. With no loan yet, half marks.",
-    "confirmed": "Share of her money records confirmed by another person from that person's own phone.",
+    "confirmed": "Share of her money records confirmed by another person from that person's own phone, each weighted by "
+                 "how independent the witness is (friends confirming each other, a closed circle, or a witness who "
+                 "confirms for many women count for less).",
     "intact": "The sealed record is unchanged and nothing is disputed.",
     "group": "She is in a savings group that meets (full marks at 26 meetings) and whose members confirm its books.",
 }
@@ -106,16 +108,24 @@ def for_self(owner: str) -> dict:
         repay_pct = 100 if not since else round(100 * len(paid_months & set(since)) / len(since))
 
     # confirmed by someone else from their own phone, through HerEvo (not a name she typed)
+    # each record counts as much as its most independent confirmation (integrity.py)
+    from . import integrity
     seqs = [str(e["seq"]) for e in money if e["kind"] != "loan"]
-    conf = set()
+    best: dict[str, float] = {}
     if seqs:
-        conf = {r["subject_ref"] for r in _q("""SELECT DISTINCT subject_ref FROM witness_requests WHERE owner = %s
-                    AND subject_kind = 'khata' AND status = 'yes' AND subject_ref = ANY(%s)""", (owner, seqs)) or []}
-    confirmed_pct = round(100 * len(conf) / len(seqs)) if seqs else 0
-    busy = _q("""SELECT count(*) AS n FROM proofs WHERE owner = %s AND NOT revoked
-                 AND claim->'witnesses' @> '[{"busy": true}]'""", (owner,), one=True)["n"]
-    if busy:
-        flags.append("busy_witness")
+        res = integrity.refresh()
+        for r in _q("""SELECT id, subject_ref FROM witness_requests WHERE owner = %s AND subject_kind = 'khata'
+                       AND status = 'yes' AND subject_ref = ANY(%s)""", (owner, seqs)) or []:
+            w = res.weights.get(r["id"], (1.0, []))[0]
+            best[r["subject_ref"]] = max(best.get(r["subject_ref"], 0.0), w)
+    conf = set(best)
+    confirmed_pct = round(100 * sum(best.values()) / len(seqs)) if seqs else 0
+    raw_pct = round(100 * len(conf) / len(seqs)) if seqs else 0
+    ig = integrity.for_owner(owner)
+    for f, name in (("busy", "busy_witness"), ("closed", "closed_circle"), ("reciprocal", "mutual_witnesses"),
+                    ("self", "self_witness"), ("batch", "batch_witness")):
+        if f in ig["flags"]:
+            flags.append(name)
 
     seal = khata.verify(owner)
     if not seal["ok"]:
@@ -154,7 +164,8 @@ def for_self(owner: str) -> dict:
     income_12 = sum(e["amount"] or 0 for e in money if e["kind"] == "income" and e["happened_on"][:7] in set(_months_back(12)))
     facts = {"months_on_record": len(months), "saving_months_of_last_6": len(saving_months), "loans_on_record": loans_n,
              "repaid_pct": repay_pct if repay_pct is not None else repay_pct_group, "records": len(money),
-             "confirmed_records": len(conf), "confirmed_pct": confirmed_pct, "seal_ok": seal["ok"],
+             "confirmed_records": len(conf), "confirmed_pct": confirmed_pct, "confirmed_raw_pct": raw_pct,
+             "independence": ig["independence"], "seal_ok": seal["ok"],
              "in_group": best is not None, "group_meetings": best["weeks"] if best else 0, "group_confirmed_pct": best["confirmed_pct"] if best else None,
              "saved_12m": round(saved_12), "income_12m": round(income_12), "currency": cur,
              "first": min((e["happened_on"] for e in money), default=None), "last": last}
@@ -285,8 +296,9 @@ def signed(p: dict, token: str, partner: dict) -> dict:
              "factors": [{"k": x["k"], "points": x["points"], "max": x["max"]} for x in p["factors"]],
              "facts": p["facts"], "flags": p["flags"], "checked_by": partner["name"],
              "issued_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    return {"passport": claim, "signature": proofs.sign(claim), "public_key": proofs.public_key(),
-            "explain": EXPLAIN}
+    sig = proofs.sign(claim)
+    return {"passport": claim, "signature": sig, "public_key": proofs.public_key(), "explain": EXPLAIN,
+            "offline": proofs.offline(claim, sig)}
 
 
 def check(partner: dict, token: str) -> dict:

@@ -100,6 +100,34 @@ st, es = call("POST", f"/v1/cases/{f['id']}/share", {"session_id": SID})
 st, page = call("GET", f"/e/{es['token']}", raw=True)
 check("legal-aid page", st == 200 and "made-up note" in page and "7/40" in page)
 call("DELETE", f"/v1/cases/{f['id']}?session_id={SID}")
+# a proof, its independence, and its offline link checked with only the public key
+wp = PH()
+st, person = call("POST", "/v1/circle", {"session_id": SID, "name": "CI witness", "phone": wp, "relation": "neighbour"})
+st, kh = call("GET", f"/v1/khata?session_id={SID}")
+seq = kh["entries"][0]["seq"]
+call("POST", "/v1/witness/ask", {"session_id": SID, "kind": "khata", "ref": str(seq), "people": [person["id"]], "asker": "CI", "lang": "en"})
+st, sm3 = call("GET", f"/v1/sim/sms?phone={wp}")
+c3 = sm3["messages"][0]["body"].split("YES ")[1][:4]
+call("POST", "/v1/sim/sms/reply", form={"phone": wp, "text": "YES " + c3})
+st, proof = call("POST", "/v1/proofs", {"session_id": SID, "kind": "khata", "ref": str(seq)})
+check("proof with independence", st == 200 and proof["claim"].get("independence") == 100, proof)
+import base64, zlib  # noqa: E401,E402
+frag = proof["offline"].split("#", 1)[1]
+packed, sig = frag.split(".")
+msg = zlib.decompress(base64.urlsafe_b64decode(packed + "=" * (-len(packed) % 4)), -15)
+st, key = call("GET", "/.well-known/herevo-proof-key")
+try:
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    pk = key["key"]
+    Ed25519PublicKey.from_public_bytes(base64.urlsafe_b64decode(pk + "=" * (-len(pk) % 4))).verify(
+        base64.urlsafe_b64decode(sig + "=" * (-len(sig) % 4)), msg)
+    good = True
+except Exception as e:  # noqa: BLE001
+    good = False
+    print("verify error", e, key)
+check("offline link verifies with only the public key", good)
+st, vpage = call("GET", "/v", raw=True)
+check("offline checker page", st == 200 and "edVerify" in vpage and "__HEREVO_KEY__" not in vpage)
 st, pr = call("GET", "/v1/pricing")
 check("pricing", st == 200 and pr["dividend_share"] == 0.25)
 st, app = call("GET", "/", raw=True)

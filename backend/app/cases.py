@@ -76,7 +76,8 @@ def _items(cid: str) -> list[dict]:
 def item_out(i: dict) -> dict:
     return {"id": i["id"], "kind": i["kind"], "mime": i["mime"], "sha256": i["sha256"], "size": i["size"], "caption": i["caption"],
             "text": i["text"], "khata_seq": i["khata_seq"], "happened_on": i["happened_on"].isoformat() if i["happened_on"] else None,
-            "received_at": i["received_at"].isoformat(timespec="seconds"), "receipt": i["receipt"]}
+            "received_at": i["received_at"].isoformat(timespec="seconds"), "receipt": i["receipt"],
+            "offline": proofs.offline(i["receipt"]["claim"], i["receipt"]["signature"]) if i.get("receipt") else None}
 
 
 def fingerprint(cid: str) -> str:

@@ -80,6 +80,15 @@ def sign(claim: dict) -> str:
     return base64.urlsafe_b64encode(_key().sign(canonical(claim))).decode().rstrip("=")
 
 
+def offline(claim: dict, signature: str, base_url: str = "") -> str:
+    """A link that carries the whole signed claim, so any phone can check it with no server: /v#<claim>.<signature>.
+    The claim is deflated to keep the QR small; the verifier page checks the signature over the exact bytes."""
+    import zlib
+    z = zlib.compressobj(9, zlib.DEFLATED, -15)
+    packed = z.compress(canonical(claim)) + z.flush()
+    return f"{base_url}/v#{base64.urlsafe_b64encode(packed).decode().rstrip('=')}.{signature}"
+
+
 def check(claim: dict, signature: str, key: str | None = None) -> bool:
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
@@ -99,6 +108,9 @@ def add_person(owner: str, name: str, phone: str, relation: str | None, country:
         raise ValueError("a name and a phone number are needed")
     number = db.normal_contact(phone, country)
     key = db.contact_key(number, country)
+    from . import integrity
+    if key == integrity.own_key(owner):
+        raise ValueError("you cannot be your own witness: choose someone else who saw it")
     if _q("SELECT 1 FROM circle WHERE owner = %s AND phone_key = %s AND active", (owner, key), one=True):
         raise ValueError("this number is already in your circle")
     r = _q("""INSERT INTO circle (owner, name, relation, phone_enc, phone_key, phone_hint, country)
@@ -259,18 +271,25 @@ def issue(owner: str, kind: str, ref: str, holder: str | None = None, base_url: 
                 AND w.subject_hash = %s ORDER BY w.answered_at""", (owner, kind, str(ref), sub["hash"])) or []
     if not yes:
         raise ValueError("no one has confirmed this yet")
-    witnesses = []
+    from . import integrity
+    integrity.refresh()
+    witnesses, miss = [], 1.0
     for i, w in enumerate(yes, 1):
         busy = _independence(w["circle_id"])
+        weight, flags = integrity.weight(w["id"]) if kind != "meeting" else (1.0, [])
+        if busy > BUSY_WITNESS and "busy" not in flags:
+            flags, weight = flags + ["busy"], min(weight, integrity.WEIGHT["busy"])
+        miss *= 1 - weight
         witnesses.append({"w": i, "relation": w["relation"], "via": w["channel"], "at": w["answered_at"].isoformat(timespec="seconds"),
-                          "busy": busy > BUSY_WITNESS})
+                          "busy": "busy" in flags, "weight": weight, "flags": flags})
     claim = {"v": 1, "issuer": "HerEvo", "id": _proof_id(), "subject": kind, **sub["claim"],
-             "record_hash": sub["hash"], "witnesses": witnesses, "holder": (holder or "").strip()[:40] or None,
+             "record_hash": sub["hash"], "witnesses": witnesses, "independence": round(100 * (1 - miss)), "holder": (holder or "").strip()[:40] or None,
              "issued_at": _now().isoformat(timespec="seconds")}
     sig = sign(claim)
     _q("""INSERT INTO proofs (id, owner, subject_kind, subject_ref, claim, signature) VALUES (%s,%s,%s,%s,%s,%s)""",
        (claim["id"], owner, kind, str(ref), Jsonb(claim), sig))
-    return {"id": claim["id"], "claim": claim, "signature": sig, "url": f"{base_url}/p/{claim['id']}"}
+    return {"id": claim["id"], "claim": claim, "signature": sig, "url": f"{base_url}/p/{claim['id']}",
+            "offline": offline(claim, sig, base_url)}
 
 
 def proofs_of(owner: str) -> list[dict]:
@@ -298,4 +317,5 @@ def public(pid: str, count_view: bool = True) -> dict | None:
         except ValueError:
             still = False
     return {"id": r["id"], "claim": r["claim"], "signature": r["signature"], "valid": check(r["claim"], r["signature"]),
-            "revoked": r["revoked"], "record_unchanged": still, "public_key": public_key()}
+            "revoked": r["revoked"], "record_unchanged": still, "public_key": public_key(),
+            "offline": offline(r["claim"], r["signature"])}

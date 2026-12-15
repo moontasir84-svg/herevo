@@ -66,6 +66,33 @@ The same engine powers:
 | **Evidence and claim files** | Notes, photos, recordings, papers and khata entries, each with a HerEvo-signed receipt (sha256 + time received). Witnesses confirm the file. A claim file adds her exact inheritance share and a claim letter (Bangla and English). Legal aid opens it by her code; anyone can check a copy against its receipt. | [`cases.py`](backend/app/cases.py) |
 | **Basic phones** | USSD menu (`/v1/ussd`, Africa's Talking protocol): savings, confirm a request, passport code, help numbers. SMS keywords BAL, HELP, CODE. Provider callbacks need a secret outside test mode. | [`ussd.py`](backend/app/ussd.py) |
 
+### Can it be faked? Integrity, red-teamed
+
+The first question a lender or a judge asks is "won't friends just say YES for each other?" The integrity engine
+([`integrity.py`](backend/app/integrity.py)) weighs every confirmation by how independent it is, using only keyed
+phone fingerprints: her own phone (not counted, and refused when she adds it), women who confirm for each other
+(half), small closed circles that confirm only themselves (a quarter), witnesses who confirm for many women or in
+bursts (half). Proofs carry an **independence** score and the reason for every reduced weight; the passport's
+"confirmed by others" factor uses the weighted value.
+
+In a red-team simulation of 20 made-up worlds (12 villages of 40 women plus rings, pairs, paid brokers, patient
+brokers and self-witnessing), it flags **98.8% of detectable cheating** and **0.2% of honest women** in ordinary
+circles. It is open about what it cannot catch (a second SIM she controls) and about the honest case that looks like
+a ring (three sisters who only confirm each other). [Full results](eval/integrity/README.md).
+
+### Check it with no internet
+
+Every proof, receipt and lender passport comes with an offline link (`/v#<claim>.<signature>`) shown as a QR code.
+The checker page ([`web/verify.html`](web/verify.html)) carries HerEvo's public key and its own Ed25519 code, so a
+loan officer in a village, a land office or a court can scan a woman's phone and see "✓ Genuine" with no signal,
+once the page has been opened. The JavaScript verifier is tested in CI against signatures made by the server, in both
+the phone's built-in Ed25519 and the plain fallback.
+
+### One sentence to proof
+
+"I saved 100 taka in the group today, Joba saw it": HerEvo records the entry and, if Joba is in her circle, offers
+to text Joba for confirmation with one tap (or to add Joba's number if not).
+
 ## Business model
 
 Women never pay. Partners pay by use, from one price table ([`pricing.py`](backend/app/pricing.py), `/v1/pricing`):

@@ -237,9 +237,20 @@ def witness_answer(token: str, answer: str = Form(...)):
     return HTMLResponse(f"<!doctype html><html lang={req['lang']}>{CSS}<main><h1>HerEvo</h1><p>{t[4] if done else t[5]}</p></main>")
 
 
+FLAG_EN = {"self": "her own phone: not counted", "reciprocal": "she and this witness confirmed for each other: counts half",
+           "closed": "part of a small circle that confirms only itself: counts a quarter",
+           "busy": "confirms for many people: counts half", "batch": "answered many requests within minutes: counts half"}
 KIND_EN = {"saving": "Saving", "repayment": "Loan repayment", "loan": "Loan", "income": "Income", "expense": "Expense",
            "promise": "Promise", "threat": "Threat", "land": "Land", "event": "Event", "office_fee": "Office fee",
            "bribe_ask": "Bribe asked", "paper": "Paper", "health": "Health"}
+
+
+@router.get("/v", response_class=HTMLResponse)
+def verifier():
+    """The offline checker: one page with HerEvo's public key inside, cached by the app so it works with no signal."""
+    from pathlib import Path
+    page = (Path(__file__).resolve().parents[2] / "web" / "verify.html").read_text(encoding="utf-8")
+    return HTMLResponse(page.replace("__HEREVO_KEY__", proofs.public_key()), headers={"Cache-Control": "no-cache"})
 
 
 @router.get("/p/{pid}", response_class=HTMLResponse)
@@ -255,14 +266,19 @@ def proof_page(pid: str):
     amount = f"{c['amount']:,.0f} {c.get('currency') or ''}" if c.get("amount") is not None else "—"
     wit = "".join(f"<li>Witness {w['w']}{' (' + html.escape(w['relation']) + ')' if w.get('relation') else ''}: confirmed from "
                   f"their own phone by {html.escape(w['via'] or 'phone')}, {w['at'][:10]}"
-                  f"{' · <span class=bad>confirms for many people</span>' if w.get('busy') else ''}</li>" for w in c["witnesses"])
+                  + "".join(f" · <span class=bad>{FLAG_EN[f]}</span>" for f in (w.get("flags") or (["busy"] if w.get("busy") else [])) if f in FLAG_EN)
+                  + "</li>" for w in c["witnesses"])
+    ind = c.get("independence")
+    ind_html = (f"<dt>Independence {ind}%</dt><dd style='font-weight:400'>How much these confirmations are worth after "
+                f"HerEvo's checks for collusion (friends confirming each other, closed circles, witnesses who confirm for "
+                f"many people). 100% means fully independent.</dd>") if ind is not None else ""
     return HTMLResponse(f"""<!doctype html><html lang=en><title>HerEvo proof {html.escape(c['id'])}</title>{CSS}<main>
 <h1>HerEvo proof {html.escape(c['id'])}</h1>{head}<div class=card><dl>
 <dt>What is proven</dt><dd>{KIND_EN.get(c.get('kind'), c.get('kind') or c['subject']).title()}{': ' + amount if amount != '—' else ''}</dd>
 <dt>Date</dt><dd>{html.escape(str(c.get('date') or '—'))}</dd><dt>Country</dt><dd>{html.escape(str(c.get('country') or '—'))}</dd>
 {f"<dt>Holder</dt><dd>{html.escape(c['holder'])}</dd>" if c.get('holder') else ''}
 <dt>Confirmed by {len(c['witnesses'])} {'person' if len(c['witnesses']) == 1 else 'people'}</dt><dd><ul style="padding-left:18px;font-weight:400">{wit}</ul></dd>
-<dt>Issued</dt><dd>{c['issued_at'][:10]}</dd></dl></div>
+{ind_html}<dt>Issued</dt><dd>{c['issued_at'][:10]}</dd></dl></div>
 <div class=card><p class=muted style="font-size:14px">Signed by HerEvo with Ed25519. Check it yourself: the claim is at
 <code>/v1/proofs/{html.escape(c['id'])}.json</code>, the key at <code>/.well-known/herevo-proof-key</code>.
 Her words and the witnesses' numbers are never part of a proof.</p><code>sig {html.escape(p['signature'][:44])}…</code></div>
