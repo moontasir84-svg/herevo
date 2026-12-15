@@ -148,7 +148,7 @@ def test_deleting_an_account_kills_her_legal_aid_link_and_proofs():
     assert w.status_code == 200
     client.post("/v1/witness/ask", json={"session_id": sid, "kind": "khata", "ref": str(e["seq"]), "people": [w.json()["id"]],
                                           "asker": "Rina", "lang": "en"}, headers=h)
-    code = sms.outbox_for("01711000555")[-1]["body"].split("YES ")[1][:4]
+    code = sms.outbox_for("01711000555")[0]["body"]  # newest first: the text just sent.split("YES ")[1][:4]
     assert proofs.answer_text("01711000555", f"YES {code}")["status"] == "yes"
     proof = client.post("/v1/proofs", json={"session_id": sid, "kind": "khata", "ref": str(e["seq"])}, headers=h).json()
     f = client.post("/v1/cases", json={"session_id": sid, "title": "Deed taken on 12 Dec", "about": "land", "lang": "en"}, headers=h).json()
