@@ -5,7 +5,7 @@ import html
 import os
 
 from fastapi import APIRouter, Form, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from . import proofs, sms
@@ -126,13 +126,48 @@ def proof_key():
             "no spaces, UTF-8; signature and key are base64url without padding."}
 
 
+def _callback_ok(request: Request) -> bool:
+    """The SMS and USSD provider calls us with a secret in the URL (?key=…), set as AT_CALLBACK_KEY. Without it,
+    anyone could pretend to be a witness's phone. In test mode (all data made up) the simulator needs no key."""
+    if get_settings().is_test:
+        return True
+    want = os.environ.get("AT_CALLBACK_KEY", "")
+    import hmac
+    return bool(want) and hmac.compare_digest(request.query_params.get("key", ""), want)
+
+
 @router.post("/v1/sms/inbound")
 async def sms_inbound(request: Request):
-    """Africa's Talking calls this with each reply (form fields: from, to, text)."""
+    """Africa's Talking calls this with each text (form fields: from, to, text): a YES/NO reply, or a keyword."""
+    if not _callback_ok(request):
+        raise HTTPException(403, "Unknown caller")
     form = await request.form()
     phone, text = str(form.get("from") or ""), str(form.get("text") or "")
-    res = proofs.answer_text(phone, text, _country_of(phone)) if phone and text else None
-    return {"ok": bool(res)}
+    if not phone or not text:
+        return {"ok": False}
+    res = proofs.answer_text(phone, text, _country_of(phone))
+    if not res:
+        from . import ussd
+        return {"ok": ussd.keyword(phone, text), "keyword": True}
+    return {"ok": True}
+
+
+@router.post("/v1/ussd", response_class=PlainTextResponse)
+async def ussd_menu(request: Request):
+    """Africa's Talking USSD callback (sessionId, serviceCode, phoneNumber, text). Answers CON … or END …"""
+    if not _callback_ok(request):
+        raise HTTPException(403, "Unknown caller")
+    form = await request.form()
+    from . import ussd
+    phone = str(form.get("phoneNumber") or "")
+    if not phone or _limited_ussd(phone):
+        return "END HerEvo is busy. Please try again later."
+    return ussd.handle(phone, str(form.get("text") or ""))
+
+
+def _limited_ussd(phone: str) -> bool:
+    from .main import rate_limited
+    return rate_limited("ussd:" + phone, 60)
 
 
 def _country_of(phone: str) -> str:
@@ -152,7 +187,10 @@ def sim_sms(phone: str):
 def sim_reply(phone: str = Form(...), text: str = Form(...)):
     if not get_settings().is_test:
         raise HTTPException(404, "Not available")
-    return {"ok": bool(proofs.answer_text(phone, text, _country_of(phone)))}
+    if proofs.answer_text(phone, text, _country_of(phone)):
+        return {"ok": True}
+    from . import ussd
+    return {"ok": ussd.keyword(phone, text)}
 
 
 # ------------------------------------------------------------------ pages anyone can open on a phone
