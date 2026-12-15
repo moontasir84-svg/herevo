@@ -536,3 +536,13 @@ CREATE TABLE IF NOT EXISTS helper_suggestions (
     used_at     TIMESTAMPTZ,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- One row per khata save request (the app sends one id per confirmation and reuses it on a retry), so a retry after a
+-- lost answer returns the entries already sealed instead of sealing them twice. seqs is NULL while the first is running.
+CREATE TABLE IF NOT EXISTS khata_requests (
+    owner       TEXT NOT NULL,
+    request_id  TEXT NOT NULL,
+    seqs        INT[],
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (owner, request_id)
+);

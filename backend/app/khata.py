@@ -106,6 +106,30 @@ def add(owner: str, entry: dict, lang: str = "bn", country: str = "BD", sample: 
     return out(_q("SELECT * FROM khata WHERE owner = %s AND seq = %s", (owner, row["seq"]), one=True))
 
 
+def claim_request(owner: str, request_id: str) -> str | list[int] | None:
+    """A save request, at most once. "new": go ahead and seal. A list: these entries were already sealed for it.
+    None: the first try is still running."""
+    if _q("""INSERT INTO khata_requests (owner, request_id) VALUES (%s, %s) ON CONFLICT DO NOTHING RETURNING owner""",
+          (owner, request_id), one=True):
+        return "new"
+    r = _q("SELECT seqs FROM khata_requests WHERE owner = %s AND request_id = %s", (owner, request_id), one=True)
+    return list(r["seqs"]) if r and r["seqs"] is not None else None
+
+
+def finish_request(owner: str, request_id: str, seqs: list[int]) -> None:
+    _q("UPDATE khata_requests SET seqs = %s WHERE owner = %s AND request_id = %s RETURNING owner", (seqs, owner, request_id), one=True)
+
+
+def release_request(owner: str, request_id: str) -> None:
+    """The save failed before sealing: let her try again with the same id."""
+    _q("DELETE FROM khata_requests WHERE owner = %s AND request_id = %s AND seqs IS NULL RETURNING owner", (owner, request_id), one=True)
+
+
+def by_seqs(owner: str, seqs: list[int]) -> list[dict]:
+    rows = _q("SELECT * FROM khata WHERE owner = %s AND seq = ANY(%s) ORDER BY seq", (owner, seqs)) or []
+    return [out(r) for r in rows]
+
+
 def void(owner: str, seq: int, why: str | None = None, lang: str = "bn", country: str = "BD") -> dict:
     target = _q("SELECT * FROM khata WHERE owner = %s AND seq = %s", (owner, seq), one=True)
     if not target or target["kind"] == "void":

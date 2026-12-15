@@ -95,3 +95,23 @@ def test_another_device_cannot_read_her_khata():
     khata.add(SID, {"kind": "saving", "title": "Saved", "amount": 50})
     assert client.get("/v1/khata?session_id=someone-else-01").json()["entries"] == []
     assert client.get("/v1/khata?session_id=acct-xyz-123456").status_code in (401, 403)
+
+
+def test_a_retried_save_is_sealed_once():
+    """Release gate: no duplicate writes. The phone lost the answer and she tapped again with the same confirmation:
+    the server returns the entry it already sealed instead of sealing a second copy."""
+    sid = "khata-retry-test-01"
+    with db.pool().connection() as conn:
+        conn.execute("DELETE FROM khata WHERE owner = %s", (sid,))
+        conn.execute("DELETE FROM khata_requests WHERE owner = %s", (sid,))
+    body = {"session_id": sid, "lang": "en", "country": "BD", "request_id": "k-retry-0001",
+            "entries": [{"kind": "saving", "title": "Saved 100 in the group", "amount": 100, "currency": "BDT"}]}
+    first = client.post("/v1/khata", json=body).json()
+    again = client.post("/v1/khata", json=body).json()
+    assert again["repeat"] and [e["seq"] for e in again["sealed"]] == [e["seq"] for e in first["sealed"]] == [1]
+    assert len(khata.entries(sid)) == 1
+    # a new confirmation (a new id) is a new entry, and a save without an id still works as before
+    client.post("/v1/khata", json={**body, "request_id": "k-retry-0002"})
+    client.post("/v1/khata", json={k: v for k, v in body.items() if k != "request_id"})
+    assert len(khata.entries(sid)) == 3 and khata.verify(sid)["ok"]
+    assert client.post("/v1/khata", json={**body, "request_id": "bad id!"}).status_code == 422

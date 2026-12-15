@@ -5784,11 +5784,14 @@ const KB = {
   es: {kSave:'Guardar en mi khata', kSaved:'Sellado en tu khata', kSaving:'Sellando…', kDiarySave:'Pasar a mi khata (para que una abogada lo verifique)'},
 };
 for (const k of Object.keys(KB)) Object.assign(T[k], KB[k]);
+// One id per confirmation: a retry after a lost answer sends the same id, and the server never seals it twice.
+function khataRid(){ return 'k-' + (self.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12)); }
 function khataBtn(make, label){
+  const rid = khataRid();
   const b = h('button', {class:'btn khatabtn', type:'button', onclick: async () => {
     b.disabled = true; fill(b, h('span', {class:'spinner'}), t('kSaving'));
     try{
-      const body = Object.assign({session_id:S.sid, lang:S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD', entries:[], coming:[]}, await make());
+      const body = Object.assign({session_id:S.sid, lang:S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD', entries:[], coming:[]}, await make(), {request_id: rid});
       const r = await cApi('POST', '/v1/khata', body, 30000);
       const seq = r.sealed && r.sealed[0] ? ' #' + num(String(r.sealed[0].seq)) : '';
       fill(b, icon('lock'), t('kSaved') + seq); b.classList.add('done');
@@ -6513,6 +6516,7 @@ function KhataPanel(opts){
     };
     const save = h('button', {class:'btn block', type:'submit'}, icon('lock'), t('kSeal'));
     const error = h('p', {class:'savelabel', role:'status', hidden:true});
+    const rid = khataRid();
     const form = h('form', {novalidate:true, onsubmit: async (e) => {
       e.preventDefault();
       if (save.disabled) return;
@@ -6523,7 +6527,7 @@ function KhataPanel(opts){
       }
       const body = {lang:S.lang, country, entries:selected.map((x) => ({...x.e, source:inputSource, title:x.title.value.trim(),
         amount:x.amount.value === '' ? null : x.amount.valueAsNumber, currency:x.currency.value, happened_on:x.day.value})),
-        coming:cpicks.filter((x) => x.on).map((x) => x.c)};
+        coming:cpicks.filter((x) => x.on).map((x) => x.c), request_id: rid};
       if (!body.entries.length && !body.coming.length){ close(); return; }
       save.disabled = true;
       try{ const r = await cApi('POST', '/v1/khata', body); onSaved(); close(); toast(t('kSaved')); load(); askNamed(r.sealed, said); }

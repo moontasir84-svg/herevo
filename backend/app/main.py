@@ -1007,6 +1007,7 @@ class KhataSave(BaseModel):
     coming: list[KhataComing] = Field(default_factory=list, max_length=5)
     lang: str = "bn"
     country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+    request_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9-]{8,64}$")  # one per confirmation; a retry reuses it
 
 
 class WitnessIn(BaseModel):
@@ -1065,7 +1066,20 @@ def khata_save(body: KhataSave, authorization: str | None = Header(default=None)
     owner = _owner(body.session_id, authorization)
     if rate_limited("khata:" + body.session_id, 120):
         raise HTTPException(429, "Too many entries. Please wait a few minutes.")
-    sealed = [khata.add(owner, e.model_dump(), body.lang, body.country) for e in body.entries]
+    if body.request_id:  # the same confirmation sent again (a lost answer, a second tap): never seal it twice
+        done = khata.claim_request(owner, body.request_id)
+        if done is None:
+            raise HTTPException(409, "This entry is already being saved")
+        if done != "new":
+            return {"sealed": khata.by_seqs(owner, done), "coming": [], "seal": khata.verify(owner), "repeat": True}
+    try:
+        sealed = [khata.add(owner, e.model_dump(), body.lang, body.country) for e in body.entries]
+    except Exception:
+        if body.request_id:
+            khata.release_request(owner, body.request_id)
+        raise
+    if body.request_id:
+        khata.finish_request(owner, body.request_id, [e["seq"] for e in sealed])
     coming = []
     for c in body.coming:
         try:
