@@ -1623,6 +1623,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .cfin,.cfnew input,.cfnew select,.cflab input,.cflab select,.cfclaim input[type=text],.cfclaim input[type=number],.hl textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}.cfnew label,.cflab{display:grid;gap:4px;margin:10px 0;font-weight:600}.cflist{display:grid;gap:10px;margin:12px 0}.cfcard{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}.cfcard small{display:block;color:var(--muted)}.cfadds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.cfadd{display:grid;justify-items:center;gap:4px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}.cfadd svg{width:24px;height:24px}.cfadd.on{background:#C24A1E;color:#fff;border-color:#C24A1E}.cfitems{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}.cfitem{display:flex;gap:12px;align-items:flex-start}.cfbody{min-width:0;flex:1}.cfbody p{margin:2px 0 6px;white-space:pre-wrap}.cfbody img{max-width:100%;border-radius:12px;margin:6px 0;display:block}.cfbody audio{width:100%;margin:6px 0}.cfrec{display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:#2F8F3A;font-size:13px}.cfrec svg{width:14px;height:14px}.cfrec .kmono{color:var(--muted)}.cfpick{list-style:none;padding:0;margin:0;display:grid;gap:8px}.cfpick button{width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}.cfpick small{display:block;color:var(--muted)}.cfgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.cfchk{display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:600}.cfshare{display:grid;gap:2px;margin:14px 0 8px;padding:14px;border-radius:14px;background:rgba(122,63,184,.14)}.cfshare b{font-size:20px}.cfheirs{list-style:none;padding:0;margin:0 0 8px}.cfheirs li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.cfletter{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.55;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.cfurl{display:flex;gap:8px;align-items:center}.cfurl code{min-width:0;overflow-wrap:anywhere;font-size:13px}.cfdel{margin:18px 0 30px}.cfclaim h2{display:flex;gap:8px;align-items:center}.cfclaim h2 svg{width:22px;height:22px}
 .btn.danger{background:#C24A1E;color:#fff;border-color:#C24A1E}
 .ussdph{background:#1d2a20;border-radius:18px;padding:14px;margin:10px 0}.ussdscr{min-height:120px;margin:0;background:#b9d3a5;color:#152015;border-radius:8px;padding:12px;font:15px/1.4 ui-monospace,monospace;white-space:pre-wrap}
+.ptcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.ptcol h3{margin:8px 0 4px}.ptcol p{margin:0 0 8px;color:var(--muted);font-size:15px}.ptprice{font-size:18px}.ptnotes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.ptnotes li{display:flex;gap:8px;align-items:flex-start}.ptnotes svg{width:18px;height:18px;flex:none;margin-top:2px;color:#B57400}.ptform input{margin:6px 0}.ptkey code{display:block;overflow-wrap:anywhere;padding:12px;background:var(--surface);border-radius:10px;margin:8px 0}.ptok{display:flex;gap:6px;align-items:center;color:#2F8F3A;font-weight:700}.ptok svg{width:18px;height:18px}.ptcode{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--surface);padding:12px;border-radius:10px}.ptinv small{color:var(--muted)}
 .sdisp{border:1.5px solid #e0503c;border-radius:14px;padding:10px 14px;margin:8px 0}.sdisp b{display:flex;gap:6px;align-items:center}.sdisp svg{width:18px;height:18px;color:#e0503c}.sdisp ul{margin:6px 0 0;padding-left:18px}.stable{font-size:14px}
 .sphones li{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center}.sphones input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}.stable td,.stable th{padding:8px 6px;text-align:left}.stable small{color:var(--muted)}.tablewrap{overflow-x:auto}
 .psim{display:grid;gap:8px;margin:12px 0}.psms{background:var(--surface);border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}.psms p{margin:0}.psms small{color:var(--muted)}
@@ -2254,7 +2255,7 @@ function hearBrowser(btn, onText, onEnd){
 }
 
 /* ============================================================== shell */
-const TITLES = {cases:'cfH', passport:'ppH', console:'consoleT', journey:'nHome', groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
+const TITLES = {partners:'ptH', cases:'cfH', passport:'ppH', console:'consoleT', journey:'nHome', groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
 function bar(name){
   const b = $('#bar'); fill(b);
   b.append(h('button', {class:'menubtn', type:'button', 'aria-label': t('menu'), onclick: openDrawer}, icon('menu')));
@@ -2301,7 +2302,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.15-ussd';
+const HEREVO_VERSION = '2026.12.15-partners';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2374,7 +2375,7 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {cases: CasesView, passport: PassportView, phone: PhoneSim, cat: CategoryView, sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+const VIEWS = {partners: PartnersView, cases: CasesView, passport: PassportView, phone: PhoneSim, cat: CategoryView, sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -2850,6 +2851,61 @@ const USSD_T = {en:{ussdH:'Basic phone menu', ussdD:'What a member without a sma
   sw:{ussdH:'Menyu ya simu ya kawaida', ussdD:'Anachokiona mwanachama asiye na simu janja akipiga HerEvo. Ujumbe BAL, HELP au CODE pia unafanya kazi.', ussdDial:'Piga *384*42#', ussdSend:'Tuma', ussdAgain:'Piga tena'},
   es:{ussdH:'Menú de teléfono básico', ussdD:'Lo que ve una socia sin smartphone cuando marca a HerEvo. Los mensajes BAL, HELP o CODE también funcionan.', ussdDial:'Marcar *384*42#', ussdSend:'Enviar', ussdAgain:'Marcar de nuevo'}};
 for (const k of Object.keys(USSD_T)) Object.assign(T[k], USSD_T[k]);
+const PT_T = {
+  en: {ptH:'HerEvo for partners', ptSub:'Lenders, NGOs and legal aid work with women through HerEvo. Women never pay: partners do, by use.', ptLender:'Lenders', ptNgo:'NGOs and programmes', ptLegal:'Legal aid',
+       ptLenderD:'Check a woman\'s credit passport with the code she gives you: a signed, explained score from her record, confirmed by other people from their own phones. No field visit.',
+       ptNgoD:'Your savings groups join with your programme code. Their books are confirmed by members by text. You see active women, savings and confirmations, never names.',
+       ptLegalD:'Open an evidence or claim file with the code she gives you: every item has a signed receipt. Always free.',
+       ptPerCheck:'{p} per check', ptPerWoman:'{p} per active woman per month', ptFree:'Free', ptDiv:'{n}% of every check fee goes back to her savings group as a proof dividend.', ptPilot:'Pilot: the first 3 months are free (up to 300 women and 50 checks).',
+       ptWomen:'Women pay nothing.', ptJoin:'Sign up your organisation', ptName:'Organisation name', ptEmail:'Email (optional)', ptKind:'We are a', ptGo:'Sign up',
+       ptKeyH:'Your API key', ptKeyD:'Copy it now. HerEvo keeps only a fingerprint of it, so it cannot be shown again. It is saved on this device for this portal.',
+       ptCheckH:'Check a passport', ptCode:'Code she gave you (CP-…)', ptCheck:'Check', ptSigned:'Signed by HerEvo · verified', ptBill:'This check: {f} · {d} to her group',
+       ptUseH:'This month', ptChecks:'Checks', ptFees:'Fees', ptDivs:'To women\'s groups', ptPilotLeft:'Free pilot checks left', ptGroups:'Groups', ptActive:'Active women', ptSaved:'Saved this month', ptConf:'Lines confirmed by members',
+       ptProgCode:'Your programme code', ptProgCodeD:'Group leaders type this in their group in HerEvo to join your programme.',
+       ptInvH:'Invoice', ptTotal:'Total', ptApi:'For your developers', ptOut:'Sign out of this portal',
+       grProg:'Programme', grProgD:'If an NGO supports your group, type its programme code. It will see your group\'s totals, never members\' names.', grProgCode:'Programme code (pt_…)', grJoin:'Join', grJoined:'Joined: {n}', grLeave:'Leave',
+       i_pt:'For lenders, NGOs, legal aid', i_ptD:'Prices, sign-up, passport checks and invoices'},
+  bn: {ptH:'সহযোগীদের জন্য HerEvo', ptSub:'ঋণদাতা, এনজিও আর আইনি সহায়তা HerEvo-র মাধ্যমে নারীদের সঙ্গে কাজ করে। নারীরা কখনো টাকা দেন না: সহযোগীরা ব্যবহার অনুযায়ী দেয়।', ptLender:'ঋণদাতা', ptNgo:'এনজিও ও কর্মসূচি', ptLegal:'আইনি সহায়তা',
+       ptLenderD:'নারী যে কোড দেন, তা দিয়ে তাঁর ঋণ-পাসপোর্ট যাচাই করুন: তাঁর হিসাব থেকে সই-করা, ব্যাখ্যাসহ নম্বর, অন্যরা নিজের ফোন থেকে নিশ্চিত করেছেন। মাঠে যেতে হয় না।',
+       ptNgoD:'আপনার সঞ্চয় দলগুলো আপনার কর্মসূচি কোড দিয়ে যোগ দেয়। সদস্যরা মেসেজে খাতা নিশ্চিত করেন। আপনি সক্রিয় নারী, সঞ্চয় আর নিশ্চিতকরণ দেখেন, কখনো নাম নয়।',
+       ptLegalD:'নারী যে কোড দেন, তা দিয়ে প্রমাণ বা দাবির ফাইল খুলুন: প্রতিটির সই-করা রসিদ আছে। সবসময় বিনামূল্যে।',
+       ptPerCheck:'প্রতি যাচাই {p}', ptPerWoman:'প্রতি সক্রিয় নারী প্রতি মাসে {p}', ptFree:'বিনামূল্যে', ptDiv:'প্রতিটি যাচাইয়ের ফি-র {n}% প্রমাণ-লভ্যাংশ হিসেবে তাঁর সঞ্চয় দলে যায়।', ptPilot:'পাইলট: প্রথম ৩ মাস বিনামূল্যে (৩০০ নারী ও ৫০টি যাচাই পর্যন্ত)।',
+       ptWomen:'নারীরা কিছুই দেন না।', ptJoin:'আপনার প্রতিষ্ঠান যুক্ত করুন', ptName:'প্রতিষ্ঠানের নাম', ptEmail:'ইমেইল (ইচ্ছা হলে)', ptKind:'আমরা', ptGo:'যুক্ত হোন',
+       ptKeyH:'আপনার API কী', ptKeyD:'এখনই কপি করুন। HerEvo শুধু এর একটি ছাপ রাখে, তাই আর দেখানো যাবে না। এই পোর্টালের জন্য এই ডিভাইসে রাখা হলো।',
+       ptCheckH:'পাসপোর্ট যাচাই', ptCode:'তিনি যে কোড দিয়েছেন (CP-…)', ptCheck:'যাচাই', ptSigned:'HerEvo-র সই · মিলেছে', ptBill:'এই যাচাই: {f} · তাঁর দলে {d}',
+       ptUseH:'এই মাস', ptChecks:'যাচাই', ptFees:'ফি', ptDivs:'নারীদের দলে', ptPilotLeft:'বাকি বিনামূল্যে যাচাই', ptGroups:'দল', ptActive:'সক্রিয় নারী', ptSaved:'এই মাসের সঞ্চয়', ptConf:'সদস্যরা ঠিক বলেছেন',
+       ptProgCode:'আপনার কর্মসূচি কোড', ptProgCodeD:'দলনেত্রীরা HerEvo-তে তাঁদের দলে এটি লিখে আপনার কর্মসূচিতে যোগ দেন।',
+       ptInvH:'চালান', ptTotal:'মোট', ptApi:'আপনার ডেভেলপারদের জন্য', ptOut:'এই পোর্টাল থেকে বের হন',
+       grProg:'কর্মসূচি', grProgD:'কোনো এনজিও আপনার দলকে সহায়তা করলে, তাদের কর্মসূচি কোড লিখুন। তারা দলের মোট হিসাব দেখবে, সদস্যদের নাম কখনো নয়।', grProgCode:'কর্মসূচি কোড (pt_…)', grJoin:'যোগ দিন', grJoined:'যোগ দিয়েছে: {n}', grLeave:'ছেড়ে দিন',
+       i_pt:'ঋণদাতা, এনজিও, আইনি সহায়তার জন্য', i_ptD:'দাম, যুক্ত হওয়া, পাসপোর্ট যাচাই আর চালান'},
+  sw: {ptH:'HerEvo kwa washirika', ptSub:'Wakopeshaji, NGO na msaada wa kisheria wanafanya kazi na wanawake kupitia HerEvo. Wanawake hawalipi: washirika hulipa kwa matumizi.', ptLender:'Wakopeshaji', ptNgo:'NGO na programu', ptLegal:'Msaada wa kisheria',
+       ptLenderD:'Kagua pasipoti ya mkopo ya mwanamke kwa nambari anayokupa: alama iliyosainiwa na kuelezwa, iliyothibitishwa na wengine kwa simu zao. Bila kutembelea.',
+       ptNgoD:'Vikundi vyako vinajiunga kwa nambari ya programu yako. Wanachama wanathibitisha vitabu kwa ujumbe. Unaona wanawake hai, akiba na uthibitisho, si majina.',
+       ptLegalD:'Fungua faili ya ushahidi au dai kwa nambari anayokupa: kila kitu kina risiti iliyosainiwa. Bure daima.',
+       ptPerCheck:'{p} kwa ukaguzi', ptPerWoman:'{p} kwa mwanamke hai kwa mwezi', ptFree:'Bure', ptDiv:'{n}% ya kila ada ya ukaguzi inarudi kwa kikundi chake kama gawio la uthibitisho.', ptPilot:'Majaribio: miezi 3 ya kwanza bure (hadi wanawake 300 na ukaguzi 50).',
+       ptWomen:'Wanawake hawalipi chochote.', ptJoin:'Sajili shirika lako', ptName:'Jina la shirika', ptEmail:'Barua pepe (si lazima)', ptKind:'Sisi ni', ptGo:'Jisajili',
+       ptKeyH:'Ufunguo wako wa API', ptKeyD:'Unakili sasa. HerEvo inahifadhi alama yake tu, kwa hiyo haitaonyeshwa tena. Umehifadhiwa kwenye kifaa hiki.',
+       ptCheckH:'Kagua pasipoti', ptCode:'Nambari aliyokupa (CP-…)', ptCheck:'Kagua', ptSigned:'Imesainiwa na HerEvo · imethibitishwa', ptBill:'Ukaguzi huu: {f} · {d} kwa kikundi chake',
+       ptUseH:'Mwezi huu', ptChecks:'Ukaguzi', ptFees:'Ada', ptDivs:'Kwa vikundi vya wanawake', ptPilotLeft:'Ukaguzi wa bure uliobaki', ptGroups:'Vikundi', ptActive:'Wanawake hai', ptSaved:'Akiba mwezi huu', ptConf:'Mistari iliyothibitishwa',
+       ptProgCode:'Nambari ya programu yako', ptProgCodeD:'Viongozi wa vikundi wanaiandika kwenye kikundi chao ndani ya HerEvo ili kujiunga.',
+       ptInvH:'Ankara', ptTotal:'Jumla', ptApi:'Kwa wasanidi wako', ptOut:'Toka kwenye lango hili',
+       grProg:'Programu', grProgD:'NGO ikikisaidia kikundi chako, andika nambari ya programu yake. Itaona jumla za kikundi, si majina.', grProgCode:'Nambari ya programu (pt_…)', grJoin:'Jiunge', grJoined:'Imejiunga: {n}', grLeave:'Toka',
+       i_pt:'Kwa wakopeshaji, NGO, msaada wa kisheria', i_ptD:'Bei, usajili, ukaguzi na ankara'},
+  es: {ptH:'HerEvo para socios', ptSub:'Financieras, ONG y ayuda legal trabajan con mujeres a través de HerEvo. Las mujeres nunca pagan: pagan los socios, según el uso.', ptLender:'Financieras', ptNgo:'ONG y programas', ptLegal:'Ayuda legal',
+       ptLenderD:'Consulte el pasaporte de crédito de una mujer con el código que ella le da: un puntaje firmado y explicado, confirmado por otras personas desde su teléfono. Sin visita de campo.',
+       ptNgoD:'Sus grupos se unen con el código de su programa. Las socias confirman los libros por mensaje. Usted ve mujeres activas, ahorros y confirmaciones, nunca nombres.',
+       ptLegalD:'Abra un archivo de pruebas o de reclamo con el código que ella le da: cada elemento tiene un recibo firmado. Siempre gratis.',
+       ptPerCheck:'{p} por consulta', ptPerWoman:'{p} por mujer activa al mes', ptFree:'Gratis', ptDiv:'El {n}% de cada consulta vuelve a su grupo de ahorro como dividendo de prueba.', ptPilot:'Piloto: los primeros 3 meses gratis (hasta 300 mujeres y 50 consultas).',
+       ptWomen:'Las mujeres no pagan nada.', ptJoin:'Registre su organización', ptName:'Nombre de la organización', ptEmail:'Correo (opcional)', ptKind:'Somos', ptGo:'Registrarse',
+       ptKeyH:'Su clave de API', ptKeyD:'Cópiela ahora. HerEvo guarda solo su huella, así que no se puede volver a mostrar. Queda guardada en este dispositivo.',
+       ptCheckH:'Consultar un pasaporte', ptCode:'Código que ella le dio (CP-…)', ptCheck:'Consultar', ptSigned:'Firmado por HerEvo · verificado', ptBill:'Esta consulta: {f} · {d} para su grupo',
+       ptUseH:'Este mes', ptChecks:'Consultas', ptFees:'Cobros', ptDivs:'A grupos de mujeres', ptPilotLeft:'Consultas gratis restantes', ptGroups:'Grupos', ptActive:'Mujeres activas', ptSaved:'Ahorro del mes', ptConf:'Líneas confirmadas',
+       ptProgCode:'Código de su programa', ptProgCodeD:'Las líderes lo escriben en su grupo en HerEvo para unirse a su programa.',
+       ptInvH:'Factura', ptTotal:'Total', ptApi:'Para sus desarrolladores', ptOut:'Salir de este portal',
+       grProg:'Programa', grProgD:'Si una ONG apoya a su grupo, escriba el código de su programa. Verá los totales del grupo, nunca los nombres.', grProgCode:'Código del programa (pt_…)', grJoin:'Unirse', grJoined:'Unido a: {n}', grLeave:'Salir',
+       i_pt:'Para financieras, ONG, ayuda legal', i_ptD:'Precios, registro, consultas y facturas'},
+};
+for (const k of Object.keys(PT_T)) Object.assign(T[k], PT_T[k]);
 // A QR code for a proof link: the small qrcode-generator library, loaded only when a proof is shown.
 let qrLib = null;
 function qrFor(text, box){
@@ -4360,7 +4416,8 @@ function GroupBoard(gid){
           e.currentTarget.disabled = true;
           try{ const r = await cApi('POST', `/v1/groups/${gid}/meetings/${m.id}/confirm`, {}); toast(cNum(r.sent) + ' ' + t('sSentN')); drawConfirm(true); }catch(x){ toast((x && x.message) || t('busy')); } }}, icon('phone'), t('sSendLines')),
         h('button', {type:'button', class:'btn ghost', onclick: phonesSheet}, icon('user'), t('sPhones')),
-        h('button', {type:'button', class:'btn ghost', onclick: shareSheet}, icon('chart'), t('sBalH'))),
+        h('button', {type:'button', class:'btn ghost', onclick: shareSheet}, icon('chart'), t('sBalH')),
+        h('button', {type:'button', class:'btn ghost', onclick: progSheet}, icon('person'), t('grProg'))),
       !closed ? h('p', {class:'sub'}, t('sAfterClose')) : null);
   }
   function phonesSheet(){
@@ -4369,6 +4426,12 @@ function GroupBoard(gid){
         try{ await cApi('POST', `/v1/groups/${gid}/members/${x.id}/phone`, {phone: inp.value}); x.reachable = true; inp.value = ''; inp.placeholder = '✓'; e.currentTarget.textContent = '✓'; drawConfirm(true); }
         catch(err){ toast((err && err.message) || t('busy')); } }}, t('sSave'))); });
     sheet(h('h2', null, t('sPhones')), h('p', {class:'sub'}, t('sPhonesD')), h('ul', {class:'wpeople sphones'}, rows));
+  }
+  function progSheet(){
+    const code = h('input', {type:'text', class:'cfin', maxlength:'20', placeholder: t('grProgCode')}), msg = h('p', {class:'sub', role:'status'});
+    sheet(h('h2', null, t('grProg')), h('p', {class:'sub'}, t('grProgD')), code, msg, h('div', {class:'row', style:'gap:8px;margin-top:10px'},
+      h('button', {type:'button', class:'btn', onclick: async () => { try{ const r = await cApi('POST', `/v1/groups/${gid}/programme`, {code: code.value.trim()}); msg.textContent = t('grJoined').replace('{n}', r.partner); }catch(e){ msg.textContent = (e && e.message) || t('busy'); } }}, t('grJoin')),
+      h('button', {type:'button', class:'btn ghost', onclick: async () => { try{ await cApi('POST', `/v1/groups/${gid}/programme`, {code: null}); msg.textContent = '✓'; }catch(e){} }}, t('grLeave'))));
   }
   async function memberPassport(x){
     let p; try{ p = await cApi('GET', `/v1/groups/${gid}/members/${x.id}/passport`); }catch(e){ return toast(t('busy')); }
@@ -6109,6 +6172,78 @@ function CaseFile(id){
   return root;
 }
 
+// HerEvo for partners: prices, sign-up, the lender's passport check, an NGO's programme, the month's invoice.
+const CC_OF = {BDT:'BD', KES:'KE', MXN:'MX'};
+function PartnersView(){
+  const root = h('div', {class:'hl'});
+  let key = store.get('partnerKey', null), newKey = null;
+  const pfetch = async (path, opt) => { const r = await fetch(path, Object.assign({headers:{'X-Api-Key': key}}, opt || {})); if (!r.ok) throw Object.assign(new Error((await r.json().catch(() => ({}))).detail || 'http ' + r.status), {status:r.status}); return r.json(); };
+  async function pricesCard(){
+    let pr; try{ pr = await (await fetch('/v1/pricing')).json(); }catch(e){ return null; }
+    const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD', p = pr.prices[cc];
+    const money = (n) => cMoney(n, cc);
+    const col = (ic, c, title, desc, price) => h('div', {class:'ptcol'}, h('span', {class:'kk', style:'--c:' + c}, icon(ic)), h('h3', null, t(title)), h('p', null, t(desc)), h('b', {class:'ptprice'}, price));
+    return h('section', {class:'card'}, h('div', {class:'ptcols'},
+        col('chart', '#2F6BFF', 'ptLender', 'ptLenderD', t('ptPerCheck').replace('{p}', money(p.check))),
+        col('person', '#16A05C', 'ptNgo', 'ptNgoD', t('ptPerWoman').replace('{p}', money(p.woman_month))),
+        col('scale', '#7A3FB8', 'ptLegal', 'ptLegalD', t('ptFree'))),
+      h('ul', {class:'ptnotes'}, h('li', null, icon('coin'), t('ptDiv').replace('{n}', cNum(Math.round(pr.dividend_share * 100)))), h('li', null, icon('check'), t('ptPilot')), h('li', null, icon('heart'), h('b', null, t('ptWomen')))));
+  }
+  function signUp(){
+    const name = h('input', {type:'text', class:'cfin', maxlength:'80', placeholder: t('ptName')}), email = h('input', {type:'email', class:'cfin', maxlength:'120', placeholder: t('ptEmail')});
+    let kind = 'lender';
+    const kinds = h('div', {class:'kpurp'}, [['lender', 'ptLender'], ['ngo', 'ptNgo'], ['legal', 'ptLegal']].map(([k, l]) => h('label', null, h('input', {type:'radio', name:'ptk', value:k, checked: k === 'lender', onchange: () => { kind = k; }}), t(l))));
+    const msg = h('p', {class:'sub', role:'status'});
+    return h('section', {class:'card ptform'}, h('h2', null, t('ptJoin')), name, email, h('h3', null, t('ptKind')), kinds, msg,
+      h('button', {type:'button', class:'btn block', onclick: async (e) => { if (name.value.trim().length < 2) return name.focus(); e.currentTarget.disabled = true;
+        try{ const r = await fetch('/v1/partners', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({name: name.value, kind, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD', email: email.value || null})});
+          if (!r.ok) throw new Error(); const p = await r.json(); key = newKey = p.api_key; store.set('partnerKey', key); draw(); }
+        catch(err){ msg.textContent = t('busy'); e.currentTarget.disabled = false; } }}, icon('check'), t('ptGo')));
+  }
+  async function dashboard(){
+    let u; try{ u = await pfetch('/v1/partners/me'); }catch(e){ if (e.status === 401){ key = null; store.set('partnerKey', null); return draw(); } return h('p', {class:'sub'}, t('busy')); }
+    const inv = await pfetch('/v1/partners/me/invoice').catch(() => null);
+    const P = u.partner, cc = CC_OF[u.currency] || 'BD', money = (n) => cMoney(n, cc);
+    const kpi = (l, v) => h('div', {class:'kpi'}, h('small', null, t(l)), h('b', null, v));
+    const parts = [h('section', {class:'card'}, h('h2', null, P.name), h('p', {class:'sub'}, [t({lender:'ptLender', ngo:'ptNgo', legal:'ptLegal'}[P.kind]), P.plan, P.id].join(' · ')))];
+    if (newKey) parts.push(h('section', {class:'card ptkey'}, h('h2', null, t('ptKeyH')), h('code', null, newKey), h('p', {class:'sub'}, t('ptKeyD')),
+      h('button', {type:'button', class:'tbtn', onclick: async () => { try{ await navigator.clipboard.writeText(newKey); toast(t('cfCopied')); }catch(e){} }}, icon('copy'), t('cfCopy'))));
+    if (P.kind === 'lender'){
+      const code = h('input', {type:'text', class:'cfin', autocapitalize:'characters', placeholder: t('ptCode')}), res = h('div');
+      parts.push(h('section', {class:'card'}, h('h2', null, t('ptCheckH')), h('form', {class:'ktype', onsubmit: async (e) => { e.preventDefault(); if (!code.value.trim()) return;
+          fill(res, h('span', {class:'spinner'}));
+          try{ const r = await pfetch('/v1/lender/passport/' + encodeURIComponent(code.value.trim()));
+            const v = await (await fetch('/v1/passport/verify', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({passport: r.passport, signature: r.signature})})).json();
+            const pc = Object.assign({}, r.passport, {factors: r.passport.factors.map((f) => Object.assign({}, f)), raise: null});
+            fill(res, v.valid ? h('p', {class:'ptok'}, icon('check'), t('ptSigned')) : null, passportCard(pc),
+              h('p', {class:'sub'}, t('ptBill').replace('{f}', money(r.billing.fee)).replace('{d}', money(r.billing.dividend_to_her_group))));
+          }catch(err){ fill(res, h('p', {class:'ppflag'}, icon('alert'), err.message)); } }}, icon('lock'), code, h('button', {type:'submit'}, t('ptCheck'))), res));
+      parts.push(h('section', {class:'card'}, h('h2', null, t('ptUseH')), h('div', {class:'ckpis'}, kpi('ptChecks', cNum(u.checks)), kpi('ptFees', money(u.fees)), kpi('ptDivs', money(u.dividends_to_groups)),
+        u.pilot_checks_left ? kpi('ptPilotLeft', cNum(u.pilot_checks_left)) : null)));
+    }
+    if (P.kind === 'ngo'){
+      const g = u.programme || {};
+      parts.push(h('section', {class:'card'}, h('h2', null, t('ptProgCode')), h('div', {class:'kcode'}, P.id), h('p', {class:'sub'}, t('ptProgCodeD'))),
+        h('section', {class:'card'}, h('h2', null, t('ptUseH')), h('div', {class:'ckpis'}, kpi('ptGroups', cNum(g.groups || 0)), kpi('ptActive', cNum(g.active_women || 0)),
+          kpi('ptSaved', money(g.saved || 0)), kpi('ptConf', g.confirmed_pct == null ? '—' : cNum(g.confirmed_pct) + '%'), kpi('ptDivs', money(g.dividends || 0)))));
+    }
+    if (inv && P.kind !== 'legal') parts.push(h('section', {class:'card ptinv'}, h('h2', null, t('ptInvH') + ' ' + inv.number), h('p', {class:'sub'}, inv.month),
+      h('div', {class:'tablewrap'}, h('table', {class:'kptable stable'}, h('tbody', null, inv.lines.map((l) => h('tr', null, h('td', null, l.what, l.note ? h('small', null, ' · ' + l.note) : null), h('td', null, cNum(l.qty) + ' × ' + money(l.unit)), h('td', null, h('b', null, money(l.amount))))),
+        h('tr', null, h('td', null, h('b', null, t('ptTotal'))), h('td'), h('td', null, h('b', null, money(inv.total)))))))));
+    if (P.kind === 'lender') parts.push(h('details', {class:'knowbox'}, h('summary', null, t('ptApi')),
+      h('pre', {class:'ptcode'}, `curl -H "X-Api-Key: $HEREVO_KEY" \\\n  ${location.origin}/v1/lender/passport/CP-XXXX-XXXX\n\n# verify a stored passport later\ncurl -X POST ${location.origin}/v1/passport/verify \\\n  -H "content-type: application/json" \\\n  -d '{"passport": {...}, "signature": "..."}'\n\n# this month's usage and invoice\ncurl -H "X-Api-Key: $HEREVO_KEY" ${location.origin}/v1/partners/me/invoice`)));
+    parts.push(h('button', {type:'button', class:'btn ghost', onclick: () => { key = null; newKey = null; store.set('partnerKey', null); draw(); }}, t('ptOut')));
+    return parts;
+  }
+  async function draw(){
+    fill(root, h('header', {class:'hlhead'}, h('h1', null, t('ptH')), h('p', null, t('ptSub'))), h('span', {class:'spinner'}));
+    const pc = await pricesCard();
+    fill(root, h('header', {class:'hlhead'}, h('h1', null, t('ptH')), h('p', null, t('ptSub'))), ...(key ? await dashboard() || [] : [pc, signUp()]));
+  }
+  draw();
+  return root;
+}
+
 // The khata panel: used on her phone home, on the khata page and live on the console.
 function KhataPanel(opts){
   opts = opts || {};
@@ -6362,7 +6497,7 @@ const CATS = [
     ['t_per', 'nothing', '#health/periods', 'drop', '#D6336C'], ['i_healthAsk', 'i_healthAskD', '#health', 'phone', '#0E7C86']]},
   {id:'land', icon:'scale', c:'#7A3FB8', items:[['i_cf', 'i_cfD', '#cases', 'lock', '#0E7C86'], ['i_rights', 'i_rightsD', '#rights', 'scale', '#7A3FB8'], ['i_lens', 'i_lensD', '#lens', 'camera', '#2F6BFF'],
     ['i_talk', 'i_talkD', '#rehearse', 'chat', '#C2267A'], ['i_legal', 'i_legalD', 'ask', 'chat', '#5B5784']]},
-  {id:'money', icon:'coin', c:'#16A05C', items:[['i_khata', 'i_khataD', '#khata', 'book', '#E5508F'], ['i_pass', 'i_passD', '#passport', 'chart', '#2F6BFF'], ['i_groups', 'i_groupsD', '#groups', 'person', '#16A05C'],
+  {id:'money', icon:'coin', c:'#16A05C', items:[['i_khata', 'i_khataD', '#khata', 'book', '#E5508F'], ['i_pass', 'i_passD', '#passport', 'chart', '#2F6BFF'], ['i_pt', 'i_ptD', '#partners', 'person', '#0E7C86'], ['i_groups', 'i_groupsD', '#groups', 'person', '#16A05C'],
     ['i_biz', 'i_bizD', '#mybiz', 'coin', '#E07A00'], ['i_goals', 'i_goalsD', '#goals', 'check', '#B57400']]},
   {id:'office', icon:'camera', c:'#2F6BFF', items:[['i_lens', 'i_lensD', '#lens', 'camera', '#2F6BFF'], ['i_office', 'i_officeD', '#counter/land_office', 'ear', '#E8A200'],
     ['i_diary', 'i_diaryD', '#witness', 'lock', '#0E7C86']]},

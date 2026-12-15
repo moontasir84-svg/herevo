@@ -503,3 +503,4 @@ CREATE TABLE IF NOT EXISTS case_shares (
     expires_at  TIMESTAMPTZ NOT NULL,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE groups ADD COLUMN IF NOT EXISTS partner_id TEXT;   -- the NGO programme this group joined, by its code

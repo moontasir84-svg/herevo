@@ -116,3 +116,22 @@ def test_member_passport_from_the_group_book():
     got = client.get(f"/v1/lender/passport/{share['token']}", headers={"Authorization": "Bearer " + lender["api_key"]}).json()
     assert got["passport"]["holder"] == "member" and "Asha" not in str(got)
     assert client.get("/v1/pricing").json()["dividend_share"] == 0.25
+
+
+def test_ngo_programme_and_invoices():
+    _reset()
+    ngo = _lender("ngo")
+    gid = groups.create_group(SID, "Joba", ["Asha", "Mita", "Lily"], "Rangpur", "BD", "en", 50)
+    assert client.post(f"/v1/groups/{gid}/programme", json={"session_id": SID, "code": "pt_nope"}).status_code == 404
+    assert client.post(f"/v1/groups/{gid}/programme", json={"session_id": SID, "code": ngo["id"]}).json()["partner"] == "Test ngo MFI"
+    asha, mita, _ = groups.members(gid)
+    m = groups.start_meeting(gid)
+    groups.add_event(gid, m["id"], "saving", asha["id"], 50, None, "hand")
+    groups.add_event(gid, m["id"], "saving", mita["id"], 50, None, "hand")
+    use = client.get("/v1/partners/me", headers={"X-Api-Key": ngo["api_key"]}).json()
+    assert use["programme"]["groups"] == 1 and use["programme"]["active_women"] == 2 and use["programme"]["saved"] == 100
+    inv = client.get("/v1/partners/me/invoice", headers={"X-Api-Key": ngo["api_key"]}).json()
+    assert inv["lines"][0]["qty"] == 2 and inv["total"] == 0 and inv["lines"][0]["note"] == "free in the pilot"
+    lender = _lender()
+    inv2 = client.get("/v1/partners/me/invoice", headers={"X-Api-Key": lender["api_key"]}).json()
+    assert inv2["lines"][0]["what"] == "Passport checks" and inv2["women_pay"] == 0

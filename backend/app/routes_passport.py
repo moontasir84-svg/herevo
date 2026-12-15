@@ -99,6 +99,27 @@ def partner_me(month: str | None = Query(default=None, pattern=r"^\d{4}-\d{2}$")
     return partners.usage(p["id"], month)
 
 
+@router.get("/v1/partners/me/invoice")
+def partner_invoice(month: str | None = Query(default=None, pattern=r"^\d{4}-\d{2}$"),
+                    x_api_key: str | None = Header(default=None), authorization: str | None = Header(default=None)):
+    return partners.invoice(_partner(x_api_key, authorization)["id"], month)
+
+
+class JoinIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    code: str | None = Field(default=None, max_length=20)
+
+
+@router.post("/v1/groups/{gid}/programme")
+def group_join(gid: str, body: JoinIn, authorization: str | None = Header(default=None)):
+    from .main import _group
+    g = _group(gid, body.session_id, authorization)
+    try:
+        return partners.join(g["id"], g["owner"], body.code)
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
 @router.post("/v1/partners/me/rotate")
 def partner_rotate(x_api_key: str | None = Header(default=None), authorization: str | None = Header(default=None)):
     p = _partner(x_api_key, authorization)
