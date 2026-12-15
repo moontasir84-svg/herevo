@@ -108,6 +108,21 @@ async def _stay_awake():
             log.warning("keep-awake visit failed: %s", type(exc).__name__)
 
 
+async def _watch_waiting_cases():
+    """Every minute: a safety case with no helper reply after 5 minutes pings the helpers again (desk.py)."""
+    import asyncio
+
+    from fastapi.concurrency import run_in_threadpool
+
+    from . import desk
+    while True:
+        await asyncio.sleep(60)
+        try:
+            await run_in_threadpool(desk.nudge_waiting)
+        except Exception as e:  # noqa: BLE001 - the watch must keep running
+            log.warning("waiting-case watch failed: %s", e)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     import asyncio
@@ -115,9 +130,13 @@ async def lifespan(app: FastAPI):
     _point_telegram_here()
     purger = asyncio.create_task(_purge_forever())  # at start-up, then every 6 hours
     awake = asyncio.create_task(_stay_awake())
+    watch = asyncio.create_task(_watch_waiting_cases())
+    from . import live
+    live.bind(asyncio.get_running_loop())
     yield
     purger.cancel()
     awake.cancel()
+    watch.cancel()
     db.close()
 
 
@@ -1500,8 +1519,10 @@ def activity_feed():
 @app.get("/v1/command")
 def command_center():
     """The command center: health, AI operations, knowledge packs and impact. Counts only, no personal data."""
-    from . import journey
-    return journey.command()
+    from . import desk, journey
+    out = journey.command()
+    out["helpers"] = desk.stats()  # how fast women are answered by a person
+    return out
 
 
 # The web app is served last, so API routes always take priority.

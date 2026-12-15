@@ -525,3 +525,14 @@ CREATE TABLE IF NOT EXISTS case_shares (
 ALTER TABLE groups ADD COLUMN IF NOT EXISTS partner_id TEXT;   -- the NGO programme this group joined, by its code
 
 ALTER TABLE escalations ADD COLUMN IF NOT EXISTS kind TEXT;   -- self_harm | danger | harm_intent | person
+-- The helper desk (desk.py): reminders for waiting cases, and one-tap suggested replies.
+ALTER TABLE escalations ADD COLUMN IF NOT EXISTS nudges INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE escalations ADD COLUMN IF NOT EXISTS last_nudge_at TIMESTAMPTZ;
+CREATE TABLE IF NOT EXISTS helper_suggestions (
+    id          BIGSERIAL PRIMARY KEY,
+    case_id     BIGINT NOT NULL REFERENCES escalations(id) ON DELETE CASCADE,
+    text        TEXT NOT NULL,        -- in her language
+    text_en     TEXT,                 -- for the helper
+    used_at     TIMESTAMPTZ,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);

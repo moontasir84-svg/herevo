@@ -21,6 +21,8 @@ class CrisisLLM:
         raise AssertionError("the normal answer path must not run in a crisis")
 
     def generate(self, system, parts, tool, schema, seconds=25, temperature=0.4):
+        if tool != "crisis_reply":  # the helper desk's translation and case card are tested in test_desk.py
+            raise TimeoutError("not in this test")
         self.calls.append({"system": system, "text": parts[0]["text"], "tool": tool})
         nxt = self.replies.pop(0)
         if isinstance(nxt, Exception):

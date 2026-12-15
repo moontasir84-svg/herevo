@@ -47,6 +47,12 @@ class BotApiSender:
         except httpx.HTTPError as exc:
             log.error("telegram send failed: %s", exc)
 
+    def answer_callback(self, callback_id, text):
+        try:
+            httpx.post(f"{self.api}/answerCallbackQuery", json={"callback_query_id": callback_id, "text": text[:190]}, timeout=10)
+        except httpx.HTTPError as exc:
+            log.error("telegram callback answer failed: %s", exc)
+
     def send_voice(self, chat_id, audio):
         try:
             httpx.post(f"{self.api}/sendVoice", data={"chat_id": str(chat_id)},
@@ -198,7 +204,33 @@ def _handle_photo(msg: dict, chat_id) -> None:
             sender.send_voice(chat_id, audio)
 
 
+def _handle_callback(cb: dict) -> None:
+    """A helper tapped "Send 1/2/3" under a case card: that suggested reply goes to her, through every check."""
+    from .. import desk
+    chat = ((cb.get("message") or {}).get("chat") or {}).get("id")
+    sender = get_sender()
+    answer = getattr(sender, "answer_callback", None)
+    if str(chat) not in helper_chat_ids():
+        return
+    data = cb.get("data") or ""
+    sg = desk.suggestion(int(data[3:])) if data.startswith("sg:") and data[3:].isdigit() else None
+    if not sg:
+        if answer:
+            answer(cb.get("id"), "This suggestion is no longer available.")
+        return
+    if not desk.mark_used(sg["id"]):
+        if answer:
+            answer(cb.get("id"), "Already sent.")
+        return
+    if answer:
+        answer(cb.get("id"), f"Sending to case #{sg['case_id']}…")
+    _deliver(sg["case_id"], sg["text"], None, sender, chat, translate=False)
+
+
 def handle_update(update: dict) -> None:
+    if update.get("callback_query"):
+        _handle_callback(update["callback_query"])
+        return
     msg = update.get("message") or update.get("edited_message")
     if msg and msg.get("chat", {}).get("type", "private") == "private" and (
             "photo" in msg or (msg.get("document") or {}).get("mime_type", "").startswith("image/")) \
@@ -328,18 +360,29 @@ def _handle_helper(text: str, helper, reply_to: dict | None = None, message_id: 
                         "End a case with /close <case number>.")
 
 
-def _deliver(case_id: int, message: str, quote: str | None, sender, helper, message_id: int | None = None) -> None:
+def _deliver(case_id: int, message: str, quote: str | None, sender, helper, message_id: int | None = None,
+             translate: bool = True) -> None:
     case = db.escalation(case_id)
     if not case:
         sender.send(helper, f"Case {case_id} not found.")
         return
+    from concurrent.futures import ThreadPoolExecutor
+
+    from .. import desk
     from ..moderation import check_helper
     from ..safety import screen_helper
-    stop = screen_helper(message)
+    original, note = message, ""
+    stop = screen_helper(original)
     if not stop:
         last = db.recent_turns(case["user_id"], limit=1)
-        reason = check_helper(message, last[-1]["message"] if last else None)
-        stop = f"{reason} (checked by the AI with her last message)" if reason else None
+        with ThreadPoolExecutor(2) as pool:  # she is waiting: the AI check and the translation run side by side
+            checking = pool.submit(check_helper, original, last[-1]["message"] if last else None)
+            translating = pool.submit(desk.to_her, case["user_id"], original) if translate else None
+            reason = checking.result()
+            message, into = translating.result() if translating else (original, None)
+        stop = f"{reason} (checked by the AI with her last message)" if reason else screen_helper(message)  # the translation too
+        if into:
+            note = f" (translated into {desk.LANG_NAME[into].split(' (')[0]}: {message})"
     if stop:
         # A helper's message is checked like hers: harmful words never reach a woman, whoever sends them.
         log.warning("helper message to case %s stopped: %s", case_id, stop)
@@ -350,7 +393,7 @@ def _deliver(case_id: int, message: str, quote: str | None, sender, helper, mess
         # She wrote on the website: her open page picks the reply up within seconds, shown under her message.
         db.add_inbox(case["user_id"], case["id"], message, quote, tg_message_id=message_id)
         db.mark_contacted(case["id"])
-        sender.send(helper, f"Sent to case {case['id']} (website chat: she sees it while her page is open).")
+        sender.send(helper, f"Sent to case {case['id']} (website chat: you will see \"On her screen\" when she has it){note}.")
         return
     user = db.get_user(case["user_id"])
     if not user or not user.get("address"):
@@ -361,4 +404,4 @@ def _deliver(case_id: int, message: str, quote: str | None, sender, helper, mess
     db.add_inbox(case["user_id"], case["id"], message, quote, delivered=True,  # so HerEvo knows what the helper asked
                  tg_message_id=message_id)
     db.mark_contacted(case["id"])
-    sender.send(helper, f"Sent to case {case['id']}.")
+    sender.send(helper, f"Sent to case {case['id']}{note}.")

@@ -93,6 +93,20 @@ the phone's built-in Ed25519 and the plain fallback.
 "I saved 100 taka in the group today, Joba saw it": HerEvo records the entry and, if Joba is in her circle, offers
 to text Joba for confirmation with one tap (or to add Joba's number if not).
 
+### The helper desk: a person, fast, in her language
+
+The trained human helpers answer from a Telegram group ([`desk.py`](backend/app/desk.py)):
+
+- **Instant delivery.** Her page keeps one request open and gets a helper's reply the moment it is saved, on any
+  screen (a banner opens the chat), and a reply is never lost on a weak signal: it stays until her page confirms it.
+  The helper sees "✓ On her screen now" under their message.
+- **Language bridge.** Her messages reach the helper with an English translation; the helper's reply reaches her in
+  her language. The original and the translation both pass HerEvo's checks before she sees them.
+- **First words, one tap.** Each new case comes with a one-line summary, a risk level and three replies written for
+  her in her language (safe-messaging rules; any suggestion naming a means is dropped). "Send 1/2/3" delivers one.
+- **Nobody waits unnoticed.** No reply after 5 minutes: the helpers are pinged again (every 10 minutes, up to 3
+  times). The command centre shows median first-reply time and the share answered within 5 minutes.
+
 ## Business model
 
 Women never pay. Partners pay by use, from one price table ([`pricing.py`](backend/app/pricing.py), `/v1/pricing`):

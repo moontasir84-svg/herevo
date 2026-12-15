@@ -42,6 +42,19 @@ class TelegramNotifier:
             return False
 
 
+    def notify_helper_buttons(self, text: str, buttons: list[list[dict]]) -> bool:
+        """A message with one-tap buttons (the helper desk's suggested replies)."""
+        try:
+            r = httpx.post(self.url, json={"chat_id": self.chat_id, "text": text,
+                                           "reply_markup": {"inline_keyboard": buttons}}, timeout=10)
+            if r.status_code != 200:
+                log.error("helper card failed: HTTP %s %s", r.status_code, r.text[:200])
+            return r.status_code == 200
+        except httpx.HTTPError as exc:
+            log.error("helper card failed: %s", exc)
+            return False
+
+
 class LogNotifier:
     """Fallback when no helper channel is configured: the alert goes to the server log."""
 

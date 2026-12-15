@@ -544,6 +544,8 @@ def _relay(case, uid: str, pack: dict, lang: str, text: str, kind: str = "danger
                                         f"👉 Swipe to reply (or /reply {case['id']} <message>). Close: /close {case['id']}",
                                         reply_to=thread_to):
         return None
+    from . import desk
+    desk.for_helper(uid, case["id"], text)
     if not crisis and case.get("kind") in ("self_harm", "danger"):
         crisis, kind = True, case["kind"]  # anything she says during that case is said in crisis ("nobody would notice")
     if crisis and kind in ("self_harm", "danger"):  # she is still in crisis: talk with her, do not repeat a notice
@@ -637,6 +639,10 @@ def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answer
     sent = get_notifier().notify_helper(alert)
     if not sent:
         log.error("escalation %s could not alert a helper", eid)
+    elif kind != "harm_intent":  # the helper desk: an English translation, and three one-tap first replies
+        from . import desk
+        desk.for_helper(uid, eid, message)
+        desk.post_card(eid, uid, message, kind, cc)
     key = KIND_MESSAGE.get(kind, "escalate")
     key = key if key in pack["messages"] else "escalate"
     if kind in ("self_harm", "danger"):  # talk with her, in this moment, until the helper is there
