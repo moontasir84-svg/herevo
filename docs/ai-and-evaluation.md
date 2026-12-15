@@ -28,7 +28,7 @@ checked by code before she sees it.
 
 | Mode | Provider | Why |
 |---|---|---|
-| `DATA_MODE=test` (now) | Gemini, free tier: `gemini-flash-latest`, falling back to `gemini-flash-lite-latest`, then `gemini-3.5-flash-lite`, then `gemini-2.5-flash` | No cost while all data is fictional |
+| `DATA_MODE=test` (now) | Gemini, free tier: `gemini-flash-latest`, falling back to `gemini-flash-lite-latest`, then `gemini-3.5-flash-lite`, then `gemini-3.5-flash` (`gemini-2.5-flash` was retired for new keys; replaced 14 Dec) | No cost while all data is fictional |
 | `DATA_MODE=live` | Claude Haiku 5.5 (`claude-haiku-5-5`), or Gemini once `GEMINI_PAID_TIER=1` | `config.check_safe` refuses free tiers that may train on her messages |
 
 **Fixed in this branch.** `ClaudeLLM.generate` sent `temperature=0.0–0.6`. Claude Haiku 5.5 answers any temperature
