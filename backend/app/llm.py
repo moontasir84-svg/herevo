@@ -395,7 +395,9 @@ class GeminiLLM:
                     raise ValueError(f"Gemini HTTP {r.status_code} ({model}): {status}: {detail}")
                 if r.status_code == 400 or r.status_code == 404:
                     break  # this model can't take the request (unknown or retired): try the next one
-                sick[model] = time.monotonic() + (300 if r.status_code == 429 else 120)  # busy or out of quota
+                # Out of today's quota: try it last for an hour. Busy for a minute (429 without "quota"): 5 minutes.
+                daily = r.status_code == 429 and ("quota" in detail.lower() or status == "RESOURCE_EXHAUSTED")
+                sick[model] = time.monotonic() + (3600 if daily else 300 if r.status_code == 429 else 120)
                 if last:
                     time.sleep(min(1.5, max(0.0, deadline - time.monotonic())))
             if data is not None:
