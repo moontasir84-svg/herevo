@@ -108,7 +108,7 @@ def test_voice_too_long(fake_llm, recorder, fake_speech):
 def test_web_app_is_served_and_api_still_wins():
     for path in ("/", "/app", "/chat"):
         r = client.get(path)
-        assert r.status_code == 200 and "<title>HerEvo (Her Evolution)" in r.text
+        assert r.status_code == 200 and "<title>HerEvo</title>" in r.text
         assert r.headers["content-type"].startswith("text/html")
         assert r.headers["cache-control"] == "no-cache"
     assert client.get("/health").json()["ok"]
@@ -494,4 +494,4 @@ def test_search_and_share_files_are_served():
     r = client.get("/sitemap.xml"); assert r.status_code == 200 and "herevo.onrender.com" in r.text
     r = client.get("/og-card.jpg"); assert r.status_code == 200 and r.headers["content-type"].startswith("image/")
     html = client.get("/").text
-    assert 'property="og:image"' in html and '"alternateName"' in html and "Her Evolution" in html
+    assert 'property="og:image"' in html and '"name": "HerEvo"' in html and '<title>HerEvo</title>' in html
