@@ -359,3 +359,61 @@ CREATE TABLE IF NOT EXISTS feedback (
     language    TEXT,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Witnessed proof (proofs.py). Her circle: people who can confirm, reached by phone. The number is encrypted;
+-- a keyed fingerprint finds it. One phone is one witness.
+CREATE TABLE IF NOT EXISTS circle (
+    id          BIGSERIAL PRIMARY KEY,
+    owner       TEXT NOT NULL,
+    name        TEXT NOT NULL,
+    relation    TEXT,
+    phone_enc   TEXT NOT NULL,
+    phone_key   TEXT NOT NULL,
+    phone_hint  TEXT,
+    country     TEXT NOT NULL DEFAULT 'BD',
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS circle_owner ON circle (owner);
+CREATE INDEX IF NOT EXISTS circle_phone ON circle (phone_key);
+CREATE TABLE IF NOT EXISTS witness_requests (
+    id            BIGSERIAL PRIMARY KEY,
+    owner         TEXT NOT NULL,
+    circle_id     BIGINT NOT NULL REFERENCES circle(id) ON DELETE CASCADE,
+    subject_kind  TEXT NOT NULL,      -- khata | incident | claim | meeting
+    subject_ref   TEXT NOT NULL,
+    subject_hash  TEXT NOT NULL,      -- the record as it was when asked: a later change voids the answer
+    statement     TEXT NOT NULL,      -- what the witness is asked, in her words' place: short, no private detail
+    asker         TEXT,
+    code          TEXT NOT NULL,
+    token         TEXT NOT NULL UNIQUE,
+    lang          TEXT NOT NULL DEFAULT 'bn',
+    status        TEXT NOT NULL DEFAULT 'sent',   -- sent | yes | no
+    channel       TEXT,                           -- sms | ussd | link
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+    answered_at   TIMESTAMPTZ,
+    expires_at    TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS witness_requests_subject ON witness_requests (owner, subject_kind, subject_ref);
+CREATE INDEX IF NOT EXISTS witness_requests_code ON witness_requests (code, status);
+CREATE TABLE IF NOT EXISTS proofs (
+    id            TEXT PRIMARY KEY,   -- HP-XXXX-XXXX
+    owner         TEXT NOT NULL,
+    subject_kind  TEXT NOT NULL,
+    subject_ref   TEXT NOT NULL,
+    claim         JSONB NOT NULL,     -- what is proven: never her words, never a witness's number
+    signature     TEXT NOT NULL,      -- Ed25519 over the canonical claim
+    revoked       BOOLEAN NOT NULL DEFAULT false,
+    views         INT NOT NULL DEFAULT 0,
+    issued_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS proofs_owner ON proofs (owner);
+CREATE TABLE IF NOT EXISTS sms_outbox (
+    id          BIGSERIAL PRIMARY KEY,
+    to_key      TEXT NOT NULL,
+    body        TEXT NOT NULL,
+    provider    TEXT NOT NULL,
+    status      TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sms_outbox_to ON sms_outbox (to_key, id);

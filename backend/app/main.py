@@ -154,6 +154,9 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "P
 from fastapi.middleware.gzip import GZipMiddleware  # noqa: E402
 app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)
 
+from .routes_proof import router as _proof_router  # noqa: E402 - witnessed proof: circle, witnesses, proofs, SMS
+app.include_router(_proof_router)
+
 # Simple per-user rate limit: 20 messages per 10 minutes (protects cost and stops abuse).
 _WINDOW, _LIMIT = 600, 20
 _hits: dict[str, deque] = defaultdict(deque)
