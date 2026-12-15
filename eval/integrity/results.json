@@ -1,0 +1,68 @@
+{
+  "seeds": 20,
+  "by_kind": {
+    "broker_client": {
+      "women": 1224,
+      "flagged_pct": 100.0,
+      "avg_independence": 50.0,
+      "cheating": true
+    },
+    "honest": {
+      "women": 5345,
+      "flagged_pct": 0.2,
+      "avg_independence": 99.4,
+      "cheating": false
+    },
+    "honest_leader": {
+      "women": 2815,
+      "flagged_pct": 0.0,
+      "avg_independence": 99.5,
+      "cheating": false
+    },
+    "honest_sisters": {
+      "women": 1440,
+      "flagged_pct": 100.0,
+      "avg_independence": 25.0,
+      "cheating": false
+    },
+    "pair": {
+      "women": 600,
+      "flagged_pct": 100.0,
+      "avg_independence": 50.0,
+      "cheating": true
+    },
+    "patient_broker_client": {
+      "women": 2160,
+      "flagged_pct": 100.0,
+      "avg_independence": 50.0,
+      "cheating": true
+    },
+    "ring": {
+      "women": 538,
+      "flagged_pct": 100.0,
+      "avg_independence": 25.0,
+      "cheating": true
+    },
+    "ring_with_cover": {
+      "women": 543,
+      "flagged_pct": 87.8,
+      "avg_independence": 55.7,
+      "cheating": true
+    },
+    "second_sim": {
+      "women": 300,
+      "flagged_pct": 0.0,
+      "avg_independence": 100.0,
+      "cheating": true
+    },
+    "self": {
+      "women": 300,
+      "flagged_pct": 100.0,
+      "avg_independence": 0.0,
+      "cheating": true
+    }
+  },
+  "detectable_cheating_caught_pct": 98.8,
+  "honest_flagged_pct": 15.1,
+  "flag_rule": "independence below 75 (weighted confirmations / records)"
+}

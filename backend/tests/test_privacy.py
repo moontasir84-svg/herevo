@@ -112,3 +112,26 @@ def test_contact_key_moves_out_of_the_database(monkeypatch):
     # Logging in again works with the new key alone.
     r = client.post("/v1/account", json={"name": "+8801755000111", "pin": "8642", "country": "BD"})
     assert r.status_code == 200
+
+
+def test_erasing_also_removes_her_witnesses_proofs_passport_codes_and_files():
+    from app import cases, passport, proofs, sms
+    sid = "app-guest-erase-0002"
+    e = khata.add(sid, {"kind": "saving", "title": "Saved 100", "amount": 100})
+    p = proofs.add_person(sid, "Joba", "01711999888", "neighbour")
+    proofs.ask(sid, "khata", str(e["seq"]), [p["id"]], "Rina", "en")
+    code = sms.outbox_for("01711999888")[0]["body"].split("YES ")[1][:4]
+    proofs.answer_text("01711999888", "YES " + code)
+    proof = proofs.issue(sid, "khata", str(e["seq"]))
+    share = passport.share(sid, "Test lender")
+    f = cases.create(sid, "Test file", "other")
+    cases.add_item(sid, f["id"], "note", text="made-up")
+    assert client.get(f"/p/{proof['id']}").status_code == 200
+    r = client.delete("/v1/me", params={"session_id": sid}).json()["erased"]
+    assert r["proofs"] == 1 and r["circle"] == 1 and r["passport_shares"] == 1 and r["case_files"] == 1
+    assert all(v == 0 for v in _left(sid).values())
+    assert client.get(f"/p/{proof['id']}").status_code == 404           # her public proof is gone
+    assert client.get(f"/e/verify/{f['id']}").status_code == 404        # and her file
+    with db.pool().connection() as conn:
+        assert conn.execute("SELECT count(*) AS n FROM case_items WHERE owner = %s", (sid,)).fetchone()["n"] == 0
+    assert share["token"]

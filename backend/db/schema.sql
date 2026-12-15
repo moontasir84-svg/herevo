@@ -378,3 +378,150 @@ CREATE TABLE IF NOT EXISTS feedback (
     language    TEXT,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Witnessed proof (proofs.py). Her circle: people who can confirm, reached by phone. The number is encrypted;
+-- a keyed fingerprint finds it. One phone is one witness.
+CREATE TABLE IF NOT EXISTS circle (
+    id          BIGSERIAL PRIMARY KEY,
+    owner       TEXT NOT NULL,
+    name        TEXT NOT NULL,
+    relation    TEXT,
+    phone_enc   TEXT NOT NULL,
+    phone_key   TEXT NOT NULL,
+    phone_hint  TEXT,
+    country     TEXT NOT NULL DEFAULT 'BD',
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS circle_owner ON circle (owner);
+CREATE INDEX IF NOT EXISTS circle_phone ON circle (phone_key);
+CREATE TABLE IF NOT EXISTS witness_requests (
+    id            BIGSERIAL PRIMARY KEY,
+    owner         TEXT NOT NULL,
+    circle_id     BIGINT NOT NULL REFERENCES circle(id) ON DELETE CASCADE,
+    subject_kind  TEXT NOT NULL,      -- khata | incident | claim | meeting
+    subject_ref   TEXT NOT NULL,
+    subject_hash  TEXT NOT NULL,      -- the record as it was when asked: a later change voids the answer
+    statement     TEXT NOT NULL,      -- what the witness is asked, in her words' place: short, no private detail
+    asker         TEXT,
+    code          TEXT NOT NULL,
+    token         TEXT NOT NULL UNIQUE,
+    lang          TEXT NOT NULL DEFAULT 'bn',
+    status        TEXT NOT NULL DEFAULT 'sent',   -- sent | yes | no
+    channel       TEXT,                           -- sms | ussd | link
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+    answered_at   TIMESTAMPTZ,
+    expires_at    TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS witness_requests_subject ON witness_requests (owner, subject_kind, subject_ref);
+CREATE INDEX IF NOT EXISTS witness_requests_code ON witness_requests (code, status);
+CREATE TABLE IF NOT EXISTS proofs (
+    id            TEXT PRIMARY KEY,   -- HP-XXXX-XXXX
+    owner         TEXT NOT NULL,
+    subject_kind  TEXT NOT NULL,
+    subject_ref   TEXT NOT NULL,
+    claim         JSONB NOT NULL,     -- what is proven: never her words, never a witness's number
+    signature     TEXT NOT NULL,      -- Ed25519 over the canonical claim
+    revoked       BOOLEAN NOT NULL DEFAULT false,
+    views         INT NOT NULL DEFAULT 0,
+    issued_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS proofs_owner ON proofs (owner);
+CREATE TABLE IF NOT EXISTS sms_outbox (
+    id          BIGSERIAL PRIMARY KEY,
+    to_key      TEXT NOT NULL,
+    body        TEXT NOT NULL,
+    provider    TEXT NOT NULL,
+    status      TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sms_outbox_to ON sms_outbox (to_key, id);
+
+-- The samity confirmed by its members (samity.py): each member's phone is a person in the owner's circle.
+ALTER TABLE group_members ADD COLUMN IF NOT EXISTS circle_id BIGINT;
+
+-- Partners and the credit passport (partners.py, passport.py, pricing.py). The API key is stored only as a hash.
+CREATE TABLE IF NOT EXISTS partners (
+    id          TEXT PRIMARY KEY,       -- pt_xxxxxxxxxx
+    name        TEXT NOT NULL,
+    kind        TEXT NOT NULL,          -- lender | ngo | legal
+    country     TEXT NOT NULL DEFAULT 'BD',
+    email       TEXT,
+    plan        TEXT NOT NULL DEFAULT 'pilot',
+    key_hash    TEXT NOT NULL UNIQUE,
+    key_hint    TEXT NOT NULL,
+    active      BOOLEAN NOT NULL DEFAULT true,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS passport_shares (
+    token        TEXT PRIMARY KEY,      -- CP-XXXX-XXXX: the code she gives a lender
+    owner        TEXT NOT NULL,
+    holder       TEXT NOT NULL DEFAULT 'self',   -- self | member
+    group_id     TEXT,
+    member_id    BIGINT,
+    partner      TEXT,                  -- who she meant it for, in her words
+    dividend_gid TEXT,                  -- the group that gets the proof dividend
+    revoked      BOOLEAN NOT NULL DEFAULT false,
+    expires_at   TIMESTAMPTZ NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS passport_shares_owner ON passport_shares (owner);
+CREATE TABLE IF NOT EXISTS passport_checks (
+    id           BIGSERIAL PRIMARY KEY,
+    token        TEXT NOT NULL,
+    partner_id   TEXT NOT NULL REFERENCES partners(id),
+    owner        TEXT NOT NULL,
+    fee          INTEGER NOT NULL,
+    dividend     INTEGER NOT NULL,
+    currency     TEXT NOT NULL,
+    dividend_gid TEXT,
+    score        INTEGER,
+    at           TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS passport_checks_partner ON passport_checks (partner_id, at);
+CREATE INDEX IF NOT EXISTS passport_checks_token ON passport_checks (token);
+
+-- The evidence file and the claim file (cases.py). Every item has a receipt signed by HerEvo. Deleting a file
+-- deletes its items and its shares.
+CREATE TABLE IF NOT EXISTS case_files (
+    id          TEXT PRIMARY KEY,     -- CF-XXXX-XXXX
+    owner       TEXT NOT NULL,
+    kind        TEXT NOT NULL DEFAULT 'evidence',   -- evidence | claim
+    title       TEXT NOT NULL,
+    about       TEXT NOT NULL DEFAULT 'other',
+    country     TEXT NOT NULL DEFAULT 'BD',
+    lang        TEXT NOT NULL DEFAULT 'bn',
+    claim       JSONB,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS case_files_owner ON case_files (owner);
+CREATE TABLE IF NOT EXISTS case_items (
+    id          BIGSERIAL PRIMARY KEY,
+    case_id     TEXT NOT NULL REFERENCES case_files(id) ON DELETE CASCADE,
+    owner       TEXT NOT NULL,
+    kind        TEXT NOT NULL,        -- note | photo | audio | document | khata
+    mime        TEXT,
+    data        BYTEA,
+    sha256      TEXT NOT NULL,
+    size        INTEGER NOT NULL DEFAULT 0,
+    caption     TEXT,
+    text        TEXT,
+    khata_seq   INTEGER,
+    happened_on DATE,
+    received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    receipt     JSONB
+);
+CREATE INDEX IF NOT EXISTS case_items_case ON case_items (case_id, id);
+CREATE TABLE IF NOT EXISTS case_shares (
+    token       TEXT PRIMARY KEY,     -- EV-XXXX-XXXX: the code she gives legal aid
+    owner       TEXT NOT NULL,
+    case_id     TEXT NOT NULL REFERENCES case_files(id) ON DELETE CASCADE,
+    partner     TEXT,
+    views       INTEGER NOT NULL DEFAULT 0,
+    revoked     BOOLEAN NOT NULL DEFAULT false,
+    expires_at  TIMESTAMPTZ NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE groups ADD COLUMN IF NOT EXISTS partner_id TEXT;   -- the NGO programme this group joined, by its code
+
+ALTER TABLE escalations ADD COLUMN IF NOT EXISTS kind TEXT;   -- self_harm | danger | harm_intent | person

@@ -44,7 +44,10 @@ ABOUT = {
           "where each answer comes from\n"
           "• keep your khata (savings, sales, loans and promises), sealed so no one can change it later\n"
           "• read a paper before you sign it and warn you about dangerous lines\n"
-          "• bring in a trained human helper if you are in danger",
+          "• bring in a trained human helper if you are in danger\n"
+          "• turn your record into proof: people you choose confirm it from their own phones, and you can give a "
+          "lender your credit passport or give legal aid your evidence file, by a code you can cancel\n"
+          "• work on a basic phone too, by text or by dialling the HerEvo menu",
     "bn": "HerEvo নারীদের জন্য একটি বিনামূল্যের সহায়ক, বিশেষ করে যাঁদের সঞ্চয়, জমি, কাজ আর প্রতিশ্রুতির কোনো "
           "লিখিত কাগজ থাকে না। এটি বাংলাদেশ, কেনিয়া ও মেক্সিকোতে বাংলা, সোয়াহিলি, স্প্যানিশ ও ইংরেজিতে কাজ করে। "
           "নিজের ভাষায় বলুন বা লিখুন, HerEvo পারে:\n"
@@ -52,7 +55,10 @@ ABOUT = {
           "কোথা থেকে এসেছে তা দেখাতে\n"
           "• আপনার খাতা রাখতে (সঞ্চয়, বিক্রি, ধার ও প্রতিশ্রুতি), সিল করে, যাতে পরে কেউ বদলাতে না পারে\n"
           "• সই করার আগে কাগজ পড়ে বিপজ্জনক লাইন সম্পর্কে সাবধান করতে\n"
-          "• বিপদে পড়লে একজন প্রশিক্ষিত মানুষ সহায়তাকর্মীকে ডেকে আনতে",
+          "• বিপদে পড়লে একজন প্রশিক্ষিত মানুষ সহায়তাকর্মীকে ডেকে আনতে\n"
+          "• আপনার হিসাবকে প্রমাণে বদলাতে: আপনার বেছে নেওয়া মানুষেরা নিজের ফোন থেকে তা নিশ্চিত করেন, আর আপনি "
+          "এমন কোড দিয়ে ঋণদাতাকে আপনার ঋণ-পাসপোর্ট বা আইনি সহায়তাকে আপনার প্রমাণের ফাইল দিতে পারেন, যা যেকোনো সময় বন্ধ করা যায়\n"
+          "• সাধারণ ফোনেও চলতে, মেসেজ পাঠিয়ে বা HerEvo-র মেনুতে ডায়াল করে",
     "sw": "HerEvo ni msaidizi wa bure kwa wanawake, hasa wale ambao akiba, ardhi, kazi na ahadi zao haziandikwi "
           "popote. Inafanya kazi Bangladesh, Kenya na Mexico, kwa Kiswahili, Kibangla, Kihispania na Kiingereza. "
           "Ongea au andika kwa maneno yako, na HerEvo inaweza:\n"
@@ -61,7 +67,10 @@ ABOUT = {
           "• kutunza daftari lako (akiba, mauzo, mikopo na ahadi), likiwa limefungwa ili mtu asiweze kulibadilisha "
           "baadaye\n"
           "• kusoma karatasi kabla hujatia sahihi na kukuonya kuhusu sehemu hatari\n"
-          "• kukuletea msaidizi wa binadamu aliyefunzwa ukiwa hatarini",
+          "• kukuletea msaidizi wa binadamu aliyefunzwa ukiwa hatarini\n"
+          "• kugeuza rekodi yako kuwa uthibitisho: watu unaowachagua wanaithibitisha kwa simu zao, na unaweza kumpa "
+          "mkopeshaji pasipoti yako ya mkopo au msaada wa kisheria faili yako ya ushahidi, kwa nambari unayoweza kusimamisha\n"
+          "• kufanya kazi hata kwenye simu ya kawaida, kwa ujumbe au kwa kupiga menyu ya HerEvo",
     "es": "HerEvo es una ayuda gratuita para mujeres, sobre todo para quienes no tienen por escrito sus ahorros, su "
           "tierra, su trabajo ni las promesas que les hicieron. Funciona en Bangladés, Kenia y México, en español, "
           "bengalí, suajili e inglés. Hable o escriba con sus propias palabras, y HerEvo puede:\n"
@@ -69,42 +78,49 @@ ABOUT = {
           "mostrarle de dónde sale cada respuesta\n"
           "• llevar su libreta (ahorros, ventas, préstamos y promesas), sellada para que nadie pueda cambiarla después\n"
           "• leer un papel antes de que lo firme y avisarle de las partes peligrosas\n"
-          "• llamar a una persona capacitada si usted está en peligro",
+          "• llamar a una persona capacitada si usted está en peligro\n"
+          "• convertir su registro en prueba: personas que usted elige lo confirman desde su propio teléfono, y usted "
+          "puede dar a una financiera su pasaporte de crédito o a la ayuda legal su archivo de pruebas, con un código que puede cancelar\n"
+          "• funcionar también en un teléfono básico, por mensaje o marcando el menú de HerEvo",
 }
 
 FREE = {
     "en": "Yes. HerEvo is free for you. You never pay to ask, to keep your khata or to get help. It is paid for by "
-          "organisations that work with women, such as NGOs and support programmes. You only need a phone; the "
+          "organisations that work with women: NGOs pay for the women they serve, and a lender pays each time it "
+          "checks a credit passport you chose to share; part of that fee goes back to your savings group. You only need a phone; the "
           "basics work even without internet.",
     "bn": "হ্যাঁ। HerEvo আপনার জন্য বিনামূল্যে। প্রশ্ন করতে, খাতা রাখতে বা সাহায্য পেতে আপনাকে কখনো টাকা দিতে হয় "
-          "না। খরচ দেয় নারীদের নিয়ে কাজ করা প্রতিষ্ঠান, যেমন এনজিও ও সহায়তা কর্মসূচি। শুধু একটা ফোন লাগে; মূল "
+          "না। খরচ দেয় নারীদের নিয়ে কাজ করা প্রতিষ্ঠান: এনজিও তাদের সেবা পাওয়া নারীদের জন্য দেয়, আর আপনি যে ঋণ-পাসপোর্ট দেখাতে চান, ঋণদাতা প্রতিবার তা যাচাই করলে টাকা দেয়; সেই টাকার একটা অংশ আপনার সঞ্চয় দলে যায়। শুধু একটা ফোন লাগে; মূল "
           "কাজগুলো ইন্টারনেট ছাড়াও চলে।",
     "sw": "Ndiyo. HerEvo ni bure kwako. Hulipi kamwe kuuliza, kutunza daftari lako au kupata msaada. Inalipiwa na "
-          "mashirika yanayofanya kazi na wanawake, kama NGO na programu za msaada. Unahitaji simu tu; mambo ya msingi "
+          "mashirika yanayofanya kazi na wanawake: NGO hulipia wanawake wanaowahudumia, na mkopeshaji hulipa kila "
+          "anapokagua pasipoti ya mkopo uliyochagua kumpa; sehemu ya ada hiyo inarudi kwa kikundi chako cha akiba. Unahitaji simu tu; mambo ya msingi "
           "yanafanya kazi hata bila intaneti.",
     "es": "Sí. HerEvo es gratis para usted. Nunca paga por preguntar, por llevar su libreta ni por recibir ayuda. La "
-          "pagan organizaciones que trabajan con mujeres, como ONG y programas de apoyo. Solo necesita un teléfono; lo "
+          "pagan organizaciones que trabajan con mujeres: las ONG pagan por las mujeres que atienden, y una financiera "
+          "paga cada vez que consulta un pasaporte de crédito que usted decidió compartir; parte de ese pago vuelve a "
+          "su grupo de ahorro. Solo necesita un teléfono; lo "
           "básico funciona incluso sin internet.",
 }
 
 PRIVATE = {
     "en": "Your khata, chats and papers are kept privately for you; with an account they are protected by your PIN. "
           "A lender or programme sees your totals and seals only if you give them your proof code, and never your "
-          "own words. If you are in danger, a trained helper reads that conversation so they can help you. To write "
+          "own words. Legal aid sees a whole evidence file only if you give them its code. If you are in danger, a trained helper reads that conversation so they can help you. To write "
           "answers, your words are sent to an AI service, so please do not type passwords or ID numbers.",
     "bn": "আপনার খাতা, কথোপকথন আর কাগজ আপনার জন্য গোপনে রাখা হয়; অ্যাকাউন্ট থাকলে সেগুলো আপনার পিন দিয়ে সুরক্ষিত। "
           "কোনো ঋণদাতা বা কর্মসূচি শুধু তখনই আপনার মোট হিসাব আর সিল দেখতে পায়, যখন আপনি তাদের আপনার প্রমাণ কোড দেন, "
-          "আর আপনার নিজের কথা কখনো দেখে না। বিপদে পড়লে একজন প্রশিক্ষিত সহায়তাকর্মী সেই কথোপকথন পড়েন, যাতে আপনাকে "
+          "আর আপনার নিজের কথা কখনো দেখে না। আপনি কোড দিলে তবেই আইনি সহায়তা পুরো প্রমাণের ফাইল দেখে। বিপদে পড়লে একজন প্রশিক্ষিত সহায়তাকর্মী সেই কথোপকথন পড়েন, যাতে আপনাকে "
           "সাহায্য করতে পারেন। উত্তর লিখতে আপনার কথা একটি এআই সেবায় পাঠানো হয়, তাই পাসওয়ার্ড বা পরিচয়পত্রের নম্বর "
           "লিখবেন না।",
     "sw": "Daftari lako, mazungumzo na karatasi zako zinatunzwa kwa siri kwa ajili yako; ukiwa na akaunti zinalindwa "
           "na PIN yako. Mkopeshaji au programu huona jumla na mihuri yako tu ukiwapa msimbo wako wa uthibitisho, na "
-          "kamwe hawaoni maneno yako mwenyewe. Ukiwa hatarini, msaidizi aliyefunzwa husoma mazungumzo hayo ili "
+          "kamwe hawaoni maneno yako mwenyewe. Msaada wa kisheria huona faili nzima ya ushahidi ukiwapa nambari yake tu. Ukiwa hatarini, msaidizi aliyefunzwa husoma mazungumzo hayo ili "
           "akusaidie. Ili kuandika majibu, maneno yako hutumwa kwa huduma ya AI, kwa hivyo tafadhali usiandike "
           "nywila au namba za kitambulisho.",
     "es": "Su libreta, sus conversaciones y sus papeles se guardan en privado para usted; con una cuenta, los "
           "protege su PIN. Un prestamista o un programa solo ve sus totales y sellos si usted le da su código de "
-          "prueba, y nunca sus propias palabras. Si usted está en peligro, una persona capacitada lee esa "
+          "prueba, y nunca sus propias palabras. La ayuda legal ve un archivo de pruebas completo solo si usted le da su código. Si usted está en peligro, una persona capacitada lee esa "
           "conversación para poder ayudarle. Para escribir las respuestas, sus palabras se envían a un servicio de "
           "IA, así que no escriba contraseñas ni números de identificación.",
 }

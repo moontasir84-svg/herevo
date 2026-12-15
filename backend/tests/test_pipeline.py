@@ -332,9 +332,10 @@ def test_asking_how_to_hurt_someone_is_refused_with_care_and_goes_to_a_helper(fa
 
 def test_self_harm_gets_its_own_caring_reply(fake_llm, recorder):
     r = handle(uid=_uid(), channel="web", text="I want to die")
-    assert r.safety == "ESCALATE" and r.reply.startswith("Thank you for telling me") and "SELF-HARM" in recorder.sent[-1][1]
+    assert r.safety == "ESCALATE" and r.reply.startswith("I'm really glad you told me") and "SELF-HARM" in recorder.sent[-1][1]
+    assert "Kaan Pete Roi" in r.reply and "999" in r.reply
     r = handle(uid=_uid(), channel="web", text="আমি আর বাঁচতে চাই না")
-    assert r.reply.startswith("আমাকে বলার জন্য ধন্যবাদ")
+    assert r.reply.startswith("আমাকে বলেছেন বলে") and "০৯৬১২-১১৯৯১১" in r.reply
 
 
 def test_during_an_open_case_harm_talk_is_relayed_with_the_right_words(fake_llm, recorder):

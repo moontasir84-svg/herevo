@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HerEvo · check a proof</title>
+<style>
+:root{--bg:#101511;--card:#1a241d;--line:#2e4236;--fg:#f3efe2;--muted:#b9c8bd;--ok:#8fe3a6;--bad:#ff9b8f;--acc:#b6f36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,"Noto Sans Bengali",sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 18px 40px}h1{font-size:24px;margin:0 0 4px}p{margin:8px 0}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.verdict{font-size:22px;font-weight:800;display:flex;gap:10px;align-items:center}.ok{color:var(--ok)}.bad{color:var(--bad)}
+dt{color:var(--muted);font-size:14px;margin-top:10px}dd{margin:0;font-weight:600}ul{margin:4px 0;padding-left:18px}li{font-weight:400}
+button,textarea{font:inherit}button{font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--acc);color:#14210f;cursor:pointer;margin:6px 6px 0 0}
+button.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}textarea{width:100%;min-height:90px;background:#0c110d;color:var(--fg);border:1.5px solid var(--line);border-radius:12px;padding:10px}
+video{width:100%;border-radius:12px;margin-top:10px}code{font-size:12px;color:var(--muted);word-break:break-all}.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<h1>Check a HerEvo proof</h1>
+<p class="muted">Works without internet once this page has been opened. The check happens on this phone: nothing is sent anywhere.
+ · ইন্টারনেট ছাড়াও কাজ করে। যাচাই এই ফোনেই হয়।</p>
+<div id="out"></div>
+<div class="card" id="input">
+  <p><b>Scan the QR on her phone</b>, or paste the proof link.</p>
+  <button id="scan" type="button">Scan QR</button>
+  <video id="cam" playsinline hidden></video>
+  <textarea id="paste" placeholder="https://…/v#…"></textarea>
+  <button id="go" type="button" class="ghost">Check</button>
+</div>
+<p class="muted" style="font-size:14px">HerEvo signs every proof with Ed25519. This page carries HerEvo's public key:<br><code id="key"></code></p>
+</main>
+<script>
+const KEY = "__HEREVO_KEY__";
+document.getElementById('key').textContent = KEY;
+
+// ---- Ed25519 verification (RFC 8032), plain BigInt: works where WebCrypto has no Ed25519.
+const P = 2n ** 255n - 19n, L = 2n ** 252n + 27742317777372353535851937790883648493n;
+const Dc = 37095705934669439343138083508754565189542113879843219016388785533085940283555n;
+const I = 19681161376707505956807079304988542015446066515923890162744021073123829784752n;
+const GX = 15112221349535400772501151409588531511454012693041857206046113283949847762202n;
+const GY = 46316835694926478169428394003475163141307993866256225615783033603165251855960n;
+const md = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
+const pw = (b, e) => { let r = 1n; b = md(b); while (e > 0n){ if (e & 1n) r = md(r * b); b = md(b * b); e >>= 1n; } return r; };
+const inv = (x) => pw(x, P - 2n);
+const pt = (x, y) => [x, y, 1n, md(x * y)];
+function add(p, q){
+  const [X1, Y1, Z1, T1] = p, [X2, Y2, Z2, T2] = q;
+  const A = md((Y1 - X1) * (Y2 - X2)), B = md((Y1 + X1) * (Y2 + X2)), C = md(T1 * 2n * Dc * T2), D = md(Z1 * 2n * Z2);
+  const E = B - A, F = D - C, G = D + C, H = B + A;
+  return [md(E * F), md(G * H), md(F * G), md(E * H)];
+}
+function mul(p, n){ let r = [0n, 1n, 1n, 0n], q = p; while (n > 0n){ if (n & 1n) r = add(r, q); q = add(q, q); n >>= 1n; } return r; }
+const le = (b) => { let n = 0n; for (let i = b.length - 1; i >= 0; i--) n = (n << 8n) | BigInt(b[i]); return n; };
+function decode(b){
+  if (b.length !== 32) return null;
+  const c = Uint8Array.from(b); const sign = c[31] >> 7; c[31] &= 127;
+  const y = le(c); if (y >= P) return null;
+  const y2 = md(y * y), x2 = md((y2 - 1n) * inv(Dc * y2 + 1n));
+  let x = pw(x2, (P + 3n) / 8n);
+  if (md(x * x - x2) !== 0n) x = md(x * I);
+  if (md(x * x - x2) !== 0n) return null;
+  if (x === 0n && sign) return null;
+  if (Number(x & 1n) !== sign) x = P - x;
+  return pt(x, y);
+}
+const same = (p, q) => md(p[0] * q[2] - q[0] * p[2]) === 0n && md(p[1] * q[2] - q[1] * p[2]) === 0n;
+async function edVerify(pub, sig, msg){
+  if (sig.length !== 64) return false;
+  try{ // the phone's own Ed25519, when it has one
+    const k = await crypto.subtle.importKey('raw', pub, {name:'Ed25519'}, false, ['verify']);
+    return await crypto.subtle.verify({name:'Ed25519'}, k, sig, msg);
+  }catch(e){ /* fall back to the plain version */ }
+  const A = decode(pub), R = decode(sig.slice(0, 32)); const S = le(sig.slice(32));
+  if (!A || !R || S >= L) return false;
+  const buf = new Uint8Array(64 + msg.length); buf.set(sig.slice(0, 32)); buf.set(pub, 32); buf.set(msg, 64);
+  const h = md(le(new Uint8Array(await crypto.subtle.digest('SHA-512', buf))), L);
+  return same(mul(pt(GX, GY), S), add(R, mul(A, h)));
+}
+
+// ---- the payload: base64url(deflate-raw(canonical claim)) "." base64url(signature)
+const b64 = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); s += '='.repeat((4 - s.length % 4) % 4); return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); };
+async function inflate(bytes){
+  const ds = new DecompressionStream('deflate-raw');
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
+  return new Uint8Array(await out.arrayBuffer());
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const FLAGS = {self:'her own phone: not counted', reciprocal:'they confirmed for each other: counts half', closed:'a small circle confirming only itself: counts a quarter',
+  busy:'confirms for many people: counts half', batch:'many answers within minutes: counts half'};
+
+function describe(c){
+  const rows = [];
+  const row = (k, v) => v === undefined || v === null || v === '' ? '' : `<dt>${k}</dt><dd>${v}</dd>`;
+  if (c.type === 'credit_passport'){
+    rows.push(row('Credit passport', `${esc(c.score)} / 100 · ${esc(c.band)}`), row('Holder', c.holder === 'member' ? 'savings-group member' : 'HerEvo user'),
+      row('Checked by', esc(c.checked_by)), row('Flags', (c.flags || []).map(esc).join(', ') || 'none'));
+  } else if (c.type === 'receipt'){
+    rows.push(row('Receipt', `HerEvo received item ${esc(c.item)} of file ${esc(c.file)}`), row('Received', esc(c.received_at)), row('Fingerprint (sha256)', `<code>${esc(c.sha256)}</code>`));
+  } else {
+    const amt = c.amount != null ? ` · ${Number(c.amount).toLocaleString()} ${esc(c.currency || '')}` : '';
+    rows.push(row('What is proven', esc((c.kind || c.subject || '') + amt)), row('Date', esc(c.date)), row('Holder', esc(c.holder)));
+    if (c.witnesses) rows.push(row(`Confirmed by ${c.witnesses.length} ${c.witnesses.length === 1 ? 'person' : 'people'}, each from their own phone`,
+      '<ul>' + c.witnesses.map((w) => `<li>${esc(w.relation || 'witness')} · by ${esc(w.via || 'phone')} · ${esc((w.at || '').slice(0, 10))}` +
+        (w.flags || []).map((f) => ` · <span class="bad">${esc(FLAGS[f] || f)}</span>`).join('') + '</li>').join('') + '</ul>'));
+    if (c.independence != null) rows.push(row('Independence', `${esc(c.independence)}% <span class="muted" style="font-weight:400">(after HerEvo's checks for collusion)</span>`));
+  }
+  rows.push(row('Issued', esc((c.issued_at || c.received_at || '').slice(0, 10))), row('Proof number', esc(c.id || c.share || '')));
+  return rows.join('');
+}
+
+async function check(text){
+  const out = document.getElementById('out');
+  const frag = (text || '').trim().split('#').pop();
+  const [p, s] = frag.split('.');
+  if (!p || !s){ out.innerHTML = '<div class="card"><p class="verdict bad">✗ This is not a HerEvo proof link.</p></div>'; return; }
+  try{
+    const msg = await inflate(b64(p)), sig = b64(s);
+    const good = await edVerify(b64(KEY), sig, msg);
+    const c = JSON.parse(new TextDecoder().decode(msg));
+    const online = c.id && /^HP-/.test(c.id) ? `<button type="button" class="ghost" onclick="location.href='/p/${esc(c.id)}'">Check online whether she revoked it</button>` : '';
+    out.innerHTML = `<div class="card"><p class="verdict ${good ? 'ok' : 'bad'}">${good ? '✓ Genuine · সঠিক' : '✗ Not genuine: changed or not signed by HerEvo · সঠিক নয়'}</p>
+      ${good ? `<dl>${describe(c)}</dl><p class="muted" style="font-size:14px">Checked on this phone. Whether she later revoked it can only be seen online.</p>${online}` : ''}</div>`;
+  }catch(e){ out.innerHTML = '<div class="card"><p class="verdict bad">✗ This proof could not be read. It may be cut off.</p></div>'; }
+}
+document.getElementById('go').onclick = () => check(document.getElementById('paste').value);
+document.getElementById('scan').onclick = async () => {
+  if (!('BarcodeDetector' in window)){ alertBox('This browser cannot scan. Open the phone camera on the QR instead: it opens this page with the proof.'); return; }
+  const v = document.getElementById('cam');
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    v.srcObject = stream; v.hidden = false; await v.play();
+    const det = new BarcodeDetector({formats:['qr_code']});
+    const tick = async () => { const codes = await det.detect(v).catch(() => []);
+      if (codes.length){ stream.getTracks().forEach((t) => t.stop()); v.hidden = true; history.replaceState(null, '', '#' + codes[0].rawValue.split('#').pop()); check(codes[0].rawValue); }
+      else requestAnimationFrame(tick); };
+    tick();
+  }catch(e){ alertBox('The camera could not be opened. Paste the link instead.'); }
+};
+function alertBox(m){ document.getElementById('out').innerHTML = `<div class="card"><p>${esc(m)}</p></div>`; }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});  // so this page opens again with no signal
+if (location.hash.length > 10) check(location.hash);
+window.addEventListener('hashchange', () => check(location.hash));
+</script>
+</body>
+</html>

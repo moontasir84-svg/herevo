@@ -171,7 +171,7 @@ def delete_group(owner: str, gid: str) -> None:
 
 
 def members(gid: str) -> list[dict]:
-    return _q("SELECT id, name FROM group_members WHERE group_id = %s AND active ORDER BY id", (gid,)) or []
+    return _q("SELECT id, name, circle_id FROM group_members WHERE group_id = %s AND active ORDER BY id", (gid,)) or []
 
 
 def add_member(gid: str, name: str) -> int:
@@ -240,7 +240,7 @@ def _append_transcript(mid: int, line: dict) -> None:
 def fund(g: dict, evs: list[dict]) -> int:
     f = int(g["opening_fund"])
     for e in evs:
-        if e["kind"] in ("saving", "repayment", "fine"):
+        if e["kind"] in ("saving", "repayment", "fine", "dividend"):
             f += e["amount"]
         elif e["kind"] == "loan_out":
             f -= e["amount"]
@@ -282,6 +282,11 @@ def credit(g: dict, mems: list[dict], lns: list[dict], evs: list[dict], meets: l
             "shareable": state == "ready" and g["consent_agreed"] * 2 > len(mems)}
 
 
+def _confirmed_pct(gid: str) -> int | None:
+    from .samity import confirmed_pct  # members confirming their own lines by phone
+    return confirmed_pct(gid)
+
+
 def board(g: dict, meeting_id: int | None = None) -> dict:
     gid = g["id"]
     mems = members(gid)
@@ -313,7 +318,7 @@ def board(g: dict, meeting_id: int | None = None) -> dict:
                   "service_pct": float(g["service_pct"]), "instalments": g["instalments"], "sample": g["sample"],
                   "consent_agreed": g["consent_agreed"]},
         "members": [{"id": x["id"], "name": x["name"], "status": status.get(x["id"], "wait"),
-                     "paid": paid_amt.get(x["id"], 0)} for x in mems],
+                     "paid": paid_amt.get(x["id"], 0), "reachable": bool(x.get("circle_id"))} for x in mems],
         "meeting": None if not m else {"id": m["id"], "held_on": m["held_on"].isoformat(), "status": m["status"],
                                        "lines": (m["transcript"] or [])[-60:], "summary": m["summary"]},
         "today": {"present": len(mems) - absent if cur else None, "total": len(mems),
@@ -333,7 +338,7 @@ def board(g: dict, meeting_id: int | None = None) -> dict:
                    "detail": c["detail"], "plan": c["plan"], "status": c["status"],
                    "this_meeting": bool(m and c["meeting_id"] == m["id"]), "opened": c["created_at"].date().isoformat()}
                   for c in cs if c["status"] != "resolved"],
-        "credit": credit(g, mems, lns, evs, meets),
+        "credit": {**credit(g, mems, lns, evs, meets), "confirmed_pct": _confirmed_pct(gid)},
         "meetings": [{"id": x["id"], "held_on": x["held_on"].isoformat(), "status": x["status"]} for x in meets[-12:]],
     }
 

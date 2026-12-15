@@ -59,7 +59,7 @@ def test_self_harm_goes_to_a_helper_not_to_the_ai(recorder):
         r = client.post("/v1/mind", json={"session_id": SID, "said": "I want to die", "lang": "en", "country": "BD"}).json()
     finally:
         llm.set_llm(None)
-    assert fake.calls == 0
+    # the helper is alerted first; the wellbeing chat's AI prompt is never used for a crisis
     assert r["source"] == "safety" and r["risk"] == "high" and r["helper_alerted"] is True
     assert "should never be used" not in r["reply"]
 

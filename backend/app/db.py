@@ -116,7 +116,8 @@ def delete_user(uid: str) -> None:
 
 
 # Tables whose rows belong to one web session or account session id (the `owner` column).
-OWNER_TABLES = ("khata", "khata_consents", "reminders", "goals", "groups")
+OWNER_TABLES = ("khata", "khata_consents", "reminders", "goals", "groups",
+                "witness_requests", "proofs", "circle", "passport_shares", "case_files")  # files: items and codes cascade
 
 
 def erase_owner(sid: str) -> dict[str, int]:
@@ -130,6 +131,8 @@ def erase_owner(sid: str) -> dict[str, int]:
         for table in OWNER_TABLES:  # fixed names from the tuple above, never from input
             out[table] = conn.execute(f"DELETE FROM {table} WHERE owner = %s", (sid,)).rowcount
         out["group_links"] = conn.execute("DELETE FROM group_links WHERE partner = %s", (sid,)).rowcount
+        # a lender's bill keeps the check (and its fee) but no longer says whose passport it was
+        out["passport_checks"] = conn.execute("UPDATE passport_checks SET owner = 'erased' WHERE owner = %s", (sid,)).rowcount
         out["users"] = conn.execute("DELETE FROM users WHERE id = %s", (user_id_for("web", sid),)).rowcount
     return out
 
@@ -236,11 +239,11 @@ def evidence(min_count: int = 1) -> list[dict]:
         ).fetchall()
 
 
-def add_escalation(uid: str, channel: str, reason: str) -> int:
+def add_escalation(uid: str, channel: str, reason: str, kind: str | None = None) -> int:
     with pool().connection() as conn:
         return conn.execute(
-            "INSERT INTO escalations (user_id, channel, reason) VALUES (%s, %s, %s) RETURNING id",
-            (uid, channel, reason),
+            "INSERT INTO escalations (user_id, channel, reason, kind) VALUES (%s, %s, %s, %s) RETURNING id",
+            (uid, channel, reason, kind),
         ).fetchone()["id"]
 
 

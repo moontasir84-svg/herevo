@@ -1,0 +1,20 @@
+name: systemcheck
+
+# End-to-end on the live site: samity, USSD, passport, lender API, files, partners. Made-up data only. Run by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      want:
+        description: version text to wait for
+        required: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install cryptography
+      - run: python3 .github/scripts/systemcheck.py
+        env:
+          WANT: ${{ inputs.want }}

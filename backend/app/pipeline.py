@@ -13,6 +13,7 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
+from . import crisis as crisis_mod
 from . import about, db, safety
 from .alerts import get_notifier
 from .config import get_settings
@@ -218,9 +219,10 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     item = db.inbox_item(uid, reply_to) if reply_to else None
     if item:
         target = db.escalation(item["escalation_id"])
-        kind = safety.screen(text).kind if safety.screen(text).escalate else "danger"
+        sc = safety.screen(text)
+        kind = sc.kind if sc.escalate else "danger"
         relayed = _relay(target, uid, pack, lang, text, kind=kind, quote=item["text"],
-                         thread_to=item.get("tg_message_id")) if target else None
+                         thread_to=item.get("tg_message_id"), crisis=sc.escalate, cc=cc) if target else None
         if relayed:
             return _finish(relayed, uid, channel, lang, text, t0, model=None)
 
@@ -238,12 +240,19 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     # 1. Safety first, before any AI.
     screen = safety.screen(text)
     if screen.escalate:
-        relayed = _relay(case, uid, pack, lang, text, kind=screen.kind) if case else None  # same case, not a new one
+        relayed = _relay(case, uid, pack, lang, text, kind=screen.kind, crisis=True, cc=cc) if case else None  # same case
         if relayed:
             return _finish(relayed, uid, channel, lang, text, t0, model=None)
         result = _escalate(uid, channel, cc, district, lang, pack, reason="rule:" + ",".join(screen.matched),
                            message=text, answered_by="safety_rule", kind=screen.kind)
         return _finish(result, uid, channel, lang, text, t0, model=None)
+
+    # She said she wants to die, within the last hour: whatever she says now is said in that moment. It goes to her
+    # helper, and HerEvo keeps talking with her as a person would, not as a search box.
+    if case and case.get("kind") == "self_harm" and not picked:
+        relayed = _relay(case, uid, pack, lang, text, kind="self_harm", crisis=True, cc=cc)
+        if relayed:
+            return _finish(relayed, uid, channel, lang, text, t0, model=None)
 
     # "How do I use this?": the app, step by step, in her language, even when the AI is down.
     if asks_how_to_use(text) and not picked and not quote:
@@ -524,7 +533,7 @@ def _answering_helper(uid: str) -> bool:
 
 
 def _relay(case, uid: str, pack: dict, lang: str, text: str, kind: str = "danger", quote: str | None = None,
-           thread_to: int | None = None) -> TurnResult | None:
+           thread_to: int | None = None, crisis: bool = False, cc: str | None = None) -> TurnResult | None:
     """Pass her message to the helper on her open case. None if no helper channel took it."""
     if not case or "sent_to_helper" not in pack["messages"]:
         return None
@@ -535,6 +544,15 @@ def _relay(case, uid: str, pack: dict, lang: str, text: str, kind: str = "danger
                                         f"👉 Swipe to reply (or /reply {case['id']} <message>). Close: /close {case['id']}",
                                         reply_to=thread_to):
         return None
+    if not crisis and case.get("kind") in ("self_harm", "danger"):
+        crisis, kind = True, case["kind"]  # anything she says during that case is said in crisis ("nobody would notice")
+    if crisis and kind in ("self_harm", "danger"):  # she is still in crisis: talk with her, do not repeat a notice
+        last = db.last_helper_message(uid, minutes=120)
+        text_r, how = crisis_mod.reply(kind, text, lang, cc or pack["country"], "here" if last else "coming",
+                                       db.recent_turns(uid, limit=6, hours=3), last["text"] if last else None)
+        return TurnResult(reply=text_r, reply_en=text_r if lang == "en" else _msg(pack, KIND_MESSAGE[kind], "en"),
+                          intent="SAFETY", confidence=None, safety="ESCALATE", answered_by="helper_relay",
+                          escalation_id=case["id"], helper_alerted=True)
     key = KIND_MESSAGE.get(kind) if kind in ("self_harm", "harm_intent") else "sent_to_helper"
     key = key if key in pack["messages"] else "sent_to_helper"
     return TurnResult(reply=_msg(pack, key, lang), reply_en=_msg(pack, key, "en"),
@@ -608,7 +626,7 @@ def _sense_danger(text: str, ai_answered: bool) -> str | None:
 
 
 def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answered_by, kind="danger") -> TurnResult:
-    eid = db.add_escalation(uid, channel, reason)
+    eid = db.add_escalation(uid, channel, reason, kind)
     if kind == "danger":  # the evidence map counts threats to her, not other kinds of cases
         db.add_case(cc, district, "SAFETY", "safety_threats")
     prefix = "[TEST MODE · made-up message] " if get_settings().is_test else ""
@@ -621,6 +639,14 @@ def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answer
         log.error("escalation %s could not alert a helper", eid)
     key = KIND_MESSAGE.get(kind, "escalate")
     key = key if key in pack["messages"] else "escalate"
+    if kind in ("self_harm", "danger"):  # talk with her, in this moment, until the helper is there
+        text_r, how = crisis_mod.reply(kind, message, lang, cc, "coming" if sent else "none",
+                                       db.recent_turns(uid, limit=6, hours=3))
+        log.info("crisis reply for case %s written by %s", eid, how)
+        return TurnResult(reply=text_r, reply_en=text_r if lang == "en" else _msg(pack, key, "en"), intent="SAFETY",
+                          confidence=None, safety="ESCALATE", answered_by=answered_by, escalation_id=eid,
+                          gap="safety_threats" if kind == "danger" else None, helper_alerted=bool(sent))
+
     def reply(language):
         if sent:
             return _msg(pack, key, language)
