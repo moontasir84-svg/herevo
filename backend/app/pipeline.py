@@ -347,7 +347,12 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             parsed.sale.amount, parsed.sale.currency, text, CURRENCY.get(cc))):
         parsed, failure = None, ValueError("sale failed amount or currency checks")
     if parsed is not None and parsed.intent == "EARN" and not (parsed.sale or parsed.document):
-        parsed, failure = None, ValueError("no confirmed sale in this turn")
+        if _SALE_QUESTION.search(text) and not stated_sale:
+            # "How do I save money every week with my group?" is a question, not a sale: keep the checked answer as
+            # advice (live, 15 Dec 2026, it was thrown away). Nothing is written to her ledger.
+            parsed.intent = "ADVICE"
+        else:
+            parsed, failure = None, ValueError("no confirmed sale in this turn")
     if parsed is not None:
         cites = [Citation(c, by_id[c]["title"], by_id[c]["source_name"], by_id[c]["review_status"],
                           by_id[c].get("source_url"))
