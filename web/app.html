@@ -1619,6 +1619,8 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .wst svg{width:14px;height:14px}.wst.yes{background:rgba(63,174,107,.22)}.wst.yes svg{color:#3fae6b}.wst.no{background:rgba(220,70,50,.2)}.wst.no svg{color:#e0503c}.wpanel input[type=text],.wpanel input[type=tel]{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:inherit}.wproof h3{display:flex;align-items:center;gap:8px;margin:4px 0}.wproof h3 svg{width:22px;height:22px}
 .wadd{display:grid;gap:8px}.wadd h4{display:flex;gap:6px;align-items:center;margin:4px 0}.wmore summary{cursor:pointer;font-weight:700;padding:6px 0}
 .wproof{display:grid;gap:10px;justify-items:start}.wqr{width:180px;height:180px;background:#fff;border-radius:12px;padding:6px}.wqr svg{width:100%;height:100%}
+.sdisp{border:1.5px solid #e0503c;border-radius:14px;padding:10px 14px;margin:8px 0}.sdisp b{display:flex;gap:6px;align-items:center}.sdisp svg{width:18px;height:18px;color:#e0503c}.sdisp ul{margin:6px 0 0;padding-left:18px}.stable{font-size:14px}
+.sphones li{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center}.sphones input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:inherit}.stable td,.stable th{padding:8px 6px;text-align:left}.stable small{color:var(--muted)}.tablewrap{overflow-x:auto}
 .psim{display:grid;gap:8px;margin:12px 0}.psms{background:var(--surface);border:1.5px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px}.psms p{margin:0}.psms small{color:var(--muted)}
 .fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;opacity:.85}.fb .fbb{width:auto;padding:0 12px;min-height:34px}
   .bar .back svg{flex:none}
@@ -2295,7 +2297,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.15-proof';
+const HEREVO_VERSION = '2026.12.15-samity';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2682,6 +2684,29 @@ const PROOF_T = {
        phoneNum:'Número de teléfono', phoneShow:'Ver mensajes', phoneReply:'Respuesta, p. ej. YES 4821', phoneSend:'Enviar', phoneEmpty:'Aún no hay mensajes para este número.'},
 };
 for (const k of Object.keys(PROOF_T)) Object.assign(T[k], PROOF_T[k]);
+const SAM_T = {
+  en: {sConfH:'Each member checks her own line', sConfD:'After the meeting, every member gets a text with her own record and answers YES or NO from any phone. A NO shows here at once, not months later at share-out.',
+       sSendLines:'Text each member her line', sPhones:'Phone numbers', sPhonesD:'Add each member\'s phone so she can check her own record. Numbers are encrypted and never shown in a proof.',
+       sSave:'Save', sNoPhone:'no phone', sDispute:'Disputed', sDisputesH:'Disputes to settle', sConfirmed:'of answered lines confirmed', sAfterClose:'Close the meeting first, then send.',
+       sBalH:'Balances and share-out', sSaved:'Saved', sLoanLeft:'Loan left', sFines:'Fines', sPayout:'Share-out', sGain:'gain', sGrowth:'Fund growth',
+       sLoansOut:'Loans still out: collect these before the share-out.', sSendShare:'Text each member her share', sSentN:'texts sent'},
+  bn: {sConfH:'প্রত্যেক সদস্য নিজের হিসাব যাচাই করেন', sConfD:'সভার পর প্রত্যেক সদস্য নিজের হিসাবের একটি মেসেজ পান এবং যেকোনো ফোন থেকে YES বা NO লিখে উত্তর দেন। NO এলে সঙ্গে সঙ্গে এখানে দেখা যায়, মাসের পর মাস পরে ভাগের দিনে নয়।',
+       sSendLines:'প্রত্যেক সদস্যকে তাঁর হিসাব পাঠান', sPhones:'ফোন নম্বর', sPhonesD:'প্রত্যেক সদস্যের ফোন নম্বর দিন, যাতে তিনি নিজের হিসাব যাচাই করতে পারেন। নম্বর গোপন রাখা হয়, প্রমাণে কখনো দেখানো হয় না।',
+       sSave:'রাখুন', sNoPhone:'ফোন নেই', sDispute:'আপত্তি', sDisputesH:'যে আপত্তি মেটাতে হবে', sConfirmed:'উত্তর দেওয়া হিসাবের মধ্যে ঠিক বলেছেন', sAfterClose:'আগে সভা শেষ করুন, তারপর পাঠান।',
+       sBalH:'হিসাব ও ভাগ', sSaved:'সঞ্চয়', sLoanLeft:'বাকি ঋণ', sFines:'জরিমানা', sPayout:'ভাগে পাবেন', sGain:'লাভ', sGrowth:'তহবিলের বৃদ্ধি',
+       sLoansOut:'এখনো ঋণ বাকি আছে: ভাগের আগে এগুলো তুলুন।', sSendShare:'প্রত্যেককে তাঁর ভাগ জানান', sSentN:'টি মেসেজ গেছে'},
+  sw: {sConfH:'Kila mwanachama anakagua mstari wake', sConfD:'Baada ya mkutano, kila mwanachama anapata ujumbe wa rekodi yake na anajibu YES au NO kwa simu yoyote. NO inaonekana hapa mara moja.',
+       sSendLines:'Tuma kila mwanachama mstari wake', sPhones:'Namba za simu', sPhonesD:'Ongeza simu ya kila mwanachama ili akague rekodi yake. Namba zimesimbwa na hazionekani kwenye uthibitisho.',
+       sSave:'Hifadhi', sNoPhone:'hana simu', sDispute:'Amepinga', sDisputesH:'Mabishano ya kutatua', sConfirmed:'ya mistari iliyojibiwa imethibitishwa', sAfterClose:'Funga mkutano kwanza, kisha tuma.',
+       sBalH:'Salio na mgao', sSaved:'Akiba', sLoanLeft:'Mkopo uliobaki', sFines:'Faini', sPayout:'Mgao', sGain:'faida', sGrowth:'Ukuaji wa mfuko',
+       sLoansOut:'Mikopo bado iko nje: ikusanywe kabla ya mgao.', sSendShare:'Tuma kila mwanachama mgao wake', sSentN:'jumbe zimetumwa'},
+  es: {sConfH:'Cada socia revisa su propia línea', sConfD:'Después de la reunión, cada socia recibe un mensaje con su registro y responde SÍ o NO desde cualquier teléfono. Un NO aparece aquí al instante.',
+       sSendLines:'Enviar a cada socia su línea', sPhones:'Números de teléfono', sPhonesD:'Agregue el teléfono de cada socia para que revise su registro. Los números se cifran y nunca aparecen en una prueba.',
+       sSave:'Guardar', sNoPhone:'sin teléfono', sDispute:'En disputa', sDisputesH:'Disputas por resolver', sConfirmed:'de las líneas respondidas, confirmadas', sAfterClose:'Primero cierre la reunión y luego envíe.',
+       sBalH:'Saldos y reparto', sSaved:'Ahorrado', sLoanLeft:'Préstamo pendiente', sFines:'Multas', sPayout:'Reparto', sGain:'ganancia', sGrowth:'Crecimiento del fondo',
+       sLoansOut:'Préstamos pendientes: cóbrelos antes del reparto.', sSendShare:'Enviar a cada socia su parte', sSentN:'mensajes enviados'},
+};
+for (const k of Object.keys(SAM_T)) Object.assign(T[k], SAM_T[k]);
 // A QR code for a proof link: the small qrcode-generator library, loaded only when a proof is shown.
 let qrLib = null;
 function qrFor(text, box){
@@ -4156,6 +4181,55 @@ function GroupBoard(gid){
   const loansBox = h('div', {class:'loans'});
   const casesBox = h('div', {class:'ccases'});
   const creditBox = h('section', {class:'ccredit'});
+  const confirmBox = h('section', {class:'card sconf'});
+  let confirmFor = null;
+  async function drawConfirm(force){
+    if (!B) return;
+    const m = B.meeting; const closed = m && m.status === 'closed';
+    const reach = B.members.filter((x) => x.reachable).length;
+    let st = null;
+    if (m && (force || confirmFor !== m.id)){ try{ st = await cApi('GET', `/v1/groups/${gid}/meetings/${m.id}/confirm`); }catch(e){} confirmFor = m.id; confirmBox._st = st; }
+    st = st || confirmBox._st;
+    const byId = new Map(((st && st.members) || []).map((x) => [x.member_id, x]));
+    const pct = B.credit && B.credit.confirmed_pct;
+    const badge = (x) => !x || !x.reachable ? h('small', {class:'wst'}, t('sNoPhone')) : x.status ? h('span', {class:'wst ' + x.status},
+      x.status === 'yes' ? icon('check') : x.status === 'no' ? icon('x') : icon('clock'), t(x.status === 'yes' ? 'wYes' : x.status === 'no' ? 'sDispute' : 'wSent')) : null;
+    fill(confirmBox, h('h2', null, t('sConfH')), h('p', {class:'sub'}, t('sConfD')),
+      h('ul', {class:'wpeople'}, B.members.map((x) => h('li', null, h('b', null, x.name), badge(byId.get(x.id) || {reachable:x.reachable})))),
+      pct != null ? h('p', {class:'kpi good', style:'margin:8px 0'}, h('b', null, cNum(pct) + '%'), ' ', t('sConfirmed')) : null,
+      st && st.disputes && st.disputes.length ? h('div', {class:'sdisp'}, h('b', null, icon('alert'), t('sDisputesH')), h('ul', null, st.disputes.map((d) => h('li', null, h('b', null, d.member + ': '), d.line)))) : null,
+      h('div', {class:'row', style:'gap:8px;flex-wrap:wrap'},
+        h('button', {type:'button', class:'btn', disabled: !closed || !reach || null, title: closed ? '' : t('sAfterClose'), onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          try{ const r = await cApi('POST', `/v1/groups/${gid}/meetings/${m.id}/confirm`, {}); toast(cNum(r.sent) + ' ' + t('sSentN')); drawConfirm(true); }catch(x){ toast((x && x.message) || t('busy')); } }}, icon('phone'), t('sSendLines')),
+        h('button', {type:'button', class:'btn ghost', onclick: phonesSheet}, icon('user'), t('sPhones')),
+        h('button', {type:'button', class:'btn ghost', onclick: shareSheet}, icon('chart'), t('sBalH'))),
+      !closed ? h('p', {class:'sub'}, t('sAfterClose')) : null);
+  }
+  function phonesSheet(){
+    const rows = B.members.map((x) => { const inp = h('input', {type:'tel', inputmode:'tel', placeholder: x.reachable ? '✓' : t('wPhone')});
+      return h('li', null, h('b', null, x.name), inp, h('button', {type:'button', class:'mini', onclick: async (e) => { if (!inp.value.trim()) return inp.focus();
+        try{ await cApi('POST', `/v1/groups/${gid}/members/${x.id}/phone`, {phone: inp.value}); x.reachable = true; inp.value = ''; inp.placeholder = '✓'; e.currentTarget.textContent = '✓'; drawConfirm(true); }
+        catch(err){ toast((err && err.message) || t('busy')); } }}, t('sSave'))); });
+    sheet(h('h2', null, t('sPhones')), h('p', {class:'sub'}, t('sPhonesD')), h('ul', {class:'wpeople sphones'}, rows));
+  }
+  async function shareSheet(){
+    let so; try{ so = await cApi('GET', `/v1/groups/${gid}/shareout`); }catch(e){ return toast(t('busy')); }
+    let bal = []; try{ bal = (await cApi('GET', `/v1/groups/${gid}/balances`)).members; }catch(e){}
+    const c = B.group.country; const bmap = new Map(bal.map((x) => [x.id, x]));
+    const anyFine = bal.some((x) => x.fines), anyLoan = so.members.some((x) => x.loan_left);
+    const cols = ['', 'sSaved', anyLoan ? 'sLoanLeft' : null, anyFine ? 'sFines' : null, 'sPayout'].filter((k) => k !== null);
+    sheet(h('h2', null, t('sBalH')),
+      h('div', {class:'ckpis'}, h('div', {class:'kpi good'}, h('small', null, t('cFund')), h('b', null, cMoney(so.fund, c))),
+        h('div', {class:'kpi'}, h('small', null, t('sGrowth')), h('b', null, cNum(so.growth_pct) + '%'))),
+      so.loans_out ? h('p', {class:'kproof off'}, icon('alert'), t('sLoansOut') + ' ' + cMoney(so.loans_out, c)) : null,
+      h('div', {class:'tablewrap'}, h('table', {class:'kptable stable'}, h('thead', null, h('tr', null, cols.map((k) => h('th', null, k ? t(k) : '')))),
+        h('tbody', null, so.members.map((x) => { const b = bmap.get(x.id) || {}; return h('tr', null, h('td', null, h('b', null, x.name)), h('td', null, cMoney(x.saved, c)),
+          anyLoan ? h('td', null, x.loan_left ? cMoney(x.loan_left, c) : '—') : null, anyFine ? h('td', null, b.fines ? cMoney(b.fines, c) : '—') : null,
+          h('td', null, h('b', null, cMoney(x.payout, c)), x.gain ? h('small', null, ' (+' + cMoney(x.gain, c) + ')') : null)); })))),
+      h('button', {type:'button', class:'btn block', style:'margin-top:12px', onclick: async (e) => { e.currentTarget.disabled = true;
+        try{ const r = await cApi('POST', `/v1/groups/${gid}/shareout/send`, {}); toast(cNum(r.sent) + ' ' + t('sSentN')); }catch(x){ toast(t('busy')); } }}, icon('phone'), t('sSendShare')));
+  }
   const lv = h('span', {class:'lv'}, Array.from({length:14}, () => h('i')));
   const line = h('input', {type:'text', placeholder: t('cTypeLine'), 'aria-label': t('cTypeLine'), onkeydown: (e) => { if (e.key === 'Enter'){ e.preventDefault(); sendLine(); } }});
   const head = h('header', {class:'bhead'});
@@ -4167,6 +4241,7 @@ function GroupBoard(gid){
         h('section', {class:'card'}, h('div', {class:'ctitle'}, h('h2', null, t('cMembersH')), h('small', null, t('cTapHint'))), memGrid),
         h('section', {class:'card'}, h('h2', null, t('cLoansH')), loansBox),
         h('section', {class:'card'}, h('h2', null, t('cCasesH')), casesBox),
+        confirmBox,
         creditBox)));
   function sendLine(){ const v = line.value.trim(); if (!v) return; line.value = ''; push({text: v}); }
   function push(payload){
@@ -4246,6 +4321,7 @@ function GroupBoard(gid){
   }
   function draw(fresh){
     if (!B) return;
+    drawConfirm();
     const g = B.group, c = g.country, td = B.today;
     fill(head, h('div', null, h('h1', {class:'ch1'}, g.name), h('p', {class:'sub'}, [g.place, B.meeting ? B.meeting.held_on : null].filter(Boolean).join(' · '))),
       h('a', {class:'btn ghost', href:'#programme'}, icon('chart'), t('programmeT')));

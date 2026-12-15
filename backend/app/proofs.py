@@ -31,6 +31,12 @@ ASK = {
     "sw": "HerEvo: {who} anasema: \"{what}\". Je, ni kweli? Jibu YES {code} (ndiyo) au NO {code} (hapana). Au fungua {link}",
     "es": "HerEvo: {who} dice: \"{what}\". ¿Es verdad? Responda YES {code} (sí) o NO {code}. O abra {link}",
 }
+ASK_RECORD = {  # a member checking her own line in the group's book
+    "bn": "HerEvo · {who} সমিতির খাতা: \"{what}\"। ঠিক আছে? উত্তর দিন: YES {code} (ঠিক) বা NO {code} (ভুল)। অথবা {link}",
+    "en": "HerEvo · {who} group book: \"{what}\". Is this right? Reply YES {code} or NO {code}. Or open {link}",
+    "sw": "HerEvo · daftari la kikundi {who}: \"{what}\". Ni sahihi? Jibu YES {code} au NO {code}. Au fungua {link}",
+    "es": "HerEvo · libreta del grupo {who}: \"{what}\". ¿Es correcto? Responda YES {code} o NO {code}. O abra {link}",
+}
 THANKS = {"bn": "HerEvo: ধন্যবাদ, আপনার উত্তর রাখা হলো।", "en": "HerEvo: Thank you, your answer is recorded.",
           "sw": "HerEvo: Asante, jibu lako limehifadhiwa.", "es": "HerEvo: Gracias, su respuesta quedó registrada."}
 YES = {"YES", "Y", "HA", "HAN", "HYA", "হ্যাঁ", "হা", "NDIYO", "NDIO", "SI", "SÍ"}
@@ -156,7 +162,8 @@ def ask(owner: str, kind: str, ref: str, person_ids: list[int], asker: str, lang
                  AND circle_id = %s AND status IN ('sent', 'yes')""", (owner, kind, str(ref), pid), one=True):
             continue  # already asked
         code, token = _code(), secrets.token_urlsafe(12)
-        text = ASK.get(lang, ASK["en"]).format(who=asker, what=sub["statement"], code=code, link=f"{base_url}/w/{token}")
+        tpl = ASK_RECORD if kind == "meeting" else ASK
+        text = tpl.get(lang, tpl["en"]).format(who=asker, what=sub["statement"], code=code, link=f"{base_url}/w/{token}")
         r = _q("""INSERT INTO witness_requests (owner, circle_id, subject_kind, subject_ref, subject_hash, statement, asker,
                                                 code, token, lang, expires_at)
                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s, now() + interval '14 days') RETURNING id""",

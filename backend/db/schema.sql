@@ -417,3 +417,6 @@ CREATE TABLE IF NOT EXISTS sms_outbox (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS sms_outbox_to ON sms_outbox (to_key, id);
+
+-- The samity confirmed by its members (samity.py): each member's phone is a person in the owner's circle.
+ALTER TABLE group_members ADD COLUMN IF NOT EXISTS circle_id BIGINT;
