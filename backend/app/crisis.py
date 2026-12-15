@@ -25,7 +25,7 @@ from .packs import load_pack
 
 log = logging.getLogger(__name__)
 
-LANG_NAME = {"bn": "Bangla (Bengali script)", "en": "English", "sw": "Swahili", "es": "Spanish (use usted)"}
+LANG_NAME = {"bn": "Bangla (Bengali script), always the respectful আপনি form, never তুমি or তুই", "en": "English", "sw": "Swahili", "es": "Spanish (use usted)"}
 COUNTRY = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
 
 SYSTEM = {
@@ -40,7 +40,7 @@ How to answer:
 - If it fits, gently ask whether she can put away, or move away from, anything she could hurt herself with, without naming any.
 - Never name or hint at any method, means, substance, dose, place or comparison, not even as a warning.
 - Do not promise to keep secrets. Do not say you are a doctor or a therapist. Do not argue with her feelings, blame her, or use religious or moral pressure. Do not say "I understand exactly".
-- Do not write any phone number: HerEvo adds the right numbers under your reply.
+- Do not write any phone number, and do not talk about the helper coming or being here: HerEvo adds both under your reply.
 """,
     "danger": """You are HerEvo, talking in a chat app with a woman in {country} who has just said someone is hurting or threatening her.
 A trained human helper (a real person) {helper}. Your job right now is to help her be safer, warmly, until that person is with her.
@@ -51,7 +51,7 @@ How to answer:
 - Tell her it is not her fault if that fits. Help her think about safety right now: is the person near her, is she hurt, is there a neighbour or relative she can go to, can she keep her phone with her.
 - End with ONE question that helps you understand how safe she is right now.
 - Never tell her to confront the person. Never blame her. Do not promise secrecy. No religious or moral pressure.
-- Do not write any phone number: HerEvo adds the right numbers under your reply.
+- Do not write any phone number, and do not talk about the helper coming or being here: HerEvo adds both under your reply.
 """,
 }
 

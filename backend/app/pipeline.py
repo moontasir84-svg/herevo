@@ -247,6 +247,13 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                            message=text, answered_by="safety_rule", kind=screen.kind)
         return _finish(result, uid, channel, lang, text, t0, model=None)
 
+    # She said she wants to die, within the last hour: whatever she says now is said in that moment. It goes to her
+    # helper, and HerEvo keeps talking with her as a person would, not as a search box.
+    if case and case.get("kind") == "self_harm" and not picked:
+        relayed = _relay(case, uid, pack, lang, text, kind="self_harm", crisis=True, cc=cc)
+        if relayed:
+            return _finish(relayed, uid, channel, lang, text, t0, model=None)
+
     # "How do I use this?": the app, step by step, in her language, even when the AI is down.
     if asks_how_to_use(text) and not picked and not quote:
         g = APP_GUIDE.get(lang, APP_GUIDE["en"])
@@ -530,6 +537,8 @@ def _relay(case, uid: str, pack: dict, lang: str, text: str, kind: str = "danger
                                         f"👉 Swipe to reply (or /reply {case['id']} <message>). Close: /close {case['id']}",
                                         reply_to=thread_to):
         return None
+    if not crisis and case.get("kind") in ("self_harm", "danger"):
+        crisis, kind = True, case["kind"]  # anything she says during that case is said in crisis ("nobody would notice")
     if crisis and kind in ("self_harm", "danger"):  # she is still in crisis: talk with her, do not repeat a notice
         last = db.last_helper_message(uid, minutes=120)
         text_r, how = crisis_mod.reply(kind, text, lang, cc or pack["country"], "here" if last else "coming",
@@ -608,7 +617,7 @@ def _sense_danger(text: str, ai_answered: bool) -> str | None:
 
 
 def _escalate(uid, channel, cc, district, lang, pack, *, reason, message, answered_by, kind="danger") -> TurnResult:
-    eid = db.add_escalation(uid, channel, reason)
+    eid = db.add_escalation(uid, channel, reason, kind)
     if kind == "danger":  # the evidence map counts threats to her, not other kinds of cases
         db.add_case(cc, district, "SAFETY", "safety_threats")
     prefix = "[TEST MODE · made-up message] " if get_settings().is_test else ""

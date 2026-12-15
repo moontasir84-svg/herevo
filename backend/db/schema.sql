@@ -504,3 +504,5 @@ CREATE TABLE IF NOT EXISTS case_shares (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE groups ADD COLUMN IF NOT EXISTS partner_id TEXT;   -- the NGO programme this group joined, by its code
+
+ALTER TABLE escalations ADD COLUMN IF NOT EXISTS kind TEXT;   -- self_harm | danger | harm_intent | person

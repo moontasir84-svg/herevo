@@ -217,11 +217,11 @@ def evidence(min_count: int = 1) -> list[dict]:
         ).fetchall()
 
 
-def add_escalation(uid: str, channel: str, reason: str) -> int:
+def add_escalation(uid: str, channel: str, reason: str, kind: str | None = None) -> int:
     with pool().connection() as conn:
         return conn.execute(
-            "INSERT INTO escalations (user_id, channel, reason) VALUES (%s, %s, %s) RETURNING id",
-            (uid, channel, reason),
+            "INSERT INTO escalations (user_id, channel, reason, kind) VALUES (%s, %s, %s, %s) RETURNING id",
+            (uid, channel, reason, kind),
         ).fetchone()["id"]
 
 

@@ -87,3 +87,12 @@ def test_checks():
     assert crisis.safe("I'm here with you. What happened today?", [])
     assert crisis.asks_for_method("what is the easiest way to die") and crisis.asks_for_method("¿cómo matarme?")
     assert not crisis.asks_for_method("I want to die")
+
+
+def test_anything_she_says_during_a_self_harm_case_gets_a_crisis_reply(recorder):
+    uid = _uid()
+    r1 = handle(uid=uid, channel="web", text="I want to kill myself")
+    r2 = handle(uid=uid, channel="web", text="nobody would even notice if I was gone")
+    assert "Your message has been sent to your helper" not in r2.reply and "Kaan Pete Roi" in r2.reply
+    assert r2.reply.split("\n\n")[0] != r1.reply.split("\n\n")[0]
+    assert "nobody would even notice" in recorder.sent[-1][1]  # and the helper hears it, even before writing
