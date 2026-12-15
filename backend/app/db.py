@@ -115,6 +115,28 @@ def delete_user(uid: str) -> None:
         conn.execute("DELETE FROM users WHERE id = %s", (uid,))
 
 
+# Tables whose rows belong to one web session or account session id (the `owner` column).
+OWNER_TABLES = ("khata", "khata_consents", "reminders", "goals", "groups",
+                "witness_requests", "proofs", "circle", "passport_shares", "case_files")  # files: items and codes cascade
+
+
+def erase_owner(sid: str) -> dict[str, int]:
+    """Right to be forgotten for one web session or account session id ("app-..." or "acct-..."), in one transaction:
+    her sealed khata, every proof code she gave a partner (so an old code stops working at once), her reminders and
+    goals, the savings groups this phone or account ran (members, meetings, loans and cases go with them), and her web
+    user row with its sales, escalations, message log and helper inbox (cascade). Anonymous counts (cases, radar,
+    feedback, activity) hold no session id and stay. Returns how many rows were removed from each table."""
+    out: dict[str, int] = {}
+    with pool().connection() as conn:
+        for table in OWNER_TABLES:  # fixed names from the tuple above, never from input
+            out[table] = conn.execute(f"DELETE FROM {table} WHERE owner = %s", (sid,)).rowcount
+        out["group_links"] = conn.execute("DELETE FROM group_links WHERE partner = %s", (sid,)).rowcount
+        # a lender's bill keeps the check (and its fee) but no longer says whose passport it was
+        out["passport_checks"] = conn.execute("UPDATE passport_checks SET owner = 'erased' WHERE owner = %s", (sid,)).rowcount
+        out["users"] = conn.execute("DELETE FROM users WHERE id = %s", (user_id_for("web", sid),)).rowcount
+    return out
+
+
 # ---------- knowledge ----------
 
 def upsert_chunk(row: dict) -> None:
@@ -315,6 +337,7 @@ def purge_old_messages(days: int = 30) -> int:
         cur = conn.execute("UPDATE turns SET message = NULL, reply = NULL WHERE (message IS NOT NULL OR reply IS NOT NULL) "
                            "AND created_at < now() - make_interval(days => %s)", (days,))
         conn.execute("DELETE FROM inbox WHERE created_at < now() - make_interval(days => %s)", (days,))
+        conn.execute("DELETE FROM account_tokens WHERE created_at < now() - make_interval(days => %s)", (TOKEN_DAYS,))
         return cur.rowcount
 
 
@@ -450,24 +473,64 @@ def _secret(name: str) -> bytes:
     return bytes.fromhex(r["value"] if isinstance(r, dict) else r[0])
 
 
+def _stored_secret(name: str) -> bytes | None:
+    """A secret already in app_secrets, without making one."""
+    with pool().connection() as conn:
+        r = conn.execute("SELECT value FROM app_secrets WHERE name = %s", (name,)).fetchone()
+    return bytes.fromhex(r["value"] if isinstance(r, dict) else r[0]) if r else None
+
+
+def _contact_secrets() -> tuple[bytes, bytes | None]:
+    """(key for new fingerprints, older key still accepted). With CONTACT_KEY set as an environment secret, the key is
+    no longer in the database, so a database dump alone cannot be used to recover phone numbers. Fingerprints made
+    with the old in-database key keep working and are re-keyed when she next logs in with her phone or email (the
+    number itself is never stored, so there is no other way to re-key them)."""
+    from .config import get_settings
+    env = get_settings().contact_key.strip()
+    if env:
+        return env.encode(), _stored_secret("contact")
+    return _secret("contact"), None
+
+
+def _fingerprint(key: bytes, text: str, country: str) -> str:
+    return hmac.new(key, normal_contact(text, country).encode(), "sha256").hexdigest()
+
+
 def contact_key(text: str, country: str = "BD") -> str:
-    return hmac.new(_secret("contact"), normal_contact(text, country).encode(), "sha256").hexdigest()
+    return _fingerprint(_contact_secrets()[0], text, country)
+
+
+def contact_keys(text: str, country: str = "BD") -> list[str]:
+    """Every fingerprint this phone or email may be stored under: the current key first, then the old one."""
+    new, old = _contact_secrets()
+    return [_fingerprint(new, text, country)] + ([_fingerprint(old, text, country)] if old else [])
+
+
+def legacy_contact_keys() -> int:
+    """Accounts whose phone or email fingerprint still uses the in-database key. At 0 (with CONTACT_KEY set), the
+    app_secrets row named 'contact' can be deleted."""
+    with pool().connection() as conn:
+        r = conn.execute("SELECT count(*) AS n FROM accounts WHERE contact_key IS NOT NULL AND NOT contact_key_env").fetchone()
+    return int(r["n"] if isinstance(r, dict) else r[0])
 
 
 def create_account(name: str, pin: str, contact: str | None = None, country: str = "BD") -> dict | None | str:
     """None if the name is taken, "contact" if the phone or email already has an account."""
     import secrets
+
+    from .config import get_settings
     acc_id = secrets.token_hex(12)
-    ck = contact_key(contact, country) if contact else None
-    if ck:
+    cks = contact_keys(contact, country) if contact else []
+    if cks:
         with pool().connection() as conn:
-            if conn.execute("SELECT 1 FROM accounts WHERE contact_key = %s", (ck,)).fetchone():
+            if conn.execute("SELECT 1 FROM accounts WHERE contact_key = ANY(%s)", (cks,)).fetchone():
                 return "contact"
     with pool().connection() as conn:
-        r = conn.execute("INSERT INTO accounts (id, name_key, display_name, pin_hash, contact_key, contact_hint) "
-                         "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING RETURNING id",
-                         (acc_id, name_key(name), " ".join(name.split()), _pin_hash(pin), ck,
-                          contact_hint(contact) if contact else None)).fetchone()
+        r = conn.execute("INSERT INTO accounts (id, name_key, display_name, pin_hash, contact_key, contact_hint, contact_key_env) "
+                         "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING RETURNING id",
+                         (acc_id, name_key(name), " ".join(name.split()), _pin_hash(pin), cks[0] if cks else None,
+                          contact_hint(contact) if contact else None,
+                          bool(cks) and bool(get_settings().contact_key.strip()))).fetchone()
     return {"id": acc_id, "name": " ".join(name.split())} if r else None
 
 
@@ -479,16 +542,24 @@ def account_hint(account_id: str) -> str | None:
 
 def check_login(name: str, pin: str, country: str = "BD") -> dict | None:
     """She logs in with her name, or with her phone number or email."""
+    from .config import get_settings
+    cks = contact_keys(name, country) if is_contact(name) else []
     with pool().connection() as conn:
-        if is_contact(name):
-            r = conn.execute("SELECT id, display_name, pin_hash FROM accounts WHERE contact_key = %s",
-                             (contact_key(name, country),)).fetchone()
+        if cks:
+            r = conn.execute("SELECT id, display_name, pin_hash, contact_key FROM accounts WHERE contact_key = ANY(%s)",
+                             (cks,)).fetchone()
         else:
-            r = conn.execute("SELECT id, display_name, pin_hash FROM accounts WHERE name_key = %s", (name_key(name),)).fetchone()
+            r = conn.execute("SELECT id, display_name, pin_hash, contact_key FROM accounts WHERE name_key = %s",
+                             (name_key(name),)).fetchone()
     if not r:
         return None
-    row = r if isinstance(r, dict) else {"id": r[0], "display_name": r[1], "pin_hash": r[2]}
-    return {"id": row["id"], "name": row["display_name"]} if _pin_ok(pin, row["pin_hash"]) else None
+    row = r if isinstance(r, dict) else {"id": r[0], "display_name": r[1], "pin_hash": r[2], "contact_key": r[3]}
+    if not _pin_ok(pin, row["pin_hash"]):
+        return None
+    if cks and row["contact_key"] != cks[0] and get_settings().contact_key.strip():
+        with pool().connection() as conn:  # she proved the number and the PIN: move her fingerprint to the new key
+            conn.execute("UPDATE accounts SET contact_key = %s, contact_key_env = true WHERE id = %s", (cks[0], row["id"]))
+    return {"id": row["id"], "name": row["display_name"]}
 
 
 def new_token(account_id: str) -> str:
@@ -499,10 +570,15 @@ def new_token(account_id: str) -> str:
     return token
 
 
+# A login lasts this many days on a phone. A shared phone should not stay logged in to her records for ever.
+TOKEN_DAYS = 90
+
+
 def account_for_token(token: str) -> dict | None:
     with pool().connection() as conn:
         r = conn.execute("SELECT a.id, a.display_name FROM account_tokens t JOIN accounts a ON a.id = t.account_id "
-                         "WHERE t.token_hash = %s", (_token_hash(token),)).fetchone()
+                         "WHERE t.token_hash = %s AND t.created_at > now() - make_interval(days => %s)",
+                         (_token_hash(token), TOKEN_DAYS)).fetchone()
     if not r:
         return None
     return {"id": r["id"], "name": r["display_name"]} if isinstance(r, dict) else {"id": r[0], "name": r[1]}

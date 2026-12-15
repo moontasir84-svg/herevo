@@ -108,10 +108,11 @@ def add_person(owner: str, name: str, phone: str, relation: str | None, country:
         raise ValueError("a name and a phone number are needed")
     number = db.normal_contact(phone, country)
     key = db.contact_key(number, country)
+    keys = db.contact_keys(number, country)  # the current key, and the older one while phones are re-keyed
     from . import integrity
-    if key == integrity.own_key(owner):
+    if integrity.own_key(owner) in keys:
         raise ValueError("you cannot be your own witness: choose someone else who saw it")
-    if _q("SELECT 1 FROM circle WHERE owner = %s AND phone_key = %s AND active", (owner, key), one=True):
+    if _q("SELECT 1 FROM circle WHERE owner = %s AND phone_key = ANY(%s) AND active", (owner, keys), one=True):
         raise ValueError("this number is already in your circle")
     r = _q("""INSERT INTO circle (owner, name, relation, phone_enc, phone_key, phone_hint, country)
               VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id, name, relation, phone_hint, created_at""",
@@ -214,10 +215,10 @@ def answer_text(phone: str, text: str, country: str = "BD") -> dict | None:
     word = next((w for w in words if w in YES or w in NO), None)
     if not code or not word:
         return None
-    key = db.contact_key(db.normal_contact(phone, country), country)
+    keys = db.contact_keys(db.normal_contact(phone, country), country)
     req = _q("""SELECT w.* FROM witness_requests w JOIN circle c ON c.id = w.circle_id
-                WHERE c.phone_key = %s AND w.code = %s AND w.status = 'sent' AND w.expires_at > now()
-                ORDER BY w.id DESC LIMIT 1""", (key, code), one=True)
+                WHERE c.phone_key = ANY(%s) AND w.code = %s AND w.status = 'sent' AND w.expires_at > now()
+                ORDER BY w.id DESC LIMIT 1""", (keys, code), one=True)
     if not req:
         return None
     res = _record(req, word in YES, "sms")
@@ -227,17 +228,17 @@ def answer_text(phone: str, text: str, country: str = "BD") -> dict | None:
 
 def answer_code(phone: str, code: str, yes: bool, country: str = "BD") -> dict | None:
     """The USSD menu: the caller's own number and the code from the text."""
-    key = db.contact_key(db.normal_contact(phone, country), country)
+    keys = db.contact_keys(db.normal_contact(phone, country), country)
     req = _q("""SELECT w.* FROM witness_requests w JOIN circle c ON c.id = w.circle_id
-                WHERE c.phone_key = %s AND w.code = %s AND w.status = 'sent' AND w.expires_at > now()
-                ORDER BY w.id DESC LIMIT 1""", (key, code.strip()), one=True)
+                WHERE c.phone_key = ANY(%s) AND w.code = %s AND w.status = 'sent' AND w.expires_at > now()
+                ORDER BY w.id DESC LIMIT 1""", (keys, code.strip()), one=True)
     return _record(req, yes, "ussd") if req else None
 
 
 def pending_for_phone(phone: str, country: str = "BD") -> list[dict]:
-    key = db.contact_key(db.normal_contact(phone, country), country)
+    keys = db.contact_keys(db.normal_contact(phone, country), country)
     rows = _q("""SELECT w.code, w.statement, w.asker, w.lang FROM witness_requests w JOIN circle c ON c.id = w.circle_id
-                 WHERE c.phone_key = %s AND w.status = 'sent' AND w.expires_at > now() ORDER BY w.id DESC LIMIT 5""", (key,)) or []
+                 WHERE c.phone_key = ANY(%s) AND w.status = 'sent' AND w.expires_at > now() ORDER BY w.id DESC LIMIT 5""", (keys,)) or []
     return [dict(r) for r in rows]
 
 

@@ -357,7 +357,14 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                             citations=cites,
                             sale=parsed.sale.model_dump() if parsed.sale else None,
                             steps=parsed.steps, steps_en=parsed.steps_en)
-        if not parsed.covered or not cites:
+        inheritance_turn = parsed.inheritance is not None and law_cc == "BD"
+        if (not parsed.covered or not cites) and inheritance_turn:
+            # An inheritance turn: the model asks for a missing fact (rule 5), or HerEvo's own calculator adds the
+            # shares below. A question is not a claim the passages must back, so it is not replaced by "no reliable
+            # answer". Its basis is the pack's inheritance passages that were retrieved for this turn.
+            result.citations = [Citation(i, by_id[i]["title"], by_id[i]["source_name"], by_id[i]["review_status"],
+                                         by_id[i].get("source_url")) for i in by_id if "inheritance" in i][:2]
+        elif not parsed.covered or not cites:
             result.citations = []
             if parsed.intent == "RIGHTS" or (parsed.covered and not parsed.sale):
                 result.reply = _msg(law_pack, "not_covered", lang)
@@ -563,7 +570,9 @@ def _solve(result: TurnResult, parsed, pack: dict, cc: str, lang: str, uid: str)
     """The parts HerEvo does itself, never the AI: inheritance arithmetic and the papers she needs."""
     inh = parsed.inheritance
     if inh and inh.complete and cc == "BD":  # the calculator follows Muslim law as applied in Bangladesh
-        fam = Family(deceased=inh.deceased if inh.deceased != "other" else "other", wives=inh.wives,
+        # "My husband died": the woman asking is his surviving wife, even when the model forgot to count her.
+        wives = inh.wives or (1 if inh.deceased == "husband" else 0)
+        fam = Family(deceased=inh.deceased if inh.deceased != "other" else "other", wives=wives,
                      husband=inh.husband, sons=inh.sons, daughters=inh.daughters, father=inh.father_alive,
                      mother=inh.mother_alive, siblings=inh.siblings, land=inh.land_amount, unit=inh.land_unit)
         res, why = compute(fam) if inh.deceased != "other" else (None, "other relative: ask legal aid")

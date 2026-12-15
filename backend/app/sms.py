@@ -62,8 +62,8 @@ def send(phone: str, body: str, country: str = "BD") -> dict:
 
 def outbox_for(phone: str, country: str = "BD", limit: int = 20) -> list[dict]:
     """What was sent to this number (the simulator; test mode only)."""
-    key = db.contact_key(db.normal_contact(phone, country), country)
+    keys = db.contact_keys(db.normal_contact(phone, country), country)
     with db.pool().connection() as conn:
-        rows = conn.execute("SELECT body, status, created_at FROM sms_outbox WHERE to_key = %s ORDER BY id DESC LIMIT %s",
-                            (key, limit)).fetchall()
+        rows = conn.execute("SELECT body, status, created_at FROM sms_outbox WHERE to_key = ANY(%s) ORDER BY id DESC LIMIT %s",
+                            (keys, limit)).fetchall()
     return [{"body": r["body"], "status": r["status"], "at": r["created_at"].isoformat()} for r in rows]

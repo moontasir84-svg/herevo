@@ -29,8 +29,8 @@ meeting, chat           what to record, amounts      voice, append-only         
 | [`data/packs/`](data/packs/) | Three demo packs for Bangladesh, Kenya and Mexico. Source links and review status travel with the guidance. The supplied packs are draft. |
 | [`web/`](web/) | PWA and Android WebView frontend. A connected visit can cache the shell, packs, fictional Paper Lens samples and Sense assets. Live chat, new photo analysis and remote record operations require a connection. |
 | [`mcp/`](mcp/) | Partner servers for country-pack search, aggregated evidence and pack validation. The app calls model providers directly. |
-| [`eval/`](eval/) | Evaluation set (62 questions) and its latest report. |
-| [`docs/`](docs/) | Architecture. |
+| [`eval/`](eval/) | Evaluation set (62 questions). CI scores it on every push and fails on a missed danger message or a false alarm. |
+| [`docs/`](docs/) | [Architecture](docs/architecture.md), [how the system, database and privacy work](docs/system-overview.md), [market scope, business model and global readiness](docs/business-model.md), [AI integration, training, response time and evaluation](docs/ai-and-evaluation.md). |
 
 ## How one message is handled
 
@@ -120,7 +120,7 @@ A helpline tells her who to call. HerEvo works her case with her:
 
 ## Evaluation (latest run)
 
-The historical Bangladesh baseline used 62 team-written questions in Bangla and English: 12 safety, 18 rights, 9 farm, 8 money, 9 health and 6 sales. GitHub Actions has an offline evaluation job for this set.
+The historical Bangladesh baseline used 62 team-written questions in Bangla and English: 12 safety, 18 rights, 9 farm, 8 money, 9 health and 6 sales. GitHub Actions scores this set offline on every push and posts the scores on the run. On 14 December 2026 (commit `c4a4964`): safety recall 1.0 (12/12), false escalations 0 (0/50), retrieval hit@1 0.977 and hit@3 1.0, sale amounts 1.0. The run fails if a danger message is missed or an ordinary one is escalated.
 
 | Metric | Result |
 |---|---|
@@ -147,7 +147,7 @@ See the business model above. The pilot would measure hosting, SMS and USSD sess
 
 ## Data and safety
 
-The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
+The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Deleting an account, or erasing a guest phone's data, removes her khata, proof codes, reminders, goals, groups, sales and message log in one step. Logins expire after 90 days. [What is kept and how it is protected](docs/system-overview.md#3-the-database-what-is-kept-for-how-long-and-how-it-is-deleted) Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
 
 ## Team
 

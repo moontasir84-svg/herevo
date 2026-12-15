@@ -142,6 +142,8 @@ CREATE TABLE IF NOT EXISTS accounts (
 -- (and a hint such as "•••• 4821"): the number itself cannot be read back from the database, by anyone.
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS contact_key TEXT UNIQUE;
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS contact_hint TEXT;
+-- true once the fingerprint uses CONTACT_KEY (an environment secret outside the database), not the app_secrets key
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS contact_key_env BOOLEAN NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS app_secrets (
     name   TEXT PRIMARY KEY,
     value  TEXT NOT NULL                          -- made once on this server, never sent anywhere
@@ -188,6 +190,23 @@ CREATE TABLE IF NOT EXISTS groups (
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS groups_owner ON groups (owner);
+-- A partner (an NGO or programme officer with an account) follows a group only after the group's leader gives them a
+-- one-time code. The leader sees every link and can end it. Partners see numbers and cases, never member names.
+CREATE TABLE IF NOT EXISTS group_invites (
+    code_hash    TEXT PRIMARY KEY,                -- sha256 of the code; the code itself is shown once and not kept
+    group_id     TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    partner_name TEXT NOT NULL,                   -- who the leader meant it for, e.g. "Legal aid, Kurigram"
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS group_links (
+    id           BIGSERIAL PRIMARY KEY,
+    group_id     TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+    partner      TEXT NOT NULL,                   -- the partner's account session id ("acct-...")
+    partner_name TEXT NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (group_id, partner)
+);
+CREATE INDEX IF NOT EXISTS group_links_partner ON group_links (partner);
 CREATE TABLE IF NOT EXISTS group_members (
     id          BIGSERIAL PRIMARY KEY,
     group_id    TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE,

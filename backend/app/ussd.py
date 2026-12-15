@@ -51,9 +51,9 @@ def country_of(phone: str) -> str:
 
 
 def _memberships(phone: str, country: str) -> list[dict]:
-    key = db.contact_key(db.normal_contact(phone, country), country)
+    keys = db.contact_keys(db.normal_contact(phone, country), country)
     return groups._q("""SELECT m.id AS member_id, m.name, g.* FROM group_members m JOIN circle c ON c.id = m.circle_id
-                        JOIN groups g ON g.id = m.group_id WHERE c.phone_key = %s AND m.active ORDER BY g.created_at""", (key,)) or []
+                        JOIN groups g ON g.id = m.group_id WHERE c.phone_key = ANY(%s) AND m.active ORDER BY g.created_at""", (keys,)) or []
 
 
 def balances_text(phone: str, country: str, lang: str) -> str:

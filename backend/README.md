@@ -52,7 +52,7 @@ python scripts/run_eval.py ../eval/bd_questions.yaml
 ```
 
 Prints safety recall, false-escalation rate, retrieval hit@1 / hit@3 and sale accuracy, and writes
-`eval/bd_questions.report.json`. With `ANTHROPIC_API_KEY` set it also scores Claude's intent accuracy.
+`eval/bd_questions.report.json` (not committed: CI scores the set on every push and posts the numbers on the run). With `ANTHROPIC_API_KEY` set it also scores Claude's intent accuracy.
 Re-run it after every change to a prompt, pack or safety term.
 
 ## Deploy

@@ -2,7 +2,7 @@ name: tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
 
 jobs:
@@ -36,4 +36,4 @@ jobs:
         env:
           DATABASE_URL: postgresql://herevo:herevo@localhost:5432/herevo_test
           PACKS_DIR: ${{ github.workspace }}/data/packs
-        run: python scripts/run_eval.py ../eval/bd_questions.yaml
+        run: python scripts/run_eval.py ../eval/bd_questions.yaml --gate  # fails on a missed danger or a false alarm

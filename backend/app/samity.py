@@ -52,8 +52,8 @@ def set_phone(owner: str, gid: str, member_id: int, phone: str) -> dict:
     if not m:
         raise ValueError("no such member")
     from . import db
-    key = db.contact_key(db.normal_contact(phone, g["country"]), g["country"])
-    same = _q("SELECT id FROM circle WHERE owner = %s AND phone_key = %s AND active", (owner, key), one=True)
+    keys = db.contact_keys(db.normal_contact(phone, g["country"]), g["country"])
+    same = _q("SELECT id FROM circle WHERE owner = %s AND phone_key = ANY(%s) AND active", (owner, keys), one=True)
     cid = same["id"] if same else proofs.add_person(owner, m["name"], phone, f"{g['name']}", g["country"])["id"]
     _q("UPDATE group_members SET circle_id = %s WHERE id = %s", (cid, member_id))
     return {"member": m["name"], "circle_id": cid}
