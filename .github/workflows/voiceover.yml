@@ -12,6 +12,8 @@ on:
         default: woman
       lang:
         default: bn
+permissions:
+  contents: write
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -35,10 +37,13 @@ jobs:
                   code = r.stdout.strip(); size = os.path.getsize(f"vo/{l['id']}.wav") if os.path.exists(f"vo/{l['id']}.wav") else 0
                   print(l['id'], 'HTTP', code, size, 'bytes', flush=True)
                   if code == '200' and size > 2000: break
-                  time.sleep(25 * (attempt + 1))
+                  time.sleep(20 if os.environ.get('FAST') else 25 * (attempt + 1))
+                  if os.environ.get('FAST') and attempt >= 1: break
               time.sleep(4)
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voiceover
-          path: vo/
+      - name: Keep the clips on the promo-assets branch (artifact downloads are not reachable everywhere)
+        run: |
+          git config --global user.name "herevo-voice-bot"; git config --global user.email "herevo-voice-bot@users.noreply.github.com"
+          git clone --depth 1 --branch promo-assets https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} pa 2>/dev/null || { git init pa; cd pa; git checkout -b promo-assets; git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}; cd ..; }
+          mkdir -p pa/voiceover && cp vo/*.wav pa/voiceover/ 2>/dev/null || true
+          cd pa && git add -A && (git diff --cached --quiet || git commit -qm "Promo voiceover clips") && git push -q origin promo-assets
