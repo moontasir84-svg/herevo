@@ -1,0 +1,44 @@
+name: voiceover
+# Records a list of lines with HerEvo's own voice endpoint (Bangla-capable) and keeps the WAVs as a download.
+# For promo films; the lines are passed in when it is run, nothing personal. Run by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: 'JSON list of {"id","text"}'
+        required: true
+      voice:
+        description: her | woman | man
+        default: woman
+      lang:
+        default: bn
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - env:
+          LINES: ${{ inputs.lines }}
+          VOICE: ${{ inputs.voice }}
+          LANG_: ${{ inputs.lang }}
+        run: |
+          mkdir -p vo
+          curl -s --max-time 90 https://herevo.onrender.com/health; echo
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          lines = json.loads(os.environ['LINES'])
+          for i, l in enumerate(lines):
+              body = json.dumps({'text': l['text'], 'lang': os.environ['LANG_'], 'session_id': 'promo-voiceover-01', 'voice': os.environ['VOICE']})
+              for attempt in range(4):
+                  r = subprocess.run(['curl', '-s', '-o', f"vo/{l['id']}.wav", '-w', '%{http_code}', '--max-time', '120', '-H', 'content-type: application/json',
+                                      '-d', body, 'https://herevo.onrender.com/v1/tts'], capture_output=True, text=True)
+                  code = r.stdout.strip(); size = os.path.getsize(f"vo/{l['id']}.wav") if os.path.exists(f"vo/{l['id']}.wav") else 0
+                  print(l['id'], 'HTTP', code, size, 'bytes', flush=True)
+                  if code == '200' and size > 2000: break
+                  time.sleep(25 * (attempt + 1))
+              time.sleep(4)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voiceover
+          path: vo/
