@@ -336,6 +336,9 @@ def _handle_helper(text: str, helper, reply_to: dict | None = None, message_id: 
     """Helpers answer a woman without ever seeing her identity, either by swiping to reply on an alert or a
     'she says' message from the bot, or with /reply <case> <message>. /close <case> ends a case."""
     sender = get_sender()  # answers go back to the helpers' chat the command came from
+    if re.match(r"^/feedback(?:@\w+)?\b", text, flags=re.IGNORECASE):
+        sender.send(helper, feedback_digest())
+        return
     m = re.match(r"^/close(?:@\w+)?\s+(?:case\s+|#)?(\d+)", text, flags=re.IGNORECASE)
     if m:
         ok = db.close_case(int(m.group(1)))
@@ -357,7 +360,7 @@ def _handle_helper(text: str, helper, reply_to: dict | None = None, message_id: 
             _deliver(int(found.group(1)), text, _quote_from(reply_to.get("text") or ""), sender, helper, message_id)
             return
     sender.send(helper, "Swipe to reply on her message (or use /reply <case number> <your message>). "
-                        "End a case with /close <case number>.")
+                        "End a case with /close <case number>. See what users said about answers: /feedback")
 
 
 def _deliver(case_id: int, message: str, quote: str | None, sender, helper, message_id: int | None = None,
@@ -405,3 +408,27 @@ def _deliver(case_id: int, message: str, quote: str | None, sender, helper, mess
                  tg_message_id=message_id)
     db.mark_contacted(case["id"])
     sender.send(helper, f"Sent to case {case['id']}{note}.")
+
+
+REASON_EN = {"wrong": "wrong information", "not_helpful": "not helpful", "repeats": "repeats itself",
+             "not_understood": "did not understand me", "too_long": "too long", "app_problem": "app problem", "other": "other"}
+
+
+def feedback_digest(limit: int = 10) -> str:
+    """The team's view of feedback, in the helpers' group: this week's count and the newest notes."""
+    rows = db.recent_feedback(limit)
+    week = rows[0]["_week"]; rows = rows[1:]
+    lines = [f"Feedback, last 7 days: 👍 {week['yes']}  👎 {week['no']}"]
+    if not rows:
+        lines.append("No notes or 👎 yet.")
+    for r in rows:
+        when = r["created_at"].strftime("%d %b %H:%M") if hasattr(r["created_at"], "strftime") else str(r["created_at"])[:16]
+        head = f"{'👍' if r['helpful'] else '👎'} {when} · {r.get('place') or '?'} · {r.get('country') or ''} {r.get('language') or ''}"
+        if r.get("reason"):
+            head += f" · {REASON_EN.get(r['reason'], r['reason'])}"
+        lines.append(head)
+        if r.get("note"):
+            lines.append(f"   “{r['note'][:300]}”")
+        if r.get("answer"):
+            lines.append(f"   HerEvo had said: {r['answer'][:160]}…")
+    return "\n".join(lines)[:3900]

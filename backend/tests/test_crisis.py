@@ -73,7 +73,10 @@ def test_ai_words_are_used_only_after_the_alert_and_only_if_they_pass_the_checks
         r3 = handle(uid=uid, channel="web", text="I want to die")
         assert r3.reply.split("\n\n")[0] not in (r1.reply, r2.reply)
         r4 = handle(uid=uid, channel="web", text="I want to die")  # the AI is slow: she still gets an answer
-        assert r4.reply and "Kaan Pete Roi" in r4.reply
+        assert r4.reply
+        assert "Kaan Pete Roi" in r1.reply and "Kaan Pete Roi" not in r2.reply  # the numbers once, not under every reply
+        r5 = handle(uid=uid, channel="web", text="what number can I call?")       # unless she asks for them
+        assert "Kaan Pete Roi" in r5.reply
     finally:
         llm.set_llm(None)
 
@@ -98,6 +101,7 @@ def test_anything_she_says_during_a_self_harm_case_gets_a_crisis_reply(recorder)
     uid = _uid()
     r1 = handle(uid=uid, channel="web", text="I want to kill myself")
     r2 = handle(uid=uid, channel="web", text="nobody would even notice if I was gone")
-    assert "Your message has been sent to your helper" not in r2.reply and "Kaan Pete Roi" in r2.reply
+    assert "Your message has been sent to your helper" not in r2.reply
+    assert "Kaan Pete Roi" in r1.reply and "Kaan Pete Roi" not in r2.reply  # the numbers once, not under every reply
     assert r2.reply.split("\n\n")[0] != r1.reply.split("\n\n")[0]
     assert "nobody would even notice" in recorder.sent[-1][1]  # and the helper hears it, even before writing

@@ -22,6 +22,7 @@
 """
 from __future__ import annotations
 
+import re
 import logging
 import time
 from collections import defaultdict, deque
@@ -620,6 +621,10 @@ def record_sale(body: SaleIn, authorization: str | None = Header(default=None)):
     return {"ok": True, "sale": sale}
 
 
+FEEDBACK_REASONS = ("wrong", "not_helpful", "repeats", "not_understood", "too_long", "app_problem", "other")
+FEEDBACK_PLACES = ("chat", "ask", "talk", "mind", "tool", "app")
+
+
 class FeedbackIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     helpful: bool
@@ -627,14 +632,27 @@ class FeedbackIn(BaseModel):
     answered_by: str | None = Field(default=None, max_length=20)
     country: str | None = Field(default=None, max_length=2)
     lang: str | None = Field(default=None, max_length=5)
+    place: str | None = Field(default=None, max_length=12)
+    reason: str | None = Field(default=None, max_length=20)
+    note: str | None = Field(default=None, max_length=600)
+    answer: str | None = Field(default=None, max_length=2000)
 
 
 @app.post("/v1/feedback")
 def feedback(body: FeedbackIn):
-    """One tap under an answer: did it help? Stored with no words, no session and no person: only counts."""
+    """A rating under an answer (or about the app), with an optional reason and note. Stored with no session and no
+    person; phone numbers and e-mail addresses in a note are blanked before it is kept."""
     if rate_limited("fb:" + body.session_id, 60):
         raise HTTPException(429, "Too many ratings. Please wait a few minutes.")
-    db.add_feedback(body.helpful, body.intent, body.answered_by, (body.country or "").upper() or None, body.lang)
+    place = body.place if body.place in FEEDBACK_PLACES else None
+    reason = body.reason if body.reason in FEEDBACK_REASONS else None
+    note = " ".join((body.note or "").split())[:500] or None
+    if note:
+        note = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[email]", note)
+        note = re.sub(r"\+?[0-9০-৯][0-9০-৯ ()-]{6,}[0-9০-৯]", "[number]", note)
+    answer = " ".join((body.answer or "").split())[:300] or None  # HerEvo's words, never hers
+    db.add_feedback(body.helpful, body.intent, body.answered_by, (body.country or "").upper() or None, body.lang,
+                    place, reason, note, answer)
     return {"ok": True}
 
 

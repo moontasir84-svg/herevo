@@ -68,6 +68,7 @@ MEANS = re.compile(
     r"sumu|vidonge|kamba|kisu|kujinyonga|kuruka)\b"
     r"|বিষ|ট্যাবলেট|ঘুমের ওষুধ|ওষুধ খেয়ে|দড়ি|ফাঁস|ছুরি|ব্লেড|কেরোসিন|ছাদ থেকে|ঝাঁপ|কীটনাশক|ডুবে",
     re.IGNORECASE)
+ASKS_NUMBER = re.compile(r"\b(numbers?|phone|call|helpline|hotline)\b|নম্বর|নাম্বার|ফোন|কল|namba|simu|piga|n[uú]mero|tel[eé]fono|llamar", re.IGNORECASE)
 DIGITS = re.compile(r"[0-9০-৯]{3,}")
 
 ASKS_METHOD = re.compile(
@@ -232,5 +233,9 @@ def reply(kind: str, said: str, lang: str, country: str, helper: str, history: l
     parts = [body]
     if helper == "none" or first_time:  # say the helper's status once (and always when no one could be reached)
         parts.append(status)
-    parts.append(numbers(kind, country, lang))
+    nums = numbers(kind, country, lang)
+    # The numbers come once per conversation, again when no helper could be reached, or when she asks for them.
+    # Repeating them under every reply reads like a form letter and buries what she was told.
+    if nums and (helper == "none" or not any(nums in e for e in earlier[-3:]) or ASKS_NUMBER.search(said or "")):
+        parts.append(nums)
     return "\n\n".join(p for p in parts if p), how

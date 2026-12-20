@@ -6,6 +6,8 @@ rest of HerEvo alerts a trained helper, and the checked helplines for her countr
 """
 from __future__ import annotations
 
+import re
+
 import logging
 
 from .llm import get_llm
@@ -51,13 +53,23 @@ Rules:
 - risk="high" if she mentions wanting to die, hurting herself, not wanting to live, or being in danger from
   someone. risk="some" if she sounds hopeless or very alone. Otherwise "none".
 - Never pretend to be a human. Never promise that what she says stays secret.
+- Read the WHOLE conversation, not only her last message. If she said earlier that someone is scaring, hurting or
+  threatening her, she may not be safe: never suggest going outside, being alone somewhere, or facing that person.
+  Choose steps that work where she is and keep her safer (breathing slowly where she is, staying near someone she
+  trusts, keeping her phone charged and close).
+- When she asks what she can do ("how do I relax?", "what should I do?"), answer that directly in `reply`: one or
+  two concrete things she can do right now, explained simply enough to follow (for example: "breathe in slowly
+  while you count to four, and out while you count to six, five times").
+- Never write phone numbers and never say that a helper was told or is coming: HerEvo shows the checked numbers
+  and the helper's real status itself.
+- Do not repeat what you already said earlier in the conversation.
 """
 
 FALLBACK = {
-    "bn": "আপনি যা বললেন, শুনলাম। এমন লাগাটা খুব কঠিন, আর আপনি একা নন। বিশ্বাসের কারও সঙ্গে আজ একটু কথা বলতে পারেন? চাইলে নিচের নম্বরে একজন মানুষ শুনবেন।",
-    "en": "I heard you. Feeling like this is hard, and you are not alone. Could you talk to someone you trust today? If you want, a person will listen on the numbers below.",
-    "sw": "Nimekusikia. Kuhisi hivi ni kugumu, na hauko peke yako. Je, unaweza kuzungumza na mtu unayemwamini leo? Ukipenda, mtu atakusikiliza kwa nambari zilizo hapa chini.",
-    "es": "Te escuché. Sentirse así es difícil, y no estás sola. ¿Podrías hablar hoy con alguien de confianza? Si quieres, una persona te escucha en los números de abajo.",
+    "bn": "আপনি যা বললেন, শুনলাম। এমন লাগাটা খুব কঠিন, আর আপনি একা নন। বিশ্বাসের কারও সঙ্গে আজ একটু কথা বলতে পারেন? চাইলে এই পাতার ওপরের নম্বরে একজন মানুষ শুনবেন।",
+    "en": "I heard you. Feeling like this is hard, and you are not alone. Could you talk to someone you trust today? If you want, a person will listen: the numbers are at the top of this page.",
+    "sw": "Nimekusikia. Kuhisi hivi ni kugumu, na hauko peke yako. Je, unaweza kuzungumza na mtu unayemwamini leo? Ukipenda, mtu atakusikiliza: nambari ziko juu ya ukurasa huu.",
+    "es": "Te escuché. Sentirse así es difícil, y no estás sola. ¿Podrías hablar hoy con alguien de confianza? Si quieres, una persona te escucha: los números están arriba en esta página.",
 }
 
 COUNTRY_NAMES = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
@@ -80,7 +92,12 @@ def mind(history: list[dict], said: str, lang: str, country: str, uid: str | Non
         # The same path as everywhere else in HerEvo: a trained helper is alerted, nothing goes to the AI.
         from .pipeline import handle
         r = handle(uid=uid or "mind-anon", channel="web", text=said, country=cc)
-        return {"reply": r.reply, "feeling": "", "step": "", "risk": "high", "suggest_person": True,
+        # The page shows the helper's status and the checked numbers in one card, so the reply text keeps only
+        # the words to her (otherwise she reads the same numbers and the same promise twice).
+        from .crisis import HELPER
+        said_status = {v for k in ("coming", "here") for v in HELPER[k].values()}
+        body = "\n\n".join(p for p in r.reply.split("\n\n") if not p.startswith("📞") and p.strip() not in said_status).strip()
+        return {"reply": body or r.reply, "feeling": "", "step": "", "risk": "high", "suggest_person": True,
                 "helper_alerted": bool(r.helper_alerted), "helplines": lines, "source": "safety"}
     llm = get_llm()
     if llm is not None and hasattr(llm, "generate"):
@@ -89,7 +106,9 @@ def mind(history: list[dict], said: str, lang: str, country: str, uid: str | Non
             raw = llm.generate(MIND_SYSTEM.format(country=COUNTRY_NAMES[cc], lang=lang_name(lang)),
                                [{"text": f"Conversation so far:\n{convo}\nHER (answer this): {said}\n"}],
                                "mind", MIND_SCHEMA, seconds=25, temperature=0.6)
-            reply = _clip(raw.get("reply"), 600)
+            from .crisis import DIGITS, without_helper_talk
+            reply = without_helper_talk(_clip(raw.get("reply"), 600))
+            reply = " ".join(p for p in re.split(r"(?<=[.!?।])\s+", reply) if not DIGITS.search(p)).strip()  # numbers come from the pack
             step = _clip(raw.get("step"), 200)
             if lang != "en" and step.isascii():
                 step = ""  # the step came back in English: better none than one she cannot follow

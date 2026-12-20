@@ -378,6 +378,12 @@ CREATE TABLE IF NOT EXISTS feedback (
     language    TEXT,
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Where the answer was (chat, feelings, a tool), why it did not help, an optional note, and HerEvo's own words
+-- (never hers), so the team can see what went wrong. Still no session and no person.
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS place TEXT;
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS reason TEXT;
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS note TEXT;
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS answer TEXT;
 
 -- Witnessed proof (proofs.py). Her circle: people who can confirm, reached by phone. The number is encrypted;
 -- a keyed fingerprint finds it. One phone is one witness.

@@ -70,7 +70,7 @@ img{max-width:100%;display:block}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-weight:600;font-size:12.5px;min-height:54px;justify-content:center;border-radius:14px}
 .tabs a svg{width:26px;height:26px}
 .tabs a.on{color:var(--ink)}
-.tabs a.on svg{color:var(--rehearse)}
+.tabs a.on svg{color:var(--rehearse-fg,var(--rehearse))}
 .tabs a.talk{margin-top:-26px}
 .tabs a.talk .lily{width:64px;height:64px}
 @media (min-width:900px){
@@ -174,7 +174,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sample{border:0;padding:0;background:none;text-align:left;display:grid;gap:6px;font-size:14px;font-weight:600;line-height:1.3}
 .sample img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
-.sample .tag{font-size:11.5px;font-weight:600;color:var(--danger);opacity:.85}
+.sample .tag{font-size:11.5px;font-weight:600;color:var(--danger-fg,var(--danger));opacity:.85}
 .photo{position:relative;border-radius:20px;overflow:hidden;background:#222;box-shadow:0 12px 30px rgba(27,23,19,.18)}
 .photo img{width:100%}
 .photo.scanning img{filter:saturate(.6) brightness(.85)}
@@ -222,7 +222,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .person .who{flex:1;font-weight:600;line-height:1.3}
 .person .who small{display:block;font-weight:500;color:var(--muted);font-size:13px}
 .stepper{display:flex;align-items:center;gap:4px}
-.stepper button{width:44px;height:44px;border-radius:12px;border:0;background:var(--share-2);color:var(--share);font-size:24px;font-weight:700;line-height:1}
+.stepper button{width:44px;height:44px;border-radius:12px;border:0;background:var(--share-2);color:var(--share-fg,var(--share));font-size:24px;font-weight:700;line-height:1}
 .stepper button:disabled{opacity:.35}
 .stepper output{min-width:34px;text-align:center;font-family:var(--f-display);font-weight:700;font-size:22px}
 .toggle{width:58px;height:34px;border-radius:99px;border:0;background:#D5CCBD;position:relative;transition:background .2s;flex:none}
@@ -240,7 +240,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .yours small{display:block;color:var(--muted);font-weight:600;font-size:14px}
 .yours b{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1;color:var(--ink);letter-spacing:-.02em}
 .yours b em{font-style:normal;font-size:18px;font-weight:600;color:var(--muted);margin-left:4px}
-.yours .frac{font-size:15px;font-weight:600;color:var(--share)}
+.yours .frac{font-size:15px;font-weight:600;color:var(--share-fg,var(--share))}
 .field{height:230px;border-radius:22px;padding:9px;background-color:#AFCB8C;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 2px,transparent 2px 13px);border:7px solid #7E9D5C;display:flex;gap:5px;box-shadow:inset 0 2px 8px rgba(0,0,0,.12)}
 .parcel{position:relative;min-width:0;border-radius:11px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;color:#fff;font-weight:700;font-size:13px;padding-bottom:8px;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1),background .3s;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.12) 0 2px,transparent 2px 13px)}
 .parcel .lbl{white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
@@ -269,7 +269,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .stagehead small{opacity:.88;font-size:14px}
 .goal{margin:10px 0 0;font-size:15px;display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
 .goal b{color:var(--ink)}
-.goal svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--rehearse)}
+.goal svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--rehearse-fg,var(--rehearse))}
 .meter{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:14px;font-weight:600;color:var(--muted)}
 .meter .bars{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 .meter .bars i{height:10px;border-radius:3px;background:var(--line);transition:background .4s}
@@ -277,12 +277,12 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .log{display:grid;gap:12px;margin-top:14px}
 .bub{max-width:86%;padding:12px 15px;border-radius:20px;font-size:17px;line-height:1.45;animation:rise .35s both}
 .bub.them{justify-self:start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
-.bub.them .who{display:block;font-size:12.5px;font-weight:700;color:var(--rehearse);margin-bottom:2px}
+.bub.them .who{display:block;font-size:12.5px;font-weight:700;color:var(--rehearse-fg,var(--rehearse));margin-bottom:2px}
 .bub.her{justify-self:end;background:var(--rehearse);color:#fff;border-bottom-right-radius:6px}
 .dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
 .coach{border-radius:20px;border:1.5px dashed color-mix(in srgb,var(--rehearse) 55%,transparent);background:var(--rehearse-2);padding:12px 14px;display:grid;gap:8px;animation:rise .4s both}
-.coach .ch{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--rehearse);text-transform:uppercase;letter-spacing:.06em}
+.coach .ch{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--rehearse-fg,var(--rehearse));text-transform:uppercase;letter-spacing:.06em}
 .ring{--v:50;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--rehearse) calc(var(--v)*1%),rgba(138,59,158,.15) 0);display:flex;align-items:center;justify-content:center;flex:none}
 .ring b{width:32px;height:32px;border-radius:50%;background:var(--rehearse-2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink)}
 .coach p{margin:0;font-size:15.5px}
@@ -309,7 +309,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .done .btn{background:var(--surface);color:var(--ink)}
 .done .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .alert{border-radius:20px;background:var(--danger);color:#fff;padding:16px;display:grid;gap:10px;animation:rise .4s both}
-.alert .btn{background:var(--surface);color:var(--danger)}
+.alert .btn{background:var(--surface);color:var(--danger-fg,var(--danger))}
 
 /* ---- counter ---- */
 .places{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
@@ -334,12 +334,12 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .whisper .body{padding:14px 16px 16px;display:grid;gap:10px}
 .whisper .say{display:flex;gap:12px;align-items:flex-start}
 .whisper .say div{flex:1}
-.whisper .say small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--counter)}
+.whisper .say small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--counter-fg,var(--counter))}
 .whisper .say p{margin:2px 0 0;font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.3}
 .whisper .rf{display:flex;gap:8px;align-items:center;background:var(--danger);color:#fff;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14.5px}
 .whisper .rf svg{width:18px;height:18px;flex:none}
 .whisper .truth{font-size:15.5px;color:var(--ink);display:flex;gap:8px}
-.whisper .truth svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--good)}
+.whisper .truth svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--good-fg,var(--good))}
 .whisper .askfor{justify-self:start;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--counter-2);color:#6B3A08}
 
 /* ---- witness ---- */
@@ -349,11 +349,11 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .lock .dotsrow{display:flex;gap:14px;margin:6px 0}
 .lock .dotsrow i{width:16px;height:16px;border-radius:50%;border:2px solid var(--witness)}
 .lock .dotsrow i.on{background:var(--witness)}
-.lock .err{color:var(--danger);font-weight:600;min-height:24px}
+.lock .err{color:var(--danger-fg,var(--danger));font-weight:600;min-height:24px}
 .lock.shake .dotsrow{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .seal{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;font-weight:600;font-size:15px}
-.seal.ok{background:var(--witness-2);color:var(--witness)}
+.seal.ok{background:var(--witness-2);color:var(--witness-fg,var(--witness))}
 .seal.bad{background:var(--danger-2);color:#8E1F16}
 .seal svg{width:22px;height:22px;flex:none}
 .write{margin-top:14px;border-radius:24px;background:var(--witness);color:#fff;padding:14px;display:grid;gap:10px}
@@ -362,19 +362,19 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .write .row{align-items:center}
 .write input[type=date]{min-height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;padding:0 12px;font-size:16px;color-scheme:dark}
 .write .mic{background:rgba(255,255,255,.16)}
-.write .btn{background:var(--surface);color:var(--witness);margin-left:auto}
+.write .btn{background:var(--surface);color:var(--witness-fg,var(--witness));margin-left:auto}
 .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;position:relative;display:grid;gap:14px}
 .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,var(--witness) 0 6px,transparent 6px 10px)}
 .timeline li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;animation:rise .4s both}
 .timeline li::before{content:"";position:absolute;left:-21px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--witness);box-shadow:0 0 0 4px var(--paper)}
-.timeline .when{font-size:13.5px;font-weight:700;color:var(--witness)}
+.timeline .when{font-size:13.5px;font-weight:700;color:var(--witness-fg,var(--witness))}
 .timeline p{margin:4px 0 8px;white-space:pre-wrap}
-.wax{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:600;padding:3px 9px 3px 4px;border-radius:99px;background:var(--witness-2);color:var(--witness)}
+.wax{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:600;padding:3px 9px 3px 4px;border-radius:99px;background:var(--witness-2);color:var(--witness-fg,var(--witness))}
 .wax i{width:18px;height:18px;border-radius:50%;background:var(--witness);display:inline-flex;align-items:center;justify-content:center}
 .wax i svg{width:11px;height:11px;color:#fff}
 .wax.bad{background:var(--danger-2);color:#8E1F16}.wax.bad i{background:var(--danger)}
 .empty{text-align:center;color:var(--muted);padding:26px 10px}
-.danger-link{border:0;background:none;color:var(--danger);font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.danger-link{border:0;background:none;color:var(--danger-fg,var(--danger));font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .statement{white-space:pre-wrap;font-size:16px;line-height:1.65;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;max-height:340px;overflow:auto}
 
 /* ---- sheet ---- */
@@ -427,7 +427,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 
 /* ---- path ---- */
 .heard-you{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:8px 0 4px}
-.heard-you svg{width:18px;height:18px;color:var(--good)}
+.heard-you svg{width:18px;height:18px;color:var(--good-fg,var(--good))}
 .minishare>svg{width:22px;height:22px;flex:none}
 .understood{font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.3;margin:0 0 14px;text-wrap:pretty}
 .quote{font-size:14.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 16px;font-style:italic}
@@ -485,7 +485,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .msg.herevo .bub .steps{margin-top:10px}
 .msg.helper .av{background:var(--witness);color:#fff}.msg.helper .av svg{width:20px;height:20px}
 .msg.helper .bub{border-color:var(--witness);background:var(--witness-2)}
-.msg.helper .bub small{display:block;font-weight:700;color:var(--witness);font-size:12.5px}
+.msg.helper .bub small{display:block;font-weight:700;color:var(--witness-fg,var(--witness));font-size:12.5px}
 .bub.typing{display:flex;align-items:center;gap:10px;color:var(--muted)}
 .bub .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .mini{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
@@ -515,7 +515,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .cfield textarea{width:100%;border:0;outline:0;resize:none;background:none;font-size:17px;line-height:1.4;padding:12px 6px;max-height:140px;color:var(--ink)}
 .cbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .cbtn svg{width:24px;height:24px}
-.cbtn.cam{background:var(--lens-2);color:var(--lens)}
+.cbtn.cam{background:var(--lens-2);color:var(--lens-fg,var(--lens))}
 .cbtn.mic2{background:radial-gradient(circle at 35% 30%,#FF7DB2,#E5307A 60%,#B0175C);color:#fff;width:54px;height:54px;box-shadow:0 6px 16px rgba(229,48,122,.4)}
 .cbtn.mic2.on{background:var(--danger)}
 .cbtn.send2{background:var(--night);color:#fff}
@@ -552,7 +552,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .accbox button{border:0;border-radius:99px;min-height:36px;padding:0 14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
 .accbox .loginbtn{background:var(--her);color:var(--ink)}
 .linkbtn{display:block;margin:12px auto 0;border:0;background:none;color:var(--shapla);font-weight:700;min-height:44px}
-.err{color:var(--danger);font-weight:600;min-height:1.2em;margin:8px 0}
+.err{color:var(--danger-fg,var(--danger));font-weight:600;min-height:1.2em;margin:8px 0}
 .pick.big button{min-height:84px;justify-content:center}.pick.big b{font-size:24px}
 @media (max-width:899px){
   .menubtn{display:inline-flex}
@@ -622,7 +622,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .kpi{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:2px;min-width:0}
 .kpi small{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .kpi b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.6vw,30px);line-height:1.15;overflow-wrap:anywhere}
-.kpi.good b{color:var(--good)}.kpi.warn b{color:var(--warn)}.kpi.pink b{color:var(--rehearse)}
+.kpi.good b{color:var(--good-fg,var(--good))}.kpi.warn b{color:var(--warn-fg,var(--warn))}.kpi.pink b{color:var(--rehearse-fg,var(--rehearse))}
 .bcols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .bcols>*{flex:1 1 360px;min-width:0}
 .bright{flex:1.4 1 460px;display:flex;flex-direction:column;gap:16px}
@@ -657,7 +657,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .case p{margin:0;font-size:15px}
 .chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .csteps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
-.csteps a{color:var(--rehearse);font-weight:600}
+.csteps a{color:var(--rehearse-fg,var(--rehearse));font-weight:600}
 .stages{display:flex;flex-wrap:wrap;gap:4px}
 .stages span{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#F4ECDC;color:var(--muted)}
 .stages span.on{background:var(--rehearse);color:#fff}
@@ -680,7 +680,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .track{height:12px;border-radius:6px;background:#F4ECDC;overflow:hidden}.track i{display:block;height:100%;border-radius:6px}
 .payrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F4ECDC}
 .payrow>div{flex:1;min-width:0;display:grid}.payrow small{color:var(--muted)}
-.pn{flex:none;width:34px;height:34px;border-radius:12px;background:var(--lens-2);color:var(--lens);display:flex;align-items:center;justify-content:center;font-weight:800}
+.pn{flex:none;width:34px;height:34px;border-radius:12px;background:var(--lens-2);color:var(--lens-fg,var(--lens));display:flex;align-items:center;justify-content:center;font-weight:800}
 .price{white-space:nowrap;color:var(--muted)}
 .sumtools{display:flex;justify-content:center;margin-top:14px}
 @media (max-width:899px){.feedcard{position:static}.mstatus{top:60px}.feed{max-height:none}}
@@ -713,7 +713,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .htype input::placeholder{color:#A9A3C8}
 .hstat{margin:0;min-height:1.3em;display:flex;align-items:center;gap:8px;font-weight:600}
 .gcard{display:grid;gap:8px;padding:16px 18px;border-radius:22px;background:var(--surface);border:1.5px solid var(--line)}
-.gtop{display:flex;justify-content:space-between;gap:8px}.gtop small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.gtop b{color:var(--good)}
+.gtop{display:flex;justify-content:space-between;gap:8px}.gtop small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.gtop b{color:var(--good-fg,var(--good))}
 .gcard h3{margin:0;font-family:var(--f-display);font-size:21px;line-height:1.25}
 .pbar{height:10px;border-radius:5px;background:#F4ECDC;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#6CC58F);border-radius:5px}
 .stagebar{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
@@ -722,9 +722,9 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .stagebar small{font-size:11px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
 .stagebar li.past span{background:var(--good);color:#fff}.stagebar li.now span{background:var(--shapla);color:#fff;box-shadow:0 0 0 4px rgba(229,80,143,.2)}.stagebar li.now small{color:var(--shapla)}
 .gnext{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--rehearse-2);text-decoration:none;color:var(--ink)}
-.gnext small{font-size:12px;font-weight:700;color:var(--rehearse);text-transform:uppercase;letter-spacing:.05em;flex:none}
+.gnext small{font-size:12px;font-weight:700;color:var(--rehearse-fg,var(--rehearse));text-transform:uppercase;letter-spacing:.05em;flex:none}
 .gnext b{flex:1;min-width:0;font-size:15.5px}.gnext svg{width:18px;height:18px;flex:none}
-.gdone{margin:0;font-weight:700;color:var(--good)}
+.gdone{margin:0;font-weight:700;color:var(--good-fg,var(--good))}
 .nogoal{display:flex;gap:12px;align-items:center;padding:16px;border-radius:20px;border:1.5px dashed var(--line);color:var(--muted)}.nogoal svg{width:26px;height:26px;flex:none}.nogoal p{margin:0}
 .jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:700px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -759,11 +759,11 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .brow input{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:0 12px;font-size:16px;width:100%}
 .bizres{display:grid;gap:10px}
 .bizres h2{font-family:var(--f-display);font-weight:800;font-size:22px;margin:0}
-.kpi.bad b{color:var(--danger)}
+.kpi.bad b{color:var(--danger-fg,var(--danger))}
 .bwarn{display:flex;gap:8px;align-items:center;margin:0;padding:10px 12px;border-radius:14px;background:var(--danger-2);color:#A82A14;font-weight:600}.bwarn svg{width:20px;height:20px;flex:none}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .ltile{display:grid;gap:8px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 22%,transparent);text-decoration:none;color:var(--ink)}
-.ltile .ji{background:var(--c)}.ltile b{font-size:16.5px;line-height:1.3}.ldone{color:var(--good);font-weight:700}
+.ltile .ji{background:var(--c)}.ltile b{font-size:16.5px;line-height:1.3}.ldone{color:var(--good-fg,var(--good));font-weight:700}
 .lesson{display:grid;gap:12px;padding:20px;border-radius:24px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 24%,transparent)}
 .lesson .ji{background:var(--c)}.lesson p{margin:0;font-size:18px;line-height:1.7}
 .back2{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;text-decoration:none;min-height:40px}.back2 svg{width:18px;height:18px}
@@ -785,15 +785,15 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .pcase{display:grid;gap:8px;padding:14px 16px;border-radius:20px;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--rehearse)}
 .pcase.bribe,.pcase.violence{border-left-color:var(--danger)}.pcase.money{border-left-color:var(--warn)}
 .pcase p{margin:0;font-size:15px}
-.pmeta{display:flex;flex-wrap:wrap;gap:4px 14px}.pmeta small{color:var(--muted)}.pmeta .due{color:var(--rehearse);font-weight:700}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 14px}.pmeta small{color:var(--muted)}.pmeta .due{color:var(--rehearse-fg,var(--rehearse));font-weight:700}
 .pnotes{margin:0;padding-left:18px;font-size:14px;display:grid;gap:2px}.pnotes small{color:var(--muted)}
-.pedit summary{cursor:pointer;font-weight:700;color:var(--rehearse);min-height:36px;display:flex;align-items:center}
+.pedit summary{cursor:pointer;font-weight:700;color:var(--rehearse-fg,var(--rehearse));min-height:36px;display:flex;align-items:center}
 .pform{display:grid;gap:8px;margin-top:6px}.pform>input,.pform select{min-height:46px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font-size:15.5px;background:var(--paper);width:100%}
 .pform .inp input{min-height:46px;font-size:15.5px}
 .cmd .card{border-radius:22px}
 .cmapcard .wmap{height:240px;border-radius:16px;background:#1D1A3A;overflow:hidden;margin-bottom:10px}
 .okline{display:flex;gap:8px;align-items:center;font-weight:700;margin:0 0 10px}.mdot.ok{background:var(--good);animation:none}
-.priv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.priv li{display:flex;gap:8px;align-items:center}.priv svg{width:18px;height:18px;color:var(--good)}
+.priv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.priv li{display:flex;gap:8px;align-items:center}.priv svg{width:18px;height:18px;color:var(--good-fg,var(--good))}
 
 /* ---- Shared colors for the app shell, records and console ---- */
 :root{--k-bg:var(--paper);--k-card:var(--surface);--k-card2:var(--accent-soft);--k-line:var(--line);--k-text:var(--ink);--k-mute:var(--muted);--k-soft:var(--muted);--k-pink:var(--signal);--k-pink2:var(--signal);--k-ok:var(--success-text);--k-warn:var(--warning-text);--k-bad:var(--danger-text);--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
@@ -804,7 +804,8 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
   --lens-2:#20352A;--share-2:#223A29;--rehearse-2:#243635;--counter-2:#382F1E;--witness-2:#203529;
   --danger-2:#381E1C;--danger-text:#FFAAA1;--warn-2:#382F1E;--warning-text:#F2D184;--good-2:#223A29;--success-text:#B0E8A0;
   --signal:var(--accent);--accent-soft:#263A23;--edge:#779D6D;--hard-shadow:4px 4px 0 #435D40;
-  --r-bg:#121A14;--r-box:var(--surface)}
+  --r-bg:#121A14;--r-box:var(--surface);
+  --rehearse-fg:#93D6CE;--good-fg:#A3E6AE;--witness-fg:#93D9C2;--lens-fg:#A8DBB8;--share-fg:#A3E6AE;--counter-fg:#EBCB85;--danger-fg:#FF9D93;--warn-fg:#EBCB85}
 .kmono{font-family:var(--f-mono)}
 /* side menu follows the theme */
 .rail{background:var(--r-bg)!important;color:var(--r-text)!important;border-right:1px solid var(--line)}
@@ -969,8 +970,8 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .kmini small{font-size:11.5px;font-weight:800;letter-spacing:.08em}
 .kmini b{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.15}
 .kmini span{font-size:14px;color:var(--k-soft)}
-.kmini.grp{background:var(--good-2);border:1px solid color-mix(in srgb,var(--good) 30%,transparent)}.kmini.grp small{color:var(--good)}
-.kmini.champ{background:var(--rehearse-2);border:1px solid color-mix(in srgb,var(--rehearse) 30%,transparent)}.kmini.champ small{color:var(--rehearse)}
+.kmini.grp{background:var(--good-2);border:1px solid color-mix(in srgb,var(--good) 30%,transparent)}.kmini.grp small{color:var(--good-fg,var(--good))}
+.kmini.champ{background:var(--rehearse-2);border:1px solid color-mix(in srgb,var(--rehearse) 30%,transparent)}.kmini.champ small{color:var(--rehearse-fg,var(--rehearse))}
 .kmini.uniq{background:var(--k-card);border:1px solid var(--k-line)}
 .k-credit{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.k-credit i{width:14px;height:14px;border-radius:4px;background:var(--good)}.k-credit i.k-no{background:color-mix(in srgb,var(--good) 25%,transparent)}
 
@@ -1062,7 +1063,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .qbar>svg{width:18px;height:18px;color:var(--shapla);flex:none}.qbar div{flex:1;min-width:0;display:grid;font-size:13.5px}.qbar div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
 .qbar button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center}.qbar button svg{width:16px;height:16px}
 .helpernote{display:flex;gap:10px;align-items:flex-start;margin:0 auto 6px;width:100%;max-width:980px;box-sizing:border-box;padding:10px 14px;border-radius:14px;background:var(--witness-2);color:var(--ink);font-size:13.5px;line-height:1.45}
-.helpernote svg{flex:none;width:18px;height:18px;color:var(--witness);margin-top:1px}
+.helpernote svg{flex:none;width:18px;height:18px;color:var(--witness-fg,var(--witness));margin-top:1px}
 .resend{display:flex;align-items:center;gap:6px;margin-top:8px;border:0;border-radius:999px;padding:6px 12px;background:#E5484D;color:#fff;font-weight:700;font-size:13px}.resend svg{width:14px;height:14px}
 .khatabtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:var(--night);color:#fff}.khatabtn svg{width:18px;height:18px}
 .khatabtn.done{background:var(--good)}
@@ -1097,23 +1098,23 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .kents li:hover{border-color:var(--shapla)}.kents li.voided{opacity:.55}.kents li.voided b{text-decoration:line-through}.kents li.isvoid{cursor:default;background:transparent;border-style:dashed}
 .kk{flex:none;width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center}.kk svg{width:18px;height:18px}
 .kbody{flex:1;min-width:0;display:grid}.kbody b{font-size:15px;line-height:1.35}.kbody small{color:var(--muted);font-size:12.5px}
-.kbody em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--good)}.kbody em svg{width:13px;height:13px}
-.kamt{flex:none;font-weight:800;font-size:14.5px}.kamt.in{color:var(--good)}
+.kbody em{font-style:normal;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--good-fg,var(--good))}.kbody em svg{width:13px;height:13px}
+.kamt{flex:none;font-weight:800;font-size:14.5px}.kamt.in{color:var(--good-fg,var(--good))}
 .kseal3{flex:none;font-size:10.5px;color:var(--muted);font-family:var(--f-mono,monospace)}
 @media (max-width:520px){.kseal3{display:none}}
 .kconsents{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .kconsents li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .kconsents li.off{opacity:.55}.kconsents li>span:nth-child(2){flex:1;min-width:0;display:grid}.kconsents small{color:var(--muted);font-size:12.5px}
-.kconsents .kmono{font-weight:800;font-size:13px;color:var(--good)}
+.kconsents .kmono{font-weight:800;font-size:13px;color:var(--good-fg,var(--good))}
 .kempty{display:grid;gap:8px;justify-items:start;padding:18px;border-radius:20px;background:var(--surface);border:1.5px dashed var(--line)}.kempty p{margin:0;color:var(--muted)}
 .kmore{justify-self:start;font-weight:800;color:var(--shapla);text-decoration:none}
 .kconfs{display:grid;gap:8px;margin:10px 0 14px}
 .kconf{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.kconf input{width:20px;height:20px;flex:none}
 .kent{display:flex;gap:10px;align-items:center;min-width:0}.kent b{display:block}.kent small{display:block;color:var(--muted);font-size:12.5px}
 .kseal{font-family:var(--f-mono,monospace);font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}.kseal svg{width:14px;height:14px}
-.kwits{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.kwits li{display:flex;gap:6px;align-items:center}.kwits svg{width:15px;height:15px;color:var(--good)}
+.kwits{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.kwits li{display:flex;gap:6px;align-items:center}.kwits svg{width:15px;height:15px;color:var(--good-fg,var(--good))}
 .kpurp{display:grid;gap:8px;margin:6px 0 12px}.kpurp label{display:flex;gap:8px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line)}
-.kcode{font-family:var(--f-mono,monospace);font-size:30px;font-weight:800;letter-spacing:.06em;text-align:center;padding:16px;border-radius:16px;background:var(--good-2);color:var(--good);margin:8px 0}
+.kcode{font-family:var(--f-mono,monospace);font-size:30px;font-weight:800;letter-spacing:.06em;text-align:center;padding:16px;border-radius:16px;background:var(--good-2);color:var(--good-fg,var(--good));margin:8px 0}
 .kcall{display:grid;justify-items:center;gap:10px;text-align:center;padding:10px 0}
 .kring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--good-2);animation:ring 1s ease-in-out infinite}
 .kring.on{animation:none}.kring span svg,.kring span img{width:56px;height:56px}
@@ -1124,15 +1125,15 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .kcallbtns button svg{width:30px;height:30px;padding:17px;box-sizing:content-box;border-radius:50%;color:#fff}
 .kcallbtns .no svg{background:#E5484D}.kcallbtns .yes svg{background:#16A05C}
 .kproof{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--surface);border:1.5px solid var(--good);margin-top:12px}
-.kproof.off{border-color:var(--danger);display:flex;align-items:center;gap:10px}.kproof.off svg{width:20px;height:20px;color:var(--danger)}
-.kprow{display:flex;justify-content:space-between;gap:10px;align-items:center}.kpok{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--good)}.kpok svg{width:18px;height:18px}
+.kproof.off{border-color:var(--danger);display:flex;align-items:center;gap:10px}.kproof.off svg{width:20px;height:20px;color:var(--danger-fg,var(--danger))}
+.kprow{display:flex;justify-content:space-between;gap:10px;align-items:center}.kpok{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:var(--good-fg,var(--good))}.kpok svg{width:18px;height:18px}
 .kpseal{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14px}.kpseal svg{width:17px;height:17px}
-.kpseal.ok{background:var(--good-2);color:var(--good)}.kpseal.bad{background:var(--danger-2);color:var(--danger)}
+.kpseal.ok{background:var(--good-2);color:var(--good-fg,var(--good))}.kpseal.bad{background:var(--danger-2);color:var(--danger-fg,var(--danger))}
 .kpmeta{display:flex;flex-wrap:wrap;gap:6px}.kpmeta span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
 .kpnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.kpnums div{padding:10px;border-radius:12px;background:var(--paper)}.kpnums b{display:block;font-size:22px;font-family:var(--f-display)}.kpnums small{color:var(--muted);font-size:12px}
 .kptable{width:100%;border-collapse:collapse;font-size:14px}.kptable td{padding:6px 4px;border-bottom:1px solid var(--line)}.kptable td:first-child{display:flex;align-items:center;gap:8px}.kptable td:last-child{text-align:right;font-weight:800}
 .kptable .kk{width:26px;height:26px;border-radius:8px}.kptable .kk svg{width:14px;height:14px}
-.kptl{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}.kptl li span.kmono{color:var(--muted);margin-right:6px}.kptl b{margin-right:6px}.kptl em{font-style:normal;color:var(--good);margin-left:6px;display:inline-flex;gap:3px;align-items:center}.kptl em svg{width:12px;height:12px}
+.kptl{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}.kptl li span.kmono{color:var(--muted);margin-right:6px}.kptl b{margin-right:6px}.kptl em{font-style:normal;color:var(--good-fg,var(--good));margin-left:6px;display:inline-flex;gap:3px;align-items:center}.kptl em svg{width:12px;height:12px}
 .kpnote{margin:0;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12.5px}.kpnote svg{width:14px;height:14px;flex:none}
 .kmoms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kmoms a{display:grid;justify-items:center;gap:6px;padding:12px 4px;border-radius:18px;background:color-mix(in srgb,var(--c) 12%,var(--surface));text-decoration:none;color:var(--ink);text-align:center}
@@ -1165,10 +1166,10 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .schip{position:relative;padding:10px 12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
 .schip small{display:block;color:var(--muted);font-size:12px;font-weight:700}.schip b{display:block;font-size:16px;line-height:1.3}
 .schip i{position:absolute;left:0;bottom:0;height:4px;background:#7A3FB8}
-.schip.u-now{background:var(--danger-2);border-color:var(--danger)}.schip.u-now b{color:var(--danger)}.schip.u-soon{background:var(--counter-2)}
+.schip.u-now{background:var(--danger-2);border-color:var(--danger)}.schip.u-now b{color:var(--danger-fg,var(--danger))}.schip.u-soon{background:var(--counter-2)}
 .sspans{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.sspans small{color:var(--muted);font-weight:700}
-.sspan{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13.5px;background:var(--good-2);color:var(--good)}
-.sspan em{font-style:normal;font-size:12px}.sspan.s-PER{background:var(--rehearse-2);color:var(--rehearse)}.sspan.s-DATE{background:var(--lens-2);color:#2F6BFF}
+.sspan{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13.5px;background:var(--good-2);color:var(--good-fg,var(--good))}
+.sspan em{font-style:normal;font-size:12px}.sspan.s-PER{background:var(--rehearse-2);color:var(--rehearse-fg,var(--rehearse))}.sspan.s-DATE{background:var(--lens-2);color:#2F6BFF}
 .sms{margin:6px 0 0;color:var(--muted);font-size:12px}
 .stable{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}.stable th{text-align:left;font-size:12.5px;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
 .stable td{padding:9px 8px;border-bottom:1px solid var(--line)}.stable td.ours{font-weight:800;color:#7A3FB8}
@@ -1208,11 +1209,11 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .hlt:hover{transform:translateY(-2px)}
 .hlt i{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}.hlt i svg{width:26px;height:26px}
 .hlt b{font-size:19px;line-height:1.25}.hlt p{margin:0;opacity:.93;font-size:14.5px;line-height:1.5}.hlt .go2{margin-top:auto;font-weight:800;font-size:14px}
-.h3i{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:18px}.h3i svg{width:20px;height:20px;color:var(--good)}
+.h3i{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:18px}.h3i svg{width:20px;height:20px;color:var(--good-fg,var(--good))}
 .hlines{display:grid;gap:8px}
 .hline{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:inherit}
 .hline .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}.hline .ic svg{width:19px;height:19px}
-.hline b{display:block;font-size:15px}.hline small{color:var(--good);font-weight:700;font-size:12.5px}
+.hline b{display:block;font-size:15px}.hline small{color:var(--good-fg,var(--good));font-weight:700;font-size:12.5px}
 .hline .ph{margin-left:auto;font-family:var(--f-mono,monospace);font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
 .hcard{padding:18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);display:grid;gap:8px}
 .hcard .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.hcard h3{margin:0;font-size:18px;line-height:1.35}
@@ -1220,13 +1221,15 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .hnote{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px;margin:0}.hnote svg{width:16px;height:16px;flex:none}
 .mindpage{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 140px)}
 .mindhead{display:grid;gap:8px;padding:18px;border-radius:24px;background:var(--rehearse-2);border:1px solid color-mix(in srgb,var(--rehearse) 25%,transparent)}
-.mindhead h1{margin:0;font-family:var(--f-display);font-size:24px;display:flex;gap:10px;align-items:center}.mindhead h1 svg{width:26px;height:26px;color:var(--rehearse)}
+.mindhead h1{margin:0;font-family:var(--f-display);font-size:24px;display:flex;gap:10px;align-items:center}.mindhead h1 svg{width:26px;height:26px;color:var(--rehearse-fg,var(--rehearse))}
 .mindhead p{margin:0;font-size:15px;line-height:1.5}
 .hchips{display:flex;flex-wrap:wrap;gap:8px}
-.hchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:14px;text-decoration:none;color:inherit}.hchip svg{width:16px;height:16px;color:var(--good)}
+.hchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:14px;text-decoration:none;color:inherit}.hchip svg{width:16px;height:16px;color:var(--good-fg,var(--good))}
 .starters{display:flex;flex-wrap:wrap;gap:8px;padding-left:44px}
 .starters button{border:1.5px dashed var(--rehearse);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14.5px;min-height:42px}
-.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mtag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rehearse-2);color:var(--rehearse)}.mtag.step{background:var(--good-2);color:var(--good)}
+.hchip .hcn{opacity:.8;font-weight:500;margin-right:2px}.hchip b{font-weight:700}
+.mstep{margin-top:10px;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--good-2);color:var(--ink);font-size:14.5px;line-height:1.4}.mstep b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--good-fg,var(--good));margin-bottom:2px}.mstep svg{flex:0 0 auto;margin-top:2px;color:var(--good-fg,var(--good))}
+.msos{margin-top:10px}
 .mperson{margin-top:10px;border-radius:16px;padding:12px 14px;background:var(--witness-2);display:grid;gap:8px;font-size:14.5px}.mperson.high{background:var(--danger-2)}.mperson b{font-size:15px}
 .knowbox summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.knowbox .hl{margin-top:6px}
 .ktype{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
@@ -1256,7 +1259,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .hero .greet{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--muted);font-size:17px}
 .hero .greet .listen{width:40px;height:40px}
 .hero h1{font-family:var(--f-sign);font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1.05;margin:6px 0 4px;color:var(--ink)}
-.hero h1 em{font-style:normal;color:var(--rehearse)}
+.hero h1 em{font-style:normal;color:var(--rehearse-fg,var(--rehearse))}
 .lilybtn{position:relative;border:0;background:none;padding:0;width:min(58vw,230px);height:min(58vw,230px);margin:22px 0 14px;cursor:pointer}
 .lily{display:block;width:100%;height:100%;overflow:visible}
 .lily .outer{transform-origin:50% 50%;animation:turn 40s linear infinite}
@@ -1339,11 +1342,11 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .wc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:15px}
 .wc span{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
-.wc.live span{background:var(--good-2);color:var(--good)}.wc.pilot span{background:var(--warn-2);color:var(--warn)}.wc.planned span{background:var(--rehearse-2);color:var(--rehearse)}
+.wc.live span{background:var(--good-2);color:var(--good-fg,var(--good))}.wc.pilot span{background:var(--warn-2);color:var(--warn-fg,var(--warn))}.wc.planned span{background:var(--rehearse-2);color:var(--rehearse-fg,var(--rehearse))}
 .chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .chan{padding:12px 14px;border-radius:16px;background:var(--surface);border:1px dashed var(--line);display:grid;gap:2px}
 .chan.live{border-style:solid;border-color:color-mix(in srgb,var(--good) 40%,transparent)}
-.chan em{font-style:normal;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.chan.live em{color:var(--good)}
+.chan em{font-style:normal;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.chan.live em{color:var(--good-fg,var(--good))}
 .chan b{font-family:var(--f-display);font-size:17px}.chan span{font-size:13.5px;color:var(--muted)}
 .scrollx{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
 .evt{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
@@ -1364,7 +1367,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .bz h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--shapla)}
 .bzcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .bzcards div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px}
-.bzcards b{font-family:var(--f-display);font-size:17px;color:var(--rehearse)}
+.bzcards b{font-family:var(--f-display);font-size:17px;color:var(--rehearse-fg,var(--rehearse))}
 .bzcards span{font-size:14.5px;color:var(--muted)}
 .bzt td:first-child{font-weight:700}
 .bzunit{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -1396,7 +1399,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .vrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .vl{flex:1;min-width:0}.vl b{display:block}.vl small{display:block;color:var(--muted);font-size:14px;word-break:break-word}
 .vst{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--line);color:var(--muted)}
-.vst.ok{background:var(--good);color:#fff}.vst.bad{background:var(--danger);color:#fff}.vst.wait{background:var(--warn-2);color:var(--warn);animation:pulse2 1s infinite}
+.vst.ok{background:var(--good);color:#fff}.vst.bad{background:var(--danger);color:#fff}.vst.wait{background:var(--warn-2);color:var(--warn-fg,var(--warn));animation:pulse2 1s infinite}
 .vmeter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.vmeter i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
 .mic.busy,.bigmic.busy,.hearbig.busy .ear,.orb.busy{animation:pulse2 .9s infinite}
 
@@ -1422,7 +1425,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .tsteps{display:grid;gap:6px;text-align:left;width:100%;max-width:30em}
 .tsteps div{background:rgba(244,238,227,.08);border-radius:14px;padding:10px 12px;font-size:15px}
 .ttype{display:flex;gap:8px;width:100%;margin-top:auto}
-.ttype input{flex:1;min-height:50px;border-radius:99px;border:0;background:rgba(244,238,227,.1);color:#fff;padding:0 18px;font-size:16px}
+.ttype input{flex:1;min-width:0;min-height:50px;border-radius:99px;border:0;background:rgba(244,238,227,.1);color:#fff;padding:0 18px;font-size:16px}
 .ttype input::placeholder{color:rgba(244,238,227,.5)}
 .tend{white-space:nowrap;flex:none;min-height:52px;padding:0 20px;border-radius:99px;border:0;background:var(--danger);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .tend svg{width:20px;height:20px}
@@ -1501,7 +1504,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .warn-others .kinds button[aria-pressed="true"]{background:var(--danger);color:#fff;border-color:var(--danger)}
 .warn-others input{min-height:46px;border-radius:12px;border:1.5px solid rgba(208,54,42,.25);padding:0 12px;font-size:15.5px;background:var(--surface)}
 .warn-others .btn{background:var(--danger);min-height:46px;font-size:15px}
-.warnbtn{justify-self:start;border:1.5px solid var(--danger);background:transparent;color:var(--danger);border-radius:99px;min-height:42px;padding:0 14px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
+.warnbtn{justify-self:start;border:1.5px solid var(--danger);background:transparent;color:var(--danger-fg,var(--danger));border-radius:99px;min-height:42px;padding:0 14px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
 .warnbtn svg{width:18px;height:18px}
 .radar{margin-top:24px;border-radius:24px;background:var(--night);color:#F4EEE3;padding:16px;position:relative;overflow:hidden}
 .radar h2{font-family:var(--f-display);font-size:21px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
@@ -1633,7 +1636,11 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
   .sosnow{display:grid;align-content:center}
 }
 /* "Did this help?": at every width (it was inside the small-phone block, so on laptops the buttons were 36 px circles) */
-.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;opacity:.9}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;color:var(--muted)}.fb .fbi{width:34px;height:34px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.fb .fbi svg{width:18px;height:18px}
+.fbdone{display:inline-flex;align-items:center;gap:6px;color:var(--good-fg,var(--good));font-weight:600}.fbdone svg{width:16px;height:16px}
+.fbform{display:grid;gap:8px;width:100%;margin-top:4px}.fbform>b{color:var(--ink);font-size:14px}.fbchips{display:flex;flex-wrap:wrap;gap:6px}.fbchip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.fbchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fbnote{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;resize:vertical}.fbhint{color:var(--muted);font-size:12px}.fbsend{justify-self:start}
+.fbapp{display:grid;gap:10px;margin-top:8px}.rail .fbmenu{background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
 .fb .fbb{width:auto;height:auto;min-height:34px;padding:0 14px;border-radius:999px;white-space:nowrap;font-weight:600}
 @media (max-width:479px){
   .bar{gap:5px;padding-left:10px;padding-right:10px}
@@ -1710,7 +1717,7 @@ bn:{
   v_unclear:'পড়া যাচ্ছে না', vs_unclear:'আলোতে, সোজা করে আবার ছবি তুলুন',
   facts:'কাগজে যা আছে', flags:'সাবধান ও সুখবর', steps:'এখন কী করবেন', again:'আরেকটা কাগজ',
   tapFact:'যেকোনো লাইনে চাপ দিলে কাগজে জায়গাটা দেখাবে',
-  privacy:'ছবিটা শুধু পড়ার জন্য পাঠানো হয়, কোথাও রাখা হয় না।', saved:'AI এখন ব্যস্ত, তাই আগে থেকে যাচাই করা পাঠ দেখাচ্ছি।',
+  privacy:'HerEvo ছবিটা রাখে না: শুধু পড়ার জন্য একটি AI সেবায় পাঠানো হয়। এই পরীক্ষামূলক সংস্করণে নমুনা বা বানানো কাগজ ব্যবহার করুন।', saved:'AI এখন ব্যস্ত, তাই আগে থেকে যাচাই করা পাঠ দেখাচ্ছি।',
   goRehearse:'এই কথা বলার মহড়া দিন', goShare:'জমিতে আমার ভাগ দেখুন', goCounter:'অফিসে গেলে পাশে থাকব',
   // share
   shareH:'জমিতে আপনার ভাগ', shareSub:'পরিবারের কারা আছেন বলুন। হিসাব করবে আইন, অনুমান নয়।',
@@ -1755,7 +1762,7 @@ bn:{
   world:'বিশ্বজুড়ে', worldH:'HerEvo-র দেশের প্যাক', worldSub:'নমুনা প্যাকগুলোতে স্থানীয় উৎস ও পর্যালোচনার অবস্থা দেখুন।',
   wLive:'চালু', wPilot:'পাইলট', wPlanned:'পরিকল্পিত', wLangs:'ভাষা', wChannels:'যেভাবে পৌঁছায়', wEvidence:'যেখানে নারীর অধিকার আটকে যায়', wEvidenceSub:'নাম ছাড়া গণনা: HerEvo-তে আসা সমস্যা আর রাডারের সতর্কবার্তা',
   business:'ব্যবসা মডেল', businessNote:'এই পাতা বিচারক, সহযোগী ও বিনিয়োগকারীদের জন্য (ইংরেজিতে)।',
-  champWho:'চ্যাম্পিয়ন কে?', champWhy:['গ্রামের একজন প্রশিক্ষিত নারী: এনজিও মাঠকর্মী, স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী।','যাঁদের স্মার্টফোন নেই বা যাঁরা পড়তে পারেন না, তিনি নিজের ফোনে তাঁদের হয়ে HerEvo চালান।','প্রত্যেক নারীর পথ, কাগজ আর গোপন ডায়েরি আলাদা থাকে; তালিকা বলে আজ কার খোঁজ নিতে হবে।','একজন চ্যাম্পিয়ন মাসে ৩০–৫০ জন নারীর পাশে থাকতে পারেন। এনজিও প্রতি চ্যাম্পিয়ন হিসেবে খরচ দেয়, তাই নারীর জন্য HerEvo বিনামূল্যে থাকে।'],
+  champWho:'চ্যাম্পিয়ন কে?', champWhy:['গ্রামের একজন প্রশিক্ষিত নারী: এনজিও মাঠকর্মী, স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী।','যাঁদের স্মার্টফোন নেই বা যাঁরা পড়তে পারেন না, তিনি নিজের ফোনে তাঁদের হয়ে HerEvo চালান।','প্রত্যেক নারীর পথ, কাগজ আর গোপন ডায়েরি আলাদা থাকে; তালিকা বলে আজ কার খোঁজ নিতে হবে।','একজন চ্যাম্পিয়ন মাসে ৩০–৫০ জন নারীর পাশে থাকতে পারেন। পরিকল্পনা: এনজিও প্রতি চ্যাম্পিয়ন হিসেবে খরচ দেবে, তাই নারীর জন্য HerEvo বিনামূল্যে থাকবে।'],
   moreH:'সব সাহায্য এক জায়গায়', more:'আরও', home:'হোম', homeH:'কী হয়েছে, <em>বলুন</em>', tapSpeak:'চাপ দিন, কথা বলুন', listenShort:'শুনছি… বলা শেষ হলে থামুন', writeShort:'বুঝে নিচ্ছি…', typeInstead:'লিখে বলুন', go:'দেখাও',
   homeHello:'আসসালামু আলাইকুম। আমি HerEvo। গোলাপি বোতামে চাপ দিয়ে বলুন কী হয়েছে। অথবা নিচের ছবিগুলোতে চাপ দিন।', tryA:'স্বামী মারা গেছেন, দেবর জমি দিচ্ছে না', tryB:'অফিসে ঘুষ চাইছে', tryC:'শাশুড়ি যৌতুক চায়',
   pLens:'কাগজ', pShare:'আমার ভাগ', pRehearse:'মহড়া', pCounter:'কানে কানে', pWitness:'সাক্ষী', yourPath:'আপনার পথ', firstStep:'প্রথম কাজ',
@@ -1807,7 +1814,7 @@ en:{
   v_unclear:"Can't read it", vs_unclear:'Retake it straight, in good light',
   facts:'What the paper says', flags:'Warnings and good news', steps:'What to do now', again:'Another paper',
   tapFact:'Tap any line to see where it is on the paper',
-  privacy:'The photo is only used to read it. It is never stored.', saved:'The AI is busy, so this is the checked saved reading.',
+  privacy:'HerEvo does not keep the photo: it goes to an AI service only to be read. In this test version, use a sample or a made-up paper.', saved:'The AI is busy, so this is the checked saved reading.',
   goRehearse:'Practise this conversation', goShare:'See my share of the land', goCounter:'I will be by your side at the office',
   shareH:'Your share of the land', shareSub:'Tell HerEvo who is in the family. The law does the sum, not a guess.',
   whoDied:'Who died?', d_husband:'My husband', d_father:'My father', d_mother:'My mother',
@@ -1847,7 +1854,7 @@ en:{
   world:'Worldwide', worldH:'HerEvo country packs', worldSub:'See the local sources and review status for each demo pack.',
   wLive:'Live', wPilot:'Pilot', wPlanned:'Planned', wLangs:'Languages', wChannels:'How it reaches her', wEvidence:'Where women’s rights get stuck', wEvidenceSub:'Counts with no names: problems brought to HerEvo, and Radar warnings',
   business:'Business model', businessNote:'',
-  champWho:'Who is a champion?', champWhy:['A trained woman in the village: an NGO field worker, health worker or volunteer.','For women with no smartphone or who cannot read, she runs HerEvo on her own phone on their behalf.','Each woman’s path, papers and private diary stay separate; a list shows who to check on today.','One champion can stand beside 30–50 women a month. NGOs pay per champion, so HerEvo stays free for women.'],
+  champWho:'Who is a champion?', champWhy:['A trained woman in the village: an NGO field worker, health worker or volunteer.','For women with no smartphone or who cannot read, she runs HerEvo on her own phone on their behalf.','Each woman’s path, papers and private diary stay separate; a list shows who to check on today.','One champion can stand beside 30–50 women a month. The plan: NGOs pay per champion, so HerEvo stays free for women.'],
   moreH:'Every tool in one place', more:'More', home:'Home', homeH:'Tell me <em>what happened</em>', tapSpeak:'Tap and speak', listenShort:'Listening… pause when you finish', writeShort:'Understanding…', typeInstead:'Type instead', go:'Go',
   homeHello:'Hello, I am HerEvo. Tap the pink button and tell me what happened. Or tap one of the pictures below.', tryA:'My husband died, his brother won’t give me the land', tryB:'The office wants a bribe', tryC:'My mother-in-law demands dowry',
   pLens:'Paper', pShare:'My share', pRehearse:'Rehearse', pCounter:'Whisper', pWitness:'Witness', yourPath:'Your path', firstStep:'First',
@@ -1985,6 +1992,9 @@ function h(tag, attrs, ...kids){
 }
 function fill(el, ...kids){ el.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false)); return el; }
 const ICONS = {
+  thumbUp:'<path d="M7 10.5V20H4.2a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1H7zm0 0l3.6-6.3a1.6 1.6 0 0 1 3 .9L13 9h5.3a2 2 0 0 1 2 2.4l-1.3 6.8a2.2 2.2 0 0 1-2.2 1.8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  thumbDown:'<path d="M17 13.5V4h2.8a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H17zm0 0l-3.6 6.3a1.6 1.6 0 0 1-3-.9L11 15H5.7a2 2 0 0 1-2-2.4L5 5.8A2.2 2.2 0 0 1 7.2 4H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  leaf:'<path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14zm0 0l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   sun:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   back:'<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2001,9 +2011,9 @@ const ICONS = {
   keyboard:'<rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   ear:'<path d="M8 15c0-6 3-10 7.5-10S21 8 21 11.5c0 4-3.5 4.5-3.5 8 0 2.2-1.8 3.5-3.8 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 12.5c0-2.4 1.4-3.8 3.4-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M2.5 9.5c1.4 1.4 1.4 4 0 5.5M5 7.5c2.5 2.5 2.5 6.5 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   globe:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/>',
-  coin:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7.5h2a2.6 2.6 0 0 1 0 5.2H9M10 7.5V17M9 10h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  coin:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/>',
-  sprout:'<path d="M12 21V10M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zM12 12c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor"/>',
+  sprout:'<path d="M12 21v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zM12 12c3 0 5-2 5-5-3 0-5 2-5 5z" fill="currentColor"/>',
   scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h7M9 12h7M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   chart:'<path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="11" width="3.5" height="7" rx="1" fill="currentColor"/><rect x="10.3" y="7" width="3.5" height="11" rx="1" fill="currentColor"/><rect x="15.6" y="4" width="3.5" height="14" rx="1" fill="currentColor"/>',
   play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
@@ -2343,7 +2353,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.16-logo';
+const HEREVO_VERSION = '2026.12.21';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2371,6 +2381,7 @@ function navs(key){
     h('details', {class:'navgrp', open: isDesk() || PARTNER_KEYS.includes(key) || null}, h('summary', {class:'grp'}, t('gPartners')),
       PARTNER_NAV.map((n) => item(n))),
     h('span', {class:'sp'}),
+    h('button', {class:'it fbmenu', type:'button', onclick: () => { closeDrawer(); openFeedback(); }}, h('i', null, icon('thumbUp')), h('span', {class:'nl'}, t('fbAppH'))),
     h('div', {class:'accbox'}, ACCOUNT ? [h('span', {class:'av'}, initial(ACCOUNT.name)), h('b', null, ACCOUNT.name), h('button', {type:'button', onclick: openAccount}, t('account'))]
       : [h('span', {class:'av'}, icon('user')), h('b', null, t('guest')), h('button', {type:'button', class:'loginbtn', onclick: openAccount}, t('login'))]),
     h('p', {class:'about kmono'}, 'HerEvo v' + HEREVO_VERSION + ' · ' + (S.lang === 'bn' ? 'পরীক্ষামূলক' : 'test mode')));
@@ -2524,7 +2535,8 @@ function Talk(){
       const r = await api('/v1/ask', {session_id:S.sid, text:x, country:S.country}, 60000);
       capAi.textContent = r.reply;
       fill(extra, (r.steps || []).map((st, i) => h('div', null, num(i + 1) + '. ' + st)),
-        r.escalation_id || r.helper_alerted ? h('div', {style:'background:var(--danger)'}, t('talkHelp')) : null);
+        (r.escalation_id || r.helper_alerted) && !/helper|সহায়তাকর্মী|msaidizi|persona capacitada/i.test(r.reply || '') ? h('div', {style:'background:var(--danger)'}, t('talkHelp')) : null,
+        r.answered_by && r.answered_by !== 'safety_rule' && !r.helper_alerted ? feedbackBar('talk', r.reply, {intent:r.intent, by:r.answered_by}) : null);
       set('speaking');
       const say = [r.reply, ...(r.steps || []).map((st, i) => (i + 1) + '. ' + st)].join(' ');
       speak(say, null, () => { if (active && state === 'speaking' && location.hash === '#talk') listen(); });
@@ -2903,7 +2915,7 @@ for (const k of Object.keys(USSD_T)) Object.assign(T[k], USSD_T[k]);
 const PT_T = {
   en: {ptH:'HerEvo for partners', ptSub:'Lenders, NGOs and legal aid work with women through HerEvo. Women never pay: partners do, by use.', ptLender:'Lenders', ptNgo:'NGOs and programmes', ptLegal:'Legal aid',
        ptLenderD:'Check a woman\'s credit passport with the code she gives you: a signed, explained score from her record, confirmed by other people from their own phones. No field visit.',
-       ptNgoD:'Your savings groups join with your programme code. Their books are confirmed by members by text. You see active women, savings and confirmations, never names.',
+       ptNgoD:'Your savings groups join with your programme code. Each member confirms her own line of the books (by text once an SMS service is connected; in the app until then). You see active women, savings and confirmations, never names.',
        ptLegalD:'Open an evidence or claim file with the code she gives you: every item has a signed receipt. Always free.',
        ptPerCheck:'{p} per check', ptPerWoman:'{p} per active woman per month', ptFree:'Free', ptDiv:'{n}% of every check fee goes back to her savings group as a proof dividend.', ptPilot:'Pilot: the first 3 months are free (up to 300 women and 50 checks).',
        ptWomen:'Women pay nothing.', ptJoin:'Sign up your organisation', ptName:'Organisation name', ptEmail:'Email (optional)', ptKind:'We are a', ptGo:'Sign up',
@@ -2916,7 +2928,7 @@ const PT_T = {
        i_pt:'For lenders, NGOs, legal aid', i_ptD:'Prices, sign-up, passport checks and invoices'},
   bn: {ptH:'সহযোগীদের জন্য HerEvo', ptSub:'ঋণদাতা, এনজিও আর আইনি সহায়তা HerEvo-র মাধ্যমে নারীদের সঙ্গে কাজ করে। নারীরা কখনো টাকা দেন না: সহযোগীরা ব্যবহার অনুযায়ী দেয়।', ptLender:'ঋণদাতা', ptNgo:'এনজিও ও কর্মসূচি', ptLegal:'আইনি সহায়তা',
        ptLenderD:'নারী যে কোড দেন, তা দিয়ে তাঁর ঋণ-পাসপোর্ট যাচাই করুন: তাঁর হিসাব থেকে সই-করা, ব্যাখ্যাসহ নম্বর, অন্যরা নিজের ফোন থেকে নিশ্চিত করেছেন। মাঠে যেতে হয় না।',
-       ptNgoD:'আপনার সঞ্চয় দলগুলো আপনার কর্মসূচি কোড দিয়ে যোগ দেয়। সদস্যরা মেসেজে খাতা নিশ্চিত করেন। আপনি সক্রিয় নারী, সঞ্চয় আর নিশ্চিতকরণ দেখেন, কখনো নাম নয়।',
+       ptNgoD:'আপনার সঞ্চয় দলগুলো আপনার কর্মসূচি কোড দিয়ে যোগ দেয়। প্রত্যেক সদস্য নিজের হিসাব নিশ্চিত করেন (SMS সেবা যুক্ত হলে মেসেজে, তার আগে অ্যাপে)। আপনি সক্রিয় নারী, সঞ্চয় আর নিশ্চিতকরণ দেখেন, কখনো নাম নয়।',
        ptLegalD:'নারী যে কোড দেন, তা দিয়ে প্রমাণ বা দাবির ফাইল খুলুন: প্রতিটির সই-করা রসিদ আছে। সবসময় বিনামূল্যে।',
        ptPerCheck:'প্রতি যাচাই {p}', ptPerWoman:'প্রতি সক্রিয় নারী প্রতি মাসে {p}', ptFree:'বিনামূল্যে', ptDiv:'প্রতিটি যাচাইয়ের ফি-র {n}% প্রমাণ-লভ্যাংশ হিসেবে তাঁর সঞ্চয় দলে যায়।', ptPilot:'পাইলট: প্রথম ৩ মাস বিনামূল্যে (৩০০ নারী ও ৫০টি যাচাই পর্যন্ত)।',
        ptWomen:'নারীরা কিছুই দেন না।', ptJoin:'আপনার প্রতিষ্ঠান যুক্ত করুন', ptName:'প্রতিষ্ঠানের নাম', ptEmail:'ইমেইল (ইচ্ছা হলে)', ptKind:'আমরা', ptGo:'যুক্ত হোন',
@@ -2929,7 +2941,7 @@ const PT_T = {
        i_pt:'ঋণদাতা, এনজিও, আইনি সহায়তার জন্য', i_ptD:'দাম, যুক্ত হওয়া, পাসপোর্ট যাচাই আর চালান'},
   sw: {ptH:'HerEvo kwa washirika', ptSub:'Wakopeshaji, NGO na msaada wa kisheria wanafanya kazi na wanawake kupitia HerEvo. Wanawake hawalipi: washirika hulipa kwa matumizi.', ptLender:'Wakopeshaji', ptNgo:'NGO na programu', ptLegal:'Msaada wa kisheria',
        ptLenderD:'Kagua pasipoti ya mkopo ya mwanamke kwa nambari anayokupa: alama iliyosainiwa na kuelezwa, iliyothibitishwa na wengine kwa simu zao. Bila kutembelea.',
-       ptNgoD:'Vikundi vyako vinajiunga kwa nambari ya programu yako. Wanachama wanathibitisha vitabu kwa ujumbe. Unaona wanawake hai, akiba na uthibitisho, si majina.',
+       ptNgoD:'Vikundi vyako vinajiunga kwa nambari ya programu yako. Kila mwanachama anathibitisha mstari wake (kwa ujumbe huduma ya SMS ikiunganishwa; kwenye programu hadi hapo). Unaona wanawake hai, akiba na uthibitisho, si majina.',
        ptLegalD:'Fungua faili ya ushahidi au dai kwa nambari anayokupa: kila kitu kina risiti iliyosainiwa. Bure daima.',
        ptPerCheck:'{p} kwa ukaguzi', ptPerWoman:'{p} kwa mwanamke hai kwa mwezi', ptFree:'Bure', ptDiv:'{n}% ya kila ada ya ukaguzi inarudi kwa kikundi chake kama gawio la uthibitisho.', ptPilot:'Majaribio: miezi 3 ya kwanza bure (hadi wanawake 300 na ukaguzi 50).',
        ptWomen:'Wanawake hawalipi chochote.', ptJoin:'Sajili shirika lako', ptName:'Jina la shirika', ptEmail:'Barua pepe (si lazima)', ptKind:'Sisi ni', ptGo:'Jisajili',
@@ -2942,7 +2954,7 @@ const PT_T = {
        i_pt:'Kwa wakopeshaji, NGO, msaada wa kisheria', i_ptD:'Bei, usajili, ukaguzi na ankara'},
   es: {ptH:'HerEvo para socios', ptSub:'Financieras, ONG y ayuda legal trabajan con mujeres a través de HerEvo. Las mujeres nunca pagan: pagan los socios, según el uso.', ptLender:'Financieras', ptNgo:'ONG y programas', ptLegal:'Ayuda legal',
        ptLenderD:'Consulte el pasaporte de crédito de una mujer con el código que ella le da: un puntaje firmado y explicado, confirmado por otras personas desde su teléfono. Sin visita de campo.',
-       ptNgoD:'Sus grupos se unen con el código de su programa. Las socias confirman los libros por mensaje. Usted ve mujeres activas, ahorros y confirmaciones, nunca nombres.',
+       ptNgoD:'Sus grupos se unen con el código de su programa. Cada socia confirma su propia línea (por mensaje cuando se conecte un servicio SMS; en la app mientras tanto). Usted ve mujeres activas, ahorros y confirmaciones, nunca nombres.',
        ptLegalD:'Abra un archivo de pruebas o de reclamo con el código que ella le da: cada elemento tiene un recibo firmado. Siempre gratis.',
        ptPerCheck:'{p} por consulta', ptPerWoman:'{p} por mujer activa al mes', ptFree:'Gratis', ptDiv:'El {n}% de cada consulta vuelve a su grupo de ahorro como dividendo de prueba.', ptPilot:'Piloto: los primeros 3 meses gratis (hasta 300 mujeres y 50 consultas).',
        ptWomen:'Las mujeres no pagan nada.', ptJoin:'Registre su organización', ptName:'Nombre de la organización', ptEmail:'Correo (opcional)', ptKind:'Somos', ptGo:'Registrarse',
@@ -3082,21 +3094,69 @@ function PhoneSim(){
   if (num.value) show();
   return root;
 }
-// "Did this help?": one tap, sent with no words and no name; each answer can be rated once on this phone.
-function rateRow(m){
+// Feedback under every answer: thumbs up, or thumbs down with a reason and an optional note. Sent with no session
+// and no name; the server blanks phone numbers and e-mail addresses in the note. One rating per answer on this phone.
+const FB2 = {
+  en: {fbQ2:'Was this helpful?', fbUp:'Helpful', fbDown:'Not helpful', fbWhy:'What went wrong?', fbR_wrong:'Wrong information', fbR_not_helpful:'Did not help me',
+       fbR_repeats:'Repeats itself', fbR_not_understood:'Did not understand me', fbR_too_long:'Too long', fbR_app_problem:'Something did not work', fbR_other:'Something else',
+       fbNote:'Tell us more (optional)', fbNoteGood:'What do you like? (optional)', fbNoteHint:'Please don’t write names or phone numbers.', fbSend:'Send',
+       fbThanks2:'Thank you. The HerEvo team reads every note.', fbAppH:'Send feedback', fbAppSub:'Tell the HerEvo team what works and what doesn’t.',
+       fbAppGood:'I like something', fbAppBad:'Something is wrong'},
+  bn: {fbQ2:'এটা কি কাজে লেগেছে?', fbUp:'কাজে লেগেছে', fbDown:'কাজে লাগেনি', fbWhy:'কী সমস্যা হয়েছে?', fbR_wrong:'ভুল তথ্য', fbR_not_helpful:'সাহায্য হয়নি',
+       fbR_repeats:'একই কথা বারবার', fbR_not_understood:'আমার কথা বোঝেনি', fbR_too_long:'বেশি লম্বা', fbR_app_problem:'কিছু কাজ করেনি', fbR_other:'অন্য কিছু',
+       fbNote:'আরও বলুন (ইচ্ছা হলে)', fbNoteGood:'কী ভালো লেগেছে? (ইচ্ছা হলে)', fbNoteHint:'দয়া করে নাম বা ফোন নম্বর লিখবেন না।', fbSend:'পাঠান',
+       fbThanks2:'ধন্যবাদ। HerEvo দল প্রতিটি মতামত পড়ে।', fbAppH:'মতামত পাঠান', fbAppSub:'কী ভালো কাজ করছে আর কী করছে না, HerEvo দলকে জানান।',
+       fbAppGood:'কিছু ভালো লেগেছে', fbAppBad:'কিছু ঠিক নেই'},
+  sw: {fbQ2:'Je, hili limesaidia?', fbUp:'Imesaidia', fbDown:'Haijasaidia', fbWhy:'Nini kilienda vibaya?', fbR_wrong:'Taarifa si sahihi', fbR_not_helpful:'Haikunisaidia',
+       fbR_repeats:'Inarudia', fbR_not_understood:'Haikunielewa', fbR_too_long:'Ndefu sana', fbR_app_problem:'Kitu hakikufanya kazi', fbR_other:'Kitu kingine',
+       fbNote:'Tuambie zaidi (hiari)', fbNoteGood:'Unapenda nini? (hiari)', fbNoteHint:'Tafadhali usiandike majina au namba za simu.', fbSend:'Tuma',
+       fbThanks2:'Asante. Timu ya HerEvo inasoma kila ujumbe.', fbAppH:'Tuma maoni', fbAppSub:'Iambie timu ya HerEvo kinachofanya kazi na kisichofanya.',
+       fbAppGood:'Napenda kitu', fbAppBad:'Kuna tatizo'},
+  es: {fbQ2:'¿Le sirvió esto?', fbUp:'Me sirvió', fbDown:'No me sirvió', fbWhy:'¿Qué salió mal?', fbR_wrong:'Información equivocada', fbR_not_helpful:'No me ayudó',
+       fbR_repeats:'Se repite', fbR_not_understood:'No me entendió', fbR_too_long:'Demasiado largo', fbR_app_problem:'Algo no funcionó', fbR_other:'Otra cosa',
+       fbNote:'Cuéntenos más (opcional)', fbNoteGood:'¿Qué le gusta? (opcional)', fbNoteHint:'Por favor no escriba nombres ni números de teléfono.', fbSend:'Enviar',
+       fbThanks2:'Gracias. El equipo de HerEvo lee cada comentario.', fbAppH:'Enviar comentarios', fbAppSub:'Cuéntele al equipo de HerEvo qué funciona y qué no.',
+       fbAppGood:'Algo me gusta', fbAppBad:'Algo está mal'},
+};
+for (const k of Object.keys(FB2)) Object.assign(T[k], FB2[k]);
+function postFeedback(place, helpful, reason, note, answer, meta){
+  meta = meta || {};
+  return api('/v1/feedback', {session_id:S.sid, helpful, place, reason: reason || null, note: note || null, answer: (answer || '').slice(0, 2000) || null,
+    intent: meta.intent || null, answered_by: meta.by || null, country:S.country, lang:S.lang}).catch(() => {});
+}
+function reasonForm(reasons, placeholder, onSend){
+  let pick = null;
+  const chips = reasons.length ? h('div', {class:'fbchips'}, reasons.map((r) => { const b = h('button', {type:'button', class:'fbchip', 'aria-pressed':'false',
+    onclick: () => { pick = r; chips.querySelectorAll('.fbchip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }}, t('fbR_' + r)); return b; })) : null;
+  const note = h('textarea', {class:'fbnote', rows:'2', maxlength:'500', placeholder: t(placeholder || 'fbNote')});
+  return h('div', {class:'fbform'}, reasons.length ? h('b', null, t('fbWhy')) : null, chips, note, h('small', {class:'fbhint'}, t('fbNoteHint')),
+    h('button', {type:'button', class:'btn fbsend', onclick: () => onSend(pick, note.value.trim())}, icon('send'), t('fbSend')));
+}
+function feedbackBar(place, answer, meta){
+  const key = voiceKey('fb', place + '|' + (answer || ''));
+  if (store.get('fbvoted', []).includes(key)) return null;
+  const row = h('div', {class:'fb'});
+  const done = () => { store.set('fbvoted', [key, ...store.get('fbvoted', [])].slice(0, 300)); fill(row, h('span', {class:'fbdone'}, icon('check'), t('fbThanks2'))); };
+  const up = h('button', {type:'button', class:'mini fbi', 'aria-label': t('fbUp'), title: t('fbUp'), onclick: () => { postFeedback(place, true, null, null, answer, meta); done(); }}, icon('thumbUp'));
+  const down = h('button', {type:'button', class:'mini fbi', 'aria-label': t('fbDown'), title: t('fbDown'), onclick: () =>
+    fill(row, reasonForm(['wrong', 'not_helpful', 'not_understood', 'repeats', 'too_long', 'other'], 'fbNote', (reason, note) => {
+      postFeedback(place, false, reason || (note ? 'other' : 'not_helpful'), note, answer, meta); done(); }))}, icon('thumbDown'));
+  fill(row, h('span', {class:'fbq'}, t('fbQ2')), up, down);
+  return row;
+}
+function rateRow(m){  // the chat's answers (not the helper's own words, not the fixed safety message)
   const x = m.extra || {};
   if (!x.by || x.by === 'safety_rule' || x.by === 'helper_relay') return null;
-  const key = voiceKey('fb', m.text || '');
-  const voted = store.get('fbvoted', []);
-  if (voted.includes(key)) return null;
-  const row = h('div', {class:'fb'}, h('span', null, t('fbQ')));
-  const vote = (helpful) => {
-    api('/v1/feedback', {session_id:S.sid, helpful, intent:x.intent || null, answered_by:x.by || null, country:S.country, lang:S.lang}).catch(() => {});
-    store.set('fbvoted', [key, ...voted].slice(0, 300));
-    fill(row, h('span', null, t('fbThanks')));
-  };
-  row.append(h('button', {type:'button', class:'mini fbb', onclick: () => vote(true)}, t('fbYes')), h('button', {type:'button', class:'mini fbb', onclick: () => vote(false)}, t('fbNo')));
-  return row;
+  return feedbackBar('chat', m.text || '', {intent: x.intent, by: x.by});
+}
+function openFeedback(){
+  const body = h('div');
+  const close = sheet(h('h2', null, t('fbAppH')), h('p', {class:'sub'}, t('fbAppSub')), body);
+  const finish = () => { fill(body, h('p', {class:'fbdone'}, icon('check'), t('fbThanks2'))); setTimeout(close, 1800); };
+  fill(body, h('div', {class:'fbapp'},
+    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm([], 'fbNoteGood', (r, note) => { postFeedback('app', true, null, note, null); finish(); }))}, icon('thumbUp'), t('fbAppGood')),
+    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm(['app_problem', 'wrong', 'not_understood', 'repeats', 'other'], 'fbNote', (r, note) => {
+      postFeedback('app', false, r || (note ? 'other' : 'app_problem'), note, null); finish(); }))}, icon('thumbDown'), t('fbAppBad'))));
 }
 const READINESS_T = {
   en: {locationPick:'Where you are', locationUse:'This sets local help. You can choose a different case country in chat.',
@@ -3500,7 +3560,7 @@ function Ask(topic){
       const b = listenBtn(say);
       fill(card, h('p', {class:'q'}, '“' + text + '”'), h('div', {class:'a'}, h('p', null, r.reply), b),
         (r.steps || []).length ? h('ol', {class:'steps'}, r.steps.map((x) => h('li', null, x))) : null,
-        r.helper_alerted ? h('div', {class:'flag danger'}, icon('alert'), h('span', null, t('talkHelp'))) : null);
+        r.answered_by && r.answered_by !== 'safety_rule' && !r.helper_alerted ? feedbackBar('ask', r.reply, {intent:r.intent, by:r.answered_by}) : null);
       set('speaking', t('askTap')); speak(say, b, () => set('idle', t('askTap')));
     }catch(e){ card.remove(); set('idle', t('askTap')); }
   }
@@ -3514,7 +3574,7 @@ function Ask(topic){
   const typed = h('input', {type:'text', class:'asktype', placeholder: t('ph'), 'aria-label': t('ph'), enterkeyhint:'send'});
   const typeForm = h('form', {class:'askform', onsubmit: (e) => { e.preventDefault(); const x = typed.value.trim(); if (x.length > 1){ typed.value = ''; ask(x); } }},
     typed, h('button', {class:'cbtn send2', type:'submit', 'aria-label': t('recSend')}, icon('send')));
-  fill(root, h('h1', {class:'title', style:'text-align:center'}, t('askH')[tp]), h('p', {class:'sub', style:'text-align:center'}, t('askSub')),
+  fill(root, h('h1', {class:'title', style:'text-align:center'}, TOPIC_EX[topic] ? t('askH')[tp] : t('nAskH')), h('p', {class:'sub', style:'text-align:center'}, t('askSub')),
     h('div', {class:'hero'}, mic, state, h('div', {class:'tries'}, ex.map((x) => h('button', {type:'button', onclick: () => ask(x)}, icon('speaker'), x))), typeForm), answers);
   return root;
 }
@@ -3552,7 +3612,8 @@ function Money(){
         speak(line); set('idle', t('moneyTap')); load(); return;
       }
       const r = await api('/v1/ask', {session_id:S.sid, text, country:S.country, lang:S.lang}, 60000);
-      said.prepend(h('div', {class:'answer'}, h('p', {class:'q'}, '“' + text + '”'), h('div', {class:'a'}, h('p', null, r.sale ? '✓ ' + t('moneySaved') + '. ' + r.reply : r.reply))));
+      said.prepend(h('div', {class:'answer'}, h('p', {class:'q'}, '“' + text + '”'), h('div', {class:'a'}, h('p', null, r.sale ? '✓ ' + t('moneySaved') + '. ' + r.reply : r.reply)),
+        r.sale ? null : feedbackBar('ask', r.reply, {intent:r.intent, by:r.answered_by})));
       speak(r.reply); set('idle', t('moneyTap')); load();
     }catch(e){ set('idle', t('moneyTap')); }
   }
@@ -3650,7 +3711,7 @@ async function drawMap(box, by){
 
 /* ============================================================== business model (for judges, partners, investors) */
 const BIZ = {
-  vision:'HerEvo starts with the women software ignores: one voice-first AI for her land, harvest, money, health and safety, on any phone, even offline. The same layer then grows into access infrastructure for everyone apps leave out: smallholder farmers, micro-businesses, households and the organizations that serve them.',
+  vision:'HerEvo starts with the women software ignores: one voice-first AI for her land, harvest, money, health and safety, by voice, with key tools that keep working offline. The same layer then grows into access infrastructure for everyone apps leave out: smallholder farmers, micro-businesses, households and the organizations that serve them.',
   stats:[['Free','core workflow for participants'], ['4','interface languages: Bangla, English, Kiswahili, Español'], ['3','demo country packs: Bangladesh, Kenya, Mexico'], ['2–3','savings groups proposed for a Bangladesh pilot']],
   barriers:[['Literacy','Voice first: a big mic, spoken answers, pictures, recorded voice, typing optional'], ['Language','Bangla, Swahili, Spanish and English; laws and offices checked per country'], ['Connectivity','Offline tier: share calculator and saved answers work with no signal; the app installs from the browser'], ['Fragmentation','One system for land, harvest, money, health, safety and rights, instead of five apps'], ['Trust','Checked facts only for laws, fees and numbers; human helpers for danger; sources and saved answers when the AI is down'], ['Affordability','Free for her; paid by the institutions whose programs she makes work']],
   engines:[['Women','Free','Core tools always free','Never charge the woman; never sell her data'], ['Lenders: MFIs, banks, mobile lenders','Credit passport check (built)','{check} per check; {div}% of each fee goes back to her savings group','Will a lender accept a member-confirmed passport in place of a field visit?'], ['NGOs and savings-group programmes','Programme licence (built)','{woman} per active woman per month; {pilot}','Will an NGO pay after the free pilot?'], ['Legal aid','Evidence and claim files (built)','Free: a file she chooses to share costs the lawyer nothing','Does a sealed file shorten case preparation?'], ['Government and donor programs','Later: district deployments','Annual contract per district, tied to outcomes (land records updated, dower recovered, women served)','Can procurement cycles support the margin?'], ['Agri cooperatives and input firms','Later: farmer advisory licence','Per member per year for local-language farm guidance','Does it change yields or input waste?'], ['Telecom operators','Later: distribution partnership','Zero-rated access, revenue share on bundles','Does it raise retention in rural segments?'], ['Software builders','Later: API and licensing','Per call for Bangla/Swahili voice, Paper Lens and the rights engine','Is the capability worth embedding?']],
@@ -3878,6 +3939,7 @@ function Lens(){
       nextLinks.length ? h('div', {class:'next'}, nextLinks) : null,
       res.source !== 'unavailable' && !sample ? khataBtn(() => ({entries:[{kind:'paper', title:(res.title || res.doc_type || t('lensH')).slice(0, 150) + (v === 'do_not_sign' ? ' · ' + t('v_do_not_sign') : ''), source:'paper'}],
         coming:(res.dates || []).filter((d) => d.date && d.date >= new Date().toISOString().slice(0, 10)).slice(0, 3).map((d) => ({what:String(d.what).slice(0, 190), due_at:d.date + 'T09:00:00', kind:'office'}))})) : null,
+      res.source === 'ai' && !sample ? feedbackBar('tool', res.summary || '', {intent:'lens', by:'ai'}) : null,
       h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: () => intro()}, icon('camera'), t('again')),
       h('p', {class:'fine'}, icon('lock'), t('privacy')));
     if (res.source !== 'unavailable'){ const papers = store.get('papers', []); papers.unshift({at: Date.now(), title: res.title || res.doc_type, verdict: v, summary: res.summary, facts: (res.facts || []).map((f) => ({label:f.label, value:f.value})), dates: res.dates || [], sample: sample ? sample.id : null}); store.set('papers', papers.slice(0, 20)); }
@@ -4081,7 +4143,8 @@ function session(s){
         h('div', {class:'ch'}, h('span', {class:'ring', style:`--v:${r.score}`}, h('b', null, num(r.score))), t('coach'), r.source === 'saved' ? h('span', {style:'margin-left:auto;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted)'}, t('offlinePractice')) : null),
         r.good ? h('p', null, r.good) : null,
         r.try_saying && !r.done ? h('div', {class:'try'}, h('q', null, r.try_saying), tryB) : null,
-        r.law ? h('div', {class:'law'}, icon('scale'), h('span', null, r.law)) : null));
+        r.law ? h('div', {class:'law'}, icon('scale'), h('span', null, r.law)) : null,
+        r.done ? feedbackBar('tool', r.good || '', {intent:'rehearse', by:r.source || 'ai'}) : null));
       if (r.reply){ history.push({who:'them', text:r.reply}); const b = them(r.reply); if (S.voice) speak(r.reply, null, null, s.voice || 'man'); b.scrollIntoView({behavior:'smooth', block:'end'}); }
       if (r.done){
         over = true; composer.remove(); finishB.remove();
@@ -4142,7 +4205,8 @@ function Counter(arg){
         r.truth ? h('div', {class:'truth'}, icon('check'), h('span', null, r.truth)) : null,
         r.ask_for ? h('span', {class:'askfor'}, t('askFor') + ': ' + r.ask_for) : null,
         r.red_flag ? warnOthers(place, heard, (sum) => drawRadar(radarBox, sum)) : null,
-        r.red_flag ? khataBtn(() => ({entries:[{kind:'bribe_ask', title:heard.slice(0, 150), place:(placesRow.querySelector('[aria-pressed=true]') || {}).textContent || place, source:'office'}]})) : null);
+        r.red_flag ? khataBtn(() => ({entries:[{kind:'bribe_ask', title:heard.slice(0, 150), place:(placesRow.querySelector('[aria-pressed=true]') || {}).textContent || place, source:'office'}]})) : null,
+        feedbackBar('tool', r.whisper, {intent:'counter', by:r.source || 'ai'}));
       if (!r.red_flag && live) card.classList.add('calm');
       if (S.voice && (!live || r.red_flag)) speak(r.whisper, sayB);
       drawLive();
@@ -4187,7 +4251,7 @@ async function makeMinutes(place, lines){
       m.warnings.length ? [h('h2', {class:'section'}, t('warningsH')), h('div', {class:'flags'}, m.warnings.map((w) => h('div', {class:'flag danger'}, icon('alert'), h('span', null, w))))] : null,
       m.next.length ? [h('h2', {class:'section'}, t('nextH')), h('ol', {class:'steps'}, m.next.map((x) => h('li', null, x)))] : null,
       h('h2', {class:'section'}, t('heardLines')), h('ul', {style:'margin:0;padding-left:20px;color:var(--muted);font-size:14.5px'}, lines.map((x) => h('li', null, x))),
-      h('p', {class:'fine', style:'color:var(--good);font-weight:600'}, icon('check'), t('savedToFile')),
+      h('p', {class:'fine', style:'color:var(--good-fg,var(--good));font-weight:600'}, icon('check'), t('savedToFile')),
       h('a', {class:'filebtn', href:'#file'}, icon('book'), t('fileT')));
   }catch(e){ close(); }
 }
@@ -4200,7 +4264,7 @@ function warnOthers(place, heard, onDone){
     const kinds = h('div', {class:'kinds'}, ['bribe', 'pressure', 'false_rule', 'land_grab', 'dowry', 'other'].map((k) => h('button', {type:'button', 'aria-pressed': String(k === kind), onclick: (e) => { kind = k; [...kinds.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); }}, t('kinds')[k])));
     fill(box, h('div', {class:'warn-others'}, h('b', null, t('warnH')), kinds, area,
       h('button', {class:'btn', type:'button', onclick: async () => {
-        try{ const r = await api('/v1/radar', {session_id:S.sid, country:S.country, area: area.value.trim() || null, place, kind}, 20000); fill(box, h('p', {class:'fine', style:'color:var(--good);font-weight:600'}, icon('check'), t('warnThanks'))); onDone && onDone(r); }catch(e){}
+        try{ const r = await api('/v1/radar', {session_id:S.sid, country:S.country, area: area.value.trim() || null, place, kind}, 20000); fill(box, h('p', {class:'fine', style:'color:var(--good-fg,var(--good));font-weight:600'}, icon('check'), t('warnThanks'))); onDone && onDone(r); }catch(e){}
       }}, icon('alert'), t('warnSend'))));
   };
   fill(box, h('button', {class:'warnbtn', type:'button', onclick: open}, icon('alert'), t('warnOthers')));
@@ -4910,7 +4974,7 @@ const BT = {
     safetyH:'Safety', safetySub:'If you are in danger now, call first.', safeDiary:'Private diary', safeOffice:'Help at an office', safeHelper:'Talk to a trained helper',
     profileH:'Profile', langL:'Language', voiceL:'Read answers aloud', accountL:'Account', forTeams:'For teams and partners',
     portalH:'Expert & Partner Portal', portalSub:'Cases raised in group meetings, for lawyers, legal aid and trained helpers.', pOpen:'Open cases', pUnassigned:'Not assigned', pDue:'Due this week', pResp:'Median first response', pResolved:'Resolved this month', hoursL:'hours', allL:'All', assignedTo:'Handled by', nextDate:'Next appointment', addNote:'Add a note', saveL:'Save', assignPh:'e.g. Legal aid lawyer', notePh:'What happened, what is next', openedL:'Opened', noPortal:'No cases yet. Cases appear here when problems are raised in group meetings.',
-    cmdH:'Command Center', cmdSub:'HerEvo at a glance: health, AI, knowledge and impact. Numbers only, no personal data.', cHealth:'System health', allOk:'All systems working', testMode:'Test mode: made-up data only', cAI:'AI operations', readyL:'ready', restingL:'resting', answers30:'Answers (30 days)', fallback30:'Saved answers used', medianL:'Median answer time', p90L:'9 in 10 answered within', cPacks:'Knowledge packs', entriesL:'checked entries', needsReview:'Needs lawyer review', reviewedL:'Reviewed', cImpact:'Impact (30 days)', womenL:'Women', helpersL:'Helper cases', salesL:'Sales recorded', warnL:'Warnings', cCircle:'Groups and goals', goalsL:'Goals', goalsDoneL:'Goals reached', accountsL:'Accounts', groupsL:'Groups', meetingsL:'Meetings (30 days)', cPrivacy:'Privacy', pr1:'No phone numbers stored', pr2:'PINs hashed (PBKDF2-SHA256)', pr3:'Warning map names an area only after 3 reports', pr4:'Free AI used for made-up data only', liveC:'Countries live', secs:'s',
+    cmdH:'Command Center', cmdSub:'HerEvo at a glance: health, AI, knowledge and impact. Numbers only, no personal data.', cHealth:'System health', allOk:'All systems working', testMode:'Test mode: made-up data only', cAI:'AI operations', readyL:'ready', restingL:'resting', answers30:'Answers (30 days)', fallback30:'Saved answers used', medianL:'Median answer time', p90L:'9 in 10 answered within', cPacks:'Knowledge packs', entriesL:'checked entries', needsReview:'Needs lawyer review', reviewedL:'Reviewed', cImpact:'Impact (30 days)', womenL:'Women', helpersL:'Helper cases', salesL:'Sales recorded', warnL:'Warnings', cCircle:'Groups and goals', goalsL:'Goals', goalsDoneL:'Goals reached', accountsL:'Accounts', groupsL:'Groups', meetingsL:'Meetings (30 days)', cPrivacy:'Privacy', pr1:'Phone numbers kept only encrypted', pr2:'PINs hashed (PBKDF2-SHA256)', pr3:'Warning map names an area only after 3 reports', pr4:'Free AI used for made-up data only', liveC:'Country packs (draft)', secs:'s',
   },
   bn: {
     welcomeBack:'আবার স্বাগতম', helloName:'আসসালামু আলাইকুম, {n}!', hello:'আসসালামু আলাইকুম!', achieve:'আজ আপনি কী করতে চান?',
@@ -4929,7 +4993,7 @@ const BT = {
     safetyH:'নিরাপত্তা', safetySub:'এখন বিপদে থাকলে আগে ফোন করুন।', safeDiary:'গোপন ডায়েরি', safeOffice:'অফিসে সাহায্য', safeHelper:'প্রশিক্ষিত সহায়তাকর্মীর সঙ্গে কথা',
     profileH:'প্রোফাইল', langL:'ভাষা', voiceL:'উত্তর শুনিয়ে দেবে', accountL:'অ্যাকাউন্ট', forTeams:'দল ও সহযোগীদের জন্য',
     portalH:'বিশেষজ্ঞ ও সহযোগী পোর্টাল', portalSub:'সমিতির সভায় ওঠা বিষয়, আইনজীবী, আইনি সহায়তা ও সহায়তাকর্মীদের জন্য।', pOpen:'খোলা বিষয়', pUnassigned:'দায়িত্ব দেওয়া হয়নি', pDue:'এ সপ্তাহে তারিখ', pResp:'প্রথম সাড়া (মাঝামাঝি)', pResolved:'এ মাসে সমাধান', hoursL:'ঘণ্টা', allL:'সব', assignedTo:'দায়িত্বে', nextDate:'পরের তারিখ', addNote:'নোট লিখুন', saveL:'সংরক্ষণ', assignPh:'যেমন: আইনি সহায়তার আইনজীবী', notePh:'কী হলো, এরপর কী', openedL:'খোলা হয়েছে', noPortal:'এখনো কোনো বিষয় নেই। সমিতির সভায় সমস্যা উঠলে এখানে আসবে।',
-    cmdH:'কমান্ড সেন্টার', cmdSub:'এক নজরে HerEvo: সিস্টেম, AI, জ্ঞানভাণ্ডার আর প্রভাব। শুধু সংখ্যা, কারও ব্যক্তিগত তথ্য নয়।', cHealth:'সিস্টেমের অবস্থা', allOk:'সব ঠিকমতো চলছে', testMode:'পরীক্ষামূলক: শুধু বানানো তথ্য', cAI:'AI কার্যক্রম', readyL:'প্রস্তুত', restingL:'বিশ্রামে', answers30:'উত্তর (৩০ দিন)', fallback30:'সংরক্ষিত উত্তর', medianL:'উত্তরের মাঝামাঝি সময়', p90L:'১০টির ৯টি উত্তর এর মধ্যে', cPacks:'জ্ঞানভাণ্ডার', entriesL:'যাচাই করা তথ্য', needsReview:'আইনজীবীর যাচাই বাকি', reviewedL:'যাচাই হয়েছে', cImpact:'প্রভাব (৩০ দিন)', womenL:'নারী', helpersL:'সহায়তাকর্মীর কাছে', salesL:'বিক্রি লেখা', warnL:'সতর্কবার্তা', cCircle:'দল ও লক্ষ্য', goalsL:'লক্ষ্য', goalsDoneL:'পূরণ হওয়া লক্ষ্য', accountsL:'অ্যাকাউন্ট', groupsL:'দল', meetingsL:'সভা (৩০ দিন)', cPrivacy:'গোপনীয়তা', pr1:'ফোন নম্বর রাখা হয় না', pr2:'গোপন সংখ্যা হ্যাশ করা (PBKDF2-SHA256)', pr3:'৩টি রিপোর্টের আগে কোনো এলাকার নাম দেখানো হয় না', pr4:'বিনামূল্যের AI শুধু বানানো তথ্যে', liveC:'চালু দেশ', secs:' সে.',
+    cmdH:'কমান্ড সেন্টার', cmdSub:'এক নজরে HerEvo: সিস্টেম, AI, জ্ঞানভাণ্ডার আর প্রভাব। শুধু সংখ্যা, কারও ব্যক্তিগত তথ্য নয়।', cHealth:'সিস্টেমের অবস্থা', allOk:'সব ঠিকমতো চলছে', testMode:'পরীক্ষামূলক: শুধু বানানো তথ্য', cAI:'AI কার্যক্রম', readyL:'প্রস্তুত', restingL:'বিশ্রামে', answers30:'উত্তর (৩০ দিন)', fallback30:'সংরক্ষিত উত্তর', medianL:'উত্তরের মাঝামাঝি সময়', p90L:'১০টির ৯টি উত্তর এর মধ্যে', cPacks:'জ্ঞানভাণ্ডার', entriesL:'যাচাই করা তথ্য', needsReview:'আইনজীবীর যাচাই বাকি', reviewedL:'যাচাই হয়েছে', cImpact:'প্রভাব (৩০ দিন)', womenL:'নারী', helpersL:'সহায়তাকর্মীর কাছে', salesL:'বিক্রি লেখা', warnL:'সতর্কবার্তা', cCircle:'দল ও লক্ষ্য', goalsL:'লক্ষ্য', goalsDoneL:'পূরণ হওয়া লক্ষ্য', accountsL:'অ্যাকাউন্ট', groupsL:'দল', meetingsL:'সভা (৩০ দিন)', cPrivacy:'গোপনীয়তা', pr1:'ফোন নম্বর শুধু এনক্রিপ্ট করে রাখা হয়', pr2:'গোপন সংখ্যা হ্যাশ করা (PBKDF2-SHA256)', pr3:'৩টি রিপোর্টের আগে কোনো এলাকার নাম দেখানো হয় না', pr4:'বিনামূল্যের AI শুধু বানানো তথ্যে', liveC:'দেশের প্যাক (খসড়া)', secs:' সে.',
   },
   sw: {
     welcomeBack:'KARIBU TENA', helloName:'Habari, {n}!', hello:'Habari!', achieve:'Ungependa kufanikisha nini leo?',
@@ -4948,7 +5012,7 @@ const BT = {
     safetyH:'Usalama', safetySub:'Ukiwa hatarini sasa, piga simu kwanza.', safeDiary:'Shajara ya siri', safeOffice:'Msaada ofisini', safeHelper:'Ongea na msaidizi aliyefunzwa',
     profileH:'Wasifu', langL:'Lugha', voiceL:'Majibu kwa sauti', accountL:'Akaunti', forTeams:'Kwa timu na washirika',
     portalH:'Lango la Wataalamu na Washirika', portalSub:'Kesi zilizotajwa mikutanoni mwa vikundi, kwa mawakili, msaada wa kisheria na wasaidizi.', pOpen:'Kesi wazi', pUnassigned:'Hazijapewa mtu', pDue:'Za wiki hii', pResp:'Jibu la kwanza (wastani)', pResolved:'Zilizotatuliwa mwezi huu', hoursL:'saa', allL:'Zote', assignedTo:'Anashughulikia', nextDate:'Miadi ijayo', addNote:'Ongeza maelezo', saveL:'Hifadhi', assignPh:'mfano: Wakili wa msaada wa kisheria', notePh:'Kilichotokea, kinachofuata', openedL:'Ilifunguliwa', noPortal:'Bado hakuna kesi. Kesi zitaonekana hapa matatizo yakitajwa mikutanoni.',
-    cmdH:'Kituo cha Amri', cmdSub:'HerEvo kwa mtazamo mmoja: mfumo, AI, maarifa na matokeo. Namba tu, hakuna data binafsi.', cHealth:'Hali ya mfumo', allOk:'Mifumo yote inafanya kazi', testMode:'Hali ya majaribio: data ya mfano tu', cAI:'Shughuli za AI', readyL:'tayari', restingL:'inapumzika', answers30:'Majibu (siku 30)', fallback30:'Majibu yaliyohifadhiwa', medianL:'Muda wa kawaida wa jibu', p90L:'Majibu 9 kati ya 10 ndani ya', cPacks:'Vifurushi vya maarifa', entriesL:'taarifa zilizohakikiwa', needsReview:'Inasubiri wakili', reviewedL:'Imehakikiwa', cImpact:'Matokeo (siku 30)', womenL:'Wanawake', helpersL:'Kesi za wasaidizi', salesL:'Mauzo yaliyoandikwa', warnL:'Tahadhari', cCircle:'Vikundi na malengo', goalsL:'Malengo', goalsDoneL:'Malengo yaliyofikiwa', accountsL:'Akaunti', groupsL:'Vikundi', meetingsL:'Mikutano (siku 30)', cPrivacy:'Faragha', pr1:'Hakuna namba za simu zinazohifadhiwa', pr2:'PIN zimefichwa (PBKDF2-SHA256)', pr3:'Ramani inataja eneo baada ya ripoti 3 tu', pr4:'AI ya bure kwa data ya mfano tu', liveC:'Nchi zilizo hai', secs:'s',
+    cmdH:'Kituo cha Amri', cmdSub:'HerEvo kwa mtazamo mmoja: mfumo, AI, maarifa na matokeo. Namba tu, hakuna data binafsi.', cHealth:'Hali ya mfumo', allOk:'Mifumo yote inafanya kazi', testMode:'Hali ya majaribio: data ya mfano tu', cAI:'Shughuli za AI', readyL:'tayari', restingL:'inapumzika', answers30:'Majibu (siku 30)', fallback30:'Majibu yaliyohifadhiwa', medianL:'Muda wa kawaida wa jibu', p90L:'Majibu 9 kati ya 10 ndani ya', cPacks:'Vifurushi vya maarifa', entriesL:'taarifa zilizohakikiwa', needsReview:'Inasubiri wakili', reviewedL:'Imehakikiwa', cImpact:'Matokeo (siku 30)', womenL:'Wanawake', helpersL:'Kesi za wasaidizi', salesL:'Mauzo yaliyoandikwa', warnL:'Tahadhari', cCircle:'Vikundi na malengo', goalsL:'Malengo', goalsDoneL:'Malengo yaliyofikiwa', accountsL:'Akaunti', groupsL:'Vikundi', meetingsL:'Mikutano (siku 30)', cPrivacy:'Faragha', pr1:'Namba za simu zinahifadhiwa zikiwa zimesimbwa tu', pr2:'PIN zimefichwa (PBKDF2-SHA256)', pr3:'Ramani inataja eneo baada ya ripoti 3 tu', pr4:'AI ya bure kwa data ya mfano tu', liveC:'Vifurushi vya nchi (rasimu)', secs:'s',
   },
   es: {
     welcomeBack:'BIENVENIDA DE NUEVO', helloName:'¡Hola, {n}!', hello:'¡Hola!', achieve:'¿Qué te gustaría lograr hoy?',
@@ -4967,7 +5031,7 @@ const BT = {
     safetyH:'Seguridad', safetySub:'Si estás en peligro ahora, llama primero.', safeDiary:'Diario privado', safeOffice:'Ayuda en una oficina', safeHelper:'Hablar con una acompañante capacitada',
     profileH:'Perfil', langL:'Idioma', voiceL:'Leer respuestas en voz alta', accountL:'Cuenta', forTeams:'Para equipos y aliados',
     portalH:'Portal de Expertas y Aliados', portalSub:'Casos planteados en reuniones de grupo, para abogadas, asesoría legal y acompañantes.', pOpen:'Casos abiertos', pUnassigned:'Sin asignar', pDue:'Con cita esta semana', pResp:'Primera respuesta (mediana)', pResolved:'Resueltos este mes', hoursL:'horas', allL:'Todos', assignedTo:'A cargo', nextDate:'Próxima cita', addNote:'Agregar nota', saveL:'Guardar', assignPh:'p. ej. Abogada de asesoría legal', notePh:'Qué pasó, qué sigue', openedL:'Abierto', noPortal:'Todavía no hay casos. Aparecen aquí cuando se plantea un problema en una reunión.',
-    cmdH:'Centro de Mando', cmdSub:'HerEvo de un vistazo: sistema, IA, conocimiento e impacto. Solo números, sin datos personales.', cHealth:'Estado del sistema', allOk:'Todo funciona', testMode:'Modo de prueba: solo datos inventados', cAI:'Operaciones de IA', readyL:'lista', restingL:'en pausa', answers30:'Respuestas (30 días)', fallback30:'Respuestas guardadas usadas', medianL:'Tiempo típico de respuesta', p90L:'9 de 10 respondidas en', cPacks:'Paquetes de conocimiento', entriesL:'datos verificados', needsReview:'Falta revisión legal', reviewedL:'Revisado', cImpact:'Impacto (30 días)', womenL:'Mujeres', helpersL:'Casos con acompañante', salesL:'Ventas anotadas', warnL:'Alertas', cCircle:'Grupos y metas', goalsL:'Metas', goalsDoneL:'Metas logradas', accountsL:'Cuentas', groupsL:'Grupos', meetingsL:'Reuniones (30 días)', cPrivacy:'Privacidad', pr1:'No se guardan números de teléfono', pr2:'PIN cifrados (PBKDF2-SHA256)', pr3:'El mapa nombra una zona solo tras 3 reportes', pr4:'IA gratuita solo con datos inventados', liveC:'Países activos', secs:' s',
+    cmdH:'Centro de Mando', cmdSub:'HerEvo de un vistazo: sistema, IA, conocimiento e impacto. Solo números, sin datos personales.', cHealth:'Estado del sistema', allOk:'Todo funciona', testMode:'Modo de prueba: solo datos inventados', cAI:'Operaciones de IA', readyL:'lista', restingL:'en pausa', answers30:'Respuestas (30 días)', fallback30:'Respuestas guardadas usadas', medianL:'Tiempo típico de respuesta', p90L:'9 de 10 respondidas en', cPacks:'Paquetes de conocimiento', entriesL:'datos verificados', needsReview:'Falta revisión legal', reviewedL:'Revisado', cImpact:'Impacto (30 días)', womenL:'Mujeres', helpersL:'Casos con acompañante', salesL:'Ventas anotadas', warnL:'Alertas', cCircle:'Grupos y metas', goalsL:'Metas', goalsDoneL:'Metas logradas', accountsL:'Cuentas', groupsL:'Grupos', meetingsL:'Reuniones (30 días)', cPrivacy:'Privacidad', pr1:'Los teléfonos se guardan solo cifrados', pr2:'PIN cifrados (PBKDF2-SHA256)', pr3:'El mapa nombra una zona solo tras 3 reportes', pr4:'IA gratuita solo con datos inventados', liveC:'Paquetes de país (borrador)', secs:' s',
   },
 };
 for (const k of Object.keys(BT)) Object.assign(T[k], BT[k]);
@@ -5045,11 +5109,12 @@ function HerHome(){
   goalMic(mic, null, (audio) => createGoal({audio, mime:'audio/wav'}, status));
   const typed = h('input', {type:'text', placeholder: t('goalPh'), 'aria-label': t('typeGoal'), onkeydown: (e) => { if (e.key === 'Enter' && typed.value.trim()){ createGoal({text: typed.value.trim()}, status); } }});
   const goalBox = h('section', {class:'goalcard'}, h('p', {class:'sub'}, t('loadingT')));
+  setTimeout(() => store.set('seenJourney', true), 3000);
   const sugBox = h('div', {class:'sugs'});
   const tile = (href, ic, c, title, desc) => h('a', {class:'jtile', href, style:`--c:${c}`}, h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, t(title)), h('small', null, t(desc))));
   fill(root,
     h('section', {class:'hhero'},
-      h('small', {class:'wb'}, t('welcomeBack')),
+      store.get('seenJourney', false) ? h('small', {class:'wb'}, t('welcomeBack')) : null,
       h('h1', null, name ? t('helloName').replace('{n}', name) : t('hello')),
       h('p', null, t('achieve')), mic,
       h('div', {class:'htype'}, h('small', null, t('ownLang') + ' · ' + t('typeGoal')), typed), status),
@@ -5227,12 +5292,16 @@ function Rights(){
 function Safety(){
   const cc = ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
   const nums = h('div', {class:'opps'});
-  fetch('/v1/contacts/' + cc).then((r) => r.json()).then((d) => fill(nums, (d.contacts || []).filter((c) => c.phone && (c.kind === 'emergency' || c.kind === 'helpline')).map((c) =>
-    h('a', {class:'sosbig', href:'tel:' + c.phone.split(' ')[0]}, icon('phone'), h('span', null, h('b', null, c.phone), h('small', null, c.name)))))).catch(() => {});
+  // The checked numbers from the country pack; the numbers built into the app if the server cannot be reached.
+  const builtIn = () => (HELP[cc] || HELP.BD).map(([n, label]) => ({phone:n, name: label[S.lang] || label.en}));
+  const draw = (list) => fill(nums, list.map((c) => h('a', {class:'sosbig', href:'tel:' + telNum(c.phone)}, icon('phone'), h('span', null, h('b', null, num(c.phone)), h('small', null, c.name)))));
+  draw(builtIn());
+  fetch('/v1/contacts/' + cc).then((r) => r.json()).then((d) => { const l = (d.contacts || []).filter((c) => c.phone && (c.kind === 'emergency' || c.kind === 'helpline')); if (l.length) draw(l); }).catch(() => {});
   const item = (href, ic, c, a) => h('a', {class:'jtile', href, style:`--c:${c}`}, h('span', {class:'ji'}, icon(ic)), h('span', null, h('b', null, a)));
   return h('div', {class:'circle narrow2'}, h('h1', {class:'ch1'}, t('safetyH')), h('p', {class:'sub'}, t('safetySub')), nums,
     h('div', {class:'jgrid'}, item('#witness', 'lock', 'var(--witness)', t('safeDiary')), item('#counter', 'ear', 'var(--counter)', t('safeOffice')),
-      item('#chat', 'heart', 'var(--shapla)', t('safeHelper'))));
+      item('#chat', 'heart', 'var(--shapla)', t('safeHelper'))),
+    h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: quickExit}, icon('exit'), t('exit')));
 }
 function Profile(){
   const row = (label, ...kids) => h('div', {class:'prow'}, h('b', null, label), h('div', null, ...kids));
@@ -5353,7 +5422,7 @@ const KT = {
     cSession:'Session', cTime:'Time', cMoment:'Moment', cLang:'Language', cEngine:'Engine', cTook:'Took', cResult:'Result', resAI:'AI answer', resSaved:'Checked saved answer', resFail:'Failed', noSessions:'No sessions yet. Start one above.', openCmd:'Open Command Center',
     tn_ask:'Ask HerEvo', tn_lens:'Paper Lens', tn_counter:'Office Whisper', tn_rehearse:'Rehearsal', tn_meeting:'Group Meeting', tn_plan:'Her path', tn_goal:'Goal plan', tn_statement:'Witness statement',
     footBuilt:'HerEvo · team Headless Chickens · International AI Builders Congress 2026',
-    gMoments:'Moments', gHer:'Her', gPartners:'Partners & system', nConsole:'Console', nCases:'Her cases', nAskH:'Ask HerEvo', nDiary:'Private diary', nShare:'Land share', nWorld:'Worldwide', nBiz:'Business model', tagline:'Rights AI',
+    gMoments:'Moments', gHer:'Her', gPartners:'Partners & system', nConsole:'Console', nCases:'Her cases', nAskH:'Ask HerEvo', nDiary:'Private diary', nShare:'Land share', nWorld:'Worldwide', nBiz:'Business model', tagline:'Let Her Bloom',
     mPaper:'PAPER', mOffice:'OFFICE', mMeet:'MEETING', mTalk:'PRACTISE',
     lc_paper:'Point at any paper. HerEvo reads it aloud and warns you before you sign.', lc_office:'At an office desk, tap and HerEvo listens. If they ask for extra money, it whispers the official fee.', lc_meet:'Put the phone in the middle of your group. HerEvo keeps the books.', lc_talk:'Practise the hard talk first. HerEvo plays the other person.',
     ls_paper:'“If you sign this, the land is gone for ever. Don’t sign.”', ls_office:'“Ask for the official fee list and a receipt. Pay nothing extra.”', ls_meet:'“Rina saved 50 · Nasrin repaid 200 · the fund is updated.”', ls_talk:'“The law gives me a share. I will not sign it away.”',
@@ -5378,7 +5447,7 @@ const KT = {
     cSession:'সেশন', cTime:'সময়', cMoment:'মুহূর্ত', cLang:'ভাষা', cEngine:'ইঞ্জিন', cTook:'সময় লেগেছে', cResult:'ফলাফল', resAI:'AI উত্তর', resSaved:'যাচাই করা সংরক্ষিত উত্তর', resFail:'ব্যর্থ', noSessions:'এখনো কোনো সেশন নেই। উপরে শুরু করুন।', openCmd:'কমান্ড সেন্টার খুলুন',
     tn_ask:'HerEvo-কে জিজ্ঞাসা', tn_lens:'কাগজ পড়া', tn_counter:'অফিসে কানে কানে', tn_rehearse:'কথার মহড়া', tn_meeting:'সমিতির সভা', tn_plan:'তাঁর পথ', tn_goal:'লক্ষ্যের পরিকল্পনা', tn_statement:'সাক্ষ্য বিবৃতি',
     footBuilt:'HerEvo · টিম Headless Chickens · International AI Builders Congress 2026',
-    gMoments:'মুহূর্ত', gHer:'তাঁর জন্য', gPartners:'সহযোগী ও সিস্টেম', nConsole:'কনসোল', nCases:'তাঁর বিষয়গুলো', nAskH:'HerEvo-কে জিজ্ঞাসা', nDiary:'গোপন ডায়েরি', nShare:'জমির ভাগ', nWorld:'বিশ্বজুড়ে', nBiz:'ব্যবসার মডেল', tagline:'অধিকার AI',
+    gMoments:'মুহূর্ত', gHer:'তাঁর জন্য', gPartners:'সহযোগী ও সিস্টেম', nConsole:'কনসোল', nCases:'তাঁর বিষয়গুলো', nAskH:'HerEvo-কে জিজ্ঞাসা', nDiary:'গোপন ডায়েরি', nShare:'জমির ভাগ', nWorld:'বিশ্বজুড়ে', nBiz:'ব্যবসার মডেল', tagline:'ফুটে উঠুক সে',
     mPaper:'কাগজ', mOffice:'অফিস', mMeet:'সভা', mTalk:'মহড়া',
     lc_paper:'যেকোনো কাগজের দিকে ধরুন। HerEvo পড়ে শোনাবে, সই করার আগে সাবধান করবে।', lc_office:'অফিসের ডেস্কে চাপ দিন, HerEvo শুনবে। বাড়তি টাকা চাইলে কানে কানে সরকারি ফি বলে দেবে।', lc_meet:'ফোনটা সমিতির মাঝখানে রাখুন। হিসাব HerEvo রাখবে।', lc_talk:'আগে কঠিন কথার মহড়া দিন। অন্যজনের ভূমিকায় HerEvo।',
     ls_paper:'“এতে সই করলে জমি চিরতরে চলে যাবে। সই করবেন না।”', ls_office:'“সরকারি ফির তালিকা আর রসিদ চান। বাড়তি কিছু দেবেন না।”', ls_meet:'“রিনা ৫০ জমা দিলেন · নাসরিন ২০০ কিস্তি দিলেন · তহবিল লেখা হলো।”', ls_talk:'“আইন আমাকে ভাগ দেয়। আমি তা লিখে দেব না।”',
@@ -5403,7 +5472,7 @@ const KT = {
     cSession:'Kipindi', cTime:'Saa', cMoment:'Wakati', cLang:'Lugha', cEngine:'Injini', cTook:'Muda', cResult:'Matokeo', resAI:'Jibu la AI', resSaved:'Jibu lililohifadhiwa', resFail:'Imeshindwa', noSessions:'Bado hakuna vipindi. Anza kimoja hapo juu.', openCmd:'Fungua Kituo cha Amri',
     tn_ask:'Uliza HerEvo', tn_lens:'Paper Lens', tn_counter:'Mnong’ono ofisini', tn_rehearse:'Mazoezi', tn_meeting:'Mkutano wa kikundi', tn_plan:'Njia yake', tn_goal:'Mpango wa lengo', tn_statement:'Taarifa ya ushahidi',
     footBuilt:'HerEvo · timu Headless Chickens · International AI Builders Congress 2026',
-    gMoments:'Nyakati', gHer:'Kwake', gPartners:'Washirika na mfumo', nConsole:'Dashibodi', nCases:'Kesi zake', nAskH:'Uliza HerEvo', nDiary:'Shajara ya siri', nShare:'Sehemu ya ardhi', nWorld:'Duniani', nBiz:'Mfumo wa biashara', tagline:'AI ya haki',
+    gMoments:'Nyakati', gHer:'Kwake', gPartners:'Washirika na mfumo', nConsole:'Dashibodi', nCases:'Kesi zake', nAskH:'Uliza HerEvo', nDiary:'Shajara ya siri', nShare:'Sehemu ya ardhi', nWorld:'Duniani', nBiz:'Mfumo wa biashara', tagline:'Mwache achanue',
     mPaper:'KARATASI', mOffice:'OFISI', mMeet:'MKUTANO', mTalk:'MAZOEZI',
     lc_paper:'Elekeza kwenye karatasi yoyote. HerEvo inaisoma na kukuonya kabla hujatia sahihi.', lc_office:'Ukiwa ofisini, bonyeza na HerEvo isikilize. Wakiomba pesa ya ziada, inakunong’oneza ada rasmi.', lc_meet:'Weka simu katikati ya kikundi chako. HerEvo itatunza hesabu.', lc_talk:'Fanya mazoezi ya mazungumzo magumu kwanza. HerEvo itacheza nafasi ya mwingine.',
     ls_paper:'“Ukitia sahihi hapa, ardhi imeenda milele. Usitie sahihi.”', ls_office:'“Omba orodha ya ada rasmi na risiti. Usilipe ziada.”', ls_meet:'“Akinyi ameweka 250 · Atieno amerejesha 1,000 · mfuko umeandikwa.”', ls_talk:'“Sheria inanipa sehemu. Sitaiandikia mtu.”',
@@ -5428,7 +5497,7 @@ const KT = {
     cSession:'Sesión', cTime:'Hora', cMoment:'Momento', cLang:'Idioma', cEngine:'Motor', cTook:'Tardó', cResult:'Resultado', resAI:'Respuesta de IA', resSaved:'Respuesta guardada verificada', resFail:'Falló', noSessions:'Aún no hay sesiones. Inicia una arriba.', openCmd:'Abrir Centro de Mando',
     tn_ask:'Preguntar a HerEvo', tn_lens:'Lector de Papeles', tn_counter:'Susurro en oficina', tn_rehearse:'Ensayo', tn_meeting:'Reunión del grupo', tn_plan:'Su camino', tn_goal:'Plan de meta', tn_statement:'Declaración',
     footBuilt:'HerEvo · equipo Headless Chickens · International AI Builders Congress 2026',
-    gMoments:'Momentos', gHer:'Para ella', gPartners:'Aliados y sistema', nConsole:'Consola', nCases:'Sus casos', nAskH:'Preguntar a HerEvo', nDiary:'Diario privado', nShare:'Parte de la tierra', nWorld:'En el mundo', nBiz:'Modelo de negocio', tagline:'IA de derechos',
+    gMoments:'Momentos', gHer:'Para ella', gPartners:'Aliados y sistema', nConsole:'Consola', nCases:'Sus casos', nAskH:'Preguntar a HerEvo', nDiary:'Diario privado', nShare:'Parte de la tierra', nWorld:'En el mundo', nBiz:'Modelo de negocio', tagline:'Déjala florecer',
     mPaper:'PAPEL', mOffice:'OFICINA', mMeet:'REUNIÓN', mTalk:'ENSAYO',
     lc_paper:'Apunta a cualquier papel. HerEvo te lo lee y te avisa antes de firmar.', lc_office:'En la ventanilla, toca y HerEvo escucha. Si piden dinero de más, te susurra la tarifa oficial.', lc_meet:'Pon el teléfono en medio de tu grupo. HerEvo lleva las cuentas.', lc_talk:'Ensaya primero la conversación difícil. HerEvo hace de la otra persona.',
     ls_paper:'“Si firmas esto, la tierra se va para siempre. No firmes.”', ls_office:'“Pide la lista de tarifas oficiales y un recibo. No pagues de más.”', ls_meet:'“Lucía ahorró 50 · Rosa abonó 200 · el fondo quedó anotado.”', ls_talk:'“La ley me da una parte. No la voy a firmar.”',
@@ -5691,7 +5760,7 @@ function groupCard(box){
     const w = (b.credit && b.credit.weeks) || 0, on = (b.credit && b.credit.on_time) || 0;
     fill(box, h('a', {class:'kmini grp', href:'#group/' + g.id}, h('small', null, t('grpK')), h('b', null, cMoney(b.totals.fund, g.country)), h('span', null, g.name + (g.place ? ' · ' + g.place : '')),
       h('span', null, t('grpWeeks').replace('{w}', cNum(w))), h('span', {class:'k-credit'}, [...Array(Math.min(w, 16))].map((_, i) => h('i', {class: i < Math.round(on * Math.min(w, 16) / Math.max(w, 1)) ? '' : 'k-no'}))),
-      h('span', {style:'font-weight:800;color:var(--good)'}, t('grpOpen'))));
+      h('span', {style:'font-weight:800;color:var(--good-fg,var(--good))'}, t('grpOpen'))));
   }).catch(none);
 }
 
@@ -5740,7 +5809,7 @@ function Console(){
       h('div', {class:'kstage'}, tabs, screen, h('div', {class:'kfoot2'}, pipe, tryBtn))),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('caseK')), h('h2', null, t('caseH')), h('p', null, t('caseSub')))),
     h('section', {class:'kcase'}, caseBox, h('div', {class:'kside'}, grpBox,
-      h('a', {class:'kmini champ', href:'#champion'}, h('small', null, t('chK')), h('b', null, t('chT')), h('span', null, t('chD')), h('span', {style:'font-weight:800;color:var(--rehearse)'}, t('chOpen'))))),
+      h('a', {class:'kmini champ', href:'#champion'}, h('small', null, t('chK')), h('b', null, t('chT')), h('span', null, t('chD')), h('span', {style:'font-weight:800;color:var(--rehearse-fg,var(--rehearse))'}, t('chOpen'))))),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('healthK')), h('h2', null, t('hH')), h('p', null, t('hSub')))),
     healthTiles(),
     h('div', {class:'ksec'}, h('div', null, h('span', {class:'kmono'}, t('newK')), h('h2', null, t('newH')), h('p', null, t('newSub')))),
@@ -5909,9 +5978,15 @@ async function healthData(){
   return healthCache[key];
 }
 const telNum = (p) => p.replace(/[^+\d]/g, '');
+// A helpline's name short enough for a chip: cut at a comma or bracket, then at a whole word.
+function shortName(n){
+  const words = n.split(/[,(·:]/)[0].trim().split(/\s+/); let out = '';
+  for (const w of words){ if ((out + ' ' + w).trim().length > 20 && out) break; out = (out + ' ' + w).trim(); }
+  return out;
+}
 function helplineList(lines, compact){
   return h('div', {class: compact ? 'hchips' : 'hlines'}, lines.map((x) => compact
-    ? h('a', {class:'hchip', href:'tel:' + telNum(x.phone)}, icon('phone'), num(x.phone))
+    ? h('a', {class:'hchip', href:'tel:' + telNum(x.phone), title: x.name}, icon('phone'), h('span', {class:'hcn'}, shortName(x.short || x.name || '')), h('b', null, num(x.phone)))
     : h('a', {class:'hline', href:'tel:' + telNum(x.phone)}, h('span', {class:'ic', style:`--c:${x.kind === 'mental' ? '#C2267A' : x.kind === 'emergency' ? '#DF3A1F' : '#0E7C86'}`}, icon(x.kind === 'mental' ? 'heart' : 'phone')),
       h('span', {style:'min-width:0'}, h('b', null, x.name), x.free ? h('small', null, t('freeL')) : null), h('span', {class:'ph'}, num(x.phone)))));
 }
@@ -5958,6 +6033,7 @@ function Mind(){
   const lines = h('div');
   const know = h('div', {class:'hl'});
   const history = [];
+  const said = {card:false, alerted:false};  // what this conversation has already shown her
   const scrollDown = () => setTimeout(() => { const last = log.lastElementChild; if (last) last.scrollIntoView({behavior:'smooth', block:'end'}); }, 50);
   const herBub = (text) => h('div', {class:'msg her'}, h('div', {class:'bub'}, text));
   const evoBub = (text, ...extra) => h('div', {class:'msg herevo'}, h('span', {class:'av'}, logo()), h('div', {class:'bub'}, h('p', null, text), ...extra, h('div', {class:'tools'}, listenBtn(text, 'mini'))));
@@ -5972,11 +6048,22 @@ function Mind(){
       const r = await api('/v1/mind', {session_id:S.sid, history: history.slice(-20), said:text, lang:S.lang, country: healthCC()}, 60000);
       history.push({who:'her', text}, {who:'them', text:r.reply});
       if (r.helper_alerted) HelperLink.mark();
-      const tags = (r.feeling || r.step) ? h('div', {class:'mtags'}, r.feeling ? h('span', {class:'mtag'}, t('feelL') + ': ' + r.feeling) : null, r.step ? h('span', {class:'mtag step'}, t('stepL') + ': ' + r.step) : null) : null;
-      const person = r.risk === 'high' || r.suggest_person ? h('div', {class:'mperson' + (r.risk === 'high' ? ' high' : '')},
-        h('b', null, r.helper_alerted ? t('alertedL') : t('personL')), h('span', null, t('personD')), helplineList(r.helplines || [], true),
-        r.risk === 'high' ? h('button', {class:'btn', type:'button', onclick: openSOS}, icon('shield'), t('sosBtn')) : null) : null;
-      const b = evoBub(r.reply, tags, person);
+      const tags = r.step ? h('div', {class:'mstep'}, icon('leaf'), h('div', null, h('b', null, t('stepL')), r.step)) : null;
+      // The numbers and the helper's status come once in this conversation (they are also at the top of the page).
+      // After that a reply that still sounds serious gets only the one-tap help button, not the same card again.
+      const wantsPerson = r.risk === 'high' || r.suggest_person;
+      const alertNew = r.helper_alerted && !said.alerted;
+      let person = null;
+      if (wantsPerson && (!said.card || alertNew)){
+        person = h('div', {class:'mperson' + (r.risk === 'high' ? ' high' : '')},
+          h('b', null, r.helper_alerted ? t('alertedL') : t('personL')), said.card ? null : h('span', null, t('personD')), said.card ? null : helplineList(r.helplines || [], true),
+          r.risk === 'high' ? h('button', {class:'btn', type:'button', onclick: openSOS}, icon('shield'), t('sosBtn')) : null);
+        said.card = true;
+      } else if (r.risk === 'high'){
+        person = h('button', {class:'btn ghost msos', type:'button', onclick: openSOS}, icon('shield'), t('sosBtn'));
+      }
+      if (r.helper_alerted) said.alerted = true;
+      const b = evoBub(r.reply, tags, person, r.source === 'safety' ? null : feedbackBar('mind', r.reply, {intent:'mind', by:r.source}));
       wait.replaceWith(b); scrollDown();
       if (S.voice) speak(r.reply, b.querySelector('.mini'));
     }catch(e){ wait.remove(); toast(t('busy')); }
