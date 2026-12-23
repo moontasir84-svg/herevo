@@ -21,9 +21,12 @@ import secrets
 from psycopg.types.json import Jsonb
 
 from . import db, sms
+from .localtime import label
+from .text import canon
 
 ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ"  # no 0/O, 1/I/L, U
 MAX_ASKS_PER_DAY = 20
+MAX_LINES_PER_DAY = 200  # a meeting's own lines, one to each member's phone: counted apart, so a group of 25 all get theirs
 BUSY_WITNESS = 8  # confirming for more different women than this in 30 days is shown on the proof
 ASK = {
     "bn": "HerEvo: {who} বলছেন: \"{what}\"। এটা কি সত্যি? উত্তর দিন: YES {code} (হ্যাঁ) বা NO {code} (না)। অথবা {link}",
@@ -138,7 +141,7 @@ def _khata_subject(owner: str, ref: str, lang: str) -> dict:
         raise ValueError("no such entry")
     amount = None if e["amount"] is None else float(e["amount"])
     money = f" {amount:,.0f} {e['currency']}" if amount is not None else ""
-    what = f"{e['title']}{money}, {e['happened_on'].strftime('%d %b %Y')}"
+    what = f"{e['title']}{money}, {label(e['happened_on'], lang, True)}"
     return {"hash": e["hash"], "statement": what[:140],
             "claim": {"type": "record", "kind": e["kind"], "amount": amount, "currency": e["currency"],
                       "date": e["happened_on"].isoformat(), "country": e["country"]}}
@@ -162,9 +165,10 @@ def ask(owner: str, kind: str, ref: str, person_ids: list[int], asker: str, lang
     """Text each chosen person a question they can answer from any phone."""
     asker = " ".join((asker or "").split())[:30] or {"bn": "একজন সদস্য", "sw": "Mwanachama", "es": "Una socia"}.get(lang, "A member")
     sub = subject(owner, kind, ref, lang)
-    sent_today = _q("SELECT count(*) AS n FROM witness_requests WHERE owner = %s AND created_at > now() - interval '1 day'",
-                    (owner,), one=True)["n"]
-    if sent_today + len(person_ids) > MAX_ASKS_PER_DAY:
+    lines = kind == "meeting"
+    sent_today = _q("""SELECT count(*) AS n FROM witness_requests WHERE owner = %s AND created_at > now() - interval '1 day'
+                       AND (subject_kind = 'meeting') = %s""", (owner, lines), one=True)["n"]
+    if sent_today + len(person_ids) > (MAX_LINES_PER_DAY if lines else MAX_ASKS_PER_DAY):
         raise PermissionError("too many requests today")
     out = []
     for pid in person_ids[:3]:
@@ -210,7 +214,7 @@ def _record(req: dict, yes: bool, channel: str) -> dict:
 
 def answer_text(phone: str, text: str, country: str = "BD") -> dict | None:
     """An SMS reply such as "YES 4821". Matched by the sender's number and the code, nothing else."""
-    words = re.findall(r"[^\s.,!?]+", text.strip().upper())
+    words = re.findall(r"[^\s.,!?।]+", db.ascii_digits(canon(text)).strip().upper())
     code = next((w for w in words if re.fullmatch(r"\d{4}", w)), None)
     word = next((w for w in words if w in YES or w in NO), None)
     if not code or not word:
@@ -231,7 +235,7 @@ def answer_code(phone: str, code: str, yes: bool, country: str = "BD") -> dict |
     keys = db.contact_keys(db.normal_contact(phone, country), country)
     req = _q("""SELECT w.* FROM witness_requests w JOIN circle c ON c.id = w.circle_id
                 WHERE c.phone_key = ANY(%s) AND w.code = %s AND w.status = 'sent' AND w.expires_at > now()
-                ORDER BY w.id DESC LIMIT 1""", (keys, code.strip()), one=True)
+                ORDER BY w.id DESC LIMIT 1""", (keys, db.ascii_digits(code).strip()), one=True)
     return _record(req, yes, "ussd") if req else None
 
 

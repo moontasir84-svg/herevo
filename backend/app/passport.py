@@ -92,7 +92,7 @@ def _assemble(f: dict, facts: dict, flags: list[str]) -> dict:
 
 # ------------------------------------------------------------------ a woman with HerEvo on her phone
 def for_self(owner: str) -> dict:
-    rows = [e for e in khata.entries(owner) if not e["voided"] and e["kind"] != "void"]
+    rows = [e for e in khata.entries(owner, None) if not e["voided"] and e["kind"] != "void"]
     money = [e for e in rows if e["kind"] in ("saving", "repayment", "income", "loan")]
     months = sorted({e["happened_on"][:7] for e in money if e["kind"] in ("saving", "repayment")})
     last6 = set(_months_back(6))
@@ -159,15 +159,27 @@ def for_self(owner: str) -> dict:
         "group": 0 if not best else MAX["group"] * (0.6 * min(1, best["weeks"] / 26) +
                                                     0.4 * ((best["confirmed_pct"] or 0) / 100)),
     }
-    cur = next((e["currency"] for e in money if e.get("currency")), None)
-    saved_12 = sum(e["amount"] or 0 for e in money if e["kind"] == "saving" and e["happened_on"][:7] in set(_months_back(12)))
-    income_12 = sum(e["amount"] or 0 for e in money if e["kind"] == "income" and e["happened_on"][:7] in set(_months_back(12)))
+    # Money in two currencies is never added up: the totals are in the currency she records most, and any other
+    # currency is listed beside them for the lender to see.
+    year = set(_months_back(12))
+    amounts: dict[str, dict[str, float]] = {}
+    count: dict[str, int] = {}
+    for e in money:
+        if e.get("currency"):
+            count[e["currency"]] = count.get(e["currency"], 0) + 1
+            if e["kind"] in ("saving", "income") and e["happened_on"][:7] in year:
+                by = amounts.setdefault(e["currency"], {"saving": 0.0, "income": 0.0})
+                by[e["kind"]] += e["amount"] or 0
+    cur = max(count, key=lambda c: count[c], default=None)
+    main = amounts.pop(cur, {"saving": 0.0, "income": 0.0})
+    saved_12, income_12 = main["saving"], main["income"]
+    other = {c: {"saved_12m": round(v["saving"]), "income_12m": round(v["income"])} for c, v in amounts.items()}
     facts = {"months_on_record": len(months), "saving_months_of_last_6": len(saving_months), "loans_on_record": loans_n,
              "repaid_pct": repay_pct if repay_pct is not None else repay_pct_group, "records": len(money),
              "confirmed_records": len(conf), "confirmed_pct": confirmed_pct, "confirmed_raw_pct": raw_pct,
              "independence": ig["independence"], "seal_ok": seal["ok"],
              "in_group": best is not None, "group_meetings": best["weeks"] if best else 0, "group_confirmed_pct": best["confirmed_pct"] if best else None,
-             "saved_12m": round(saved_12), "income_12m": round(income_12), "currency": cur,
+             "saved_12m": round(saved_12), "income_12m": round(income_12), "currency": cur, **({"other_currencies": other} if other else {}),
              "first": min((e["happened_on"] for e in money), default=None), "last": last}
     return {"holder": "self", **_assemble(f, facts, flags)}
 
@@ -264,7 +276,7 @@ MEMBER_CODE = {
 
 
 def share_out(r: dict) -> dict:
-    checks = _q("""SELECT c.at, c.dividend, c.currency, p.name AS partner FROM passport_checks c JOIN partners p ON p.id = c.partner_id
+    checks = _q("""SELECT c.at, c.dividend, coalesce(c.dividend_currency, c.currency) AS currency, p.name AS partner FROM passport_checks c JOIN partners p ON p.id = c.partner_id
                    WHERE c.token = %s ORDER BY c.at DESC""", (r["token"],)) or []
     return {"token": r["token"], "holder": r["holder"], "partner": r["partner"], "revoked": r["revoked"],
             "expires_at": r["expires_at"].isoformat(), "dividend_gid": r["dividend_gid"],
@@ -284,8 +296,8 @@ def cancel(owner: str, token: str) -> bool:
 
 def dividends(owner: str) -> dict:
     """What lender checks on her (and her members') passports sent back to her groups."""
-    r = _q("""SELECT c.currency, sum(c.dividend) AS total, count(*) AS n FROM passport_checks c
-              JOIN passport_shares s ON s.token = c.token WHERE s.owner = %s GROUP BY c.currency""", (owner,)) or []
+    r = _q("""SELECT coalesce(c.dividend_currency, c.currency) AS currency, sum(c.dividend) AS total, count(*) AS n
+              FROM passport_checks c JOIN passport_shares s ON s.token = c.token WHERE s.owner = %s GROUP BY 1""", (owner,)) or []
     return {"by_currency": {x["currency"]: int(x["total"]) for x in r}, "checks": sum(x["n"] for x in r)}
 
 
@@ -311,10 +323,20 @@ def check(partner: dict, token: str) -> dict:
     if not so["active"]:
         raise PermissionError("this code was cancelled, has expired, or was used too many times")
     p = for_member(s["group_id"], s["member_id"]) if s["holder"] == "member" else for_self(s["owner"])
+    out = signed(p, token, partner)
+    if _q("""SELECT 1 FROM passport_checks WHERE token = %s AND partner_id = %s AND at > now() - interval '1 day' LIMIT 1""",
+          (token, partner["id"]), one=True):
+        # a page reloaded or a lost answer: the same lender opening the same code again the same day pays once
+        cur = pricing.price(partner["country"])["currency"]
+        return {**out, "billing": {"fee": 0, "currency": cur, "dividend_to_her_group": 0, "repeat": True}}
     fee, dividend, cur = pricing.check_fee(partner["country"], partner["plan"], partners.pilot_left(partner))
-    c = _q("""INSERT INTO passport_checks (token, partner_id, owner, fee, dividend, currency, dividend_gid, score)
-              VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
-           (token, partner["id"], s["owner"], fee, dividend, cur, s["dividend_gid"], p["score"]), one=True)
+    g = s["dividend_gid"] and _q("SELECT country FROM groups WHERE id = %s", (s["dividend_gid"],), one=True)
+    div_cur = cur
+    if g and g["country"] != partner["country"]:  # a lender abroad: her group is paid its own country's share, in its own money
+        dividend, div_cur = pricing.dividend_for(g["country"]), pricing.price(g["country"])["currency"]
+    c = _q("""INSERT INTO passport_checks (token, partner_id, owner, fee, dividend, currency, dividend_currency, dividend_gid, score)
+              VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+           (token, partner["id"], s["owner"], fee, dividend, cur, div_cur, s["dividend_gid"], p["score"]), one=True)
     if s["dividend_gid"] and dividend:
         groups.add_event(s["dividend_gid"], None, "dividend", None, dividend,
                          f"Proof dividend: a lender checked a passport (check {c['id']})", "hand")

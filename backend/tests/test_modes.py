@@ -9,17 +9,17 @@ from app.llm import GeminiLLM, parse
 
 def test_live_mode_refuses_free_tier_llm():
     with pytest.raises(UnsafeConfiguration):
-        check_safe(Settings(data_mode="live", llm_provider="gemini"))
+        check_safe(Settings(data_mode="live", id_salt="its-own-salt", llm_provider="gemini"))
 
 
 def test_live_mode_refuses_free_tier_speech():
     with pytest.raises(UnsafeConfiguration):
-        check_safe(Settings(data_mode="live", llm_provider="claude", speech_provider="gemini"))
+        check_safe(Settings(data_mode="live", id_salt="its-own-salt", llm_provider="claude", speech_provider="gemini"))
 
 
 def test_allowed_combinations():
     check_safe(Settings(data_mode="test", llm_provider="gemini", speech_provider="gemini"))
-    check_safe(Settings(data_mode="live", llm_provider="claude", speech_provider="google"))
+    check_safe(Settings(data_mode="live", id_salt="its-own-salt", llm_provider="claude", speech_provider="google"))
     with pytest.raises(UnsafeConfiguration):
         check_safe(Settings(data_mode="production"))
 
@@ -177,6 +177,6 @@ def test_read_aloud_uses_gemini_tts_and_returns_wav(monkeypatch):
 
 
 def test_live_mode_accepts_gemini_only_on_the_paid_tier():
-    check_safe(Settings(data_mode="live", llm_provider="gemini", speech_provider="gemini", gemini_paid_tier=True))
+    check_safe(Settings(data_mode="live", id_salt="its-own-salt", llm_provider="gemini", speech_provider="gemini", gemini_paid_tier=True))
     with pytest.raises(UnsafeConfiguration, match="GEMINI_PAID_TIER"):
-        check_safe(Settings(data_mode="live", llm_provider="gemini", gemini_paid_tier=False))
+        check_safe(Settings(data_mode="live", id_salt="its-own-salt", llm_provider="gemini", gemini_paid_tier=False))

@@ -14,6 +14,7 @@ import hashlib
 import json
 
 from . import groups, proofs, sms
+from .localtime import label
 from .money import CURRENCY
 
 LINE = {
@@ -60,10 +61,17 @@ def set_phone(owner: str, gid: str, member_id: int, phone: str) -> dict:
 
 
 # ------------------------------------------------------------------ balances
-def balances(g: dict) -> list[dict]:
+def balances(g: dict, meeting_id: int | None = None) -> list[dict]:
+    """Every member's savings and loan, now or as they stood when one meeting closed. A line a member confirmed is
+    about that evening: money that came in later must not make her signed line look changed."""
     mems = groups.members(g["id"])
-    evs = [e for e in groups.events(g["id"])]
+    evs = groups.events(g["id"])
     lns = [ln for ln in groups.loans(g["id"]) if ln["status"] == "approved"]
+    if meeting_id is not None:
+        upto = {r["id"] for r in _q("""SELECT m.id FROM meetings m JOIN meetings x ON x.id = %s AND x.group_id = m.group_id
+                                       WHERE (m.held_on, m.id) <= (x.held_on, x.id)""", (meeting_id,)) or []}
+        evs = [e for e in evs if e["meeting_id"] is None or e["meeting_id"] in upto]
+        lns = [ln for ln in lns if ln["meeting_id"] is None or ln["meeting_id"] in upto]
     out = []
     for m in mems:
         mine = [e for e in evs if e["member_id"] == m["id"]]
@@ -88,7 +96,7 @@ def member_line(g: dict, meeting_id: int, member_id: int) -> tuple[str, dict]:
         raise ValueError("no such meeting")
     lang = g["lang"] if g["lang"] in LINE else "en"
     mine = [e for e in groups.events(g["id"], meeting_id) if e["member_id"] == member_id]
-    bal = next((b for b in balances(g) if b["id"] == member_id), None)
+    bal = next((b for b in balances(g, meeting_id) if b["id"] == member_id), None)
     if bal is None:
         raise ValueError("no such member")
     totals: dict[str, int] = {}
@@ -96,7 +104,7 @@ def member_line(g: dict, meeting_id: int, member_id: int) -> tuple[str, dict]:
         totals[e["kind"]] = totals.get(e["kind"], 0) + e["amount"]
     p = PARTS[lang]
     parts = [p[k].format(a=_fmt(v, g)) for k, v in totals.items() if k in p] or [p["none"]]
-    text = LINE[lang].format(date=meet["held_on"].strftime("%d %b"), parts=", ".join(parts), saved=_fmt(bal["saved"], g),
+    text = LINE[lang].format(date=label(meet["held_on"], lang), parts=", ".join(parts), saved=_fmt(bal["saved"], g),
                              loan=p["loan"].format(a=_fmt(bal["loan_left"], g)) if bal["loan_left"] else "")
     facts = {"group": g["id"], "meeting": meeting_id, "member": member_id, "date": meet["held_on"].isoformat(),
              "this_meeting": totals, "saved": bal["saved"], "loan_left": bal["loan_left"]}
@@ -169,8 +177,15 @@ def share_out(g: dict) -> dict:
     pot = int(b["totals"]["fund"])
     saved_total = sum(x["saved"] for x in bal)
     rows = []
+    # whole units only, and the parts add up to the fund exactly: the units left by rounding down go, one each, to the
+    # members whose share was cut the most
+    paid = {x["id"]: pot * x["saved"] // saved_total if saved_total else 0 for x in bal}
+    if saved_total and pot > 0:
+        cut = sorted(bal, key=lambda x: (-(pot * x["saved"] % saved_total), x["id"]))
+        for x in cut[:pot - sum(paid.values())]:
+            paid[x["id"]] += 1
     for x in bal:
-        share = round(pot * x["saved"] / saved_total) if saved_total else 0
+        share = paid[x["id"]]
         rows.append({"id": x["id"], "name": x["name"], "saved": x["saved"], "payout": share, "gain": share - x["saved"],
                      "loan_left": x["loan_left"]})
     return {"fund": pot, "saved_total": saved_total, "growth_pct": round(100 * (pot - saved_total) / saved_total, 1) if saved_total else 0,

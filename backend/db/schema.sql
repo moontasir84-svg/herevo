@@ -554,3 +554,13 @@ CREATE TABLE IF NOT EXISTS khata_requests (
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (owner, request_id)
 );
+
+-- Wrong PINs, so that a guesser cannot start again after a server restart. `who` is an account id, or a hash when no
+-- account matches: never a name or a number. Cleared when she logs in, and purged after two days.
+CREATE TABLE IF NOT EXISTS login_fails (
+    who  TEXT NOT NULL,
+    at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS login_fails_who ON login_fails (who, at);
+-- A lender in one country, a group in another: the fee is in the lender's money, the dividend in the group's.
+ALTER TABLE passport_checks ADD COLUMN IF NOT EXISTS dividend_currency TEXT;

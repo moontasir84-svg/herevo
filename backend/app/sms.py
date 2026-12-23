@@ -15,13 +15,22 @@ import os
 import httpx
 
 from . import db
+from .config import get_settings
 
 log = logging.getLogger("herevo.sms")
 
 
 def _fernet():
-    from cryptography.fernet import Fernet
-    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(db._secret("phone")).digest()))
+    """The key for the numbers of the people she adds. With CONTACT_KEY set it comes from that environment secret, so a
+    copy of the database cannot open them. Numbers sealed with the older in-database key still open."""
+    from cryptography.fernet import Fernet, MultiFernet
+
+    def key(secret: bytes) -> Fernet:
+        return Fernet(base64.urlsafe_b64encode(hashlib.sha256(secret).digest()))
+    env, old = get_settings().contact_key.strip(), db._stored_secret("phone")
+    if env:
+        return MultiFernet([key(b"herevo-phone:" + env.encode()), *([key(old)] if old else [])])
+    return key(old or db._secret("phone"))
 
 
 def seal_phone(phone: str) -> str:

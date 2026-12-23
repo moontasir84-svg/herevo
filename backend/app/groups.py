@@ -19,9 +19,11 @@ from typing import Any
 
 from psycopg.types.json import Jsonb
 
-from . import db
+from . import db, localtime
 from .llm import get_llm
+from .money import spoken_numbers
 from .safety import screen
+from .text import canon, fold
 
 log = logging.getLogger("herevo.groups")
 _last_error: dict = {}
@@ -187,8 +189,9 @@ def start_meeting(gid: str, held_on: dt.date | None = None) -> dict:
     m = open_meeting(gid)
     if m:
         return m
-    return _q("INSERT INTO meetings (group_id, held_on) VALUES (%s, %s) RETURNING *",
-              (gid, held_on or dt.date.today()), one=True)
+    if held_on is None:
+        held_on = localtime.today(_q("SELECT country FROM groups WHERE id = %s", (gid,), one=True)["country"])
+    return _q("INSERT INTO meetings (group_id, held_on) VALUES (%s, %s) RETURNING *", (gid, held_on), one=True)
 
 
 def add_event(gid: str, mid: int | None, kind: str, member_id: int | None = None, amount: int = 0,
@@ -270,7 +273,7 @@ def credit(g: dict, mems: list[dict], lns: list[dict], evs: list[dict], meets: l
     on_time = 100 if due_total == 0 else round(100 * paid_total / due_total)
     weeks = len(closed)
     last = max((m["held_on"] for m in meets), default=None)
-    stale = last is None or (dt.date.today() - last).days > 14
+    stale = last is None or (localtime.today(g["country"]) - last).days > 14
     if weeks >= 26 and on_time >= 95 and not stale:
         state = "ready"
     elif stale or on_time < 85:
@@ -398,12 +401,29 @@ _NUM = re.compile(r"\d[\d,]*")
 
 
 def _numbers(text: str) -> list[int]:
-    t = text.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
-    return [int(x.replace(",", "")) for x in _NUM.findall(t) if x.replace(",", "").isdigit()]
+    """Every whole amount said: ৫০, 1,200, "৫ হাজার", "elfu mbili", "dos mil"."""
+    return [int(x.replace(",", "")) for x in _NUM.findall(spoken_numbers(text)) if x.replace(",", "").isdigit()]
+
+
+def _named(text: str, mems: list[dict]) -> list[dict]:
+    """The members this line is about. A first name counts only as a whole word and only when one member has it: a
+    group with Mama Otieno and Mama Ouma never credits one of them for the other's money."""
+    t = fold(text).casefold()
+    names = {m["id"]: fold(m["name"]).casefold() for m in mems}
+    full = [m for m in mems if names[m["id"]] in t]
+    firsts = [n.split()[0] for n in names.values()]
+    words = re.findall(r"[^\W\d_]+(?:[\u0980-\u09ff]+)?|[\u0980-\u09ff]+", t)
+
+    def said(first: str) -> bool:  # Bangla case endings are written onto the name: রিনার, রিনাকে
+        bangla = bool(re.search("[\u0980-\u09ff]", first))
+        return any(w == first or bangla and w.startswith(first) and len(w) - len(first) <= 3 for w in words)
+    return full + [m for m in mems if m not in full and firsts.count(names[m["id"]].split()[0]) == 1
+                   and said(names[m["id"]].split()[0])]
 
 
 def rules_events(text: str, mems: list[dict], weekly: int) -> list[dict]:
     """A simple reading for when the AI is not available: one member named, and a few clear words."""
+    text = canon(text)
     speaker = None
     head, sep, rest = text.partition(":")
     if sep and len(head) <= 40:
@@ -411,7 +431,7 @@ def rules_events(text: str, mems: list[dict], weekly: int) -> list[dict]:
         if speaker:
             text = rest
     t = text.casefold()
-    named = [m for m in mems if m["name"].casefold() in t or m["name"].casefold().split()[0] in t]
+    named = _named(text, mems)
     nums = _numbers(text)
     has = lambda *ks: any(k in t for k in ks)  # noqa: E731
     out: list[dict] = []
@@ -422,14 +442,19 @@ def rules_events(text: str, mems: list[dict], weekly: int) -> list[dict]:
     if len(named) != 1:
         return []
     who = [named[0]["name"]]
-    if has("ঋণ চাই", "লোন চাই", "loan", "mkopo", "préstamo", "prestamo") and nums:
+    wants = has("চাই", "দরকার", "লাগবে", "want", "ask", "need", "request", "anataka", "nataka", "naomba", "anaomba", "anahitaji",
+                "quier", "pide", "pido", "necesit", "solicit")
+    paying = has("কিস্তি", "শোধ", "ফেরত", "instalment", "installment", "repay", "repaid", "paid back", "pays back", "rejesh",
+                 "abon", "pago", "pagó", "pagué", "paga ", "devolv", "devuelv", "cuota")
+    # "Repaid 200 on her loan" has the word loan in it and is money coming in, not a new loan going out.
+    if has("ঋণ", "লোন", "loan", "mkopo", "préstamo", "prestamo") and nums and (wants or not paying):
         out.append({"type": "loan_request", "members": who, "amount": max(nums), "said": text})
-    elif has("কিস্তি", "instalment", "installment", "repay", "rejesho", "marejesho", "abono", "pago del préstamo"):
+    elif paying:
         if nums:
             if len(nums) > 1 and nums[0] <= weekly * 4:
                 out.append({"type": "saving", "members": who, "amount": nums[0], "said": text})
             out.append({"type": "repayment", "members": who, "amount": nums[-1], "said": text})
-    elif has("সঞ্চয়", "জমা", "saving", "akiba", "ahorro") or (nums and nums[0] == weekly):
+    elif has("সঞ্চয়", "জমা", "saving", "saved", "akiba", "ahorr") or (nums and nums[0] == weekly):
         out.append({"type": "saving", "members": who, "amount": nums[0] if nums else weekly, "said": text})
     return out
 
@@ -572,7 +597,7 @@ def open_case(g: dict, mid: int | None, member: dict | None, kind: str, detail: 
               radar: bool = True) -> dict:
     """A problem raised in the meeting becomes a case with HerEvo's first steps (checked, saved steps: no AI)."""
     from .tools import _saved_plan
-    lang, country = g["lang"] if g["lang"] in ("bn", "en") else "en", g["country"]
+    lang, country = g["lang"] if g["lang"] in WEEKDAYS else "en", g["country"]
     hint = {"land": "land inherit জমি", "violence": "beat violence মারধর", "bribe": "bribe office ঘুষ অফিস"}.get(kind, "")
     danger = screen(detail or "").escalate and kind == "violence"
     plan = _saved_plan(f"{detail} {hint}", lang, country, danger)
@@ -610,7 +635,7 @@ def summary(g: dict, b: dict) -> str:
     t = b["today"]
     M = lambda n: money(n, c, L)  # noqa: E731
     N = lambda n: num(n, L)  # noqa: E731
-    held = dt.date.fromisoformat(b["meeting"]["held_on"]) if b.get("meeting") else dt.date.today()
+    held = dt.date.fromisoformat(b["meeting"]["held_on"]) if b.get("meeting") else localtime.today(c)
     day = WEEKDAYS[L][held.weekday()]
     present = t["present"] if t["present"] is not None else t["total"]
     s: list[str] = []
@@ -690,7 +715,8 @@ def programme(owner: str) -> dict:
     followed_ids = {g["id"] for g in followed}
     rows, pipeline, kinds, offices = [], {s: 0 for s in CASE_STAGES}, {}, {}
     month_ago = dt.date.today() - dt.timedelta(days=30)
-    tot = {"groups": 0, "members": 0, "saved_month": 0, "ready": 0, "open_cases": 0, "due": 0, "on_time_w": 0}
+    saved_by_country: dict[str, int] = {}
+    tot = {"groups": 0, "members": 0, "ready": 0, "open_cases": 0, "due": 0, "on_time_w": 0}
     for g in gs:
         b = board(g)
         meets = _q("SELECT id, held_on FROM meetings WHERE group_id = %s", (g["id"],)) or []
@@ -718,13 +744,15 @@ def programme(owner: str) -> dict:
                      "followed": g["id"] in followed_ids})
         tot["groups"] += 1
         tot["members"] += len(b["members"])
-        tot["saved_month"] += saved_month
+        saved_by_country[g["country"]] = saved_by_country.get(g["country"], 0) + saved_month
         tot["ready"] += cr["state"] == "ready"
         tot["open_cases"] += rows[-1]["open_cases"]
         tot["on_time_w"] += cr["on_time"] * max(1, cr["weeks"])
         tot["due"] += max(1, cr["weeks"])
     countries = sorted({g["country"] for g in gs})
-    return {"groups": rows, "kpis": {"groups": tot["groups"], "members": tot["members"], "saved_month": tot["saved_month"],
+    return {"groups": rows, "kpis": {"groups": tot["groups"], "members": tot["members"], "saved_by_country": saved_by_country,
+                                     # one number only when it is one currency: taka and shillings are never added
+                                     "saved_month": sum(saved_by_country.values()) if len(saved_by_country) < 2 else None,
                                      "on_time": round(tot["on_time_w"] / tot["due"]) if tot["due"] else None,
                                      "credit_ready": tot["ready"], "open_cases": tot["open_cases"]},
             "pipeline": [{"stage": s, "n": pipeline[s]} for s in CASE_STAGES],
@@ -750,6 +778,14 @@ SAMPLE = {
                     ("money", "Mkopeshaji wa simu anamtishia.")],
        "bribes": [("union_parishad", "Ofisi ya chifu inataka pesa ya ziada kwa barua ya ardhi."), ("police", "Polisi walikataa kuandika ripoti bila pesa.")],
        "purposes": ["kununua mbuzi", "biashara ya samaki", "mbegu", "duka"]},
+    "MX": {"lang": "es", "weekly": 50, "groups": [
+        ("Grupo de Ahorro Las Flores", "Santa María del Valle, Oaxaca", ["Rosa", "Guadalupe", "Lucía", "Carmen", "Juana", "Teresa", "Elena", "Marta", "Silvia", "Irma", "Norma", "Alicia"], 29),
+        ("Mujeres del Maíz", "San Mateo, Oaxaca", ["Verónica", "Leticia", "Patricia", "Gloria", "Yolanda", "Rocío", "Beatriz", "Esperanza", "Josefina", "Catalina", "Marisol", "Araceli", "Dolores"], 35),
+        ("Caja Nueva Esperanza", "El Rosario, Oaxaca", ["Ana", "Berta", "Cecilia", "Delia", "Eva", "Fabiola", "Graciela", "Hilda", "Inés", "Julia"], 13),
+    ], "problems": [("land", "Su cuñado dice que la parcela no le toca y la quiere vender."), ("violence", "Su esposo la golpea."),
+                    ("money", "Una financiera la presiona con los pagos.")],
+       "bribes": [("union_parishad", "En la presidencia municipal le piden dinero extra por un acta."), ("land_office", "Le piden dinero extra por el trámite de la parcela.")],
+       "purposes": ["comprar gallinas", "máquina de coser", "puesto de comida", "semilla"]},
 }
 
 
@@ -758,7 +794,7 @@ def make_samples(owner: str, country: str = "BD") -> list[str]:
     spec = SAMPLE.get(country, SAMPLE["BD"])
     rnd = random.Random(f"{owner}-{country}")
     ids = []
-    today = dt.date.today()
+    today = localtime.today(country)
     for gi, (name, place, names, weeks) in enumerate(spec["groups"]):
         gid = create_group(owner, name, names, place, country, spec["lang"], spec["weekly"], opening_fund=0, sample=True)
         g = _q("SELECT * FROM groups WHERE id = %s", (gid,), one=True)
@@ -798,20 +834,20 @@ def make_samples(owner: str, country: str = "BD") -> list[str]:
             if w in (weeks - 9, weeks - 3):
                 kind, detail = spec["problems"][(gi + w) % len(spec["problems"])]
                 c = open_case(g, mid, mems[(w * 7 + gi) % len(mems)], kind, detail, None, radar=False)
-                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (dt.datetime.combine(held, dt.time(9), dt.timezone.utc), c["case_id"]))
+                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (localtime.at(held, 9, country), c["case_id"]))
                 st = "resolved" if w == weeks - 9 and gi == 0 else ("office" if gi == 1 else "rights")
                 set_case_status(gid, c["case_id"], st)
                 who = {"land": "Legal aid (sample)", "violence": "Trained helper (sample)", "money": "Money mentor (sample)"}.get(kind)
                 note = {"en": "Called her; papers requested.", "bn": "ফোন করা হয়েছে; কাগজ চাওয়া হয়েছে।",
                         "sw": "Tumempigia simu; tumeomba karatasi.", "es": "Se le llamó; se pidieron los papeles."}[spec["lang"]]
-                at = dt.datetime.combine(held, dt.time(10), dt.timezone.utc) + dt.timedelta(hours=rnd.choice([6, 20, 30, 52]))
+                at = localtime.at(held, 10, country) + dt.timedelta(hours=rnd.choice([6, 20, 30, 52]))
                 _q("UPDATE group_cases SET assigned = %s, notes = %s, next_date = %s WHERE id = %s",
                    (who, Jsonb([{"at": at.isoformat(timespec="seconds"), "text": note}]),
                     None if st == "resolved" else today + dt.timedelta(days=rnd.choice([2, 5, 9])), c["case_id"]))
             if w in (weeks - 6, weeks - 2):
                 place, detail = spec["bribes"][(gi + w) % len(spec["bribes"])]
                 b = open_case(g, mid, None, "bribe", detail, place, radar=False)
-                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (dt.datetime.combine(held, dt.time(9), dt.timezone.utc), b["case_id"]))
+                _q("UPDATE group_cases SET created_at = %s WHERE id = %s", (localtime.at(held, 9, country), b["case_id"]))
         set_consent(gid, len(mems) - 1 if gi < 2 else 0)
         ids.append(gid)
     return ids

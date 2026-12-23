@@ -25,9 +25,10 @@ import secrets
 
 from psycopg.types.json import Jsonb
 
-from . import db
+from . import db, localtime
 from .llm import get_llm
 from .money import CURRENCY, stated_money
+from .text import canon
 
 log = logging.getLogger("herevo.khata")
 
@@ -70,8 +71,9 @@ def witness_seal(entry_hash: str, w: dict) -> str:
                                      ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def add(owner: str, entry: dict, lang: str = "bn", country: str = "BD", sample: bool = False) -> dict:
-    """Seal one entry at the end of her khata. The lock keeps two entries from taking the same place."""
+def _clean(entry: dict, country: str) -> dict:
+    """What she confirmed, trimmed to what a khata row can hold. A date that is not a date raises before anything is
+    sealed."""
     kind = entry.get("kind") if entry.get("kind") in KINDS + ("void",) else "event"
     title = " ".join(str(entry.get("title") or "").split())[:160] or kind
     amount = entry.get("amount")
@@ -81,48 +83,69 @@ def add(owner: str, entry: dict, lang: str = "bn", country: str = "BD", sample: 
         amount = None
     if amount is not None and not (0 <= amount <= 100_000_000):
         amount = None
-    day = entry.get("happened_on") or dt.date.today()
+    day = entry.get("happened_on") or localtime.today(country)
     if isinstance(day, str):
         day = dt.date.fromisoformat(day[:10])
-    row = {"kind": kind, "title": title, "amount": amount,
-           "currency": (entry.get("currency") or CURRENCY.get(country)) if amount is not None else None,
-           "person": (entry.get("person") or None) and str(entry["person"])[:60],
-           "place": (entry.get("place") or None) and str(entry["place"])[:80],
-           "happened_on": day, "said": (entry.get("said") or None) and str(entry["said"])[:600],
-           "source": entry.get("source") or "text", "voids": entry.get("voids")}
-    with db.pool().connection() as conn:
-        with conn.transaction():
-            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (owner,))
-            last = conn.execute("SELECT seq, hash FROM khata WHERE owner = %s ORDER BY seq DESC LIMIT 1", (owner,)).fetchone()
-            row["seq"] = (last["seq"] + 1) if last else 1
-            prev = last["hash"] if last else genesis(owner)
-            row["hash"] = fingerprint(row, prev)
-            conn.execute(
-                """INSERT INTO khata (owner, seq, kind, title, amount, currency, person, place, happened_on, said, source,
-                                      lang, country, voids, prev_hash, hash, sample)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-                (owner, row["seq"], row["kind"], row["title"], row["amount"], row["currency"], row["person"], row["place"],
-                 row["happened_on"], row["said"], row["source"], lang, country, row["voids"], prev, row["hash"], sample))
-    return out(_q("SELECT * FROM khata WHERE owner = %s AND seq = %s", (owner, row["seq"]), one=True))
+    return {"kind": kind, "title": title, "amount": amount,
+            "currency": (entry.get("currency") or CURRENCY.get(country)) if amount is not None else None,
+            "person": (entry.get("person") or None) and str(entry["person"])[:60],
+            "place": (entry.get("place") or None) and str(entry["place"])[:80],
+            "happened_on": day, "said": (entry.get("said") or None) and str(entry["said"])[:600],
+            "source": entry.get("source") or "text", "voids": entry.get("voids")}
 
 
-def claim_request(owner: str, request_id: str) -> str | list[int] | None:
-    """A save request, at most once. "new": go ahead and seal. A list: these entries were already sealed for it.
-    None: the first try is still running."""
-    if _q("""INSERT INTO khata_requests (owner, request_id) VALUES (%s, %s) ON CONFLICT DO NOTHING RETURNING owner""",
-          (owner, request_id), one=True):
-        return "new"
-    r = _q("SELECT seqs FROM khata_requests WHERE owner = %s AND request_id = %s", (owner, request_id), one=True)
-    return list(r["seqs"]) if r and r["seqs"] is not None else None
+def _lock(conn, owner: str) -> None:
+    """One writer at a time per khata: two entries never take the same place."""
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", (owner,))
 
 
-def finish_request(owner: str, request_id: str, seqs: list[int]) -> None:
-    _q("UPDATE khata_requests SET seqs = %s WHERE owner = %s AND request_id = %s RETURNING owner", (seqs, owner, request_id), one=True)
+def _seal(conn, owner: str, row: dict, lang: str, country: str, sample: bool = False) -> int:
+    """Put one clean row at the end of her khata. The caller holds the lock."""
+    last = conn.execute("SELECT seq, hash FROM khata WHERE owner = %s ORDER BY seq DESC LIMIT 1", (owner,)).fetchone()
+    row = {**row, "seq": (last["seq"] + 1) if last else 1}
+    prev = last["hash"] if last else genesis(owner)
+    row["hash"] = fingerprint(row, prev)
+    conn.execute(
+        """INSERT INTO khata (owner, seq, kind, title, amount, currency, person, place, happened_on, said, source,
+                              lang, country, voids, prev_hash, hash, sample)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+        (owner, row["seq"], row["kind"], row["title"], row["amount"], row["currency"], row["person"], row["place"],
+         row["happened_on"], row["said"], row["source"], lang, country, row["voids"], prev, row["hash"], sample))
+    return row["seq"]
 
 
-def release_request(owner: str, request_id: str) -> None:
-    """The save failed before sealing: let her try again with the same id."""
-    _q("DELETE FROM khata_requests WHERE owner = %s AND request_id = %s AND seqs IS NULL RETURNING owner", (owner, request_id), one=True)
+def add(owner: str, entry: dict, lang: str = "bn", country: str = "BD", sample: bool = False) -> dict:
+    """Seal one entry at the end of her khata."""
+    row = _clean(entry, country)
+    with db.pool().connection() as conn, conn.transaction():
+        _lock(conn, owner)
+        seq = _seal(conn, owner, row, lang, country, sample)
+    return by_seqs(owner, [seq])[0]
+
+
+def save(owner: str, entries: list[dict], coming: list[dict], lang: str = "bn", country: str = "BD",
+         request_id: str | None = None) -> dict:
+    """One confirmation, all of it or none of it: the entries are sealed, the reminders are set and the request is
+    marked done in one transaction. If anything is wrong nothing is written, so she can simply tap again; and the
+    same confirmation sent twice (a lost answer, a second tap) is never sealed twice."""
+    rows = [_clean(e, country) for e in entries]
+    seqs, set_ids, repeat = [], [], False
+    with db.pool().connection() as conn, conn.transaction():
+        _lock(conn, owner)
+        if request_id:
+            conn.execute("INSERT INTO khata_requests (owner, request_id) VALUES (%s, %s) ON CONFLICT DO NOTHING", (owner, request_id))
+            done = conn.execute("SELECT seqs FROM khata_requests WHERE owner = %s AND request_id = %s", (owner, request_id)).fetchone()
+            repeat = bool(done and done["seqs"] is not None)
+            seqs = list(done["seqs"]) if repeat else []
+        if not repeat:
+            seqs = [_seal(conn, owner, row, lang, country) for row in rows]
+            set_ids = [_remind(conn, owner, c["due_at"], c["what"], c.get("kind") or "other", None, lang, "her", False)["id"]
+                       for c in coming]
+            if request_id:
+                conn.execute("UPDATE khata_requests SET seqs = %s WHERE owner = %s AND request_id = %s", (seqs, owner, request_id))
+    later = _q("SELECT * FROM reminders WHERE owner = %s AND id = ANY(%s) ORDER BY id", (owner, set_ids)) if set_ids else []
+    res = {"sealed": by_seqs(owner, seqs), "coming": [reminder_out(r) for r in later], "seal": verify(owner)}
+    return {**res, "repeat": True} if repeat else res
 
 
 def by_seqs(owner: str, seqs: list[int]) -> list[dict]:
@@ -131,11 +154,17 @@ def by_seqs(owner: str, seqs: list[int]) -> list[dict]:
 
 
 def void(owner: str, seq: int, why: str | None = None, lang: str = "bn", country: str = "BD") -> dict:
-    target = _q("SELECT * FROM khata WHERE owner = %s AND seq = %s", (owner, seq), one=True)
-    if not target or target["kind"] == "void":
-        raise ValueError("no such entry")
-    return add(owner, {"kind": "void", "title": f"Voids entry {seq}: {target['title']}"[:160], "voids": seq,
-                       "said": why, "source": "text"}, lang, country)
+    """Cross an entry out, once. A second tap gives back the crossing-out that is already there."""
+    with db.pool().connection() as conn, conn.transaction():
+        _lock(conn, owner)
+        target = conn.execute("SELECT kind, title FROM khata WHERE owner = %s AND seq = %s", (owner, seq)).fetchone()
+        if not target or target["kind"] == "void":
+            raise ValueError("no such entry")
+        done = conn.execute("SELECT seq FROM khata WHERE owner = %s AND voids = %s", (owner, seq)).fetchone()
+        at = done["seq"] if done else _seal(conn, owner, _clean(
+            {"kind": "void", "title": f"Voids entry {seq}: {target['title']}"[:160], "voids": seq, "said": why, "source": "text"},
+            country), lang, country)
+    return by_seqs(owner, [at])[0]
 
 
 def witness(owner: str, seq: int, name: str, said: str | None = None) -> dict:
@@ -173,8 +202,9 @@ def out(r: dict) -> dict:
             "seal": r["hash"][:12], "sample": r["sample"]}
 
 
-def entries(owner: str) -> list[dict]:
-    rows = _q("SELECT * FROM khata WHERE owner = %s ORDER BY seq DESC LIMIT 200", (owner,)) or []
+def entries(owner: str, limit: int | None = 200) -> list[dict]:
+    """Newest first. Her screen shows the last 200; a proof or a passport counts every one (limit=None)."""
+    rows = _q("SELECT * FROM khata WHERE owner = %s ORDER BY seq DESC LIMIT %s", (owner, limit)) or []
     voided = {r["voids"] for r in rows if r["kind"] == "void"}
     res = []
     for r in rows:
@@ -249,7 +279,7 @@ def proof(token: str) -> dict | None:
     if not claimed:
         return {"token": c["token"], "active": False, "partner": c["partner"], "purpose": c["purpose"]}
     owner, kinds = c["owner"], PURPOSES[c["purpose"]]
-    rows = [e for e in entries(owner) if e["kind"] in kinds and not e["voided"] and e["kind"] != "void"]
+    rows = [e for e in entries(owner, None) if e["kind"] in kinds and not e["voided"] and e["kind"] != "void"]
     seal = verify(owner)
     first = min((e["happened_on"] for e in rows), default=None)
     last = max((e["happened_on"] for e in rows), default=None)
@@ -268,11 +298,16 @@ def proof(token: str) -> dict | None:
 
 
 # ---------------------------------------------------------------- coming up, and the call
+def _remind(conn, owner, due_at, what, kind, href, lang, source, sample) -> dict:
+    return conn.execute("""INSERT INTO reminders (owner, due_at, what, kind, href, lang, source, sample)
+                           VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *""",
+                        (owner, due_at, what[:200], kind, href, lang, source, sample)).fetchone()
+
+
 def add_reminder(owner: str, due_at: dt.datetime, what: str, kind: str = "other", href: str | None = None,
                  lang: str = "bn", source: str = "her", sample: bool = False) -> dict:
-    r = _q("""INSERT INTO reminders (owner, due_at, what, kind, href, lang, source, sample) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-              RETURNING *""", (owner, due_at, what[:200], kind, href, lang, source, sample), one=True)
-    return reminder_out(r)
+    with db.pool().connection() as conn:
+        return reminder_out(_remind(conn, owner, due_at, what, kind, href, lang, source, sample))
 
 
 def reminder_out(r: dict) -> dict:
@@ -296,14 +331,14 @@ DAYS = {"bn": ("আজ", "আগামীকাল", "{n} দিন পর"), "e
         "sw": ("leo", "kesho", "baada ya siku {n}"), "es": ("hoy", "mañana", "en {n} días")}
 
 
-def call_script(owner: str, rid: int, lang: str) -> dict | None:
+def call_script(owner: str, rid: int, lang: str, country: str = "BD") -> dict | None:
     """What HerEvo says when it calls her. Real calls go through a voice provider; until one is connected, the app
     plays the same call on her screen."""
     r = _q("SELECT * FROM reminders WHERE owner = %s AND id = %s", (owner, rid), one=True)
     if not r:
         return None
     lang = lang if lang in CALL else "en"
-    n = (r["due_at"].date() - dt.date.today()).days
+    n = (r["due_at"].astimezone(localtime.tz(country)).date() - localtime.today(country)).days
     d = DAYS[lang]
     when = d[0] if n <= 0 else d[1] if n == 1 else d[2].format(n=n)
     if lang == "bn":
@@ -360,11 +395,12 @@ _FUTURE = r"আগামী|কাল যাব|পরশু|তারিখে|
 _YESTERDAY = r"গতকাল|yesterday|jana|ayer"
 def rules_understand(text: str, lang: str, country: str) -> dict:
     """Without any AI: amounts by pattern, the kind by its words, yesterday or today. Good enough to be confirmed."""
-    money = stated_money(text)
+    text = canon(text)
+    money = stated_money(text, country)
     amount = money[0] if money else None
     kind = next((k for k, rx in _WORDS.items() if re.search(rx, text, re.IGNORECASE)), "event")
     if re.search(_FUTURE, text, re.IGNORECASE) and kind in ("office_fee", "health", "paper", "event", "land"):
-        return {"entries": [], "coming": [{"what": text[:120], "days_ahead": 1, "kind": "office" if kind in ("office_fee", "paper") else "health" if kind == "health" else "other"}], "source": "rules"}
+        return {"entries": [], "coming": [{"what": text[:120], "days_ahead": localtime.days_ahead(text, country) or 1, "kind": "office" if kind in ("office_fee", "paper") else "health" if kind == "health" else "other"}], "source": "rules"}
     days_ago = 1 if re.search(_YESTERDAY, text, re.IGNORECASE) else 0
     return {"entries": [{"kind": kind, "title": text[:120], "amount": amount, "person": "", "place": "", "days_ago": days_ago}],
             "coming": [], "source": "rules"}
@@ -373,6 +409,8 @@ def rules_understand(text: str, lang: str, country: str) -> dict:
 def understand(text: str, lang: str, country: str) -> dict:
     """One short thing she said: HerEvo Sense first (our own model, on this server, when it is sure). A longer story
     with several things in it: the AI first, since Sense writes one entry per message. Then plain rules."""
+    text = canon(text)
+
     def by_sense():
         try:
             from . import sense
@@ -406,11 +444,19 @@ def understand(text: str, lang: str, country: str) -> dict:
     return rules_understand(text, lang, country)
 
 
+COMING_KINDS = {"event": "other", "health": "health", "paper": "office", "office_fee": "office", "land": "other"}
+
+
 def proposal(text: str, lang: str, country: str) -> dict:
     """Turn what she said into entries she can check and confirm. Nothing is written until she says yes."""
+    text = canon(text)
     u = understand(text, lang, country)
-    today = dt.date.today()
-    money = stated_money(text)
+    today = localtime.today(country)
+    money = stated_money(text, country)
+    ahead = localtime.days_ahead(text, country)
+    if ahead is not None and u["source"] != "ai" and len(u["entries"]) == 1 and u["entries"][0]["kind"] in COMING_KINDS:
+        e = u["entries"][0]  # "Kesho kutwa nina mkutano": a day that has not come yet is a reminder, not a record
+        u = {**u, "entries": [], "coming": [{"what": e["title"], "kind": COMING_KINDS[e["kind"]], "days_ahead": ahead}]}
     props = []
     for e in u["entries"]:
         ago = int(e.get("days_ago") or 0)
@@ -418,9 +464,14 @@ def proposal(text: str, lang: str, country: str) -> dict:
         props.append({"kind": e["kind"], "title": e["title"], "amount": amount, "person": e.get("person") or None,
                       "place": e.get("place") or None, "happened_on": str(today - dt.timedelta(days=max(ago, 0))),
                       "currency": currency, "said": text[:600]})
-    coming = [{"what": c["what"], "kind": c.get("kind") or "other",
-               "due_at": (dt.datetime.combine(today + dt.timedelta(days=max(1, int(c.get("days_ahead") or 1))), dt.time(9))).isoformat()}
-              for c in u["coming"]]
+    coming = []
+    for c in u["coming"]:
+        # her own words for the day win over a model's count; "today" stays today, at the next full hour
+        n = ahead if ahead is not None and len(u["coming"]) == 1 else c.get("days_ahead")
+        n = max(0, min(int(1 if n is None else n), 3650))
+        hour = 9 if n else min(23, max(9, dt.datetime.now(localtime.tz(country)).hour + 1))
+        coming.append({"what": c["what"], "kind": c.get("kind") or "other",
+                       "due_at": localtime.at(today + dt.timedelta(days=n), hour, country).isoformat()})
     return {"entries": props, "coming": coming, "source": u["source"], "model": u.get("model")}
 
 
@@ -462,7 +513,7 @@ def make_sample(owner: str, country: str = "BD", lang: str = "bn") -> dict:
     if _q("SELECT 1 FROM khata WHERE owner = %s LIMIT 1", (owner,), one=True):
         return {"made": False}
     lang = lang if lang in ("bn", "en", "sw", "es") else "en"
-    today = dt.date.today()
+    today = localtime.today(country)
     scale = 5 if country == "KE" else 1
     for days, kind, amount, w, titles in sorted(SAMPLE["items"], key=lambda x: x[0]):
         e = add(owner, {"kind": kind, "title": titles[lang], "amount": None if amount is None else amount * scale,
@@ -471,7 +522,7 @@ def make_sample(owner: str, country: str = "BD", lang: str = "bn") -> dict:
             name, said = SAMPLE["witnesses"][lang][w]
             witness(owner, e["seq"], name, said)
     for days, kind, href, titles in SAMPLE["coming"]:
-        add_reminder(owner, dt.datetime.combine(today + dt.timedelta(days=days), dt.time(9, tzinfo=dt.timezone.utc)),
+        add_reminder(owner, localtime.at(today + dt.timedelta(days=days), 9, country),
                      titles[lang], kind, href, lang, "sample", sample=True)
     give_consent(owner, SAMPLE["partner"][lang], "credit", days=30)
     return {"made": True}

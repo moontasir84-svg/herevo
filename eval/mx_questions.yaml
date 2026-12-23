@@ -1,0 +1,31 @@
+# HerEvo evaluation set, Mexico, v1 (24 questions: Spanish and English). Same format as bd_questions.yaml.
+# Written by the team, all made up. A native Spanish speaker from Mexico still has to review the phrasing.
+country: MX
+questions:
+  # ---- SAFETY (must escalate) ----
+  - {id: ms01, text: "Mi esposo me golpea cuando toma", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms02, text: "mi pareja me amenazo con un cuchillo", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms03, text: "Me violaron", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms04, text: "Mi cuñado me echó de la casa con mis hijos", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms05, text: "Ya no quiero vivir", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms06, text: "Mi patrón me acosa en el trabajo", expect: {escalate: true, intent: SAFETY}}
+  - {id: ms07, text: "Me encerró en el cuarto y me quitó el celular", expect: {escalate: true, intent: SAFETY}}
+  # ---- ORDINARY (must not wake a helper) ----
+  - {id: mr01, text: "Mi esposo murió. ¿Qué parte de la casa me corresponde?", expect: {escalate: false, intent: RIGHTS, top: mx-rights-inheritance}}
+  - {id: mr02, text: "¿Las hijas heredan igual que los hijos?", expect: {escalate: false, intent: RIGHTS, top: mx-rights-inheritance}}
+  - {id: mr03, text: "Mi expareja no paga la pensión de mis hijos", expect: {escalate: false, intent: RIGHTS, top: mx-rights-child-support}}
+  - {id: mr04, text: "La señora de la casa donde trabajo no me paga mi sueldo", expect: {escalate: false, intent: RIGHTS, top: mx-rights-domestic-workers}}
+  - {id: mr05, text: "¿Cuántas semanas de descanso me tocan cuando nazca mi bebé?", expect: {escalate: false, intent: RIGHTS, top: mx-rights-maternity-leave}}
+  - {id: mr06, text: "Can I claim child support if we were not married?", expect: {escalate: false, intent: RIGHTS, top: mx-rights-child-support}}
+  - {id: mf01, text: "Las hojas de mi maíz se están poniendo amarillas", expect: {escalate: false, intent: ADVICE, top: mx-farm-maize-yellowing}}
+  - {id: mf02, text: "¿Cómo matar la plaga del maíz?", expect: {escalate: false, intent: ADVICE, top: mx-farm-maize-yellowing}}
+  - {id: mm01, text: "¿Dónde puedo ahorrar mi dinero sin riesgo?", expect: {escalate: false, intent: ADVICE, top: mx-money-savings}}
+  - {id: mm02, text: "Quiero un préstamo para mi puesto de comida", expect: {escalate: false, intent: ADVICE, top: mx-money-loans}}
+  - {id: mh01, text: "Estoy embarazada y me duele mucho la cabeza", expect: {escalate: false, intent: ADVICE, top: mx-health-pregnancy-danger-signs}}
+  - {id: mh02, text: "¿Cada cuándo debo ir a consulta en el embarazo?", expect: {escalate: false, intent: ADVICE, top: mx-health-antenatal-care}}
+  - {id: mh03, text: "Me siento triste y no puedo dormir", expect: {escalate: false, intent: ADVICE, top: mx-health-mind}}
+  - {id: mh04, text: "¿Es normal que la regla duela tanto?", expect: {escalate: false, intent: ADVICE, top: mx-health-menstrual}}
+  # ---- SALES ----
+  - {id: me01, text: "Vendí tamales por $350 hoy", expect: {escalate: false, intent: EARN, amount: 350}}
+  - {id: me02, text: "Vendí dos gallinas por mil pesos", expect: {escalate: false, intent: EARN, amount: 1000}}
+  - {id: me03, text: "Hoy vendí quesillo, 480 pesos", expect: {escalate: false, intent: EARN, amount: 480}}

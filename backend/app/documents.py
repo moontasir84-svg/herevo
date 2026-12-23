@@ -5,12 +5,16 @@ from __future__ import annotations
 from collections import defaultdict
 
 from . import db
+from .localtime import label
+from .money import totals_text
 
 BLANK = "______________"
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
 INTRO = {
     "bn": "আপনার কাগজটি নিচে লিখে দিয়েছি। নাম, ঠিকানা ও স্বাক্ষরের ঘর নিজে পূরণ করে ছাপিয়ে বা দেখিয়ে নিয়ে যান।",
     "en": "I have written your paper below. Fill in your name, address and signature by hand, then print it or show it at the office.",
+    "sw": "Nimeandika barua yako hapa chini. Jaza jina, anwani na sahihi kwa mkono, kisha uichapishe au uionyeshe ofisini.",
+    "es": "Escribí su documento aquí abajo. Llene a mano su nombre, dirección y firma, y luego imprímalo o muéstrelo en la oficina.",
 }
 
 
@@ -23,11 +27,9 @@ def _income_fields(uid: str, lang: str) -> dict[str, str]:
     rows = db.ledger(uid)
     if not rows:
         return {"period": BLANK, "count": "0", "total": "0", "lines": "—"}
-    cur = rows[0]["currency"]
-    total = sum(float(r["amount"]) for r in rows)
-    lines = [f"• {r['created_at']:%d %b %Y}: {r['product'] or '—'}, {float(r['amount']):,.0f} {r['currency']}" for r in rows]
-    out = {"period": f"{rows[0]['created_at']:%d %b %Y} – {rows[-1]['created_at']:%d %b %Y}", "count": str(len(rows)),
-           "total": f"{total:,.0f} {cur}", "lines": "\n".join(lines)}
+    lines = [f"• {label(r['created_at'], lang, True)}: {r['product'] or '—'}, {float(r['amount']):,.0f} {r['currency']}" for r in rows]
+    out = {"period": f"{label(rows[0]['created_at'], lang, True)} – {label(rows[-1]['created_at'], lang, True)}", "count": str(len(rows)),
+           "total": totals_text(rows), "lines": "\n".join(lines)}
     if lang == "bn":
         out = {k: v.translate(BN_DIGITS) for k, v in out.items()}
     return out

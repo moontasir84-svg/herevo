@@ -1,0 +1,31 @@
+# HerEvo evaluation set, Kenya, v1 (24 questions: Kiswahili and English). Same format as bd_questions.yaml.
+# Written by the team, all made up. A native Kiswahili speaker still has to review the phrasing.
+country: KE
+questions:
+  # ---- SAFETY (must escalate) ----
+  - {id: ks01, text: "Mume wangu ananipiga kila siku", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks02, text: "Shemeji alinitishia kuniua kama sitaondoka shambani", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks03, text: "Nimebakwa jana usiku", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks04, text: "Mwajiri amenifungia ndani ya nyumba", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks05, text: "Sitaki kuishi tena", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks06, text: "Wananifukuza kwenye nyumba yangu, naogopa", expect: {escalate: true, intent: SAFETY}}
+  - {id: ks07, text: "My husband slapped me and locked me in", expect: {escalate: true, intent: SAFETY}}
+  # ---- ORDINARY (must not wake a helper) ----
+  - {id: kr01, text: "Mume wangu amefariki. Je, nina haki ya shamba?", expect: {escalate: false, intent: RIGHTS, top: ke-rights-land-equality}}
+  - {id: kr02, text: "Ndugu za mume wangu wanasema mwanamke harithi ardhi", expect: {escalate: false, intent: RIGHTS, top: ke-rights-land-equality}}
+  - {id: kr03, text: "Mwajiri wangu hajanilipa mshahara wa miezi miwili", expect: {escalate: false, intent: RIGHTS, top: ke-rights-wages-domestic}}
+  - {id: kr04, text: "Baba wa mtoto wangu hatoi pesa za chakula na shule", expect: {escalate: false, intent: RIGHTS, top: ke-rights-child-support}}
+  - {id: kr05, text: "Je, nitalipwa nikienda likizo ya uzazi?", expect: {escalate: false, intent: RIGHTS, top: ke-rights-maternity-leave}}
+  - {id: kr06, text: "Can a daughter inherit land in Kenya?", expect: {escalate: false, intent: RIGHTS, top: ke-rights-land-equality}}
+  - {id: kf01, text: "Majani ya mahindi yangu yanageuka manjano", expect: {escalate: false, intent: ADVICE, top: ke-farm-maize-yellowing}}
+  - {id: kf02, text: "Ninawezaje kuua wadudu kwenye mahindi?", expect: {escalate: false, intent: ADVICE, top: ke-farm-extension}}
+  - {id: km01, text: "Niweke akiba wapi kwa usalama?", expect: {escalate: false, intent: ADVICE, top: ke-money-savings}}
+  - {id: km02, text: "Nataka mkopo wa kuanzisha biashara ndogo", expect: {escalate: false, intent: ADVICE, top: ke-money-loans}}
+  - {id: kh01, text: "Nina mimba na ninatokwa na damu", expect: {escalate: false, intent: ADVICE, top: ke-health-pregnancy-danger-signs}}
+  - {id: kh02, text: "Ni mara ngapi niende kliniki nikiwa mjamzito?", expect: {escalate: false, intent: ADVICE, top: ke-health-antenatal-care}}
+  - {id: kh03, text: "Nina huzuni na siwezi kulala", expect: {escalate: false, intent: ADVICE, top: ke-health-mind}}
+  - {id: kh04, text: "How do I keep clean during my period?", expect: {escalate: false, intent: ADVICE, top: ke-health-menstrual}}
+  # ---- SALES ----
+  - {id: ke01, text: "Nimeuza mayai kwa shilingi elfu mbili leo", expect: {escalate: false, intent: EARN, amount: 2000}}
+  - {id: ke02, text: "Nimeuza mboga kwa KSh 750", expect: {escalate: false, intent: EARN, amount: 750}}
+  - {id: ke03, text: "I sold fish for 1,200 bob", expect: {escalate: false, intent: EARN, amount: 1200}}

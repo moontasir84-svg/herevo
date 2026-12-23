@@ -19,6 +19,9 @@ import threading
 
 import numpy as np
 
+from .money import _value, spoken_numbers
+from .text import canon
+
 log = logging.getLogger("herevo.sense")
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sense_model")
 MAXLEN = 192
@@ -96,6 +99,7 @@ def _spans(text, tags, names):
 
 def read(text: str) -> dict | None:
     """What HerEvo Sense makes of one message, or None if the model is not available."""
+    text = canon(text)
     sess = _load()
     if sess is None or not text.strip():
         return None
@@ -113,31 +117,19 @@ def read(text: str) -> dict | None:
     return res
 
 
-_BN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-_WORDNUM = {"পঞ্চাশ": 50, "একশো": 100, "দুইশো": 200, "পাঁচশো": 500, "এক হাজার": 1000, "দুই হাজার": 2000, "তিন হাজার": 3000,
-            "পাঁচ হাজার": 5000, "দশ হাজার": 10000, "elfu moja": 1000, "elfu tatu": 3000, "mia tano": 500, "mil": 1000}
-
-
 def amount_of(span: str) -> float | None:
-    t = span.translate(_BN).lower()
-    for w, v in _WORDNUM.items():
-        if w in t:
-            m = re.search(r"(\d+)\s*mil", t)
-            return float(int(m.group(1)) * 1000) if w == "mil" and m else float(v)
-    m = re.search(r"\d[\d,]*(?:\.\d+)?", t)
-    if not m:
-        return None
-    n = float(m.group(0).replace(",", ""))
-    if re.search(r"\belfu\b", t):
-        n *= 1000
-    return n
+    """The amount in a span Sense marked as money. Two different numbers in one span is not an amount."""
+    found = re.findall(r"[0-9]+(?:[.,][0-9]+)*", spoken_numbers(span))
+    values = {_value(x) for x in found} - {None}
+    return values.pop() if len(values) == 1 else None
 
 
 def to_khata(s: dict, text: str, lang: str, country: str) -> dict:
     """Sense's reading as a khata proposal, in the same shape the AI and the rules give."""
     if s["kind"] == "none":
         return {"entries": [], "coming": [], "source": "sense"}
-    amt = next((amount_of(x["text"]) for x in s["spans"] if x["label"] == "AMT"), None)
+    amts = {amount_of(x["text"]) for x in s["spans"] if x["label"] == "AMT"} - {None}
+    amt = amts.pop() if len(amts) == 1 else None  # two amounts in one message: ask her, never pick the first
     person = next((x["text"] for x in s["spans"] if x["label"] == "PER"), "")
     when = next((x["text"] for x in s["spans"] if x["label"] == "DATE"), "")
     future = s["urgency"] == "soon" and s["kind"] in ("event", "health", "paper")

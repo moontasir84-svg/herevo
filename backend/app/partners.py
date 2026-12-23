@@ -10,6 +10,7 @@ import hashlib
 import secrets
 
 from . import db, pricing
+from .money import totals_text
 
 
 def _q(sql: str, args: tuple = (), one: bool = False):
@@ -84,18 +85,24 @@ def programme(p: dict, month: str) -> dict:
     gs = _q("SELECT id, name, country FROM groups WHERE partner_id = %s", (p["id"],)) or []
     ids = [g["id"] for g in gs]
     if not ids:
-        return {"groups": 0, "members": 0, "active_women": 0, "saved": 0, "confirmed_pct": None, "dividends": 0}
+        return {"groups": 0, "members": 0, "active_women": 0, "saved": 0, "saved_by_currency": {},
+                "confirmed_pct": None, "dividends": 0}
     members = _q("SELECT count(*) AS n FROM group_members WHERE group_id = ANY(%s) AND active", (ids,), one=True)["n"]
     active = _q("""SELECT count(DISTINCT member_id) AS n FROM group_events WHERE group_id = ANY(%s) AND member_id IS NOT NULL
                    AND NOT undone AND kind IN ('saving', 'repayment') AND to_char(created_at, 'YYYY-MM') = %s""", (ids, month), one=True)["n"]
-    saved = _q("""SELECT coalesce(sum(amount), 0) AS n FROM group_events WHERE group_id = ANY(%s) AND kind = 'saving' AND NOT undone
-                  AND to_char(created_at, 'YYYY-MM') = %s""", (ids, month), one=True)["n"]
+    home = pricing.price(p["country"])["currency"]
+    by_cur: dict[str, dict[str, int]] = {"saving": {}, "dividend": {}}  # taka and shillings are never added together
+    for r in _q("""SELECT g.country, e.kind, sum(e.amount) AS n FROM group_events e JOIN groups g ON g.id = e.group_id
+                   WHERE e.group_id = ANY(%s) AND NOT e.undone AND (e.kind = 'dividend' OR
+                         e.kind = 'saving' AND to_char(e.created_at, 'YYYY-MM') = %s) GROUP BY 1, 2""", (ids, month)) or []:
+        cur = pricing.price(r["country"])["currency"]
+        by_cur[r["kind"]][cur] = by_cur[r["kind"]].get(cur, 0) + int(r["n"])
     conf = _q("""SELECT count(*) FILTER (WHERE status = 'yes') AS yes, count(*) FILTER (WHERE status IN ('yes', 'no')) AS answered
                  FROM witness_requests WHERE subject_kind = 'meeting' AND split_part(subject_ref, ':', 1) = ANY(%s)""", (ids,), one=True)
-    div = _q("""SELECT coalesce(sum(amount), 0) AS n FROM group_events WHERE group_id = ANY(%s) AND kind = 'dividend' AND NOT undone""",
-             (ids,), one=True)["n"]
-    return {"groups": len(ids), "members": members, "active_women": active, "saved": int(saved),
-            "confirmed_pct": round(100 * conf["yes"] / conf["answered"]) if conf["answered"] else None, "dividends": int(div)}
+    return {"groups": len(ids), "members": members, "active_women": active,
+            "saved": by_cur["saving"].get(home, 0), "saved_by_currency": by_cur["saving"],
+            "confirmed_pct": round(100 * conf["yes"] / conf["answered"]) if conf["answered"] else None, 
+            "dividends": by_cur["dividend"].get(home, 0)}
 
 
 def join(gid: str, owner: str, code: str | None) -> dict:
@@ -118,12 +125,14 @@ def invoice(pid: str, month: str | None = None) -> dict:
     lines = []
     if p["kind"] == "lender":
         lines.append({"what": "Passport checks", "qty": u["checks"], "unit": pr["check"], "amount": u["fees"],
-                      "note": f"{u['checks'] - sum(1 for x in u['lines'] if x['fee'])} free in the pilot" if p["plan"] == "pilot" else None})
+                      "note": f"{u['free_checks']} free in the pilot" if p["plan"] == "pilot" else None})
     elif p["kind"] == "ngo":
         w = u["programme"]["active_women"]
-        free = _in_pilot(p) and w <= pricing.PLANS["pilot"]["women"]
+        # the pilot's 300 women stay free when the 301st joins: growing never turns into a sudden bill for everyone
+        free = min(w, pricing.PLANS["pilot"]["women"]) if _in_pilot(p) else 0
         lines.append({"what": "Active women (saved or repaid this month)", "qty": w, "unit": pr["woman_month"],
-                      "amount": 0 if free else w * pr["woman_month"], "note": "free in the pilot" if free else None})
+                      "amount": (w - free) * pr["woman_month"],
+                      "note": None if not free else "free in the pilot" if free == w else f"{free} free in the pilot"})
     total = sum(x["amount"] for x in lines)
     return {"partner": u["partner"], "month": u["month"], "currency": u["currency"], "lines": lines, "total": total,
             "dividends_to_groups": u["dividends_to_groups"], "women_pay": 0,
@@ -134,11 +143,14 @@ def usage(pid: str, month: str | None = None) -> dict:
     """This month's checks, fees and dividends: what the invoice will say."""
     month = month or dt.date.today().strftime("%Y-%m")
     p = _q("SELECT * FROM partners WHERE id = %s", (pid,), one=True)
-    rows = _q("""SELECT at, fee, dividend, currency FROM passport_checks
+    rows = _q("""SELECT at, fee, dividend, currency, coalesce(dividend_currency, currency) AS dividend_currency FROM passport_checks
                  WHERE partner_id = %s AND to_char(at, 'YYYY-MM') = %s ORDER BY at""", (pid, month)) or []
     cur = pricing.price(p["country"])["currency"]
     return {"partner": out(p), "month": month, "currency": cur, "checks": len(rows),
-            "fees": sum(r["fee"] for r in rows), "dividends_to_groups": sum(r["dividend"] for r in rows),
+            "fees": sum(r["fee"] for r in rows), "free_checks": sum(1 for r in rows if not r["fee"]),
+            "dividends_to_groups": sum(r["dividend"] for r in rows if r["dividend_currency"] == cur),
+            "dividends_abroad": totals_text([r for r in rows if r["dividend_currency"] != cur], "dividend", "dividend_currency")
+            if any(r["dividend_currency"] != cur for r in rows) else None,
             "pilot_checks_left": pilot_left(p), "in_pilot": _in_pilot(p),
             "programme": programme(p, month) if p["kind"] == "ngo" else None,
             "lines": [{"at": r["at"].isoformat(timespec="seconds"), "fee": r["fee"], "dividend": r["dividend"]} for r in rows[-50:]]}

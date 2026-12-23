@@ -22,22 +22,28 @@
 """
 from __future__ import annotations
 
-import re
+import datetime as dt
+import hmac
 import logging
+import os
+import re
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from pathlib import Path
+from typing import Annotated
 
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, BeforeValidator, Field
 
-from . import __version__, db
+from . import __version__, db, safety
+from .alerts import helper_chat_ids
 from .channels import telegram
 from .config import get_settings
+from .money import find_money
 from .packs import available_countries
 from .pipeline import handle
 
@@ -188,8 +194,30 @@ _WINDOW, _LIMIT = 600, 20
 _hits: dict[str, deque] = defaultdict(deque)
 
 
+# In an open safety case, or with danger in the message, she is never told to come back in ten minutes.
+_CASE_LIMIT = 120
+
+
+def ask_limit(uid: str, text: str) -> int:
+    return _CASE_LIMIT if safety.screen(text).escalate or db.active_case(uid) else _LIMIT
+
+
+def client_ip(request: Request) -> str:
+    """The phone's address, not the proxy's. On Render every request arrives from the same proxy, so without this one
+    busy visitor used up everybody's limit. The headers are read only on Render, where its edge writes them."""
+    if os.environ.get("RENDER"):
+        sent = (request.headers.get("cf-connecting-ip") or request.headers.get("true-client-ip")
+                or request.headers.get("x-forwarded-for", "").split(",")[0]).strip()
+        if sent:
+            return sent[:64]
+    return request.client.host if request.client else "?"
+
+
 def rate_limited(key: str, limit: int = _LIMIT) -> bool:
     now = time.monotonic()
+    if len(_hits) > 5000:  # forget everyone who has been quiet for the whole window: memory must not grow for ever
+        for k in [k for k, q in list(_hits.items()) if not q or now - q[-1] > _WINDOW]:
+            _hits.pop(k, None)
     q = _hits[key]
     while q and now - q[0] > _WINDOW:
         q.popleft()
@@ -218,8 +246,10 @@ _ai_check: dict = {"at": 0.0, "result": None}
 @app.get("/health/ai")
 def health_ai():
     """Tests the AI with one short, made-up question and shows exactly what the provider said.
-    Never shows the key. Cached for 60 seconds so opening it repeatedly does not use up the free quota."""
-    if _ai_check["result"] and time.monotonic() - _ai_check["at"] < 60:
+    Never shows the key. A good answer is kept for 10 minutes and a failure for 1, so opening it again and again does
+    not use up the AI quota her questions need."""
+    keep = 600 if (_ai_check["result"] or {}).get("ok") else 60
+    if _ai_check["result"] and time.monotonic() - _ai_check["at"] < keep:
         return {**_ai_check["result"], "cached": True}
     from .llm import get_llm, parse
     s = get_settings()
@@ -313,7 +343,7 @@ def ask(body: AskIn, authorization: str | None = Header(default=None)):
     if country not in available_countries():
         raise HTTPException(404, f"No country pack for {country}")
     uid = db.user_id_for("web", body.session_id)
-    if rate_limited(uid):
+    if rate_limited(uid, ask_limit(uid, body.text)):
         raise HTTPException(429, "Too many messages. Please wait a few minutes.")
     db.upsert_user(uid, "web", country, "bn")
     return _logged("ask", None, country, lambda: handle(uid=uid, channel="web", text=body.text, country=country,
@@ -445,7 +475,7 @@ def _seen_receipts(rows: list[dict]) -> None:
 
 class AccountIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)  # to log in: her name, phone number or email
-    pin: str = Field(pattern=r"^[0-9]{4,6}$")
+    pin: Annotated[str, BeforeValidator(lambda v: db.ascii_digits(v.strip()) if isinstance(v, str) else v)] = Field(pattern=r"^[0-9]{4,6}$")
     create: bool = False
     contact: str | None = Field(default=None, max_length=80)  # a new account: her phone number or email
     country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
@@ -468,10 +498,9 @@ def _sid(acc: dict) -> str:
 def account_login(body: AccountIn):
     """Log in (with her name, phone number or email, and her PIN), or create an account with create=true (a name, her
     phone number or email, and a 4-6 digit PIN). Only a keyed fingerprint of the phone or email is stored."""
-    key = "login:" + db.name_key(body.name)
-    if rate_limited(key, 8):
-        raise HTTPException(429, "Too many tries. Please wait 10 minutes.")
     if body.create:
+        if rate_limited("signup:" + db.name_key(body.name), 8):
+            raise HTTPException(429, "Too many tries. Please wait 10 minutes.")
         if body.contact and not db.is_contact(body.contact):
             raise HTTPException(422, "Please write a phone number or an email address.")
         if db.is_contact(body.name):
@@ -483,6 +512,8 @@ def account_login(body: AccountIn):
             raise HTTPException(409, "This name is taken. Add a number or a village name.")
     else:
         acc = db.check_login(body.name, body.pin, body.country)
+        if acc == "locked":
+            raise HTTPException(429, "Too many tries. Please wait 10 minutes.")
         if not acc:
             raise HTTPException(401, "Name, phone or email, or PIN is wrong.")
     return {"token": db.new_token(acc["id"]), "name": acc["name"], "sid": _sid(acc), "contact": db.account_hint(acc["id"])}
@@ -566,37 +597,25 @@ def chat_delete(chat_id: str, authorization: str | None = Header(default=None)):
     return {"ok": True}
 
 
-CURRENCY = {"BD": "BDT", "KE": "KES", "MX": "MXN"}
-_BN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-_NUMWORDS = {"এক": 1, "দুই": 2, "তিন": 3, "চার": 4, "পাঁচ": 5, "ছয়": 6, "সাত": 7, "আট": 8, "নয়": 9, "দশ": 10}
+_QTY = re.compile(r"(\d+(?:\.\d+)?)\s*(কেজি|kg|kilos?|কিলো|লিটার|litres?|liters?|litros?|lita|l\b|টা|টি|জোড়া|dozens?|dazeni|docenas?|ডজন|"
+                  r"দিন|days?|siku|d[ií]as?|pcs|pieces)?(?![a-zà-ÿ])", re.I)
+_SALE_STOP = re.compile(r"\b(i|sold|today|for|of|earned|got|made|from|and|my|the|a|ya|kwa|vend[íi]|gan[ée]|por|de|en|hoy|leo|nimeuza|nimepata|na|y|"
+                        r"bikri|korechi|bechlam|aj|ajke)\b|আজকে|আজ|বেচলাম|বেচেছি|বিক্রি|করেছি|করলাম|পেলাম|পেয়েছি|করে|কাজ|টাকায়|টাকার|দিয়ে", re.I)
 
 
-def parse_sale(text: str) -> dict | None:
+def parse_sale(text: str, country: str = "BD") -> dict | None:
     """A sale or earning said in plain words ('আজ ৩০টা ডিম ৩৯০ টাকায় বেচলাম', 'sold 25 kg potatoes for 600 taka').
     Deterministic, so writing it down never waits for the AI. The amount must be said next to a currency word."""
-    import re
-    t = " ".join(text.translate(_BN).replace(",", "").split())
-    money = re.search(r"(\d+(?:\.\d+)?)\s*(?:টাকা(?:য়|র)?|taka|tk|bdt|ksh|shilingi|shillings?|pesos?|mxn|\$)", t, re.I) or \
-        re.search(r"(?:tk|ksh|\$)\s*(\d+(?:\.\d+)?)", t, re.I)
-    if not money:
+    found = find_money(text, country)
+    if not found or not 0 < found[0] <= 10_000_000:
         return None
-    amount = float(money.group(1))
-    if amount <= 0 or amount > 10_000_000:
-        return None
-    rest = (t[:money.start()] + " " + t[money.end():]).strip()
-    qty = re.search(r"(\d+(?:\.\d+)?)\s*(কেজি|kg|কিলো|লিটার|litre|liter|l\b|টা|টি|জোড়া|dozen|ডজন|দিন|days?|pcs|pieces)?", rest, re.I)
-    quantity, unit = (float(qty.group(1)), (qty.group(2) or "")) if qty else (None, "")
-    if qty is None:
-        for w, n in _NUMWORDS.items():
-            if re.search(w + r"\s*(দিন|টা|টি)", rest):
-                quantity, unit = float(n), re.search(w + r"\s*(দিন|টা|টি)", rest).group(1)
-                break
-    stop = r"\b(i|sold|today|for|of|earned|got|ya|kwa|vendí|por|de|hoy|leo|nimeuza)\b|আজ|বেচলাম|বিক্রি|করেছি|পেলাম|করে|কাজ|টাকায়|টাকার|দিয়ে"
-    product = re.sub(r"\d+(?:\.\d+)?\s*(কেজি|kg|কিলো|টা|টি|দিন|days?)?", " ", rest, flags=re.I)
-    product = re.sub(stop, " ", product, flags=re.I)
-    product = re.sub("(" + "|".join(_NUMWORDS) + r")\s*(দিন|টা|টি)", " ", product)
-    product = " ".join(product.replace("।", " ").replace(".", " ").split())[:60] or "বিক্রি"
-    return {"product": product, "quantity": quantity, "unit": unit or None, "amount": amount}
+    amount, currency, plain, start, end = found
+    rest = " ".join((plain[:start] + " " + re.sub("^(?:য়|র)(?=\\s|$)", "", plain[end:])).split())
+    qty = _QTY.search(rest)
+    product = _SALE_STOP.sub(" ", _QTY.sub(" ", rest))
+    product = " ".join(re.sub(r"[।.,;!]", " ", product).split())[:60]
+    return {"product": product or None, "quantity": float(qty.group(1)) if qty else None,
+            "unit": (qty.group(2) if qty else None) or None, "amount": amount, "currency": currency}
 
 
 class SaleIn(BaseModel):
@@ -611,13 +630,13 @@ def record_sale(body: SaleIn, authorization: str | None = Header(default=None)):
     if rate_limited("sale:" + body.session_id, 60):
         raise HTTPException(429, "Too many entries. Please wait a few minutes.")
     _owner(body.session_id, authorization)
-    sale = parse_sale(body.text)
+    cc = body.country.upper()
+    sale = parse_sale(body.text, cc)
     if not sale:
         return {"ok": False}
-    cc = body.country.upper()
     uid = db.user_id_for("web", body.session_id)
     db.upsert_user(uid, "web", cc if cc in available_countries() else "BD", "bn")
-    db.add_sale(uid, {**sale, "currency": CURRENCY.get(cc, "BDT")})
+    db.add_sale(uid, sale)  # in the currency she said, whatever country the app is set to
     return {"ok": True, "sale": sale}
 
 
@@ -667,7 +686,11 @@ def partner_impact(days: int = 30):
 @app.get("/v1/ledger/{session_id}")
 def ledger(session_id: str, authorization: str | None = Header(default=None)):
     rows = db.ledger(db.user_id_for("web", _owner(session_id, authorization)))
-    return {"sales": rows, "total": sum(float(r["amount"]) for r in rows)}
+    totals: dict[str, float] = {}
+    for r in rows:
+        totals[r["currency"]] = round(totals.get(r["currency"], 0.0) + float(r["amount"]), 2)
+    # `total` is only a number when all her sales are in one currency; `totals` always says how much in which
+    return {"sales": rows, "totals": totals, "total": next(iter(totals.values())) if len(totals) == 1 else (None if totals else 0.0)}
 
 
 @app.get("/v1/evidence")
@@ -721,10 +744,10 @@ def _tool_guard(session_id: str, lang: str) -> str:
 
 
 @app.get("/v1/scenarios")
-def scenarios(lang: str = "bn"):
+def scenarios(lang: str = "bn", country: str = "BD"):
     from . import tools
-    return {"scenarios": tools.scenario_list(lang if lang in LANGS else "en"),
-            "places": {k: (v.get(lang) or v["en"]) for k, v in tools.PLACES.items()}}
+    lang = lang if lang in LANGS else "en"
+    return {"scenarios": tools.scenario_list(lang), "places": tools.places(lang, country.upper())}
 
 
 class LensIn(BaseModel):
@@ -855,7 +878,7 @@ def share(body: ShareIn):
                daughters=body.daughters, father=body.father, mother=body.mother, siblings=body.siblings,
                land=body.land)
     result, reason = compute(f)
-    lang = "bn" if body.lang == "bn" else "en"
+    lang = body.lang if body.lang in DISCLAIMER else "en"
     if result is None:
         return {"ok": False, "reason": reason, "disclaimer": DISCLAIMER[lang]}
     return {"ok": True, "disclaimer": DISCLAIMER[lang],
@@ -966,10 +989,13 @@ def asset_links():
 @app.post("/telegram/webhook/{secret}")
 def telegram_webhook(secret: str, update: dict):
     # Sync handler: FastAPI runs it in a worker thread, so DB and Claude calls don't block the server.
-    if secret != get_settings().telegram_webhook_secret:
+    if not hmac.compare_digest(secret.encode(), get_settings().telegram_webhook_secret.encode()):
         raise HTTPException(403, "bad secret")
-    chat = ((update.get("message") or {}).get("chat") or {}).get("id")
-    if chat is not None and rate_limited(f"tg:{chat}"):
+    msg = update.get("message") or {}
+    chat = (msg.get("chat") or {}).get("id")
+    # The helpers' group is never limited: a dropped reply there is a woman waiting for an answer nobody sent.
+    if chat is not None and str(chat) not in helper_chat_ids() and rate_limited(
+            f"tg:{chat}", ask_limit(db.user_id_for("telegram", str(chat)), msg.get("text") or "")):
         return {"ok": True}
     telegram.handle_update(update)
     return {"ok": True}
@@ -1010,14 +1036,14 @@ class KhataEntry(BaseModel):
     currency: str | None = Field(default=None, pattern="^(BDT|KES|MXN)$")
     person: str | None = Field(default=None, max_length=60)
     place: str | None = Field(default=None, max_length=80)
-    happened_on: str | None = Field(default=None, max_length=10)
+    happened_on: dt.date | None = None  # a date that is not a date is refused before anything is sealed
     said: str | None = Field(default=None, max_length=600)
     source: str = Field(default="text", pattern="^(voice|text|paper|office|meeting|diary|case)$")
 
 
 class KhataComing(BaseModel):
     what: str = Field(min_length=1, max_length=200)
-    due_at: str = Field(max_length=40)
+    due_at: dt.datetime  # without an offset it is her local time
     kind: str = Field(default="other", pattern="^(office|hearing|loan|health|meeting|other)$")
 
 
@@ -1058,6 +1084,7 @@ class SampleKhataIn(BaseModel):
 class CallIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     lang: str = "bn"
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
 
 
 @app.get("/v1/khata")
@@ -1080,36 +1107,12 @@ def khata_understand(body: KhataSay, authorization: str | None = Header(default=
 
 @app.post("/v1/khata")
 def khata_save(body: KhataSave, authorization: str | None = Header(default=None)):
-    import datetime as dt
-
-    from . import khata
+    from . import khata, localtime
     owner = _owner(body.session_id, authorization)
     if rate_limited("khata:" + body.session_id, 120):
         raise HTTPException(429, "Too many entries. Please wait a few minutes.")
-    if body.request_id:  # the same confirmation sent again (a lost answer, a second tap): never seal it twice
-        done = khata.claim_request(owner, body.request_id)
-        if done is None:
-            raise HTTPException(409, "This entry is already being saved")
-        if done != "new":
-            return {"sealed": khata.by_seqs(owner, done), "coming": [], "seal": khata.verify(owner), "repeat": True}
-    try:
-        sealed = [khata.add(owner, e.model_dump(), body.lang, body.country) for e in body.entries]
-    except Exception:
-        if body.request_id:
-            khata.release_request(owner, body.request_id)
-        raise
-    if body.request_id:
-        khata.finish_request(owner, body.request_id, [e["seq"] for e in sealed])
-    coming = []
-    for c in body.coming:
-        try:
-            when = dt.datetime.fromisoformat(c.due_at)
-        except ValueError:
-            raise HTTPException(422, "due_at must be a date and time")
-        if when.tzinfo is None:
-            when = when.replace(tzinfo=dt.timezone.utc)
-        coming.append(khata.add_reminder(owner, when, c.what, c.kind, None, body.lang))
-    return {"sealed": sealed, "coming": coming, "seal": khata.verify(owner)}
+    coming = [{**c.model_dump(), "due_at": localtime.aware(c.due_at, body.country)} for c in body.coming]
+    return khata.save(owner, [e.model_dump() for e in body.entries], coming, body.lang, body.country, body.request_id)
 
 
 @app.post("/v1/khata/{seq}/witness")
@@ -1165,7 +1168,7 @@ def khata_sample(body: SampleKhataIn, authorization: str | None = Header(default
 @app.post("/v1/reminders/{rid}/call")
 def reminder_call(rid: int, body: CallIn, authorization: str | None = Header(default=None)):
     from . import khata
-    r = khata.call_script(_owner(body.session_id, authorization), rid, body.lang)
+    r = khata.call_script(_owner(body.session_id, authorization), rid, body.lang, body.country)
     if r is None:
         raise HTTPException(404, "No such reminder")
     return r
@@ -1184,7 +1187,7 @@ class SenseCompareIn(BaseModel):
 def sense_read(body: SenseIn, request: Request):
     """HerEvo Sense, our own model, on one message: moment, urgency, what to record, amounts, people, dates."""
     from . import sense
-    if rate_limited("sense:" + (request.client.host if request.client else "?"), 120):
+    if rate_limited("sense:" + client_ip(request), 120):
         raise HTTPException(429, "Too many requests")
     r = sense.read(body.text)
     if r is None:
@@ -1204,7 +1207,7 @@ def sense_compare(body: SenseCompareIn, request: Request):
     from . import sense_compare
     if get_settings().data_mode != "test":
         raise HTTPException(403, "Only in test mode, with made-up sentences")
-    if rate_limited("sensecmp:" + (request.client.host if request.client else "?"), 20):
+    if rate_limited("sensecmp:" + client_ip(request), 20):
         raise HTTPException(429, "Too many requests")
     return sense_compare.classify(body.texts, body.paper)
 
@@ -1215,7 +1218,7 @@ def llm_check(request: Request):
     from .llm import get_llm
     if get_settings().data_mode != "test":
         raise HTTPException(403, "Only in test mode")
-    if rate_limited("llmcheck:" + (request.client.host if request.client else "?"), 6):
+    if rate_limited("llmcheck:" + client_ip(request), 6):
         raise HTTPException(429, "Too many requests")
     llm = get_llm()
     if llm is None or not hasattr(llm, "check"):
@@ -1239,7 +1242,7 @@ def sense_write(body: SenseWriteIn, request: Request):
         raise HTTPException(403, "Only in test mode, with made-up messages")
     if body.paper is None and body.scenario not in sense_data.SCENARIOS:
         raise HTTPException(400, "Unknown situation")
-    if rate_limited("sensewrite:" + (request.client.host if request.client else "?"), 80):
+    if rate_limited("sensewrite:" + client_ip(request), 80):
         raise HTTPException(429, "Too many requests")
     try:
         if body.paper:
@@ -1290,7 +1293,7 @@ class ConsentIn(BaseModel):
 
 class SampleIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
-    country: str = Field(default="BD", pattern="^(BD|KE)$")
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
 
 
 @app.post("/v1/groups")

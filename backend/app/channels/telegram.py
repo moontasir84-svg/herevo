@@ -13,6 +13,7 @@ import httpx
 
 from .. import db, safety
 from ..config import get_settings
+from ..money import totals_text
 from ..packs import load_pack
 from ..alerts import helper_chat_ids
 from ..pipeline import detect_language, handle, requested_language
@@ -94,7 +95,7 @@ VOICE_TOO_LONG = "অনুগ্রহ করে ১ মিনিটের ছ�
 VOICE_UNCLEAR = "দুঃখিত, বুঝতে পারিনি। আবার বলুন বা লিখে পাঠান। / Sorry, I could not understand. Please say it again or type."
 
 
-def _voice_to_text(msg: dict) -> tuple[str | None, str | None]:
+def _voice_to_text(msg: dict, lang: str = "bn") -> tuple[str | None, str | None]:
     """Returns (text, error_message)."""
     voice = msg["voice"]
     speech = get_speech()
@@ -103,7 +104,7 @@ def _voice_to_text(msg: dict) -> tuple[str | None, str | None]:
     if voice.get("duration", 0) > get_settings().max_voice_seconds:
         return None, VOICE_TOO_LONG
     audio = get_sender().download(voice["file_id"])
-    text = speech.transcribe(audio, "bn") if audio else None
+    text = speech.transcribe(audio, lang) if audio else None
     return (text, None) if text else (None, VOICE_UNCLEAR)
 
 
@@ -243,7 +244,7 @@ def handle_update(update: dict) -> None:
     s = get_settings()
     by_voice = "voice" in msg and "text" not in msg
     if by_voice:
-        text, err = _voice_to_text(msg)
+        text, err = _voice_to_text(msg, db.preferred_language(db.user_id_for("telegram", str(chat_id))) or "bn")
         if err:
             get_sender().send(chat_id, err)
             return
@@ -279,10 +280,10 @@ def handle_update(update: dict) -> None:
         if not rows:
             sender.send(chat_id, "এখনো কোনো বিক্রির হিসাব নেই। / No sales recorded yet.")
         else:
-            total = sum(float(r["amount"]) for r in rows)
+            total = totals_text(rows)
             lines = [f"{r['created_at']:%d %b}: {r['product'] or '—'} {float(r['amount']):,.0f} {r['currency']}" for r in rows]
             sender.send(chat_id, "আপনার আয়ের হিসাব / Your income record:\n" + "\n".join(lines) +
-                        f"\nমোট / Total: {total:,.0f} {rows[0]['currency']}")
+                        f"\nমোট / Total: {total}")
         return
 
     if text.startswith("/"):

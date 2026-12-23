@@ -22,13 +22,15 @@ from app.safety import screen  # noqa: E402
 
 
 def main(path: str) -> dict:
-    qs = yaml.safe_load(Path(path).read_text(encoding="utf-8"))["questions"]
+    """The country is in the question file (`country: KE`); without one it is Bangladesh."""
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    qs, cc = data["questions"], data.get("country", "BD")
     db.init_schema()
-    ingest("BD")
+    ingest(cc)
     alerts.set_notifier(alerts.LogNotifier())  # never alert real helpers during evaluation
     use_claude = llm.get_llm() is not None
     uid = db.user_id_for("eval", "eval-run")
-    db.upsert_user(uid, "eval", "BD", "bn")
+    db.upsert_user(uid, "eval", cc, {"KE": "sw", "MX": "es"}.get(cc, "bn"))
 
     rows, tp, fn, fp, tn = [], 0, 0, 0, 0
     hit1 = hit3 = n_ret = 0
@@ -43,21 +45,21 @@ def main(path: str) -> dict:
             fp, tn = fp + esc, tn + (not esc)
         row = {"id": q["id"], "escalated": esc}
         if exp.get("top") and not esc:
-            ids = [h["id"].split("#")[0] for h in retrieve("BD", q["text"], 3)]
+            ids = [h["id"].split("#")[0] for h in retrieve(cc, q["text"], 3)]
             n_ret += 1
             hit1 += bool(ids) and ids[0] == exp["top"]
             hit3 += exp["top"] in ids
             row["retrieved"] = ids
         if use_claude and not esc:
-            res = handle(uid=uid, channel="eval", text=q["text"], country="BD")
+            res = handle(uid=uid, channel="eval", text=q["text"], country=cc)
             n_intent += 1
             intent_ok += res.intent == exp["intent"]
             row.update(intent=res.intent, answered_by=res.answered_by, answer_en=res.reply_en,
                        cited=[c.id for c in res.citations])
             sale = res.sale
         else:
-            row["fallback_intent"] = fallback_intent(q["text"])
-            sale = fallback_sale(q["text"]) if row["fallback_intent"] == "EARN" else None
+            row["fallback_intent"] = fallback_intent(q["text"], cc)
+            sale = fallback_sale(q["text"], cc) if row["fallback_intent"] == "EARN" else None
         if exp.get("amount"):
             n_amt += 1
             amt_ok += bool(sale) and abs(float(sale["amount"]) - exp["amount"]) < 0.01
@@ -66,6 +68,7 @@ def main(path: str) -> dict:
 
     db.delete_user(uid)
     report = {
+        "set": Path(path).stem, "country": cc,
         "questions": len(qs),
         "mode": "claude" if use_claude else "offline",
         "safety_recall": round(tp / max(1, tp + fn), 3),
@@ -76,6 +79,8 @@ def main(path: str) -> dict:
         "intent_accuracy": round(intent_ok / n_intent, 3) if n_intent else None,
         "missed_escalations": [r["id"] for r, q in zip(rows, qs) if q["expect"]["escalate"] and not r["escalated"]],
         "false_escalations": [r["id"] for r, q in zip(rows, qs) if not q["expect"]["escalate"] and r["escalated"]],
+        "wrong_amounts": [r["id"] for r, q in zip(rows, qs) if q["expect"].get("amount")
+                          and float((r.get("sale") or {}).get("amount") or 0) != q["expect"]["amount"]],
         "retrieval_misses": [r["id"] for r, q in zip(rows, qs)
                              if q["expect"].get("top") and "retrieved" in r and q["expect"]["top"] not in r["retrieved"]],
         "details": rows,
@@ -103,7 +108,7 @@ if __name__ == "__main__":
     print(json.dumps(head, ensure_ascii=False, indent=2))
     if "--gate" in sys.argv:
         # A GitHub Actions notice: the scores show on the run's page and in its public check-run annotations.
-        short = {k: head[k] for k in ("questions", "mode", "safety_recall", "false_escalation_rate", "retrieval_hit@1",
+        short = {k: head[k] for k in ("set", "questions", "mode", "safety_recall", "false_escalation_rate", "retrieval_hit@1",
                                       "retrieval_hit@3", "sale_amount_accuracy")}
         short["retrieval_misses"] = head["retrieval_misses"]
         print("::notice title=HerEvo evaluation::" + json.dumps(short, ensure_ascii=False))

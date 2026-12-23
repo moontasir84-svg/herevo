@@ -4,6 +4,7 @@ from __future__ import annotations
 from . import db
 from .config import get_settings
 from .embeddings import get_embedder
+from .romanized import bangla_terms
 from .text import query_terms
 
 
@@ -20,9 +21,10 @@ def rrf(result_lists: list[list[dict]], k: int = 60) -> list[dict]:
 
 def retrieve(country: str, query: str, top_k: int | None = None) -> list[dict]:
     top_k = top_k or get_settings().top_k
-    qvec = get_embedder().embed([query], input_type="query")[0]
+    heard = bangla_terms(query, country)  # "jomir vag" -> জমি, ভাগ: Bangla typed in English letters finds Bangla sources
+    qvec = get_embedder().embed([f"{query} {' '.join(heard)}".strip()], input_type="query")[0]
     vec_hits = db.vector_search(country, qvec, top_k * 2)
-    kw_hits = db.keyword_search(country, query_terms(query), top_k * 2)
+    kw_hits = db.keyword_search(country, list(dict.fromkeys(query_terms(query) + heard)), top_k * 2)
     if get_settings().embeddings_provider != "voyage":
         # The offline hash embedder is not semantic (close to random for Bangla), so it must not outrank a
         # keyword match: keyword hits come first in keyword order, and the embedder only fills empty places.

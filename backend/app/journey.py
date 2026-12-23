@@ -301,7 +301,7 @@ def command() -> dict:
                "last_model": getattr(llm, "last_model", None), "answers_30d": imp["answers"],
                "fallback_30d": fallback, "median_ms": imp["median_ms"], "p90_ms": p90},
         "packs": packs, "impact": imp, "circle": circle, "khata": khata, "sense": _sense_status(),
-        "privacy": {"stores_phone_numbers": False, "pin_hashing": "pbkdf2-sha256", "warning_map_min_count": 3,
+        "privacy": {"stores_phone_numbers": "encrypted, for witnesses she adds only", "pin_hashing": "pbkdf2-sha256", "warning_map_min_count": 3,
                     "free_ai_for_made_up_data_only": s.data_mode == "test"},
     }
 

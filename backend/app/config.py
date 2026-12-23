@@ -91,6 +91,13 @@ def check_safe(s: "Settings") -> None:
                 f"DATA_MODE=live cannot use free-tier provider(s) {sorted(bad)}: their terms allow using submitted "
                 "content to improve their products. Turn on billing for the Gemini key and set GEMINI_PAID_TIER=1, or use "
                 "LLM_PROVIDER=claude and SPEECH_PROVIDER=google for real users.")
+        # The defaults below are printed in this public repository: with them anyone could post to the webhook as
+        # Telegram, or work out which user id belongs to which phone.
+        weak = [env for env, value, default in (("ID_SALT", s.id_salt, "change-me-too"),
+                                                ("TELEGRAM_WEBHOOK_SECRET", s.telegram_webhook_secret, "change-me"))
+                if value.strip() in ("", default) and (env == "ID_SALT" or s.telegram_bot_token)]
+        if weak:
+            raise UnsafeConfiguration(f"DATA_MODE=live needs its own secret for {', '.join(weak)}: the default is public.")
 
 
 @lru_cache

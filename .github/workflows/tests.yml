@@ -32,8 +32,12 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt -r ../mcp/requirements.txt
       - run: python -m pytest -q
-      - name: Evaluation (offline mode, 62 questions)
+      - name: Evaluation (offline mode, 132 questions - Bangladesh, Bangla in English letters, Kenya, Mexico)
         env:
           DATABASE_URL: postgresql://herevo:herevo@localhost:5432/herevo_test
           PACKS_DIR: ${{ github.workspace }}/data/packs
-        run: python scripts/run_eval.py ../eval/bd_questions.yaml --gate  # fails on a missed danger or a false alarm
+        run: |  # each one fails on a missed danger or a false alarm
+          python scripts/run_eval.py ../eval/bd_questions.yaml --gate
+          python scripts/run_eval.py ../eval/bd_romanized_questions.yaml --gate
+          python scripts/run_eval.py ../eval/ke_questions.yaml --gate
+          python scripts/run_eval.py ../eval/mx_questions.yaml --gate

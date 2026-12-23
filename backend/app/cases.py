@@ -25,6 +25,7 @@ import secrets
 from psycopg.types.json import Jsonb
 
 from . import db, proofs
+from .localtime import label, today
 
 MAX_FILE = 2_500_000          # bytes, after the app shrinks photos
 MAX_PER_OWNER = 30_000_000
@@ -286,7 +287,7 @@ def letter(owner: str, cid: str, base_url: str = "", lang: str | None = None) ->
             rel=REL[lg].get(fx["deceased"], fx["deceased"]), dname=fx.get("deceased_name") or "…", her=fx.get("her_name") or "…",
             role=ROLE_WORD[lg][fx["role"]], died=d(fx.get("died_on") or "…"), heirs=d(heirs), frac=d(f"{hers['num']}/{hers['den']}"),
             pct=d(f"{hers['pct']:g}"), land=land, n=d(len(_items(r["id"]))), cid=r["id"], url=f"{base_url}/e/verify/{r['id']}",
-            today=d(dt.date.today().strftime("%d %b %Y")))
+            today=label(today("BD"), lg, True))
         out[lg] = text
     return out
 
