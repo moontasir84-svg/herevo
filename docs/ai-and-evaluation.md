@@ -121,7 +121,7 @@ change is needed.
 
 | What | Result | How to rerun |
 |---|---|---|
-| Backend tests | 440 passed on 23 Dec 2026, 143 of them new in the final verification pass | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
+| Backend tests | 441 passed on 23 Dec 2026, 144 of them new in the final verification pass | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
 | Offline pipeline eval (Bangladesh) | **62 questions, CI run of 14 Dec 2026 (`c4a4964`):** safety recall 1.0, false escalations 0, retrieval hit@1 0.977, hit@3 1.0, sale amounts 1.0. The old committed report covered an earlier 54-question version and was removed. CI now fails on a missed danger or a false alarm (`--gate`) and posts the scores as a notice on the run. | `python backend/scripts/run_eval.py eval/bd_questions.yaml --gate` |
 | Offline eval, Kenya | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 0.929, hit@3 1.0 (0.857 / 0.929 on the first run, before farm keywords were added to the pack), sale amounts 3/3 | `… eval/ke_questions.yaml --gate` |
 | Offline eval, Mexico | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |

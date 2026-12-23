@@ -23,7 +23,7 @@ from __future__ import annotations
 import datetime as dt
 import secrets
 
-from . import db, groups, khata, partners, pricing, proofs
+from . import db, groups, khata, localtime, partners, pricing, proofs
 from .money import CURRENCY as ISO
 
 MAX_CHECKS_PER_SHARE = 5
@@ -50,8 +50,9 @@ def _q(sql: str, args: tuple = (), one: bool = False):
         return cur.fetchone() if one else cur.fetchall()
 
 
-def _months_back(n: int) -> list[str]:
-    d = dt.date.today().replace(day=1)
+def _months_back(n: int, country: str | None) -> list[str]:
+    """This month and the ones before it, where she lives: a new month starts in Dhaka six hours before the server's."""
+    d = localtime.today(country).replace(day=1)
     out = []
     for _ in range(n):
         out.append(d.strftime("%Y-%m"))
@@ -95,7 +96,9 @@ def for_self(owner: str) -> dict:
     rows = [e for e in khata.entries(owner, None) if not e["voided"] and e["kind"] != "void"]
     money = [e for e in rows if e["kind"] in ("saving", "repayment", "income", "loan")]
     months = sorted({e["happened_on"][:7] for e in money if e["kind"] in ("saving", "repayment")})
-    last6 = set(_months_back(6))
+    at = _q("SELECT country FROM khata WHERE owner = %s ORDER BY seq DESC LIMIT 1", (owner,), one=True)
+    country = at["country"] if at else None
+    last6 = set(_months_back(6, country))
     saving_months = {e["happened_on"][:7] for e in money if e["kind"] == "saving"} & last6
     flags: list[str] = []
 
@@ -103,7 +106,7 @@ def for_self(owner: str) -> dict:
     loans = sorted(e["happened_on"][:7] for e in money if e["kind"] == "loan")
     repay_pct, loans_n = None, len(loans)
     if loans:
-        since = [m for m in _months_back(36) if loans[0] <= m < dt.date.today().strftime("%Y-%m")]
+        since = [m for m in _months_back(36, country)[1:] if loans[0] <= m]
         paid_months = {e["happened_on"][:7] for e in money if e["kind"] == "repayment"}
         repay_pct = 100 if not since else round(100 * len(paid_months & set(since)) / len(since))
 
@@ -144,7 +147,7 @@ def for_self(owner: str) -> dict:
     else:
         repay_pct_group = None
     last = max((e["happened_on"] for e in money), default=None)
-    if last and (dt.date.today() - dt.date.fromisoformat(last)).days > 60:
+    if last and (localtime.today(country) - dt.date.fromisoformat(last)).days > 60:
         flags.append("stale")
     if any(e["sample"] for e in money) or (best and best["sample"]):
         flags.append("sample_data")
@@ -161,7 +164,7 @@ def for_self(owner: str) -> dict:
     }
     # Money in two currencies is never added up: the totals are in the currency she records most, and any other
     # currency is listed beside them for the lender to see.
-    year = set(_months_back(12))
+    year = set(_months_back(12, country))
     amounts: dict[str, dict[str, float]] = {}
     count: dict[str, int] = {}
     for e in money:
@@ -198,7 +201,7 @@ def for_member(gid: str, member_id: int) -> dict:
     mine = [e for e in evs if e["member_id"] == member_id]
     when = lambda e: held.get(e["meeting_id"]) or e["created_at"].date()  # noqa: E731
     months = sorted({when(e).strftime("%Y-%m") for e in mine if e["kind"] in ("saving", "repayment")})
-    last6 = set(_months_back(6))
+    last6 = set(_months_back(6, g["country"]))
     saving_months = {when(e).strftime("%Y-%m") for e in mine if e["kind"] == "saving"} & last6
     repay_pct, loans_n = _repay_pct(groups.loans(gid), evs, order, member_id)
     r = _q("""SELECT count(*) FILTER (WHERE status = 'yes') AS yes, count(*) FILTER (WHERE status = 'no') AS no,

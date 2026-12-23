@@ -3,7 +3,7 @@ import datetime as dt
 
 from fastapi.testclient import TestClient
 
-from app import db, groups, khata, proofs, sms
+from app import localtime, db, groups, khata, proofs, sms
 from app.main import app
 
 client = TestClient(app)
@@ -20,7 +20,7 @@ def _reset():
 
 
 def _month(n: int) -> str:
-    d = dt.date.today().replace(day=10)
+    d = localtime.today("BD").replace(day=10)
     for _ in range(n):
         d = (d.replace(day=1) - dt.timedelta(days=1)).replace(day=10)
     return d.isoformat()

@@ -455,3 +455,15 @@ def test_every_screen_text_exists_in_swahili_and_spanish():
         for key in ("sosH", "micDenied", "dangerH", "v_do_not_sign", "witnessH", "letter", "offline", "closeL"):
             assert f"{key}:" in block, (lang, key)
     assert "Dharura: polisi" in page and "S.lang === 'bn' ? 'bn-BD' : 'en-GB'" not in page
+
+
+def test_a_new_month_in_dhaka_counts_at_once_in_her_passport(monkeypatch):
+    """From midnight in Dhaka until six, the server is still in last month: that saving used to be left out."""
+    class NewYear(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 12, 31, 20, 0, tzinfo=dt.timezone.utc).astimezone(tz)
+    monkeypatch.setattr(localtime.dt, "datetime", NewYear)
+    assert passport._months_back(2, "BD") == ["2027-01", "2026-12"] and passport._months_back(1, "MX") == ["2026-12"]
+    khata.add(SID, {"kind": "saving", "title": "s", "amount": 100, "happened_on": "2027-01-01"}, "bn", "BD")
+    assert passport.for_self(SID)["facts"]["saved_12m"] == 100
