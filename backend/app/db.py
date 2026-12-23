@@ -421,7 +421,7 @@ def impact(days: int = 30) -> dict:
     return out
 
 
-def add_feedback(helpful: bool, intent: str | None, answered_by: str | None, country: str | None,
+def add_feedback(helpful: bool | None, intent: str | None, answered_by: str | None, country: str | None,
                  language: str | None, place: str | None = None, reason: str | None = None, note: str | None = None,
                  answer: str | None = None) -> None:
     with pool().connection() as conn:
@@ -435,12 +435,13 @@ def recent_feedback(limit: int = 10) -> list[dict]:
     with pool().connection() as conn:
         rows = conn.execute("SELECT helpful, place, reason, note, answer, country, language, created_at FROM feedback "
                             "WHERE reason IS NOT NULL OR note IS NOT NULL OR NOT helpful ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
-        tot = conn.execute("SELECT count(*) FILTER (WHERE helpful) AS yes, count(*) FILTER (WHERE NOT helpful) AS no FROM feedback "
+        tot = conn.execute("SELECT count(*) FILTER (WHERE helpful) AS yes, count(*) FILTER (WHERE NOT helpful) AS no, "
+                           "count(*) FILTER (WHERE helpful IS NULL) AS general FROM feedback "
                            "WHERE created_at > now() - interval '7 days'").fetchone()
     cols = ("helpful", "place", "reason", "note", "answer", "country", "language", "created_at")
     out = [r if isinstance(r, dict) else dict(zip(cols, r)) for r in rows]
-    t = tot if isinstance(tot, dict) else {"yes": tot[0], "no": tot[1]}
-    return [{"_week": {"yes": int(t["yes"] or 0), "no": int(t["no"] or 0)}}] + out
+    t = tot if isinstance(tot, dict) else {"yes": tot[0], "no": tot[1], "general": tot[2]}
+    return [{"_week": {"yes": int(t["yes"] or 0), "no": int(t["no"] or 0), "general": int(t["general"] or 0)}}] + out
 
 
 # --- Accounts and chat history ---------------------------------------------------------------------------------

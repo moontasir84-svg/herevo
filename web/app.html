@@ -1640,7 +1640,29 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .fbdone{display:inline-flex;align-items:center;gap:6px;color:var(--good-fg,var(--good));font-weight:600}.fbdone svg{width:16px;height:16px}
 .fbform{display:grid;gap:8px;width:100%;margin-top:4px}.fbform>b{color:var(--ink);font-size:14px}.fbchips{display:flex;flex-wrap:wrap;gap:6px}.fbchip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.fbchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fbnote{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;resize:vertical}.fbhint{color:var(--muted);font-size:12px}.fbsend{justify-self:start}
-.fbapp{display:grid;gap:10px;margin-top:8px}.rail .fbmenu{background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+/* 'Send feedback' in the menu: a button, so the '.rail a.it' sizes never reached it and its icon filled the whole menu */
+.rail .fbmenu{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 10px;border:1px solid transparent;border-radius:5px;background:none;color:var(--r-soft);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.rail .fbmenu i{flex:none;width:32px;height:32px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--signal);border:1px solid var(--line)}
+.rail .fbmenu svg{width:18px;height:18px}.rail .fbmenu .nl{flex:1;min-width:0}
+@media (max-width:899px){.rail .fbmenu{padding:10px 12px;font-size:16px}.rail .fbmenu i{width:34px;height:34px}.rail .fbmenu svg{width:19px;height:19px}}
+.rail .fbmenu:hover{background:var(--r-hover)}.rail .fbmenu:hover i{background:var(--accent);color:var(--accent-ink)}
+/* The feedback form: one message. The two buttons only say what it is about; the bubble's tail points at the one she chose */
+.fbapp{--tone:var(--line);display:grid;gap:14px;margin-top:4px}
+.fbapp[data-kind=good]{--tone:var(--signal);--tone-bg:var(--accent-soft);--tail:25%}.fbapp[data-kind=bad]{--tone:var(--danger-text);--tone-bg:var(--danger-2);--tail:75%}
+.fbkinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fbkind{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:56px;padding:8px 10px;border:2px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;overflow-wrap:anywhere}
+.fbkind svg{flex:none;width:22px;height:22px}.fbkind:hover{border-color:var(--signal)}.fbkind[aria-pressed="true"]{border-color:var(--tone);background:var(--tone-bg)}.fbkind[aria-pressed="true"] svg{color:var(--tone)}
+.fbtalk{position:relative;display:grid;gap:10px;padding:14px;border:2px solid var(--tone);border-radius:7px;background:var(--surface)}
+.fbtalk::before{content:"";position:absolute;top:-9px;left:var(--tail,50%);width:14px;height:14px;margin-left:-7px;border:2px solid var(--tone);border-right:0;border-bottom:0;background:var(--surface);transform:rotate(45deg) scale(0);transition:left .22s ease,transform .18s ease}
+.fbapp[data-kind=good] .fbtalk::before,.fbapp[data-kind=bad] .fbtalk::before{transform:rotate(45deg)}
+.fbtalk:focus-within{outline:3px solid var(--signal);outline-offset:2px}.fbtalk:has(button:focus-visible){outline:none}
+.fbtalk label{font-weight:700;font-size:16px}
+.sheet .fbtalk textarea{display:block;width:100%;box-sizing:border-box;min-height:56px;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:17px;line-height:1.45;resize:vertical}.fbtalk textarea::placeholder{color:var(--muted);opacity:1}
+.fbtalk .fbchip{min-height:40px}
+.fbmic{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:2px solid var(--line);border-radius:5px;background:var(--accent-soft);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.fbmic svg{width:20px;height:20px;color:var(--signal)}
+.fbmic.on{background:var(--danger);border-color:var(--danger-text);color:#fff}.fbmic.on svg{color:#fff}.fbmic.busy{opacity:.6}
+.fbfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}.fbfoot .fbhint{flex:1 1 180px;font-size:14px}
+.fberr{margin:0;color:var(--danger-text);font-weight:600;font-size:15px}.fberr:empty{display:none}
 .fb .fbb{width:auto;height:auto;min-height:34px;padding:0 14px;border-radius:999px;white-space:nowrap;font-weight:600}
 @media (max-width:479px){
   .bar{gap:5px;padding-left:10px;padding-right:10px}
@@ -1994,6 +2016,7 @@ function fill(el, ...kids){ el.replaceChildren(...kids.flat(Infinity).filter((k)
 const ICONS = {
   thumbUp:'<path d="M7 10.5V20H4.2a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1H7zm0 0l3.6-6.3a1.6 1.6 0 0 1 3 .9L13 9h5.3a2 2 0 0 1 2 2.4l-1.3 6.8a2.2 2.2 0 0 1-2.2 1.8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
   thumbDown:'<path d="M17 13.5V4h2.8a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H17zm0 0l-3.6 6.3a1.6 1.6 0 0 1-3-.9L11 15H5.7a2 2 0 0 1-2-2.4L5 5.8A2.2 2.2 0 0 1 7.2 4H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  note:'<path d="M20 12v4H9l-5 4V5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 3.2l2 2-6.4 6.4-2.6.6.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   leaf:'<path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14zm0 0l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   sun:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
@@ -2353,7 +2376,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.21';
+const HEREVO_VERSION = '2026.12.23';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2381,7 +2404,7 @@ function navs(key){
     h('details', {class:'navgrp', open: isDesk() || PARTNER_KEYS.includes(key) || null}, h('summary', {class:'grp'}, t('gPartners')),
       PARTNER_NAV.map((n) => item(n))),
     h('span', {class:'sp'}),
-    h('button', {class:'it fbmenu', type:'button', onclick: () => { closeDrawer(); openFeedback(); }}, h('i', null, icon('thumbUp')), h('span', {class:'nl'}, t('fbAppH'))),
+    h('button', {class:'it fbmenu', type:'button', onclick: () => { closeDrawer(); openFeedback(); }}, h('i', null, icon('note')), h('span', {class:'nl'}, t('fbAppH'))),
     h('div', {class:'accbox'}, ACCOUNT ? [h('span', {class:'av'}, initial(ACCOUNT.name)), h('b', null, ACCOUNT.name), h('button', {type:'button', onclick: openAccount}, t('account'))]
       : [h('span', {class:'av'}, icon('user')), h('b', null, t('guest')), h('button', {type:'button', class:'loginbtn', onclick: openAccount}, t('login'))]),
     h('p', {class:'about kmono'}, 'HerEvo v' + HEREVO_VERSION + ' · ' + (S.lang === 'bn' ? 'পরীক্ষামূলক' : 'test mode')));
@@ -3101,22 +3124,26 @@ const FB2 = {
        fbR_repeats:'Repeats itself', fbR_not_understood:'Did not understand me', fbR_too_long:'Too long', fbR_app_problem:'Something did not work', fbR_other:'Something else',
        fbNote:'Tell us more (optional)', fbNoteGood:'What do you like? (optional)', fbNoteHint:'Please don’t write names or phone numbers.', fbSend:'Send',
        fbThanks2:'Thank you. The HerEvo team reads every note.', fbAppH:'Send feedback', fbAppSub:'Tell the HerEvo team what works and what doesn’t.',
-       fbAppGood:'I like something', fbAppBad:'Something is wrong'},
+       fbAppGood:'I like something', fbAppBad:'Something is wrong',
+       fbAnyQ:'Your message', fbAnyHint:'An idea, a question, a thank-you, anything', fbAnyEmpty:'Write a few words first, or choose a button above.', fbFailed:'Not sent. Check your internet and try again.'},
   bn: {fbQ2:'এটা কি কাজে লেগেছে?', fbUp:'কাজে লেগেছে', fbDown:'কাজে লাগেনি', fbWhy:'কী সমস্যা হয়েছে?', fbR_wrong:'ভুল তথ্য', fbR_not_helpful:'সাহায্য হয়নি',
        fbR_repeats:'একই কথা বারবার', fbR_not_understood:'আমার কথা বোঝেনি', fbR_too_long:'বেশি লম্বা', fbR_app_problem:'কিছু কাজ করেনি', fbR_other:'অন্য কিছু',
        fbNote:'আরও বলুন (ইচ্ছা হলে)', fbNoteGood:'কী ভালো লেগেছে? (ইচ্ছা হলে)', fbNoteHint:'দয়া করে নাম বা ফোন নম্বর লিখবেন না।', fbSend:'পাঠান',
        fbThanks2:'ধন্যবাদ। HerEvo দল প্রতিটি মতামত পড়ে।', fbAppH:'মতামত পাঠান', fbAppSub:'কী ভালো কাজ করছে আর কী করছে না, HerEvo দলকে জানান।',
-       fbAppGood:'কিছু ভালো লেগেছে', fbAppBad:'কিছু ঠিক নেই'},
+       fbAppGood:'কিছু ভালো লেগেছে', fbAppBad:'কিছু ঠিক নেই',
+       fbAnyQ:'আপনার কথা', fbAnyHint:'কোনো পরামর্শ, প্রশ্ন, ধন্যবাদ, যা খুশি', fbAnyEmpty:'আগে একটু লিখুন, অথবা ওপরের একটি বোতাম বেছে নিন।', fbFailed:'পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'},
   sw: {fbQ2:'Je, hili limesaidia?', fbUp:'Imesaidia', fbDown:'Haijasaidia', fbWhy:'Nini kilienda vibaya?', fbR_wrong:'Taarifa si sahihi', fbR_not_helpful:'Haikunisaidia',
        fbR_repeats:'Inarudia', fbR_not_understood:'Haikunielewa', fbR_too_long:'Ndefu sana', fbR_app_problem:'Kitu hakikufanya kazi', fbR_other:'Kitu kingine',
        fbNote:'Tuambie zaidi (hiari)', fbNoteGood:'Unapenda nini? (hiari)', fbNoteHint:'Tafadhali usiandike majina au namba za simu.', fbSend:'Tuma',
        fbThanks2:'Asante. Timu ya HerEvo inasoma kila ujumbe.', fbAppH:'Tuma maoni', fbAppSub:'Iambie timu ya HerEvo kinachofanya kazi na kisichofanya.',
-       fbAppGood:'Napenda kitu', fbAppBad:'Kuna tatizo'},
+       fbAppGood:'Napenda kitu', fbAppBad:'Kuna tatizo',
+       fbAnyQ:'Ujumbe wako', fbAnyHint:'Wazo, swali, shukrani, chochote', fbAnyEmpty:'Andika maneno machache kwanza, au chagua kitufe hapo juu.', fbFailed:'Haikutumwa. Angalia intaneti yako kisha ujaribu tena.'},
   es: {fbQ2:'¿Le sirvió esto?', fbUp:'Me sirvió', fbDown:'No me sirvió', fbWhy:'¿Qué salió mal?', fbR_wrong:'Información equivocada', fbR_not_helpful:'No me ayudó',
        fbR_repeats:'Se repite', fbR_not_understood:'No me entendió', fbR_too_long:'Demasiado largo', fbR_app_problem:'Algo no funcionó', fbR_other:'Otra cosa',
        fbNote:'Cuéntenos más (opcional)', fbNoteGood:'¿Qué le gusta? (opcional)', fbNoteHint:'Por favor no escriba nombres ni números de teléfono.', fbSend:'Enviar',
        fbThanks2:'Gracias. El equipo de HerEvo lee cada comentario.', fbAppH:'Enviar comentarios', fbAppSub:'Cuéntele al equipo de HerEvo qué funciona y qué no.',
-       fbAppGood:'Algo me gusta', fbAppBad:'Algo está mal'},
+       fbAppGood:'Algo me gusta', fbAppBad:'Algo está mal',
+       fbAnyQ:'Su mensaje', fbAnyHint:'Una idea, una pregunta, un agradecimiento, lo que quiera', fbAnyEmpty:'Escriba unas palabras primero o elija un botón de arriba.', fbFailed:'No se envió. Revise su internet e intente de nuevo.'},
 };
 for (const k of Object.keys(FB2)) Object.assign(T[k], FB2[k]);
 function postFeedback(place, helpful, reason, note, answer, meta){
@@ -3149,14 +3176,50 @@ function rateRow(m){  // the chat's answers (not the helper's own words, not the
   if (!x.by || x.by === 'safety_rule' || x.by === 'helper_relay') return null;
   return feedbackBar('chat', m.text || '', {intent: x.intent, by: x.by});
 }
+// 'Send feedback' in the menu. One message box, open from the start: she can just write or say anything (general feedback,
+// no thumb). The two buttons only say what the message is about: pressing one asks the matching question and makes the
+// words optional, pressing it again goes back to a general message. What she already wrote always stays.
 function openFeedback(){
+  let kind = null, pick = null, sending = false, queued = false;
   const body = h('div');
   const close = sheet(h('h2', null, t('fbAppH')), h('p', {class:'sub'}, t('fbAppSub')), body);
-  const finish = () => { fill(body, h('p', {class:'fbdone'}, icon('check'), t('fbThanks2'))); setTimeout(close, 1800); };
-  fill(body, h('div', {class:'fbapp'},
-    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm([], 'fbNoteGood', (r, note) => { postFeedback('app', true, null, note, null); finish(); }))}, icon('thumbUp'), t('fbAppGood')),
-    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm(['app_problem', 'wrong', 'not_understood', 'repeats', 'other'], 'fbNote', (r, note) => {
-      postFeedback('app', false, r || (note ? 'other' : 'app_problem'), note, null); finish(); }))}, icon('thumbDown'), t('fbAppBad'))));
+  const micOff = () => { queued = false; if (rec && mic.classList.contains('on')) rec.abort(); };
+  const label = h('label', {for:'fbtext'});
+  const note = h('textarea', {id:'fbtext', rows:'2', maxlength:'500', oninput: () => fill(err)});
+  const err = h('p', {class:'fberr', role:'alert'});
+  const chips = h('div', {class:'fbchips', role:'group', 'aria-label': t('fbWhy')}, ['app_problem', 'wrong', 'not_understood', 'repeats', 'other'].map((r) =>
+    h('button', {type:'button', class:'fbchip', 'aria-pressed':'false', 'data-r': r, onclick: () => { pick = pick === r ? null : r; draw(); }}, t('fbR_' + r))));
+  const mic = h('button', {type:'button', class:'fbmic', onclick: () => { const before = note.value.trim() ? note.value.trim() + ' ' : '';
+    hear(mic, (x) => { note.value = (before + x).slice(0, 500); fill(err); }, () => { if (queued){ queued = false; send.disabled = false; submit(); } }); }}, icon('mic'), t('tapSpeak'));
+  const kindBtn = (k, ic, key) => h('button', {type:'button', class:'fbkind', 'data-k': k, onclick: () => { kind = kind === k ? null : k; pick = null; draw(); }}, icon(ic), t(key));
+  const send = h('button', {type:'button', class:'btn', onclick: submit}, icon('send'), t('fbSend'));
+  const form = h('div', {class:'fbapp'},
+    h('div', {class:'fbkinds'}, kindBtn('good', 'thumbUp', 'fbAppGood'), kindBtn('bad', 'thumbDown', 'fbAppBad')),
+    h('div', {class:'fbtalk'}, label, chips, note, canHear() ? mic : null),
+    err, h('div', {class:'fbfoot'}, h('small', {class:'fbhint'}, t('fbNoteHint')), send));
+  function draw(){
+    if (kind) form.dataset.kind = kind; else delete form.dataset.kind;
+    form.querySelectorAll('.fbkind').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+    chips.hidden = kind !== 'bad';
+    chips.querySelectorAll('.fbchip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === pick)));
+    fill(label, t(kind === 'good' ? 'fbNoteGood' : kind === 'bad' ? 'fbWhy' : 'fbAnyQ'));
+    note.placeholder = kind === 'good' ? '' : t(kind === 'bad' ? 'fbNote' : 'fbAnyHint');
+    fill(err);
+  }
+  async function submit(){
+    if (sending || queued) return;
+    if (mic.matches('.on, .busy')){ queued = send.disabled = true; if (mic.matches('.on') && rec) rec.stop(); return; }  // still speaking: write it down first
+    const text = note.value.trim();
+    if (!kind && !text){ fill(err, t('fbAnyEmpty')); note.focus(); return; }
+    sending = true; send.disabled = true; fill(err);
+    const sent = await postFeedback('app', kind ? kind === 'good' : null, kind === 'bad' ? pick || (text ? 'other' : 'app_problem') : null, text, null);
+    sending = false; send.disabled = false;
+    if (!sent){ fill(err, t('fbFailed')); return; }  // her words stay in the box
+    fill(body, h('p', {class:'fbdone', role:'status'}, icon('check'), t('fbThanks2')));
+    setTimeout(() => { if (body.isConnected) close(); }, 1800);
+  }
+  document.querySelectorAll('#layer .scrim, #layer .sheet > .x').forEach((x) => x.addEventListener('click', micOff));
+  draw(); fill(body, form);
 }
 const READINESS_T = {
   en: {locationPick:'Where you are', locationUse:'This sets local help. You can choose a different case country in chat.',

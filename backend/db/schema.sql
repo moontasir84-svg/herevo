@@ -384,6 +384,8 @@ ALTER TABLE feedback ADD COLUMN IF NOT EXISTS place TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS reason TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS note TEXT;
 ALTER TABLE feedback ADD COLUMN IF NOT EXISTS answer TEXT;
+-- General feedback about the app is a note with no thumb: helpful is empty, so it never counts as a yes or a no.
+ALTER TABLE feedback ALTER COLUMN helpful DROP NOT NULL;
 
 -- Witnessed proof (proofs.py). Her circle: people who can confirm, reached by phone. The number is encrypted;
 -- a keyed fingerprint finds it. One phone is one witness.

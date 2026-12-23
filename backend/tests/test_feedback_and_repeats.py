@@ -55,6 +55,28 @@ def test_feedback_keeps_reason_and_note_but_blanks_phone_numbers_and_emails():
     assert bad.status_code == 200  # unknown places and reasons are dropped, not stored
 
 
+def test_general_feedback_is_kept_and_read_by_the_team_but_counts_as_neither_yes_nor_no(recorder):
+    before = client.get("/v1/impact").json()["helped"]
+    r = client.post("/v1/feedback", json={"session_id": SID + "d", "helpful": None, "place": "app",
+                                          "note": "Please add Chakma. Write to rina@example.com", "lang": "en", "country": "BD"})
+    assert r.status_code == 200
+    row = db.recent_feedback(1)[1]
+    assert row["helpful"] is None and row["place"] == "app" and row["reason"] is None
+    assert row["note"] == "Please add Chakma. Write to [email]"
+    assert client.get("/v1/impact").json()["helped"] == before  # not a rating, so the helped rate must not move
+    telegram._handle_helper("/feedback", "999000")
+    text = recorder.sent[-1][1]
+    assert "💬" in text.splitlines()[0]
+    line = next(x for x in text.splitlines()[1:] if x.startswith(("👍", "👎", "💬")))
+    assert line.startswith("💬") and "Please add Chakma" in text
+
+
+def test_general_feedback_with_no_words_is_refused():
+    for note in (None, "", "   "):
+        r = client.post("/v1/feedback", json={"session_id": SID + "e", "helpful": None, "place": "app", "note": note})
+        assert r.status_code == 422
+
+
 def test_the_team_reads_feedback_in_the_helpers_group(recorder):
     client.post("/v1/feedback", json={"session_id": SID + "c", "helpful": False, "place": "chat", "reason": "wrong",
                                       "note": "The fee it said was wrong"})

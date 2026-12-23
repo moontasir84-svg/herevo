@@ -418,12 +418,13 @@ def feedback_digest(limit: int = 10) -> str:
     """The team's view of feedback, in the helpers' group: this week's count and the newest notes."""
     rows = db.recent_feedback(limit)
     week = rows[0]["_week"]; rows = rows[1:]
-    lines = [f"Feedback, last 7 days: 👍 {week['yes']}  👎 {week['no']}"]
+    lines = [f"Feedback, last 7 days: 👍 {week['yes']}  👎 {week['no']}  💬 {week['general']}"]
     if not rows:
         lines.append("No notes or 👎 yet.")
     for r in rows:
         when = r["created_at"].strftime("%d %b %H:%M") if hasattr(r["created_at"], "strftime") else str(r["created_at"])[:16]
-        head = f"{'👍' if r['helpful'] else '👎'} {when} · {r.get('place') or '?'} · {r.get('country') or ''} {r.get('language') or ''}"
+        mark = "💬" if r["helpful"] is None else "👍" if r["helpful"] else "👎"  # 💬 a general note, no thumb
+        head = f"{mark} {when} · {r.get('place') or '?'} · {r.get('country') or ''} {r.get('language') or ''}"
         if r.get("reason"):
             head += f" · {REASON_EN.get(r['reason'], r['reason'])}"
         lines.append(head)

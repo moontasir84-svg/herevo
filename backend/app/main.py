@@ -627,7 +627,7 @@ FEEDBACK_PLACES = ("chat", "ask", "talk", "mind", "tool", "app")
 
 class FeedbackIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
-    helpful: bool
+    helpful: bool | None = None  # empty: general feedback, neither a yes nor a no
     intent: str | None = Field(default=None, max_length=20)
     answered_by: str | None = Field(default=None, max_length=20)
     country: str | None = Field(default=None, max_length=2)
@@ -650,6 +650,8 @@ def feedback(body: FeedbackIn):
     if note:
         note = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[email]", note)
         note = re.sub(r"\+?[0-9০-৯][0-9০-৯ ()-]{6,}[0-9০-৯]", "[number]", note)
+    if body.helpful is None and not note:
+        raise HTTPException(422, "General feedback needs a few words.")
     answer = " ".join((body.answer or "").split())[:300] or None  # HerEvo's words, never hers
     db.add_feedback(body.helpful, body.intent, body.answered_by, (body.country or "").upper() or None, body.lang,
                     place, reason, note, answer)
