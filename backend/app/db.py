@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+import unicodedata
 from pathlib import Path
 
 from pgvector.psycopg import register_vector
@@ -11,6 +12,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from .config import get_settings
+from .text import canon
 
 SCHEMA = Path(__file__).resolve().parent.parent / "db" / "schema.sql"
 _pool: ConnectionPool | None = None
@@ -186,7 +188,7 @@ def vector_search(country: str, embedding, k: int) -> list[dict]:
         return conn.execute(
             """SELECT id, module, topic, title, context, body, source_name, source_url, review_status,
                       1 - (embedding <=> %s) AS score
-               FROM pack_chunks WHERE country = %s ORDER BY embedding <=> %s LIMIT %s""",
+               FROM pack_chunks WHERE country = %s ORDER BY embedding <=> %s, id LIMIT %s""",
             (embedding, country, embedding, k),
         ).fetchall()
 
@@ -201,7 +203,7 @@ def keyword_search(country: str, terms: list[str], k: int) -> list[dict]:
             """SELECT id, module, topic, title, context, body, source_name, source_url, review_status,
                       ts_rank(tsv, to_tsquery('simple', %s)) AS score
                FROM pack_chunks WHERE country = %s AND tsv @@ to_tsquery('simple', %s)
-               ORDER BY score DESC LIMIT %s""",
+               ORDER BY score DESC, id LIMIT %s""",
             (tsq, country, tsq, k),
         ).fetchall()
 
@@ -356,6 +358,9 @@ def purge_old_messages(days: int = 30) -> int:
                            "AND created_at < now() - make_interval(days => %s)", (days,))
         conn.execute("DELETE FROM inbox WHERE created_at < now() - make_interval(days => %s)", (days,))
         conn.execute("DELETE FROM account_tokens WHERE created_at < now() - make_interval(days => %s)", (TOKEN_DAYS,))
+        conn.execute("DELETE FROM sms_outbox WHERE created_at < now() - make_interval(days => %s)", (days,))
+        conn.execute("DELETE FROM login_fails WHERE at < now() - interval '2 days'")
+        conn.execute("DELETE FROM khata_requests WHERE created_at < now() - make_interval(days => %s)", (days,))
         return cur.rowcount
 
 
@@ -421,7 +426,7 @@ def impact(days: int = 30) -> dict:
     return out
 
 
-def add_feedback(helpful: bool, intent: str | None, answered_by: str | None, country: str | None,
+def add_feedback(helpful: bool | None, intent: str | None, answered_by: str | None, country: str | None,
                  language: str | None, place: str | None = None, reason: str | None = None, note: str | None = None,
                  answer: str | None = None) -> None:
     with pool().connection() as conn:
@@ -435,12 +440,13 @@ def recent_feedback(limit: int = 10) -> list[dict]:
     with pool().connection() as conn:
         rows = conn.execute("SELECT helpful, place, reason, note, answer, country, language, created_at FROM feedback "
                             "WHERE reason IS NOT NULL OR note IS NOT NULL OR NOT helpful ORDER BY id DESC LIMIT %s", (limit,)).fetchall()
-        tot = conn.execute("SELECT count(*) FILTER (WHERE helpful) AS yes, count(*) FILTER (WHERE NOT helpful) AS no FROM feedback "
+        tot = conn.execute("SELECT count(*) FILTER (WHERE helpful) AS yes, count(*) FILTER (WHERE NOT helpful) AS no, "
+                           "count(*) FILTER (WHERE helpful IS NULL) AS general FROM feedback "
                            "WHERE created_at > now() - interval '7 days'").fetchone()
     cols = ("helpful", "place", "reason", "note", "answer", "country", "language", "created_at")
     out = [r if isinstance(r, dict) else dict(zip(cols, r)) for r in rows]
-    t = tot if isinstance(tot, dict) else {"yes": tot[0], "no": tot[1]}
-    return [{"_week": {"yes": int(t["yes"] or 0), "no": int(t["no"] or 0)}}] + out
+    t = tot if isinstance(tot, dict) else {"yes": tot[0], "no": tot[1], "general": tot[2]}
+    return [{"_week": {"yes": int(t["yes"] or 0), "no": int(t["no"] or 0), "general": int(t["general"] or 0)}}] + out
 
 
 # --- Accounts and chat history ---------------------------------------------------------------------------------
@@ -465,7 +471,21 @@ def _token_hash(token: str) -> str:
 
 
 def name_key(name: str) -> str:
-    return " ".join(name.split()).casefold()
+    return " ".join(canon(name).split()).casefold()
+
+
+def _name_keys(name: str) -> list[str]:
+    """How this name may be stored: as we write it now, and as her keyboard sent it before names were normalised."""
+    raw = " ".join(name.split()).casefold()
+    one = name_key(name)
+    for two, single in (("\u09a1\u09bc", "\u09dc"), ("\u09a2\u09bc", "\u09dd"), ("\u09af\u09bc", "\u09df")):
+        one = one.replace(two, single)
+    return list(dict.fromkeys((name_key(name), raw, one)))
+
+
+def ascii_digits(text: str) -> str:
+    """০১৭ and ٠١٧ are 017: the digits of any script, as the ones the server compares."""
+    return "".join(str(unicodedata.digit(ch)) if ch.isdigit() and not ch.isascii() else ch for ch in text)
 
 
 _CC = {"BD": "880", "KE": "254", "MX": "52"}
@@ -478,7 +498,27 @@ def is_contact(text: str) -> bool:
 
 
 def normal_contact(text: str, country: str = "BD") -> str:
-    """One spelling per email or number: 01712-345678, +8801712345678 and 008801712345678 are the same phone."""
+    """One spelling per email or number: 01712-345678, ০১৭১২৩৪৫৬৭৮, +880 1712 345678 and 008801712345678 are the same
+    phone. A number written with + or 00 keeps its own country, whichever country the app is set to."""
+    t = ascii_digits(canon(text).strip())
+    if "@" in t:
+        return t.casefold()
+    d = re.sub(r"\D", "", t)
+    abroad = t.startswith("+") or d.startswith("00")
+    d = d.removeprefix("00")
+    cc = next((c for c in _CC.values() if d.startswith(c) and len(d) > 10), None)
+    if cc:
+        d = cc + d[len(cc):].lstrip("0")                   # +880 (0)1712...
+        if cc == "52" and len(d) == 13 and d[2] == "1":     # Mexico's old mobile prefix: +52 1 55... is +52 55...
+            d = "52" + d[3:]
+        return "+" + d
+    if abroad or country not in _CC:
+        return "+" + d
+    return "+" + _CC[country] + d.lstrip("0")
+
+
+def _old_normal_contact(text: str, country: str = "BD") -> str:
+    """How numbers were spelled before 23 December 2026. Fingerprints made that way must keep working."""
     t = text.strip()
     if "@" in t:
         return t.casefold()
@@ -495,7 +535,7 @@ def contact_hint(text: str) -> str:
     if "@" in t:
         user, dom = t.split("@", 1)
         return user[:1] + "•••@" + dom
-    return "•••• " + re.sub(r"\D", "", t)[-4:]
+    return "•••• " + re.sub(r"\D", "", ascii_digits(t))[-4:]
 
 
 def _secret(name: str) -> bytes:
@@ -525,18 +565,21 @@ def _contact_secrets() -> tuple[bytes, bytes | None]:
     return _secret("contact"), None
 
 
-def _fingerprint(key: bytes, text: str, country: str) -> str:
-    return hmac.new(key, normal_contact(text, country).encode(), "sha256").hexdigest()
+def _fingerprint(key: bytes, number: str) -> str:
+    return hmac.new(key, number.encode(), "sha256").hexdigest()
 
 
 def contact_key(text: str, country: str = "BD") -> str:
-    return _fingerprint(_contact_secrets()[0], text, country)
+    return _fingerprint(_contact_secrets()[0], normal_contact(text, country))
 
 
 def contact_keys(text: str, country: str = "BD") -> list[str]:
-    """Every fingerprint this phone or email may be stored under: the current key first, then the old one."""
-    new, old = _contact_secrets()
-    return [_fingerprint(new, text, country)] + ([_fingerprint(old, text, country)] if old else [])
+    """Every fingerprint this phone or email may be stored under: the current key and spelling first, then older ones."""
+    spelled = list(dict.fromkeys((normal_contact(text, country), _old_normal_contact(text, country),
+                                  _old_normal_contact(ascii_digits(text), country))))
+    if (n := spelled[0]).startswith("+52") and len(n) == 13:
+        spelled.append("+521" + n[3:])  # a Mexican mobile stored with the old prefix
+    return [_fingerprint(key, n) for key in _contact_secrets() if key for n in spelled]
 
 
 def legacy_contact_keys() -> int:
@@ -559,6 +602,8 @@ def create_account(name: str, pin: str, contact: str | None = None, country: str
             if conn.execute("SELECT 1 FROM accounts WHERE contact_key = ANY(%s)", (cks,)).fetchone():
                 return "contact"
     with pool().connection() as conn:
+        if conn.execute("SELECT 1 FROM accounts WHERE name_key = ANY(%s)", (_name_keys(name),)).fetchone():
+            return None
         r = conn.execute("INSERT INTO accounts (id, name_key, display_name, pin_hash, contact_key, contact_hint, contact_key_env) "
                          "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING RETURNING id",
                          (acc_id, name_key(name), " ".join(name.split()), _pin_hash(pin), cks[0] if cks else None,
@@ -573,25 +618,38 @@ def account_hint(account_id: str) -> str | None:
     return (r["contact_hint"] if isinstance(r, dict) else r[0]) if r else None
 
 
-def check_login(name: str, pin: str, country: str = "BD") -> dict | None:
-    """She logs in with her name, or with her phone number or email."""
+LOGIN_TRIES = ((8, 10), (40, 24 * 60))  # wrong PINs allowed, in how many minutes
+
+
+def check_login(name: str, pin: str, country: str = "BD") -> dict | None | str:
+    """She logs in with her name, or with her phone number or email, whichever country her phone is set to. None: wrong.
+    "locked": too many wrong PINs. Wrong tries are counted in the database, so restarting the server does not give a
+    guesser a fresh start, and per account, so trying the name and then the number is still the same account."""
     from .config import get_settings
-    cks = contact_keys(name, country) if is_contact(name) else []
+    if is_contact(name):  # her country first; then the others, for a sister who logs in on a phone set to Kenya
+        cks = list(dict.fromkeys(k for cc in (country, *_CC) for k in contact_keys(name, cc)))
+        where, args = "contact_key = ANY(%s) ORDER BY array_position(%s, contact_key)", (cks, cks)
+    else:
+        cks, keys = [], _name_keys(name)
+        where, args = "name_key = ANY(%s) ORDER BY array_position(%s, name_key)", (keys, keys)
     with pool().connection() as conn:
-        if cks:
-            r = conn.execute("SELECT id, display_name, pin_hash, contact_key FROM accounts WHERE contact_key = ANY(%s)",
-                             (cks,)).fetchone()
-        else:
-            r = conn.execute("SELECT id, display_name, pin_hash, contact_key FROM accounts WHERE name_key = %s",
-                             (name_key(name),)).fetchone()
-    if not r:
-        return None
-    row = r if isinstance(r, dict) else {"id": r[0], "display_name": r[1], "pin_hash": r[2], "contact_key": r[3]}
-    if not _pin_ok(pin, row["pin_hash"]):
-        return None
-    if cks and row["contact_key"] != cks[0] and get_settings().contact_key.strip():
-        with pool().connection() as conn:  # she proved the number and the PIN: move her fingerprint to the new key
-            conn.execute("UPDATE accounts SET contact_key = %s, contact_key_env = true WHERE id = %s", (cks[0], row["id"]))
+        row = conn.execute(f"SELECT id, display_name, pin_hash, contact_key FROM accounts WHERE {where} LIMIT 1", args).fetchone()
+        who = row["id"] if row else _token_hash("try:" + name_key(name))  # never the name or number itself
+        for limit, minutes in LOGIN_TRIES:
+            n = conn.execute("SELECT count(*) AS n FROM login_fails WHERE who = %s AND at > now() - make_interval(mins => %s)",
+                             (who, minutes)).fetchone()["n"]
+            if n >= limit:
+                return "locked"
+        if not row or not _pin_ok(pin, row["pin_hash"]):
+            conn.execute("INSERT INTO login_fails (who) VALUES (%s)", (who,))
+            return None
+        conn.execute("DELETE FROM login_fails WHERE who = %s", (who,))
+        now = contact_key(name, country) if cks else None
+        if now and row["contact_key"] in cks[1:] and row["contact_key"] in contact_keys(name, country):
+            # she proved the number and the PIN: move her fingerprint to the current key and spelling
+            conn.execute("""UPDATE accounts SET contact_key = %s, contact_key_env = %s WHERE id = %s
+                            AND NOT EXISTS (SELECT 1 FROM accounts WHERE contact_key = %s)""",
+                         (now, bool(get_settings().contact_key.strip()), row["id"], now))
     return {"id": row["id"], "name": row["display_name"]}
 
 

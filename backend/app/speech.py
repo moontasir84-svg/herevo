@@ -21,9 +21,22 @@ TTS_LANG = {"bn": "bn-IN", "en": "en-US", "sw": "sw-KE", "es": "es-US"}
 
 
 class Speech(Protocol):
-    def transcribe(self, audio: bytes, language: str) -> str | None: ...
+    def transcribe(self, audio: bytes, language: str, mime: str = "audio/ogg") -> str | None: ...
 
     def synthesize(self, text: str, language: str) -> bytes | None: ...
+
+
+def google_audio(audio: bytes, mime: str) -> dict:
+    """What Google must be told about a recording: the web app sends WAV or the browser's own WebM/MP4, Telegram OGG.
+    Google reads the rate of a WAV from its own header; without the right encoding it returns nothing at all."""
+    kind = (mime or "").lower()
+    if audio[:4] == b"RIFF" or "wav" in kind:
+        return {}  # encoding and rate are in the WAV header
+    if audio[:4] == b"\x1aE\xdf\xa3" or "webm" in kind:
+        return {"encoding": "WEBM_OPUS", "sampleRateHertz": 48000}
+    if "mpeg" in kind or "mp3" in kind:
+        return {"encoding": "MP3", "sampleRateHertz": 44100}
+    return {"encoding": "OGG_OPUS", "sampleRateHertz": 48000}
 
 
 class GoogleSpeech:
@@ -33,10 +46,12 @@ class GoogleSpeech:
     def __init__(self, api_key: str):
         self.key = api_key
 
-    def transcribe(self, audio: bytes, language: str) -> str | None:
-        body = {"config": {"encoding": "OGG_OPUS", "sampleRateHertz": 48000,
-                           "languageCode": STT_LANG.get(language, "bn-BD"),
-                           "alternativeLanguageCodes": ["en-US"], "enableAutomaticPunctuation": True},
+    def transcribe(self, audio: bytes, language: str, mime: str = "audio/ogg") -> str | None:
+        main = STT_LANG.get(language, "bn-BD")
+        config = {**google_audio(audio, mime), "languageCode": main, "enableAutomaticPunctuation": True}
+        if main != "en-US":
+            config["alternativeLanguageCodes"] = ["en-US"]
+        body = {"config": config,
                 "audio": {"content": base64.b64encode(audio).decode()}}
         try:
             r = httpx.post(self.STT_URL, params={"key": self.key}, json=body, timeout=30)
@@ -48,9 +63,17 @@ class GoogleSpeech:
             return None
 
     def synthesize(self, text: str, language: str) -> bytes | None:
+        """An OGG voice note, for Telegram."""
+        return self._say(text, language, {"audioEncoding": "OGG_OPUS"})
+
+    def speak_wav(self, text: str, language: str, voice: str = "her") -> bytes | None:
+        """The read-aloud button of the web app. Google's LINEAR16 answer is a complete WAV file."""
+        return self._say(text, language, {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000}, voice)
+
+    def _say(self, text: str, language: str, audio: dict, voice: str = "her") -> bytes | None:
         body = {"input": {"text": text[:1500]},
-                "voice": {"languageCode": TTS_LANG.get(language, "bn-IN"), "ssmlGender": "FEMALE"},
-                "audioConfig": {"audioEncoding": "OGG_OPUS", "speakingRate": 0.95}}
+                "voice": {"languageCode": TTS_LANG.get(language, "bn-IN"), "ssmlGender": "MALE" if voice == "man" else "FEMALE"},
+                "audioConfig": {**audio, "speakingRate": 0.95}}
         try:
             r = httpx.post(self.TTS_URL, params={"key": self.key}, json=body, timeout=30)
             r.raise_for_status()

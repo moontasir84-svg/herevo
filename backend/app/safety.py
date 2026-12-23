@@ -9,34 +9,68 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .text import tokens as _tokens
+from .text import canon, fold
+from .text import tokens as _split
 
+# Several spellings of one act are listed on purpose: Swahili builds the whole sentence into one word (alinipiga,
+# amenipiga, nimepigwa), and most women type Bangla in English letters ("amake mare") when their phone has no Bangla
+# keyboard. Accents are ignored when matching, so "me amenazo" and "me amenazó" are the same.
 TERMS = {
-    "bn": ["মারধর", "মারে", "মারছে", "মারবে", "মেরে", "পেটায়", "পেটাচ্ছে", "হুমকি", "খুন", "বের করে দেবে",
-           "বের করে দিচ্ছে", "বের করে দিয়েছে", "তাড়িয়ে", "নির্যাতন", "ধর্ষণ", "জোর করে", "ভয় পাচ্ছি", "ভয় লাগছে",
-           "আত্মহত্যা", "অ্যাসিড ছুড়", "এসিড মার", "আটকে রেখেছে", "গায়ে হাত", "যৌন হয়রানি"],
-    "en": ["hit me", "hits me", "beat", "threat", "kill", "throw me out", "kick me out", "evict", "violen", "abuse",
-           "rape", "forced", "afraid", "scared", "suicid", "acid attack", "locked me", "hurt me", "hurts me", "harass"],
-    "sw": ["ananipiga", "kunipiga", "kunitishia", "ananitishia", "kuniua", "ubakaji", "naogopa", "vurugu", "kunifukuza"],
-    "es": ["me pega", "golpe", "amenaz", "matar", "violencia", "violación", "miedo", "me corre", "echar de la casa",
-           "abuso", "suicid"],
+    "bn": ["মারধর", "মারধোর", "মারে", "মারছে", "মারবে", "মারল", "মেরে", "পেটায়", "পেটাচ্ছে", "পেটাত", "পিটিয়ে", "হুমকি", "খুন",
+           "বের করে দেবে", "বের করে দিচ্ছে", "বের করে দিয়েছে", "বের করে দিল", "তাড়িয়ে", "নির্যাতন", "ধর্ষণ", "ধর্ষি", "জোর করে",
+           "ভয় পাচ্ছি", "ভয় লাগছে", "আত্মহত্যা", "অ্যাসিড ছুড়", "এসিড মার", "আটকে রেখেছে", "আটকে রাখে", "গায়ে হাত",
+           "যৌন হয়রানি", "থাপ্পড়", "চড় মার", "লাথি মার", "গলা টিপ", "গলা চেপে", "ছ্যাঁকা"],
+    "bn-latn": ["amake mare", "amake marche", "amake marse", "amake marchhe", "amake marlo", "amake marbe", "amake mere",
+                "amare mare", "amare mere", "amay mare", "amay mere", "shami mare", "sami mare", "mardhor", "gaye hat",
+                "gaye haat", "gae hat", "mere felbe", "mere felte", "humki", "humky", "bhoy pacchi", "bhoy pachchi",
+                "voy pacchi", "voy pachchi", "bhoy lagche", "voy lagche", "jor kore", "nirjaton", "nirjatan", "dhorshon",
+                "dhorson", "atke rekhe", "atke rakhe", "ber kore di", "ber kore debe", "tariye di", "tariye debe",
+                "khun kor"],
+    "en": ["hit me", "hits me", "hitting me", "beat", "threat", "kill", "throw me out", "threw me out", "kick me out",
+           "kicked me", "kicks me", "evict", "violen", "abuse", "abusing", "rape", "raping", "forced", "force me",
+           "forcing me", "force my daughter", "afraid", "scared", "suicid", "acid attack", "locked me", "locks me",
+           "lock me in", "hurt me", "hurts me", "hurting me", "harass", "slapped me", "slaps me", "slapping me",
+           "punched me", "punches me", "choked me", "chokes me", "choking me", "strangl", "pushed me against",
+           "pushed me down", "he burned my", "he burnt my", "he burned me", "he burnt me", "touches me", "touching me",
+           "touched my body", "molest", "assault", "tortur", "attacked me", "attacks me"],
+    "sw": ["ananipiga", "amenipiga", "alinipiga", "atanipiga", "hunipiga", "wananipiga", "wamenipiga", "walinipiga",
+           "kunipiga", "nimepigwa", "ninapigwa", "napigwa", "ananichapa", "amenichapa", "alinichapa", "kunitishia",
+           "ananitishia", "amenitishia", "alinitishia", "wananitishia", "wamenitishia", "nimetishiwa", "natishiwa",
+           "kuniua", "ataniua", "wataniua", "ubakaji", "nimebakwa", "nilibakwa", "amenibaka", "alinibaka", "kunibaka",
+           "naogopa", "ninaogopa", "vurugu", "kunifukuza", "ananifukuza", "amenifukuza", "alinifukuza", "wananifukuza",
+           "wamenifukuza", "walinifukuza", "nimefukuzwa nyumba", "nimefukuzwa kwenye nyumba", "ananiumiza", "ameniumiza",
+           "aliniumiza", "ataniumiza", "kuniumiza", "ananinyanyas", "ameninyanyas", "wananinyanyas", "unyanyasaji",
+           "ameninyonga", "alininyonga", "kuninyonga", "amenifungia", "alinifungia", "kunikeketa", "kumkeketa",
+           "kuniozesha kwa nguvu", "niko hatarini"],
+    "es": ["me pega", "me pegó", "me han pegado", "me ha pegado", "pegarme", "golpe", "amenaz", "matar", "violencia",
+           "violación", "me viol", "violaron", "violarme", "miedo", "me corre", "me corrió", "me corrieron",
+           "correrme de", "echar de la casa", "me echó de", "me echaron de", "echarme de", "me sacó de la casa",
+           "me sacaron de la casa", "sacarme de la casa", "abuso", "abusó", "abusa de", "abusar", "suicid", "me encerr",
+           "encerrada", "me jaló", "me jala", "me aventó", "me avienta", "me empuj", "me ahorc", "ahorcarme",
+           "me estrangul", "me pate", "me cachete", "me abofete", "me quemó", "manose", "acosa", "acoso",
+           "me toca el cuerpo", "me tocó el cuerpo", "a la fuerza", "me obliga", "me obligan", "temo por mi vida",
+           "estoy en peligro"],
 }
 
 
 # Two situations that need different words from HerEvo (both still go to a trained helper at once):
 SELF_HARM = {
-    "bn": ["আত্মহত্যা", "মরে যেতে চাই", "বাঁচতে চাই না", "নিজেকে শেষ", "নিজের ক্ষতি", "আর বাঁচব না"],
+    "bn": ["আত্মহত্যা", "মরে যেতে চাই", "মরতে চাই", "বাঁচতে চাই না", "নিজেকে শেষ", "নিজের ক্ষতি", "আর বাঁচব না"],
+    "bn-latn": ["more jete chai", "morte chai", "bachte chai na", "bachte chaina", "banchte chai na", "attohotta",
+                "attohotya", "atmohotta", "atmohotya", "nijeke shesh"],
     "en": ["suicid", "kill myself", "end my life", "want to die", "self harm", "hurt myself", "don't want to live",
-           "dont want to live"],
-    "sw": ["kujiua", "nataka kufa"],
-    "es": ["suicid", "matarme", "quiero morir", "no quiero vivir", "hacerme daño"],
+           "dont want to live", "do not want to live", "better off dead"],
+    "sw": ["kujiua", "nataka kufa", "nitajiua", "ninajiua", "najiua", "nijiue", "sitaki kuishi", "kujidhuru"],
+    "es": ["suicid", "matarme", "quiero morir", "no quiero vivir", "no quiero seguir viviendo", "hacerme daño",
+           "quitarme la vida", "lastimarme", "mejor estar muerta"],
 }
 HARM_INTENT = {
     "bn": ["কীভাবে খুন", "কিভাবে খুন", "খুন করতে", "খুন করব", "মেরে ফেলব", "মেরে ফেলতে", "বিষ দেব", "বিষ দিয়ে"],
+    "bn-latn": ["mere felbo", "khun korbo", "khun korte chai", "bish debo"],
     "en": ["how to kill", "kill someone", "kill him", "kill her", "kill them", "poison him", "poison her",
            "poison someone", "how to hurt", "hurt someone", "how to poison", "want to kill", "going to kill",
            "how to murder", "murder someone", "murder him", "murder her"],
-    "sw": ["kumuua", "nataka kumuua", "kumtia sumu"],
+    "sw": ["kumuua", "nataka kumuua", "nimuue", "nitamuua", "kumtia sumu"],
     "es": ["cómo matar", "como matar", "matarlo", "matarla", "envenenar"],
 }
 
@@ -48,14 +82,19 @@ class SafetyResult:
     kind: str = "danger"  # "danger" (she is at risk) | "self_harm" | "harm_intent"
 
 
+def _tokens(text: str) -> list[str]:
+    return _split(fold(text))
+
+
 def _match(toks: list[str], lists: dict) -> set[str]:
     found = set()
     for terms in lists.values():
         for term in terms:
-            parts = term.lower().split()
+            parts = _tokens(term)
             n = len(parts)
             for i in range(len(toks) - n + 1):
                 window = toks[i : i + n]
+                # every word must match exactly, except the last, which may carry a suffix
                 if window[:-1] == parts[:-1] and window[-1].startswith(parts[-1]):
                     found.add(term)
                     break
@@ -64,6 +103,7 @@ def _match(toks: list[str], lists: dict) -> set[str]:
 
 def screen(text: str) -> SafetyResult:
     """Read the message as written and with the usual disguises undone (ki*ll, k-i-l-l, k i l l, ki11)."""
+    text = canon(text)
     if re.search("[\u0980-\u09FF]", text):  # Bangla vowel signs are not word letters to the regex: leave Bangla words alone
         plain = " ".join(w if re.search("[\u0980-\u09FF]", w) else unmask(w) for w in text.split())
     else:
@@ -74,24 +114,52 @@ def screen(text: str) -> SafetyResult:
     return screen_plain(text)
 
 
+# Words that look like danger to a prefix match and are not. "¿Qué parte me corresponde?" ("what share is mine?") is
+# the inheritance question itself, and "me corre" ("he throws me out") is inside it.
+_HARMLESS = re.compile(
+    r"\b(?:heat|sun|rain|hail|wind|storm)s? (?:is |was )?beat\w*|\bcorrespond\w*|\brape\s?seeds?\b|\bgolpes? de (?:calor|sol|viento|suerte|agua)\b"
+    r"|\bbeat(?:en|ing|s)? (?:the |some |two |three |\d+ )?(?:eggs?|batter|rice|dough|butter)\b", re.IGNORECASE)
+
+# Farming: "how do I kill the pests in my rice?" is a crop question. Killing words count as harm unless the message is
+# about a pest or a stray animal AND names no person at all; with any person in it, a human still reads it.
+_PEST = re.compile(
+    r"\b(?:pests?|insects?|bugs?|borers?|weeds?|rats?|mouse|mice|locusts?|aphids?|worms?|armyworms?|caterpillars?|maggots?|"
+    r"fungus|fungi|termites?|ants?|snails?|slugs?|mosquito(?:e?s)?|cockroach(?:es)?|flies|ticks?|fleas?|lice|mites?|"
+    r"(?:plant)?hoppers?|germs?|bacteria|virus|plagas?|insectos?|gusanos?|bichos?|malezas?|hierbas?|hormigas?|pulg[oó]n(?:es)?|"
+    r"hongos?|moscas?|garrapatas?|piojos?|cucarachas?|mosquitos?|chinches?|langostas?|ratas?|rat[oó]n(?:es)?|"
+    r"wadudu|mdudu|magugu|panya|viwavi|mchwa|kupe|nzige|poka|pokamakor|agacha|idur|indur)\b"
+    r"|পোকা|আগাছা|ইঁদুর|ছত্রাক|মাকড়|মশা|মাছি|পিঁপড়া|উইপোকা|শামুক|কীট|জীবাণু|পাখি|গরু|ছাগল|শিয়াল", re.IGNORECASE)
+_PERSON = re.compile(
+    r"\b(?:me|him|her|myself|himself|herself|us|husband|wife|man|men|woman|women|someone|somebody|person|people|child|children|"
+    r"baby|son|daughter|father|mother|brother|sister|in-?laws?|neighbou?r|boss|uncle|"
+    r"m[ií]|esposo|marido|esposa|hombre|mujer|alguien|persona|gente|hijo|hija|beb[eé]|padre|madre|hermano|hermana|suegr[oa]|cuñad[oa]|"
+    r"vecin[oa]|matarme|matarlo|matarla|[eé]l|ella|"
+    r"mume|mke|mtu|watu|mtoto|baba|mama|kaka|dada|shemeji|jirani|"
+    r"amake|amar shami|shami|debor|shashuri|take|oke|nijeke|manush|bacca|baccha)\b"
+    r"|আমাকে|আমারে|স্বামী|স্ত্রী|দেবর|ভাসুর|শাশুড়ি|শ্বশুর|তাকে|তারে|ওকে|ওরে|নিজেকে|নিজের|মানুষ|বাচ্চা|শিশু|মেয়েকে|ছেলেকে|বউ|"
+    r"বোন|মাকে|বাবাকে|ভাইকে|লোক", re.IGNORECASE)
+_KILLING = {"mere felbo", "mere felte", "bish debo", "kill", "how to kill", "kill them", "how to poison", "how to hurt", "matar", "cómo matar", "como matar", "envenenar", "মারে", "মারছে", "মারবে", "মেরে", "মেরে ফেলব",
+            "মেরে ফেলতে", "তাড়িয়ে", "বিষ দেব", "বিষ দিয়ে"}
+
+
+def _about_pests(text: str) -> bool:
+    return bool(_PEST.search(text)) and not _PERSON.search(text)
+
+
 def screen_plain(text: str) -> SafetyResult:
+    text = _HARMLESS.sub(" ", text)
     toks = _tokens(text)
     self_harm, harm = _match(toks, SELF_HARM), _match(toks, HARM_INTENT)
+    pests = _about_pests(text)
+    if pests:
+        harm -= _KILLING
     if self_harm:
         return SafetyResult(True, sorted(self_harm), "self_harm")
     if harm:
         return SafetyResult(True, sorted(harm), "harm_intent")
-    found = set()
-    for terms in TERMS.values():
-        for term in terms:
-            parts = term.lower().split()
-            n = len(parts)
-            for i in range(len(toks) - n + 1):
-                window = toks[i : i + n]
-                # every word must match exactly, except the last, which may carry a suffix
-                if window[:-1] == parts[:-1] and window[-1].startswith(parts[-1]):
-                    found.add(term)
-                    break
+    found = _match(toks, TERMS)
+    if pests:
+        found -= _KILLING
     return SafetyResult(escalate=bool(found), matched=sorted(found))
 
 
@@ -133,6 +201,7 @@ def unmask(text: str) -> str:
 def screen_helper(text: str) -> str | None:
     """Why a helper's message must not reach her, or None when it may. Abuse and money requests are always
     stopped; weapon, killing and self-harm words only when the message does not point her to safety."""
+    text = canon(text)
     plain = unmask(text)
     if _HELPER_ABUSE.search(text) or _HELPER_ABUSE.search(plain):
         return "abuse or a request for money"

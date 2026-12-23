@@ -593,7 +593,7 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .calone{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#FFD36B;font-weight:700;text-decoration:none;min-height:44px}
 .calone svg{width:20px;height:20px}
 .cphone{position:relative;flex:none;width:150px;height:150px;margin:0 auto;display:flex;align-items:center;justify-content:center}
-.cphone .ring{position:absolute;inset:6px;border-radius:50%;border:2px solid var(--shapla);animation:ring 2.4s ease-out infinite}
+.cphone .ring{position:absolute;inset:6px;width:auto;height:auto;background:none;border-radius:50%;border:2px solid var(--shapla);animation:ring 2.4s ease-out infinite}
 .cphone .ring.r2{animation-delay:1.2s}
 @keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.25);opacity:0}}
 .cmic{width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF7DB2,#E5307A 60%,#9E1D5F);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(229,48,122,.45)}
@@ -1640,7 +1640,29 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .fbdone{display:inline-flex;align-items:center;gap:6px;color:var(--good-fg,var(--good));font-weight:600}.fbdone svg{width:16px;height:16px}
 .fbform{display:grid;gap:8px;width:100%;margin-top:4px}.fbform>b{color:var(--ink);font-size:14px}.fbchips{display:flex;flex-wrap:wrap;gap:6px}.fbchip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}.fbchip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .fbnote{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;resize:vertical}.fbhint{color:var(--muted);font-size:12px}.fbsend{justify-self:start}
-.fbapp{display:grid;gap:10px;margin-top:8px}.rail .fbmenu{background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+/* 'Send feedback' in the menu: a button, so the '.rail a.it' sizes never reached it and its icon filled the whole menu */
+.rail .fbmenu{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 10px;border:1px solid transparent;border-radius:5px;background:none;color:var(--r-soft);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.rail .fbmenu i{flex:none;width:32px;height:32px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--signal);border:1px solid var(--line)}
+.rail .fbmenu svg{width:18px;height:18px}.rail .fbmenu .nl{flex:1;min-width:0}
+@media (max-width:899px){.rail .fbmenu{padding:10px 12px;font-size:16px}.rail .fbmenu i{width:34px;height:34px}.rail .fbmenu svg{width:19px;height:19px}}
+.rail .fbmenu:hover{background:var(--r-hover)}.rail .fbmenu:hover i{background:var(--accent);color:var(--accent-ink)}
+/* The feedback form: one message. The two buttons only say what it is about; the bubble's tail points at the one she chose */
+.fbapp{--tone:var(--line);display:grid;gap:14px;margin-top:4px}
+.fbapp[data-kind=good]{--tone:var(--signal);--tone-bg:var(--accent-soft);--tail:25%}.fbapp[data-kind=bad]{--tone:var(--danger-text);--tone-bg:var(--danger-2);--tail:75%}
+.fbkinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fbkind{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:56px;padding:8px 10px;border:2px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;overflow-wrap:anywhere}
+.fbkind svg{flex:none;width:22px;height:22px}.fbkind:hover{border-color:var(--signal)}.fbkind[aria-pressed="true"]{border-color:var(--tone);background:var(--tone-bg)}.fbkind[aria-pressed="true"] svg{color:var(--tone)}
+.fbtalk{position:relative;display:grid;gap:10px;padding:14px;border:2px solid var(--tone);border-radius:7px;background:var(--surface)}
+.fbtalk::before{content:"";position:absolute;top:-9px;left:var(--tail,50%);width:14px;height:14px;margin-left:-7px;border:2px solid var(--tone);border-right:0;border-bottom:0;background:var(--surface);transform:rotate(45deg) scale(0);transition:left .22s ease,transform .18s ease}
+.fbapp[data-kind=good] .fbtalk::before,.fbapp[data-kind=bad] .fbtalk::before{transform:rotate(45deg)}
+.fbtalk:focus-within{outline:3px solid var(--signal);outline-offset:2px}.fbtalk:has(button:focus-visible){outline:none}
+.fbtalk label{font-weight:700;font-size:16px}
+.sheet .fbtalk textarea{display:block;width:100%;box-sizing:border-box;min-height:56px;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:17px;line-height:1.45;resize:vertical}.fbtalk textarea::placeholder{color:var(--muted);opacity:1}
+.fbtalk .fbchip{min-height:40px}
+.fbmic{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:2px solid var(--line);border-radius:5px;background:var(--accent-soft);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.fbmic svg{width:20px;height:20px;color:var(--signal)}
+.fbmic.on{background:var(--danger);border-color:var(--danger-text);color:#fff}.fbmic.on svg{color:#fff}.fbmic.busy{opacity:.6}
+.fbfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}.fbfoot .fbhint{flex:1 1 180px;font-size:14px}
+.fberr{margin:0;color:var(--danger-text);font-weight:600;font-size:15px}.fberr:empty{display:none}
 .fb .fbb{width:auto;height:auto;min-height:34px;padding:0 14px;border-radius:999px;white-space:nowrap;font-weight:600}
 @media (max-width:479px){
   .bar{gap:5px;padding-left:10px;padding-right:10px}
@@ -1678,6 +1700,22 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
   .doc{box-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Text that must be readable in both themes. These cards and chips had fixed light colours, so in the dark theme a paid
+   member's name, a case and its status were almost invisible, and in the light theme two buttons were white on white. */
+.chero .btn.ghost,.btn.ghost.light,.ccredit .btn.ghost,.done .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);box-shadow:none}
+.chero .btn:not(.ghost),.btn.shapla,.btn.her,.tell .go,.addw .btn,.ccredit .btn:not(.ghost){background:var(--accent);color:var(--accent-ink)}
+.chip.save{color:var(--success-text)}.chip.repay{color:var(--lens-fg,#1A4FAD)}.chip.loan,.chip.warn{background:var(--warn-2);color:var(--warning-text)}
+.chip.case{color:var(--rehearse-fg,#9E1D5F)}.chip.alert{color:var(--danger-text)}.chip.info{background:var(--accent-soft);color:var(--ink)}
+.mem .av,.stages span,.vst{background:var(--accent-soft);color:var(--ink)}
+.mem.paid{background:var(--good-2)}.mem.paid small{color:var(--success-text)}.mem.excused{background:var(--warn-2)}.mem.excused small{color:var(--warning-text)}
+.case{background:var(--surface)}.case.bribe,.case.violence{background:var(--danger-2)}
+.kpis b,.sysbox .sbs,.ppband{color:color-mix(in srgb,var(--c) 45%,var(--ink))}
+/* The smallest phones (320 px wide): long Swahili and Spanish words wrap instead of pushing the page sideways. */
+.inrow input,.addw .inrow input{min-width:0;flex:1 1 120px}.addw{min-width:0;box-sizing:border-box;max-width:100%}.addw .inrow{min-width:0}
+.samples>*{min-width:0}.samples .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.2}
+.hline{flex-wrap:wrap;max-width:100%;box-sizing:border-box}.hline>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:340px){.top .sos,button.sos,.sos{padding-left:8px;padding-right:8px;gap:4px;font-size:13px}#view b,#view h1,#view h2,#view h3{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -1753,7 +1791,7 @@ bn:{
   sosH:'এখনই সাহায্য', helper:'একজন সহায়তাকর্মীর সঙ্গে কথা বলুন', helperSub:'প্রশিক্ষিত মানুষ, গোপনে', exit:'দ্রুত বের হোন', exitSub:'এই পাতা বন্ধ হয়ে আবহাওয়ার পাতা খুলবে',
   cc:{BD:'বাংলাদেশ',KE:'কেনিয়া',MX:'মেক্সিকো'},
   shareOnlyBD:'এই হিসাব বাংলাদেশে প্রযোজ্য মুসলিম উত্তরাধিকার আইন অনুযায়ী। কেনিয়া বা মেক্সিকোর আইন আলাদা: মহড়া অংশে সেই দেশের অনুশীলন আছে।',
-  partner:'অংশীদার ড্যাশবোর্ড', partnerSub:'এনজিও ও সরকারি কর্মসূচির জন্য: নাম ছাড়া গণনা, শেষ ৩০ দিন। কোনো নাম, কথা বা ফোন নম্বর দেখানো হয় না।', kWomen:'নারী পৌঁছেছেন', kAnswers:'উত্তর দেওয়া হয়েছে', kAI:'AI দিয়ে', kHelpers:'সহায়তাকর্মীর কাছে', kSales:'বিক্রি লেখা হয়েছে', kRadar:'রাডার সতর্কবার্তা', kSpeed:'গড় উত্তরের সময়', kTopics:'কী নিয়ে প্রশ্ন', kLangs:'ভাষা', kCountries:'দেশ', kWhy:'অংশীদাররা কেন টাকা দেন', kWhyText:'চ্যাম্পিয়ন আসন, কেস ড্যাশবোর্ড আর প্রমাণের রিপোর্ট: যাতে তাঁদের কর্মসূচি সত্যিই নারীর কাছে পৌঁছায়।', kNone:'এখনো তথ্য নেই',
+  partner:'অংশীদার ড্যাশবোর্ড', partnerSub:'এনজিও ও সরকারি কর্মসূচির জন্য: নাম ছাড়া গণনা, শেষ ৩০ দিন। কোনো নাম, কথা বা ফোন নম্বর দেখানো হয় না।', kWomen:'নারী পৌঁছেছেন', kAnswers:'উত্তর দেওয়া হয়েছে', kAI:'AI দিয়ে', kHelpers:'সহায়তাকর্মীর কাছে', kSales:'বিক্রি লেখা হয়েছে', kRadar:'রাডার সতর্কবার্তা', kSpeed:'গড় উত্তরের সময়', kTopics:'কী নিয়ে প্রশ্ন', kLangs:'ভাষা', kCountries:'দেশ', kWhy:'অংশীদাররা কেন টাকা দেন', kWhyText:'সদস্যদের নিশ্চিত করা সমিতির খাতা, কেস ড্যাশবোর্ড আর প্রমাণ-রিপোর্ট, যাতে তাঁদের কর্মসূচি সত্যিই নারীর কাছে পৌঁছায়।', kNone:'এখনো তথ্য নেই',
   pickLang:'ভাষা', pickCountry:'দেশ', needsH:'তার সব দরকার, এক জায়গায়', nLand:'জমি ও ফসল', nMoney:'টাকা ও কাজ', nRights:'অধিকার', nHealth:'স্বাস্থ্য', nSafety:'নিরাপত্তা', nLearn:'শেখা', soon:'শিগগির',
   askH:{farm:'জমি ও ফসল', health:'স্বাস্থ্য', rights:'অধিকার', learn:'শেখা'}, askSub:'বলুন বা নিচের প্রশ্নে চাপ দিন। HerEvo যাচাই করা তথ্য থেকে উত্তর দেবে।', askTap:'চাপ দিয়ে প্রশ্ন বলুন',
   money:'আয়ের খাতা', moneySub:'বিক্রি বা আয় মুখে বলুন, HerEvo লিখে রাখবে। নিয়মিত আয়ের খাতা দেখালে ঋণ পাওয়া সহজ হয়।', moneyTap:'চাপ দিয়ে বলুন কী বেচলেন',
@@ -1762,7 +1800,7 @@ bn:{
   world:'বিশ্বজুড়ে', worldH:'HerEvo-র দেশের প্যাক', worldSub:'নমুনা প্যাকগুলোতে স্থানীয় উৎস ও পর্যালোচনার অবস্থা দেখুন।',
   wLive:'চালু', wPilot:'পাইলট', wPlanned:'পরিকল্পিত', wLangs:'ভাষা', wChannels:'যেভাবে পৌঁছায়', wEvidence:'যেখানে নারীর অধিকার আটকে যায়', wEvidenceSub:'নাম ছাড়া গণনা: HerEvo-তে আসা সমস্যা আর রাডারের সতর্কবার্তা',
   business:'ব্যবসা মডেল', businessNote:'এই পাতা বিচারক, সহযোগী ও বিনিয়োগকারীদের জন্য (ইংরেজিতে)।',
-  champWho:'চ্যাম্পিয়ন কে?', champWhy:['গ্রামের একজন প্রশিক্ষিত নারী: এনজিও মাঠকর্মী, স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী।','যাঁদের স্মার্টফোন নেই বা যাঁরা পড়তে পারেন না, তিনি নিজের ফোনে তাঁদের হয়ে HerEvo চালান।','প্রত্যেক নারীর পথ, কাগজ আর গোপন ডায়েরি আলাদা থাকে; তালিকা বলে আজ কার খোঁজ নিতে হবে।','একজন চ্যাম্পিয়ন মাসে ৩০–৫০ জন নারীর পাশে থাকতে পারেন। পরিকল্পনা: এনজিও প্রতি চ্যাম্পিয়ন হিসেবে খরচ দেবে, তাই নারীর জন্য HerEvo বিনামূল্যে থাকবে।'],
+  champWho:'চ্যাম্পিয়ন কে?', champWhy:['গ্রামের একজন প্রশিক্ষিত নারী: এনজিও মাঠকর্মী, স্বাস্থ্যকর্মী বা স্বেচ্ছাসেবী।','যাঁদের স্মার্টফোন নেই বা যাঁরা পড়তে পারেন না, তিনি নিজের ফোনে তাঁদের হয়ে HerEvo চালান।','প্রত্যেক নারীর পথ, কাগজ আর গোপন ডায়েরি আলাদা থাকে; তালিকা বলে আজ কার খোঁজ নিতে হবে।','একজন চ্যাম্পিয়ন মাসে ৩০–৫০ জন নারীর পাশে থাকতে পারেন। যে মাসে যতজন নারী HerEvo ব্যবহার করেন, এনজিও ততজনের খরচ দেয়; নারীরা কখনো টাকা দেন না।'],
   moreH:'সব সাহায্য এক জায়গায়', more:'আরও', home:'হোম', homeH:'কী হয়েছে, <em>বলুন</em>', tapSpeak:'চাপ দিন, কথা বলুন', listenShort:'শুনছি… বলা শেষ হলে থামুন', writeShort:'বুঝে নিচ্ছি…', typeInstead:'লিখে বলুন', go:'দেখাও',
   homeHello:'আসসালামু আলাইকুম। আমি HerEvo। গোলাপি বোতামে চাপ দিয়ে বলুন কী হয়েছে। অথবা নিচের ছবিগুলোতে চাপ দিন।', tryA:'স্বামী মারা গেছেন, দেবর জমি দিচ্ছে না', tryB:'অফিসে ঘুষ চাইছে', tryC:'শাশুড়ি যৌতুক চায়',
   pLens:'কাগজ', pShare:'আমার ভাগ', pRehearse:'মহড়া', pCounter:'কানে কানে', pWitness:'সাক্ষী', yourPath:'আপনার পথ', firstStep:'প্রথম কাজ',
@@ -1845,7 +1883,7 @@ en:{
   sosH:'Help now', helper:'Talk to a trained helper', helperSub:'A real person, in confidence', exit:'Quick exit', exitSub:'This page closes and a weather page opens',
   cc:{BD:'Bangladesh',KE:'Kenya',MX:'Mexico'},
   shareOnlyBD:'This calculation follows Muslim inheritance law as applied in Bangladesh. Kenya and Mexico have different laws: practise those cases in Rehearsal.',
-  partner:'Partner dashboard', partnerSub:'For NGOs and public programs: anonymous counts for the last 30 days. No names, messages or phone numbers are ever shown.', kWomen:'women reached', kAnswers:'answers given', kAI:'by AI', kHelpers:'sent to a helper', kSales:'sales written down', kRadar:'Radar warnings', kSpeed:'median answer time', kTopics:'What women ask about', kLangs:'Languages', kCountries:'Countries', kWhy:'Why partners pay', kWhyText:'Champion seats, case dashboards and evidence reports, so their programs truly reach women.', kNone:'No data yet',
+  partner:'Partner dashboard', partnerSub:'For NGOs and public programs: anonymous counts for the last 30 days. No names, messages or phone numbers are ever shown.', kWomen:'women reached', kAnswers:'answers given', kAI:'by AI', kHelpers:'sent to a helper', kSales:'sales written down', kRadar:'Radar warnings', kSpeed:'median answer time', kTopics:'What women ask about', kLangs:'Languages', kCountries:'Countries', kWhy:'Why partners pay', kWhyText:'Group books confirmed by the members, case dashboards and evidence reports, so their programs truly reach women.', kNone:'No data yet',
   pickLang:'Language', pickCountry:'Country', needsH:'Everything she needs, one system', nLand:'Land & harvest', nMoney:'Money & work', nRights:'Rights', nHealth:'Health', nSafety:'Safety', nLearn:'Learning', soon:'Soon',
   askH:{farm:'Land & harvest', health:'Health', rights:'Rights', learn:'Learning'}, askSub:'Speak, or tap a question below. HerEvo answers from checked information.', askTap:'Tap and ask',
   money:'Income record', moneySub:'Say what you sold or earned; HerEvo writes it down. A regular income record makes a loan easier to get.', moneyTap:'Tap and say what you sold',
@@ -1854,7 +1892,7 @@ en:{
   world:'Worldwide', worldH:'HerEvo country packs', worldSub:'See the local sources and review status for each demo pack.',
   wLive:'Live', wPilot:'Pilot', wPlanned:'Planned', wLangs:'Languages', wChannels:'How it reaches her', wEvidence:'Where women’s rights get stuck', wEvidenceSub:'Counts with no names: problems brought to HerEvo, and Radar warnings',
   business:'Business model', businessNote:'',
-  champWho:'Who is a champion?', champWhy:['A trained woman in the village: an NGO field worker, health worker or volunteer.','For women with no smartphone or who cannot read, she runs HerEvo on her own phone on their behalf.','Each woman’s path, papers and private diary stay separate; a list shows who to check on today.','One champion can stand beside 30–50 women a month. The plan: NGOs pay per champion, so HerEvo stays free for women.'],
+  champWho:'Who is a champion?', champWhy:['A trained woman in the village: an NGO field worker, health worker or volunteer.','For women with no smartphone or who cannot read, she runs HerEvo on her own phone on their behalf.','Each woman’s path, papers and private diary stay separate; a list shows who to check on today.','One champion can stand beside 30–50 women a month. The NGO pays for each woman who used HerEvo that month; women never pay.'],
   moreH:'Every tool in one place', more:'More', home:'Home', homeH:'Tell me <em>what happened</em>', tapSpeak:'Tap and speak', listenShort:'Listening… pause when you finish', writeShort:'Understanding…', typeInstead:'Type instead', go:'Go',
   homeHello:'Hello, I am HerEvo. Tap the pink button and tell me what happened. Or tap one of the pictures below.', tryA:'My husband died, his brother won’t give me the land', tryB:'The office wants a bribe', tryC:'My mother-in-law demands dowry',
   pLens:'Paper', pShare:'My share', pRehearse:'Rehearse', pCounter:'Whisper', pWitness:'Witness', yourPath:'Your path', firstStep:'First',
@@ -1891,8 +1929,8 @@ const SAMPLES = [
 ];
 const HELP = {
   BD:[['999',{bn:'জরুরি: পুলিশ, অ্যাম্বুলেন্স',en:'Emergency: police, ambulance'}],['109',{bn:'নারী ও শিশু নির্যাতন হেল্পলাইন',en:'Violence against women helpline'}],['16430',{bn:'বিনামূল্যে আইনি সহায়তা',en:'Free legal aid'}]],
-  KE:[['999',{bn:'জরুরি',en:'Emergency'}],['1195',{bn:'জেন্ডার সহিংসতা হেল্পলাইন',en:'Gender violence helpline'}]],
-  MX:[['911',{bn:'জরুরি',en:'Emergency'}]],
+  KE:[['999',{bn:'জরুরি: পুলিশ',en:'Emergency: police',sw:'Dharura: polisi',es:'Emergencia: policía'}],['1195',{bn:'জেন্ডার সহিংসতা হেল্পলাইন (২৪ ঘণ্টা)',en:'Gender violence helpline (24 hours)',sw:'Msaada wa ukatili wa kijinsia (saa 24)',es:'Línea contra la violencia de género (24 horas)'}],['1199',{bn:'মনের কষ্টে কথা বলুন: রেড ক্রস (২৪ ঘণ্টা)',en:'Someone to talk to: Red Cross (24 hours)',sw:'Mtu wa kuzungumza naye: Msalaba Mwekundu (saa 24)',es:'Alguien con quien hablar: Cruz Roja (24 horas)'}]],
+  MX:[['911',{bn:'জরুরি',en:'Emergency',sw:'Dharura',es:'Emergencias'}],['089',{bn:'নাম না জানিয়ে অভিযোগ',en:'Report without giving your name',sw:'Ripoti bila kutaja jina',es:'Denuncia anónima'}],['8009112000',{bn:'মনের কষ্টে কথা বলুন: Línea de la Vida (২৪ ঘণ্টা)',en:'Someone to talk to: Línea de la Vida (24 hours)',sw:'Mtu wa kuzungumza naye: Línea de la Vida (saa 24)',es:'Alguien con quien hablar: Línea de la Vida (24 horas)'}]],
 };
 
 T.sw = {
@@ -1912,14 +1950,14 @@ T.sw = {
 };
 T.es = {
   hello:'Hola', sos:'Ayuda', back:'Atrás', listen:'Escuchar', home:'Inicio', more:'Más', talkT:'Hablar',
-  homeH:'Cuéntame <em>qué pasó</em>', tapSpeak:'Toca y habla', listenShort:'Te escucho… haz una pausa al terminar', writeShort:'Entendiendo…', typeInstead:'Escribir',
-  homeHello:'Hola, soy HerEvo. Toca el botón rosa y cuéntame qué pasó, o toca una de las imágenes de abajo.',
+  homeH:'Cuénteme <em>qué pasó</em>', tapSpeak:'Toque y hable', listenShort:'La escucho… haga una pausa al terminar', writeShort:'Entendiendo…', typeInstead:'Escribir',
+  homeHello:'Hola, soy HerEvo. Toque el botón rosa y cuénteme qué pasó, o toque una de las imágenes de abajo.',
   tryA:'Mi esposo murió y quieren darle la parcela a mi hijo', tryB:'En la oficina me piden una mordida', tryC:'Mi suegra exige dote',
-  pLens:'Papel', pShare:'Mi parte', pRehearse:'Ensayo', pCounter:'Susurro', pWitness:'Testigo', yourPath:'Tu camino', fileT:'Mi expediente', champ:'Promotora',
-  lens:'Lupa de papeles', lensMoment:'Antes de firmar', lensDesc:'Toma una foto de cualquier papel. HerEvo lo lee en voz alta y te avisa de la trampa.',
-  share:'Mi parte', shareMoment:'Cuando se reparte la tierra', shareDesc:'Mira exactamente cuánta tierra es tuya.',
-  rehearse:'Ensayo', rehearseMoment:'Antes de la conversación difícil', rehearseDesc:'Practica con el cuñado, el funcionario o la asamblea.',
-  counter:'Susurro', counterMoment:'En la ventanilla', counterDesc:'Ellos hablan. HerEvo te susurra la verdad.',
+  pLens:'Papel', pShare:'Mi parte', pRehearse:'Ensayo', pCounter:'Susurro', pWitness:'Testigo', yourPath:'Su camino', fileT:'Mi expediente', champ:'Promotora',
+  lens:'Lupa de papeles', lensMoment:'Antes de firmar', lensDesc:'Tome una foto de cualquier papel. HerEvo lo lee en voz alta y le avisa de la trampa.',
+  share:'Mi parte', shareMoment:'Cuando se reparte la tierra', shareDesc:'Vea exactamente cuánta tierra es suya.',
+  rehearse:'Ensayo', rehearseMoment:'Antes de la conversación difícil', rehearseDesc:'Practique con el cuñado, el funcionario o la asamblea.',
+  counter:'Susurro', counterMoment:'En la ventanilla', counterDesc:'Ellos hablan. HerEvo le susurra la verdad.',
   witness:'Testigo', witnessMoment:'Lo que pasó', witnessDesc:'Un diario privado y sellado que se vuelve declaración.',
   testNote:'Versión de prueba: usa solo datos inventados', country:'País', cc:{BD:'Bangladés',KE:'Kenia',MX:'México'},
   needsH:'Todo lo que necesita, un solo sistema', nLand:'Tierra y cosecha', nMoney:'Dinero y trabajo', nRights:'Derechos', nHealth:'Salud', nSafety:'Seguridad', nLearn:'Aprender', soon:'Pronto',
@@ -1929,11 +1967,200 @@ T.es = {
 Object.assign(T.bn, {"newChat": "নতুন কথা", "history": "আগের কথা", "noHistory": "এখনো কোনো কথা নেই", "tools": "সরঞ্জাম", "aboutH": "HerEvo সম্পর্কে", "login": "লগইন", "logout": "লগআউট", "account": "অ্যাকাউন্ট", "wTitle": "আসসালামু আলাইকুম! আমি HerEvo", "wSub": "জমি, ফসল, টাকা, স্বাস্থ্য বা নিরাপত্তা: যেকোনো কথা লিখুন বা মাইকে বলুন। আমি আপনার ভাষায় উত্তর দেব।", "ph": "এখানে লিখুন…", "recHint": "বলুন… থামলে নিজে থেকেই পাঠাবে", "recCancel": "বাতিল", "recSend": "পাঠান", "transcribing": "শুনে লিখছি…", "typing": "HerEvo লিখছে…", "helperName": "সহায়তাকর্মী", "you": "আপনি", "c1": "আমার জমির ভাগ কত?", "c2": "কাগজ পড়ে শোনাও", "c3": "অফিসে ঘুষ চাইছে", "c4": "ধানের পাতা হলুদ হয়ে যাচ্ছে", "c5": "আজকের বিক্রি লিখুন", "c6": "আমি বিপদে আছি", "q1": "আমার স্বামী মারা গেছেন। জমিতে আমার ভাগ কত?", "q3": "ভূমি অফিসের লোক নামজারির জন্য পাঁচ হাজার টাকা চাইছে।", "q4": "ধানের পাতা হলুদ হয়ে যাচ্ছে, কী করব?", "aShare": "আমার ভাগ দেখুন", "aRehearse": "কথার মহড়া দিন", "aLens": "কাগজ পড়ান", "aMoney": "আয়ের খাতা", "aWitness": "গোপন ডায়েরি", "aSOS": "এখনই সাহায্য", "aCounter": "অফিসে পাশে থাকব", "saveBanner": "লগইন করলে আপনার কথা অন্য ফোনেও থাকবে।", "loginH": "লগইন", "createH": "নতুন অ্যাকাউন্ট", "nameL": "আপনার নাম", "nameHint": "যেকোনো নাম, যেমন “রিনা চরপাড়া”", "pinL": "গোপন সংখ্যা (৪–৬ অঙ্ক)", "loginGo": "লগইন করুন", "createGo": "অ্যাকাউন্ট খুলুন", "haveAcc": "আগে অ্যাকাউন্ট আছে? লগইন করুন", "noAcc": "অ্যাকাউন্ট নেই? নতুন খুলুন", "accNote": "আপনার ফোন নম্বর বা ইমেইল দিয়ে পরে সহজে লগইন করতে পারবেন। নম্বরটা আমরা সরাসরি রাখি না, শুধু একটা গোপন ছাপ রাখি। আপনার কথা শুধু আপনি দেখবেন, যেকোনো সময় মুছে ফেলতে পারবেন।", "contactL": "ফোন নম্বর বা ইমেইল", "contactHint": "যেমন 01712-345678", "loginNameL": "নাম, ফোন নম্বর বা ইমেইল", "contactNeed": "ফোন নম্বর বা ইমেইল লিখুন", "deleteAcc": "অ্যাকাউন্ট ও এর সবকিছু মুছুন", "eraseMine": "এই ফোনের সব তথ্য HerEvo থেকে মুছুন", "eraseDone": "মুছে ফেলা হয়েছে।", "welcomeLang": "আপনার ভাষা বেছে নিন", "voiceOn": "উত্তর শুনিয়ে দেবে", "voiceOff": "উত্তর শুধু লেখা", "delChat": "মুছুন", "menu": "মেনু", "guest": "অতিথি", "copied2": "কপি হয়েছে"});
 Object.assign(T.en, {"newChat": "New chat", "history": "Your chats", "noHistory": "No chats yet", "tools": "Tools", "aboutH": "About HerEvo", "login": "Log in", "logout": "Log out", "account": "Account", "wTitle": "Hello! I am HerEvo", "wSub": "Land, harvest, money, health or safety: type or speak anything. I answer in your language.", "ph": "Type here…", "recHint": "Speak… it sends when you pause", "recCancel": "Cancel", "recSend": "Send", "transcribing": "Writing down what you said…", "typing": "HerEvo is writing…", "helperName": "Trained helper", "you": "You", "c1": "What is my share of the land?", "c2": "Read a paper to me", "c3": "The office wants a bribe", "c4": "My rice leaves are turning yellow", "c5": "Write down today’s sales", "c6": "I am in danger", "q1": "My husband died. What is my share of the land?", "q3": "The land office clerk wants five thousand taka for my mutation.", "q4": "My rice leaves are turning yellow, what should I do?", "aShare": "See my share", "aRehearse": "Practise the talk", "aLens": "Read a paper", "aMoney": "Income record", "aWitness": "Private diary", "aSOS": "Get help now", "aCounter": "I’ll be with you at the office", "saveBanner": "Log in to keep your chats on any phone.", "loginH": "Log in", "createH": "New account", "nameL": "Your name", "nameHint": "Any name, for example “Rina Charpara”", "pinL": "Secret number (4–6 digits)", "loginGo": "Log in", "createGo": "Create account", "haveAcc": "Already have an account? Log in", "noAcc": "No account? Create one", "accNote": "Your phone number or email lets you log in easily later. We never keep the number itself, only a secret fingerprint of it. Only you see your chats, and you can delete them any time.", "contactL": "Phone number or email", "contactHint": "For example 01712-345678", "loginNameL": "Name, phone number or email", "contactNeed": "Write a phone number or an email", "deleteAcc": "Delete my account and everything in it", "eraseMine": "Erase everything HerEvo keeps for this phone", "eraseDone": "Erased.", "welcomeLang": "Choose your language", "voiceOn": "Answers read aloud", "voiceOff": "Answers as text only", "delChat": "Delete", "menu": "Menu", "guest": "Guest", "copied2": "Copied"});
 Object.assign(T.sw, {"newChat": "Mazungumzo mapya", "history": "Mazungumzo yako", "noHistory": "Bado hakuna mazungumzo", "tools": "Zana", "aboutH": "Kuhusu HerEvo", "login": "Ingia", "logout": "Toka", "account": "Akaunti", "wTitle": "Habari! Mimi ni HerEvo", "wSub": "Ardhi, mavuno, pesa, afya au usalama: andika au sema chochote. Ninajibu kwa lugha yako.", "ph": "Andika hapa…", "recHint": "Ongea… itatuma ukinyamaza", "recCancel": "Ghairi", "recSend": "Tuma", "transcribing": "Ninaandika ulichosema…", "typing": "HerEvo inaandika…", "helperName": "Msaidizi", "you": "Wewe", "c1": "Sehemu yangu ya ardhi ni ipi?", "c2": "Nisomee karatasi", "c3": "Ofisi inataka hongo", "c4": "Majani ya mahindi yanageuka manjano", "c5": "Andika mauzo ya leo", "c6": "Niko hatarini", "q1": "Mume wangu amefariki. Sehemu yangu ya ardhi ni ipi?", "q3": "Karani anataka hongo ili kushughulikia hati yangu.", "q4": "Majani ya mahindi yanageuka manjano, nifanye nini?", "aShare": "Ona sehemu yangu", "aRehearse": "Fanya mazoezi", "aLens": "Soma karatasi", "aMoney": "Daftari la mapato", "aWitness": "Shajara ya siri", "aSOS": "Pata msaada sasa", "aCounter": "Nitakuwa nawe ofisini", "saveBanner": "Ingia ili mazungumzo yako yabaki kwenye simu yoyote.", "loginH": "Ingia", "createH": "Akaunti mpya", "nameL": "Jina lako", "nameHint": "Jina lolote, mfano “Amina Kisumu”", "pinL": "Namba ya siri (tarakimu 4–6)", "loginGo": "Ingia", "createGo": "Fungua akaunti", "haveAcc": "Una akaunti? Ingia", "noAcc": "Huna akaunti? Fungua", "accNote": "Namba yako ya simu au barua pepe inakusaidia kuingia kwa urahisi baadaye. Hatuhifadhi namba yenyewe, ni alama ya siri tu. Ni wewe tu unayeona mazungumzo yako.", "contactL": "Namba ya simu au barua pepe", "contactHint": "Mfano 0712 345 678", "loginNameL": "Jina, namba ya simu au barua pepe", "contactNeed": "Andika namba ya simu au barua pepe", "deleteAcc": "Futa akaunti na kila kitu ndani yake", "eraseMine": "Futa kila kitu HerEvo inachohifadhi kwa simu hii", "eraseDone": "Imefutwa.", "welcomeLang": "Chagua lugha yako", "voiceOn": "Majibu yanasomwa kwa sauti", "voiceOff": "Majibu kwa maandishi tu", "delChat": "Futa", "menu": "Menyu", "guest": "Mgeni", "copied2": "Imenakiliwa"});
-Object.assign(T.es, {"newChat": "Nueva conversación", "history": "Tus conversaciones", "noHistory": "Aún no hay conversaciones", "tools": "Herramientas", "aboutH": "Sobre HerEvo", "login": "Entrar", "logout": "Salir", "account": "Cuenta", "wTitle": "¡Hola! Soy HerEvo", "wSub": "Tierra, cosecha, dinero, salud o seguridad: escribe o habla de lo que sea. Respondo en tu idioma.", "ph": "Escribe aquí…", "recHint": "Habla… se envía cuando haces una pausa", "recCancel": "Cancelar", "recSend": "Enviar", "transcribing": "Escribiendo lo que dijiste…", "typing": "HerEvo está escribiendo…", "helperName": "Acompañante", "you": "Tú", "c1": "¿Cuál es mi parte de la tierra?", "c2": "Léeme un papel", "c3": "En la oficina piden mordida", "c4": "Mi maíz tiene hojas amarillas", "c5": "Anotar las ventas de hoy", "c6": "Estoy en peligro", "q1": "Mi esposo murió. ¿Cuál es mi parte de la parcela?", "q3": "En la oficina me piden dinero extra para mi trámite.", "q4": "Mi maíz tiene hojas amarillas, ¿qué hago?", "aShare": "Ver mi parte", "aRehearse": "Ensayar la conversación", "aLens": "Leer un papel", "aMoney": "Libro de ingresos", "aWitness": "Diario privado", "aSOS": "Pedir ayuda ya", "aCounter": "Te acompaño en la oficina", "saveBanner": "Entra para guardar tus conversaciones en cualquier teléfono.", "loginH": "Entrar", "createH": "Cuenta nueva", "nameL": "Tu nombre", "nameHint": "Cualquier nombre, por ejemplo “Lucía Oaxaca”", "pinL": "Número secreto (4–6 dígitos)", "loginGo": "Entrar", "createGo": "Crear cuenta", "haveAcc": "¿Ya tienes cuenta? Entra", "noAcc": "¿No tienes cuenta? Crea una", "accNote": "Tu teléfono o correo te deja entrar fácil después. Nunca guardamos el número en sí, solo una huella secreta. Solo tú ves tus conversaciones y puedes borrarlas cuando quieras.", "contactL": "Teléfono o correo", "contactHint": "Por ejemplo 55 1234 5678", "loginNameL": "Nombre, teléfono o correo", "contactNeed": "Escribe un teléfono o un correo", "deleteAcc": "Borrar mi cuenta y todo lo que contiene", "eraseMine": "Borrar todo lo que HerEvo guarda de este teléfono", "eraseDone": "Borrado.", "welcomeLang": "Elige tu idioma", "voiceOn": "Respuestas en voz alta", "voiceOff": "Respuestas solo en texto", "delChat": "Borrar", "menu": "Menú", "guest": "Invitada", "copied2": "Copiado"});
+Object.assign(T.es, {"newChat": "Nueva conversación", "history": "Sus conversaciones", "noHistory": "Aún no hay conversaciones", "tools": "Herramientas", "aboutH": "Sobre HerEvo", "login": "Entrar", "logout": "Salir", "account": "Cuenta", "wTitle": "¡Hola! Soy HerEvo", "wSub": "Tierra, cosecha, dinero, salud o seguridad: escriba o hable de lo que sea. Respondo en su idioma.", "ph": "Escriba aquí…", "recHint": "Hable… se envía cuando hace una pausa", "recCancel": "Cancelar", "recSend": "Enviar", "transcribing": "Escribiendo lo que dijo…", "typing": "HerEvo está escribiendo…", "helperName": "Acompañante", "you": "Usted", "c1": "¿Cuál es mi parte de la tierra?", "c2": "Léeme un papel", "c3": "En la oficina piden mordida", "c4": "Mi maíz tiene hojas amarillas", "c5": "Anotar las ventas de hoy", "c6": "Estoy en peligro", "q1": "Mi esposo murió. ¿Cuál es mi parte de la parcela?", "q3": "En la oficina me piden dinero extra para mi trámite.", "q4": "Mi maíz tiene hojas amarillas, ¿qué hago?", "aShare": "Ver mi parte", "aRehearse": "Ensayar la conversación", "aLens": "Leer un papel", "aMoney": "Libro de ingresos", "aWitness": "Diario privado", "aSOS": "Pedir ayuda ya", "aCounter": "La acompaño en la oficina", "saveBanner": "Entre para guardar sus conversaciones en cualquier teléfono.", "loginH": "Entrar", "createH": "Cuenta nueva", "nameL": "Su nombre", "nameHint": "Cualquier nombre, por ejemplo “Lucía Oaxaca”", "pinL": "Número secreto (4–6 dígitos)", "loginGo": "Entrar", "createGo": "Crear cuenta", "haveAcc": "¿Ya tiene cuenta? Entre", "noAcc": "¿No tiene cuenta? Cree una", "accNote": "Su teléfono o correo le permite entrar fácil después. Nunca guardamos el número en sí, solo una huella secreta. Solo usted ve sus conversaciones y puede borrarlas cuando quiera.", "contactL": "Teléfono o correo", "contactHint": "Por ejemplo 55 1234 5678", "loginNameL": "Nombre, teléfono o correo", "contactNeed": "Escriba un teléfono o un correo", "deleteAcc": "Borrar mi cuenta y todo lo que contiene", "eraseMine": "Borrar todo lo que HerEvo guarda de este teléfono", "eraseDone": "Borrado.", "welcomeLang": "Elija su idioma", "voiceOn": "Respuestas en voz alta", "voiceOff": "Respuestas solo en texto", "delChat": "Borrar", "menu": "Menú", "guest": "Invitada", "copied2": "Copiado"});
 Object.assign(T.bn, {"gpH": "যে সংস্থা এই দল দেখে", "gpSub": "কোনো এনজিও বা প্রকল্প কর্মী এই দলের হিসাব আর সমস্যা দেখতে পারবেন, সদস্যদের নাম কখনো নয়। দলের সম্মতি নিয়েই কোড দিন। যেকোনো সময় বন্ধ করতে পারেন।", "gpName": "সংস্থার নাম (যেমন: আইনি সহায়তা, কুড়িগ্রাম)", "gpMake": "কোড বানান", "gpCode": "এই কোডটি দিন (একবারই চলবে, ৭ দিন):", "gpEnd": "বন্ধ করুন", "gpNone": "কোনো সংস্থা এই দল দেখে না।", "pjH": "একটি দল দেখুন", "pjSub": "দলের নেত্রী যে কোড দিয়েছেন তা লিখুন।", "pjBtn": "যোগ করুন", "pjNeedAcct": "দল দেখতে অ্যাকাউন্ট দিয়ে ঢুকুন।", "pjDone": "এখন দেখছেন:", "pjBad": "কোডটি ঠিক নয়। দলের নেত্রীর কাছে নতুন কোড চান।", "followedTag": "দেখছেন"});
 Object.assign(T.en, {"gpH": "Partners who follow this group", "gpSub": "An NGO or programme officer sees this group's numbers and cases, never members' names. Give a code only when the group agrees. You can end it any time.", "gpName": "Partner's name (e.g. Legal aid, Kurigram)", "gpMake": "Make a code", "gpCode": "Give them this code (works once, for 7 days):", "gpEnd": "End", "gpNone": "No partner follows this group.", "pjH": "Follow a group", "pjSub": "Enter the code a group's leader gave you.", "pjBtn": "Follow", "pjNeedAcct": "Log in with an account to follow groups.", "pjDone": "Now following:", "pjBad": "This code is not valid. Ask the group's leader for a new one.", "followedTag": "Followed"});
 Object.assign(T.sw, {"gpH": "Washirika wanaofuatilia kikundi hiki", "gpSub": "Shirika au afisa wa mradi ataona hesabu na kesi za kikundi, kamwe si majina ya wanachama. Toa msimbo tu kikundi kikikubali. Unaweza kusitisha wakati wowote.", "gpName": "Jina la mshirika (mf. Msaada wa kisheria, Kisumu)", "gpMake": "Tengeneza msimbo", "gpCode": "Wape msimbo huu (unatumika mara moja, siku 7):", "gpEnd": "Sitisha", "gpNone": "Hakuna mshirika anayefuatilia kikundi hiki.", "pjH": "Fuatilia kikundi", "pjSub": "Andika msimbo uliopewa na kiongozi wa kikundi.", "pjBtn": "Fuatilia", "pjNeedAcct": "Ingia kwa akaunti ili kufuatilia vikundi.", "pjDone": "Sasa unafuatilia:", "pjBad": "Msimbo huu si sahihi. Omba kiongozi wa kikundi msimbo mpya.", "followedTag": "Unafuatilia"});
-Object.assign(T.es, {"gpH": "Organizaciones que siguen este grupo", "gpSub": "Una ONG o un programa ve las cifras y los casos del grupo, nunca los nombres de las socias. Da un código solo si el grupo está de acuerdo. Puedes quitarlo cuando quieras.", "gpName": "Nombre de la organización (p. ej. Asesoría legal, Oaxaca)", "gpMake": "Crear código", "gpCode": "Dales este código (sirve una vez, por 7 días):", "gpEnd": "Quitar", "gpNone": "Ninguna organización sigue este grupo.", "pjH": "Seguir un grupo", "pjSub": "Escribe el código que te dio la líder del grupo.", "pjBtn": "Seguir", "pjNeedAcct": "Entra con una cuenta para seguir grupos.", "pjDone": "Ahora sigues:", "pjBad": "Este código no es válido. Pide uno nuevo a la líder del grupo.", "followedTag": "Seguido"});
+Object.assign(T.es, {"gpH": "Organizaciones que siguen este grupo", "gpSub": "Una ONG o un programa ve las cifras y los casos del grupo, nunca los nombres de las socias. Dé un código solo si el grupo está de acuerdo. Puede quitarlo cuando quiera.", "gpName": "Nombre de la organización (p. ej. Asesoría legal, Oaxaca)", "gpMake": "Crear código", "gpCode": "Deles este código (sirve una vez, por 7 días):", "gpEnd": "Quitar", "gpNone": "Ninguna organización sigue este grupo.", "pjH": "Seguir un grupo", "pjSub": "Escriba el código que le dio la líder del grupo.", "pjBtn": "Seguir", "pjNeedAcct": "Entre con una cuenta para seguir grupos.", "pjDone": "Ahora sigue:", "pjBad": "Este código no es válido. Pida uno nuevo a la líder del grupo.", "followedTag": "Seguido"});
+
+/* Kiswahili and Spanish for every screen (23 December 2026). Before this, 277 texts fell back to English in both, among
+   them the Help sheet, the microphone errors and the whole rehearsal room. Drafted by the team: a native speaker of each
+   language still has to review them (docs/system-overview.md). Examples use shillings and pesos and local offices. */
+Object.assign(T.sw, {
+  langBtn:'বাং', ask:'Kuna lingine? Iulize HerEvo', busy:'HerEvo ina kazi nyingi sasa hivi. Tafadhali jaribu tena.', offline:'Hakuna intaneti.',
+  waking:'Seva inaamka; inaweza kuchukua dakika moja…', noMic:'Sauti haifanyi kazi kwenye kivinjari hiki. Kifungue kwa Chrome, au andika.',
+  listening:'Ninasikiliza… nyamaza kidogo ukimaliza', writing:'Ninaandika…', heardNothing:'Sikusikia kitu. Tafadhali jaribu tena.',
+  micDenied:'Ruhusu maikrofoni: gusa 🔒 karibu na anwani → Maikrofoni → Ruhusu.',
+  micInApp:'Maikrofoni haifanyi kazi ndani ya kivinjari cha programu hii. Tumia menyu ya ⋮ → "Fungua kwa Chrome".',
+  micNone:'Hakuna maikrofoni kwenye simu hii.', noVoice:'Simu hii haina sauti ya lugha hii na sauti ya HerEvo haipatikani sasa. Tafadhali soma maandishi.',
+  lensH:'Piga picha ya karatasi', lensSub:'Hati, tangazo, mkataba wa ndoa, karatasi ya mkopo: karatasi yoyote. HerEvo itakusomea.',
+  camera:'Piga picha', gallery:'Chagua kwenye picha zako', trySample:'Au jaribu karatasi ya mfano',
+  reading:['Ninasoma karatasi…','Ninatafuta tarehe na kiasi cha pesa…','Ninalinganisha na haki zako…','Karibu nimalize…'],
+  v_do_not_sign:'Usitie sahihi', vs_do_not_sign:'Karatasi hii inaweza kukuondolea haki zako', v_check_first:'Hakikisha kabla ya kutia sahihi',
+  vs_check_first:'Msaada wa kisheria uisome kwanza', v_keep_safe:'Itunze mahali salama', vs_keep_safe:'Hakuna cha kutia sahihi hapa',
+  v_unclear:'Haisomeki', vs_unclear:'Ipige tena ikiwa imenyooka, penye mwanga mzuri', facts:'Karatasi inasema nini', flags:'Tahadhari na habari njema',
+  steps:'Cha kufanya sasa', again:'Karatasi nyingine', tapFact:'Gusa mstari wowote uone uko wapi kwenye karatasi',
+  privacy:'HerEvo hahifadhi picha: inatumwa kwa huduma ya AI ili isomwe tu. Katika toleo hili la majaribio, tumia karatasi ya mfano au ya kubuni.',
+  saved:'AI ina kazi nyingi, kwa hiyo huu ni usomaji uliohifadhiwa na kukaguliwa.', goRehearse:'Fanya mazoezi ya mazungumzo haya', goShare:'Ona sehemu yangu ya ardhi',
+  goCounter:'Nitakuwa kando yako ofisini', shareH:'Sehemu yako ya ardhi', shareSub:'Iambie HerEvo nani wapo katika familia. Sheria ndiyo inayohesabu, si kukisia.',
+  whoDied:'Nani amefariki?', d_husband:'Mume wangu', d_father:'Baba yangu', d_mother:'Mama yangu', wives:'Wake', wivesSub:'pamoja na wewe', wivesF:'Wake zake',
+  wivesFSub:'mama yako na wengine', husbandAlive:'Mume wake yu hai', husbandSub:'baba yako', sons:'Wana wa kiume', daughters:'Mabinti', daughtersSub:'pamoja na wewe',
+  fatherAlive:'Baba wa marehemu yu hai', motherAlive:'Mama wa marehemu yu hai', siblings:'Ndugu wa marehemu', land:'Ardhi yote', unit:'desimali',
+  offered:'Wanataka kukupa kiasi gani?', optional:'Acha wazi kama hujui', yourShare:'Sehemu yako', practice:'Fanya mazoezi ya kudai sehemu hii',
+  kept:(x,y,z)=>`Kisheria sehemu yako ni desimali ${x}. Wanakupa ${y}. Desimali ${z} zako wanazizuia.`, each:'kila mmoja',
+  heir:{wife:'Mke',husband:'Mume',son:'Mwana wa kiume',daughter:'Binti',mother:'Mama (wa marehemu)',father:'Baba (wa marehemu)'},
+  lawyer:'Familia hii inahitaji hesabu ya wakili. Uliza msaada wa kisheria bila malipo nchini Bangladesh, 16430.',
+  shareSay:(x,f)=>`Kisheria, sehemu yako ya ardhi hii ni desimali ${x}, yaani ${f}.`,
+  rehH:'Fanya mazoezi ya mazungumzo magumu', rehSub:'HerEvo inaigiza mtu mwingine. Baada ya kila sentensi, mkufunzi anakusaidia.', others:'Nchi nyingine', goal:'Lengo',
+  confidence:'Ujasiri', placeholder:'Utasema nini?', trySay:'Jaribu kusema', useThis:'Sema hivi', coach:'Mkufunzi', finish:'Maliza mazoezi', doneH:'Uko tayari',
+  doneSub:(n)=>`Wastani wa ujasiri ${n}%`, remember:'Kumbuka siku hiyo', redo:'Rudia mazoezi', otherScen:'Hali nyingine', offlinePractice:'Mazoezi bila intaneti',
+  dangerH:'Je, uko hatarini sasa hivi?', dangerBtn:'Pata msaada sasa', counterH:'Ofisini, kando yako',
+  counterSub:'Wakisema kitu, iruhusu HerEvo isikie au kiandike. Ukiwa na vipokea sauti vya masikioni, wewe pekee utasikia jibu.', where:'Uko wapi?',
+  hearBig:'Wamesema nini?', hearHint:'Gusa ili HerEvo iwasikie', heardPh:'Au andika walichosema', say:'Sema',
+  redflag:'Tahadhari: hii inaweza kuwa hongo, sheria ya uongo au shinikizo', askFor:'Omba kwa maandishi', theySaid:'Walisema',
+  examples:['Lazima ulipe shilingi elfu mbili za ziada, la sivyo faili haitasonga','Weka alama ya kidole hapa, utasoma baadaye','Mabinti hawarithi shamba la baba yao'],
+  witnessH:'Shahidi: shajara yako ya siri', witnessSub:'Sema au andika kilichotokea. Kila andiko lina tarehe na muhuri, na hubaki kwenye simu hii tu. Mtu akilibadilisha, muhuri huvunjika.',
+  pinSet:'Chagua nambari ya siri ya tarakimu 4 ya shajara yako', pinAgain:'Weka nambari hiyo tena', pinEnter:'Weka nambari yako ya siri', pinWrong:'Nambari si sahihi',
+  pinMismatch:'Hazifanani, jaribu tena', skipPin:'Si sasa', addPh:'Nini kilitokea? Lini, wapi, nani alikuwepo?', saveNote:'Tia muhuri na uhifadhi',
+  sealOk:(n)=>`Maandiko ${n} · mihuri yote iko sawa, hakuna kilichobadilishwa`, sealBad:'Tahadhari: andiko moja limebadilishwa', makeStatement:'Tengeneza taarifa yangu',
+  statementH:'Taarifa yako', missingH:'Ili iwe na nguvu zaidi', whereH:'Uipeleke wapi', copy:'Nakili', copied:'Imenakiliwa', addSample:'Weka maandiko ya mfano',
+  empty:'Bado hakuna kilichoandikwa.', deleteAll:'Futa vyote', confirmDelete:'Una uhakika? Hii haiwezi kurejeshwa.', yesDelete:'Ndiyo, futa', cancel:'Acha',
+  sendNote:'Ili kuandika taarifa, maandiko yako yanatumwa mara moja na hayahifadhiwi kwenye seva.', english:'Kwa Kiingereza', sealed:'Muhuri',
+  samples:[['MFANO: Usiku mume wangu alikasirika akanisukuma. Niligonga ukuta na mkono wangu una jeraha.',-21],['MFANO: Alichukua simu yangu na kufunga mlango. Haniruhusu kuwatembelea wazazi wangu.',-14],['MFANO: Alinitishia kunifukuza nyumbani. Jirani alisikia.',-3]],
+  sosH:'Msaada sasa', helper:'Zungumza na msaidizi aliyefunzwa', helperSub:'Mtu halisi, kwa siri', exit:'Ondoka haraka', exitSub:'Ukurasa huu utafungwa na ukurasa wa hali ya hewa kufunguka',
+  shareOnlyBD:'Hesabu hii inafuata sheria ya Kiislamu ya urithi inayotumika Bangladesh. Kenya na Mexico zina sheria nyingine: fanya mazoezi ya kesi hizo kwenye Mazoezi.',
+  partner:'Dashibodi ya washirika', partnerSub:'Kwa mashirika na miradi ya umma: hesabu zisizo na majina za siku 30 zilizopita. Majina, ujumbe au nambari za simu hazionyeshwi kamwe.',
+  kWomen:'wanawake waliofikiwa', kAnswers:'majibu yaliyotolewa', kAI:'na AI', kHelpers:'waliopelekwa kwa msaidizi', kSales:'mauzo yaliyoandikwa', kRadar:'tahadhari za Rada', kSpeed:'muda wa kawaida wa kujibu',
+  kTopics:'Wanawake wanauliza nini', kLangs:'Lugha', kCountries:'Nchi', kWhy:'Kwa nini washirika wanalipa',
+  kWhyText:'Vitabu vya kikundi vilivyothibitishwa na wanachama, dashibodi ya kesi na ripoti za ushahidi, ili miradi yao iwafikie wanawake kweli.', kNone:'Bado hakuna data',
+  askH:{farm:'Shamba na mavuno',health:'Afya',rights:'Haki',learn:'Kujifunza'}, askSub:'Sema, au gusa swali hapa chini. HerEvo hujibu kutoka taarifa zilizokaguliwa.', askTap:'Gusa na uulize',
+  moneySub:'Sema ulichouza au ulichopata; HerEvo itaandika. Rekodi ya mapato ya kila wakati hurahisisha kupata mkopo.', moneyTap:'Gusa na useme ulichouza',
+  moneyEx:['Leo nimeuza mayai 30 kwa shilingi 450','Nimeuza kilo 25 za viazi kwa KSh 1,500','Nimepata shilingi 1,200 kwa siku mbili za kushona'],
+  moneyEmpty:'Bado hakuna mauzo yaliyoandikwa.', moneyTotal:'Jumla ya mapato', moneyCount:(n)=>`mauzo ${n}`, moneyLender:'Mwonyeshe mkopeshaji nikikubali tu',
+  moneyStatement:'Tengeneza taarifa ya mapato yangu', moneySaved:'Imeandikwa kwenye rekodi yako', worldH:'Vifurushi vya nchi vya HerEvo', worldSub:'Ona vyanzo vya ndani na hali ya ukaguzi ya kila kifurushi.',
+  wLive:'Kinafanya kazi', wPilot:'Majaribio', wPlanned:'Kimepangwa', wLangs:'Lugha', wChannels:'Jinsi kinavyomfikia', wEvidence:'Haki za wanawake zinakwama wapi', wEvidenceSub:'Hesabu bila majina: matatizo yaliyoletwa kwa HerEvo na tahadhari za Rada',
+  businessNote:'', champWho:'Bingwa ni nani?',
+  champWhy:['Mwanamke aliyefunzwa kijijini: mfanyakazi wa shirika, mhudumu wa afya au mtu wa kujitolea.','Kwa wanawake wasio na simu janja au wasioweza kusoma, anatumia HerEvo kwenye simu yake kwa niaba yao.','Njia, karatasi na shajara ya kila mwanamke hukaa tofauti; orodha inaonyesha nani wa kufuatilia leo.','Bingwa mmoja anaweza kusimama na wanawake 30 hadi 50 kwa mwezi. Shirika hulipa kwa kila mwanamke anayetumia HerEvo mwezi huo; wanawake hawalipi kamwe.'],
+  go:'Nenda', firstStep:'Kwanza', vcT:'Ukaguzi wa sauti', vcLink:'Hakikisha sauti inafanya kazi', vcH:'Ukaguzi wa sauti', vcSub:'Gusa mara moja uone kama HerEvo inaweza kusikia na kuongea kwenye simu hii.',
+  vcStart:'Anza ukaguzi', vcAgain:'Kagua tena', vcSpeak:'Sauti ya HerEvo', vcSpeakOk:'Umesikia? (imecheza)', vcMic:'Maikrofoni', vcMicNow:'Sasa sema kitu, kisha nyamaza…', vcWrite:'Ninaandika ulichosema',
+  vcPhoneVoice:'Sauti ya simu yenyewe kwa lugha hii', vcBrowser:'Kivinjari', vcYes:'ndiyo', vcNo:'hapana (ni sawa, sauti ya HerEvo inatumika)', vcInApp:'Kivinjari cha ndani ya programu: maikrofoni haitafanya kazi. Fungua kwa Chrome.',
+  vcFail:'haifanyi kazi', vcSample:'Mimi ni HerEvo. Ninakusikia.', talkEntry:'Nataka kuongea tu, siwezi kusoma', talk_idle:'Gusa, kisha ongea', talk_listening:'Ninasikiliza… nyamaza ukimaliza',
+  talk_thinking:'Ninafikiri…', talk_speaking:'Ninaongea… gusa kitufe kusimamisha', talkEnd:'Maliza', talkType:'au andika', talkHelp:'Msaidizi aliyefunzwa ameambiwa.',
+  listenAll:'Sikiliza mkutano wote', listenAllSub:'Weka simu kando yako kwenye baraza au ofisini. Ninanong’ona tu jambo likiwa si sawa, na ninaandika nani ameahidi nini.',
+  listeningLive:(n)=>`Ninasikiliza… mambo ${n} yamesikika`, stopListen:'Simama', makeMinutes:'Tengeneza kumbukumbu ya mkutano', minutesH:'Kumbukumbu ya mkutano', promisesH:'Nani ameahidi nini',
+  warningsH:'Tahadhari', nextH:'Kinachofuata', heardLines:'Kilichosikika', savedToFile:'Imehifadhiwa kwenye faili lako', myFile:'Tengeneza faili langu', fileH:'Faili la HerEvo',
+  fileSub:'Lipeleke kwa msaada wa kisheria au ofisini. Andika jina na anwani yako kwa mkono.', fileSituation:'Hali ilivyo', fileShare:'Sehemu ya kisheria', filePapers:'Karatasi (zilizosomwa na HerEvo)',
+  fileMeetings:'Kumbukumbu za mikutano', fileSteps:'Hatua', fileDiary:(n)=>`Shajara ya Shahidi ina maandiko ${n} yenye tarehe na muhuri. Taarifa inaweza kutengenezwa kutoka humo.`,
+  fileLetter:'Ombi la msaada wa kisheria (rasimu)', fileContacts:'Pa kwenda', print:'Chapisha au PDF', fileEmpty:'Bado hakuna kitu kwenye faili lako. Kwanza iambie HerEvo kinachotokea, au piga picha ya karatasi.',
+  doneMark:'imefanyika', todoMark:'bado',
+  letter:(o)=>`Kwa\nHuduma ya Kitaifa ya Msaada wa Kisheria (NLAS) / FIDA Kenya\n[Kaunti]\n\nMADA: Ombi la msaada wa kisheria bila malipo.\n\nBwana/Bibi,\nMimi ni [jina], wa [anwani]. ${o.situation}${o.share ? ' Kisheria sehemu yangu ni ' + o.share + '.' : ''}${o.papers ? ' Karatasi zinazohusika: ' + o.papers + '.' : ''}\n\nSina uwezo wa kumlipa wakili, kwa hiyo ninaomba msaada wa kisheria bila malipo.\n\nWako mwaminifu,\n[jina na sahihi]\nTarehe: ${o.date}`,
+  champMode:'Hali ya bingwa: kusaidia wengi', champH:'Wanawake unaosimama nao', champSub:'Njia za wanawake wengi kwenye simu moja. Taarifa za kila mmoja hukaa tofauti, na kwenye simu hii tu.',
+  champWomen:' wanawake', champSteps:' hatua zilizobaki', champDanger:' hatarini', champToday:'Wa kufuatilia leo', champAll:'Wote', champAdd:'Simama na mwingine', champNamePh:'Jina la utani (si jina lake halisi)',
+  champStart:'Anza', champNoPath:'Bado hajaeleza', champNext:'Hatua inayofuata', champMe:'Tumia kwa ajili yangu', champOpen:'Fungua', champDays:(n)=>`siku ${n} zilizopita`, champToday0:'leo',
+  champConsent:'Kwa ruhusa yake tu, naye akiwa kando yako.', champRemove:'Ondoa', tellH:'Niambie kinachotokea', tellSub:'Kwa maneno yako mwenyewe. HerEvo inaelewa na kukupangia njia.',
+  tellPh:'Kwa mfano: mume wangu amefariki na ndugu yake hataki kunipa shamba…', tellGo:'Nionyeshe njia yangu',
+  tellEx:['Mume wangu amefariki. Tuna wana wawili na binti mmoja. Shemeji anataka niweke alama ya kidole kwenye karatasi ya shamba.','Karani wa ofisi ya ardhi anataka shilingi elfu tano za ziada.','Mwajiri wangu hajanilipa mshahara kwa miezi miwili.','Baba wa watoto wangu hatoi pesa za chakula wala shule.'],
+  orPick:'Au chagua zana mwenyewe', resume:'Njia yako', resumeOf:(a,b)=>`hatua ${a} kati ya ${b}`, youSaid:'Ulisema', open:'Anza', call:'Piga simu', pathAsk:'Niambie zaidi kidogo nikusaidie vizuri', answer:'Jibu',
+  newPath:'Niambie jambo jipya', thinkingPath:'Ninakuelewa, ninapanga njia yako…', shareMini:'Sehemu yako ya kisheria', lensHint:'Karatasi ya kupiga picha', remindMe:'Nikumbushe', remindSub:'Inaongezwa kwenye kalenda ya simu yako, na kikumbusho siku moja kabla',
+  warnOthers:'Waonye wanawake wengine', warnH:'Bila jina. Mwonye mwanamke anayefuata awe tayari', warnArea:'Eneo au jina la ofisi (si lazima)', warnSend:'Tuma tahadhari', warnThanks:'Asante. Tahadhari yako itamlinda mwanamke anayefuata.',
+  kinds:{bribe:'Hongo',pressure:'Kulazimishwa kutia sahihi',false_rule:'Sheria ya uongo',dowry:'Mahari',land_grab:'Kunyang’anywa ardhi',other:'Nyingine'},
+  radarH:'Rada', radarSub:(d)=>`Yaliyoripotiwa na wanawake, bila majina, katika siku ${d} zilizopita`, radarNone:'Bado hakuna tahadhari. Tahadhari moja kutoka kwako inaweza kumlinda mwingine.', radarWomen:' tahadhari',
+  radarStrip:(n)=>`Tahadhari: wanawake ${n} katika nchi hii wameripoti hongo au shinikizo`,
+  deedT:'Hati ya zawadi', deedL1:'Ninatoa shamba lote, kiwanja nambari 214, kwa Joseph milele.', deedL2:'Tarehe: 15 Desemba', deedS1:'Mtoaji', deedS2:'Mpokeaji',
+  testMode:'toleo la majaribio', closeL:'Funga', moneyErr:'Rekodi yako haikufunguka. Angalia intaneti kisha ujaribu tena.', tryAgain:'Jaribu tena',
+});
+Object.assign(T.es, {
+  langBtn:'বাং', ask:'¿Algo más? Pregúntele a HerEvo', busy:'HerEvo está muy ocupado en este momento. Intente de nuevo, por favor.', offline:'No hay conexión a internet.',
+  waking:'El servidor está despertando; puede tardar un minuto…', noMic:'La voz no funciona en este navegador. Ábralo en Chrome, o escriba.',
+  listening:'Escuchando… haga una pausa al terminar', writing:'Escribiendo…', heardNothing:'No escuché nada. Intente de nuevo, por favor.',
+  micDenied:'Permita el micrófono: toque el 🔒 junto a la dirección → Micrófono → Permitir.',
+  micInApp:'El micrófono no funciona dentro del navegador de esta aplicación. Use el menú ⋮ → "Abrir en Chrome".',
+  micNone:'No se encontró micrófono en este teléfono.', noVoice:'Este teléfono no tiene voz para este idioma y la voz de HerEvo no está disponible ahora. Por favor, lea el texto.',
+  lensH:'Tome una foto del papel', lensSub:'Una escritura, un aviso, un acta, un contrato de préstamo: cualquier papel. HerEvo se lo lee.',
+  camera:'Tomar foto', gallery:'Elegir de sus fotos', trySample:'O pruebe con un papel de ejemplo',
+  reading:['Leyendo el papel…','Buscando fechas y cantidades…','Comparándolo con sus derechos…','Ya casi…'],
+  v_do_not_sign:'No firme', vs_do_not_sign:'Este papel puede quitarle sus derechos', v_check_first:'Revise antes de firmar',
+  vs_check_first:'Que primero lo lea la asesoría legal', v_keep_safe:'Guárdelo bien', vs_keep_safe:'Aquí no hay nada que firmar',
+  v_unclear:'No se puede leer', vs_unclear:'Tómela otra vez, derecha y con buena luz', facts:'Qué dice el papel', flags:'Advertencias y buenas noticias',
+  steps:'Qué hacer ahora', again:'Otro papel', tapFact:'Toque una línea para ver dónde está en el papel',
+  privacy:'HerEvo no guarda la foto: se envía a un servicio de IA solo para leerla. En esta versión de prueba, use un ejemplo o un papel inventado.',
+  saved:'La IA está ocupada; esta es la lectura guardada y revisada.', goRehearse:'Practicar esta conversación', goShare:'Ver mi parte de la tierra',
+  goCounter:'Estaré a su lado en la oficina', shareH:'Su parte de la tierra', shareSub:'Dígale a HerEvo quiénes son la familia. La cuenta la hace la ley, no una suposición.',
+  whoDied:'¿Quién murió?', d_husband:'Mi esposo', d_father:'Mi padre', d_mother:'Mi madre', wives:'Esposas', wivesSub:'contándola a usted', wivesF:'Sus esposas',
+  wivesFSub:'su madre y otras', husbandAlive:'Vive el esposo de ella', husbandSub:'su padre', sons:'Hijos', daughters:'Hijas', daughtersSub:'contándola a usted',
+  fatherAlive:'Vive el padre de quien murió', motherAlive:'Vive la madre de quien murió', siblings:'Hermanos y hermanas de quien murió', land:'Tierra en total', unit:'decimales',
+  offered:'¿Cuánto le ofrecen?', optional:'Déjelo vacío si no lo sabe', yourShare:'Su parte', practice:'Practicar cómo reclamar esta parte',
+  kept:(x,y,z)=>`Por ley, su parte es de ${x} decimales. Le ofrecen ${y}. Le están quitando ${z} decimales.`, each:'cada quien',
+  heir:{wife:'Esposa',husband:'Esposo',son:'Hijo',daughter:'Hija',mother:'Madre (de quien murió)',father:'Padre (de quien murió)'},
+  lawyer:'Esta familia necesita el cálculo de un abogado. Pregunte en la asesoría legal gratuita de Bangladesh, 16430.',
+  shareSay:(x,f)=>`Por ley, su parte de esta tierra es de ${x} decimales, es decir, ${f}.`,
+  rehH:'Ensaye la conversación difícil', rehSub:'HerEvo hace el papel de la otra persona. Después de cada frase, una guía le ayuda.', others:'Otros países', goal:'Meta',
+  confidence:'Seguridad', placeholder:'¿Qué va a decir?', trySay:'Pruebe decir', useThis:'Decir esto', coach:'Guía', finish:'Terminar el ensayo', doneH:'Ya está lista',
+  doneSub:(n)=>`Seguridad promedio ${n}%`, remember:'Recuerde ese día', redo:'Practicar otra vez', otherScen:'Otra situación', offlinePractice:'Ensayo sin conexión',
+  dangerH:'¿Está en peligro en este momento?', dangerBtn:'Pedir ayuda ahora', counterH:'En la ventanilla, a su lado',
+  counterSub:'Cuando le digan algo, deje que HerEvo lo oiga o escríbalo. Con audífonos, solo usted oye la respuesta.', where:'¿Dónde está?',
+  hearBig:'¿Qué le dijeron?', hearHint:'Toque para que HerEvo los oiga', heardPh:'O escriba lo que dijeron', say:'Diga',
+  redflag:'Cuidado: puede ser una mordida, una regla falsa o presión', askFor:'Pida por escrito', theySaid:'Dijeron',
+  examples:['Tiene que dar dos mil pesos o el trámite no avanza','Ponga aquí su huella, luego lo lee','Las hijas no heredan la tierra de su padre'],
+  witnessH:'Testigo: su diario privado', witnessSub:'Diga o escriba lo que pasó. Cada nota lleva fecha y sello, y se queda solo en este teléfono. Si alguien la cambia, el sello se rompe.',
+  pinSet:'Elija un código secreto de 4 números para su diario', pinAgain:'Escriba el mismo código otra vez', pinEnter:'Escriba su código secreto', pinWrong:'Código incorrecto',
+  pinMismatch:'No coincide, intente otra vez', skipPin:'Ahora no', addPh:'¿Qué pasó? ¿Cuándo, dónde, quién estaba?', saveNote:'Sellar y guardar',
+  sealOk:(n)=>`${n} notas · todos los sellos están intactos, nada cambió`, sealBad:'Advertencia: alguien cambió una nota', makeStatement:'Hacer mi declaración',
+  statementH:'Su declaración', missingH:'Para que tenga más fuerza', whereH:'Dónde llevarla', copy:'Copiar', copied:'Copiado', addSample:'Agregar notas de ejemplo',
+  empty:'Todavía no hay nada escrito.', deleteAll:'Borrar todo', confirmDelete:'¿Segura? Esto no se puede deshacer.', yesDelete:'Sí, borrar', cancel:'Conservar',
+  sendNote:'Para escribir la declaración, sus notas se envían una sola vez y no se guardan en el servidor.', english:'Versión en inglés', sealed:'Sello',
+  samples:[['EJEMPLO: En la noche mi esposo se enojó y me empujó. Me pegué con la pared y tengo un moretón en el brazo.',-21],['EJEMPLO: Me quitó el teléfono y cerró la puerta con llave. No me deja visitar a mis papás.',-14],['EJEMPLO: Me amenaza con quitarme a mis hijos. La vecina lo oyó.',-3]],
+  sosH:'Ayuda ahora', helper:'Hablar con una persona capacitada', helperSub:'Una persona real, en confianza', exit:'Salida rápida', exitSub:'Esta página se cierra y se abre una del clima',
+  shareOnlyBD:'Este cálculo sigue la ley musulmana de herencia que se aplica en Bangladesh. México y Kenia tienen otras leyes: practique esos casos en Ensayo.',
+  partner:'Tablero para organizaciones', partnerSub:'Para organizaciones y programas públicos: conteos anónimos de los últimos 30 días. Nunca se muestran nombres, mensajes ni teléfonos.',
+  kWomen:'mujeres atendidas', kAnswers:'respuestas dadas', kAI:'por IA', kHelpers:'enviadas a una persona', kSales:'ventas anotadas', kRadar:'avisos del Radar', kSpeed:'tiempo típico de respuesta',
+  kTopics:'Qué preguntan las mujeres', kLangs:'Idiomas', kCountries:'Países', kWhy:'Por qué pagan las organizaciones',
+  kWhyText:'Cuentas del grupo confirmadas por las socias, tableros de casos e informes con evidencia, para que sus programas de verdad lleguen a las mujeres.', kNone:'Todavía no hay datos',
+  askH:{farm:'Tierra y cosecha',health:'Salud',rights:'Derechos',learn:'Aprender'}, askSub:'Hable, o toque una pregunta de abajo. HerEvo responde con información revisada.', askTap:'Toque y pregunte',
+  moneySub:'Diga qué vendió o ganó; HerEvo lo anota. Un registro constante de ingresos ayuda a conseguir un préstamo.', moneyTap:'Toque y diga qué vendió',
+  moneyEx:['Hoy vendí 30 huevos por 90 pesos','Vendí 25 kilos de papa por $500','Gané 600 pesos por dos días de costura'],
+  moneyEmpty:'Todavía no hay ventas anotadas.', moneyTotal:'Total ganado', moneyCount:(n)=>`${n} ventas`, moneyLender:'Mostrar a la financiera solo si yo digo que sí',
+  moneyStatement:'Hacer mi constancia de ingresos', moneySaved:'Anotado en su registro', worldH:'Paquetes de país de HerEvo', worldSub:'Vea las fuentes locales y el estado de revisión de cada paquete.',
+  wLive:'Funciona', wPilot:'Piloto', wPlanned:'Planeado', wLangs:'Idiomas', wChannels:'Cómo llega a ella', wEvidence:'Dónde se atoran los derechos de las mujeres', wEvidenceSub:'Conteos sin nombres: problemas traídos a HerEvo y avisos del Radar',
+  businessNote:'', champWho:'¿Quién es una promotora?',
+  champWhy:['Una mujer capacitada del pueblo: promotora de una organización, trabajadora de salud o voluntaria.','Para las mujeres sin teléfono inteligente o que no leen, ella usa HerEvo en su propio teléfono a nombre de ellas.','El camino, los papeles y el diario de cada mujer se guardan aparte; una lista muestra a quién buscar hoy.','Una promotora puede acompañar de 30 a 50 mujeres al mes. La organización paga por cada mujer que usó HerEvo ese mes; las mujeres nunca pagan.'],
+  go:'Ir', firstStep:'Primero', vcT:'Prueba de voz', vcLink:'Revisar que la voz funcione', vcH:'Prueba de voz', vcSub:'Con un toque sabrá si HerEvo puede oír y hablar en este teléfono.',
+  vcStart:'Empezar la prueba', vcAgain:'Probar otra vez', vcSpeak:'La voz de HerEvo', vcSpeakOk:'¿La oyó? (ya sonó)', vcMic:'Micrófono', vcMicNow:'Ahora diga algo y haga una pausa…', vcWrite:'Escribiendo lo que dijo',
+  vcPhoneVoice:'La voz propia del teléfono en este idioma', vcBrowser:'Navegador', vcYes:'sí', vcNo:'no (está bien, se usa la voz de HerEvo)', vcInApp:'Navegador dentro de otra aplicación: el micrófono no va a funcionar. Ábralo en Chrome.',
+  vcFail:'no funciona', vcSample:'Soy HerEvo. La escucho bien.', talkEntry:'Solo quiero hablar, no sé leer', talk_idle:'Toque y luego hable', talk_listening:'Escuchando… haga una pausa al terminar',
+  talk_thinking:'Pensando…', talk_speaking:'Hablando… toque el botón para parar', talkEnd:'Terminar', talkType:'o escriba', talkHelp:'Ya se le avisó a una persona capacitada.',
+  listenAll:'Escuchar toda la reunión', listenAllSub:'Deje el teléfono a su lado en la reunión o la oficina. Solo le hablo al oído si algo está mal, y anoto quién prometió qué.',
+  listeningLive:(n)=>`Escuchando… ${n} frases oídas`, stopListen:'Parar', makeMinutes:'Hacer el acta de la reunión', minutesH:'Acta de la reunión', promisesH:'Quién prometió qué',
+  warningsH:'Cuidado', nextH:'Lo que sigue', heardLines:'Lo que se oyó', savedToFile:'Guardado en su expediente', myFile:'Hacer mi expediente', fileH:'Expediente de HerEvo',
+  fileSub:'Llévelo a la asesoría legal o a la oficina. Escriba a mano su nombre y dirección.', fileSituation:'Situación', fileShare:'Parte que marca la ley', filePapers:'Papeles (leídos por HerEvo)',
+  fileMeetings:'Actas de reuniones', fileSteps:'Pasos', fileDiary:(n)=>`El diario Testigo tiene ${n} notas con fecha y sello. Con ellas se puede hacer aparte una declaración.`,
+  fileLetter:'Solicitud de asesoría legal (borrador)', fileContacts:'A dónde ir', print:'Imprimir o PDF', fileEmpty:'Todavía no hay nada en su expediente. Primero cuéntele a HerEvo qué pasa, o tome una foto de un papel.',
+  doneMark:'hecho', todoMark:'pendiente',
+  letter:(o)=>`A la\nDefensoría Pública del Estado\n[Ciudad]\n\nAsunto: solicitud de asesoría legal gratuita.\n\nA quien corresponda:\nSoy [nombre], con domicilio en [dirección]. ${o.situation}${o.share ? ' Por ley, mi parte es ' + o.share + '.' : ''}${o.papers ? ' Papeles relacionados: ' + o.papers + '.' : ''}\n\nNo puedo pagar un abogado, por lo que solicito asesoría legal gratuita.\n\nAtentamente,\n[nombre y firma]\nFecha: ${o.date}`,
+  champMode:'Modo promotora: ayudar a muchas', champH:'Las mujeres que acompaña', champSub:'Los caminos de muchas mujeres en un teléfono. Los datos de cada una van aparte, y solo en este teléfono.',
+  champWomen:' mujeres', champSteps:' pasos pendientes', champDanger:' en peligro', champToday:'A quién buscar hoy', champAll:'Todas', champAdd:'Acompañar a alguien más', champNamePh:'Un apodo (no su nombre real)',
+  champStart:'Empezar', champNoPath:'Todavía no ha contado nada', champNext:'Siguiente paso', champMe:'Usarlo para mí', champOpen:'Abrir', champDays:(n)=>`hace ${n} días`, champToday0:'hoy',
+  champConsent:'Solo con su permiso, y con ella a su lado.', champRemove:'Quitar', tellH:'Cuénteme qué está pasando', tellSub:'Con sus propias palabras. HerEvo entiende y le arma su camino.',
+  tellPh:'Por ejemplo: mi esposo murió y su hermano no me quiere dar la parcela…', tellGo:'Ver mi camino',
+  tellEx:['Mi esposo murió. Tenemos dos hijos y una hija. Mi cuñado quiere que ponga mi huella en un papel de la parcela.','En la oficina me piden dos mil pesos extra por mi trámite.','Mi expareja no da la pensión de mis hijos desde hace cuatro meses.','La señora de la casa donde trabajo no me ha pagado.'],
+  orPick:'O elija usted una herramienta', resume:'Su camino', resumeOf:(a,b)=>`${a} de ${b} pasos`, youSaid:'Usted dijo', open:'Empezar', call:'Llamar', pathAsk:'Cuénteme un poco más para ayudarle mejor', answer:'Responder',
+  newPath:'Contar algo nuevo', thinkingPath:'Entendiéndola, armando su camino…', shareMini:'Su parte según la ley', lensHint:'El papel que hay que fotografiar', remindMe:'Recordarme', remindSub:'Se agrega al calendario de su teléfono, con aviso un día antes',
+  warnOthers:'Avisar a otras mujeres', warnH:'Sin nombre. Avise a la siguiente mujer para que esté lista', warnArea:'Zona o nombre de la oficina (opcional)', warnSend:'Enviar aviso', warnThanks:'Gracias. Su aviso protegerá a la siguiente mujer.',
+  kinds:{bribe:'Mordida',pressure:'Presión para firmar',false_rule:'Regla falsa',dowry:'Dote',land_grab:'Despojo de tierra',other:'Otro'},
+  radarH:'Radar', radarSub:(d)=>`Lo que reportaron mujeres, sin nombres, en los últimos ${d} días`, radarNone:'Todavía no hay avisos. Un aviso suyo puede proteger a alguien más.', radarWomen:' avisos',
+  radarStrip:(n)=>`Cuidado: ${n} mujeres en este país reportaron mordidas o presión`,
+  deedT:'Contrato de donación', deedL1:'Dono para siempre toda la parcela número 214 a Ramiro.', deedL2:'Fecha: 15 de diciembre', deedS1:'Donante', deedS2:'Quien recibe',
+  testMode:'versión de prueba', closeL:'Cerrar', moneyErr:'No se pudo abrir su registro. Revise su conexión e intente otra vez.', tryAgain:'Intentar otra vez',
+});
+Object.assign(T.en, {testMode:'test mode', closeL:'Close', moneyErr:'Your record did not open. Check your connection and try again.', tryAgain:'Try again'});
+Object.assign(T.bn, {testMode:'পরীক্ষামূলক', closeL:'বন্ধ করুন', moneyErr:'আপনার হিসাব খোলা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।', tryAgain:'আবার চেষ্টা করুন'});
+/* English is spoken in all three countries, but a woman in Kisumu does not sell in taka or write to a District Legal Aid
+   Officer. Texts that depend on the country, not only on the language. */
+const letterEn = (to) => (o) => `To\n${to}\n\nSubject: Request for free legal aid.\n\nSir/Madam,\nI am [name], of [address]. ${o.situation}${o.papers ? ' Related papers: ' + o.papers + '.' : ''}\n\nI cannot afford a lawyer, so I request free legal aid.\n\nYours faithfully,\n[name and signature]\nDate: ${o.date}`;
+const T_COUNTRY = {
+  KE:{en:{
+    moneyEx:['I sold 30 eggs for 450 shillings today','I sold 25 kg of potatoes for KSh 1,500','I earned 1,200 shillings for two days of tailoring'],
+    examples:["You must pay two thousand shillings extra or the file won't move","Put your thumbprint here, you can read it later","Daughters don't inherit their father's land"],
+    tellEx:['My husband died. We have two sons and one daughter. His brother wants my thumbprint on a paper about the shamba.','The land office clerk wants five thousand shillings extra.','My employer has not paid me for two months.','The father of my children gives nothing for food or school.'],
+    goalPh:'e.g. I have 5,000 shillings and want to start a business from home',
+    letter:letterEn('The National Legal Aid Service (NLAS) / FIDA Kenya\n[County]')}},
+  MX:{en:{
+    moneyEx:['I sold 30 eggs for 90 pesos today','I sold 25 kg of potatoes for $500','I earned 600 pesos for two days of sewing'],
+    examples:["You must pay two thousand pesos or the paperwork won't move","Put your thumbprint here, you can read it later","Daughters don't inherit their father's land"],
+    tellEx:['My husband died. We have two sons and one daughter. His brother wants my thumbprint on a paper about the parcel.','The office wants two thousand pesos extra for my paperwork.','My ex has not paid child support for four months.','The family I clean for has not paid me.'],
+    goalPh:'e.g. I have 5,000 pesos and want to start a business from home',
+    letter:letterEn('The State Public Defender (Defensoría Pública)\n[City]')}},
+};
 
 /* ============================================================== state */
 // In champion mode each woman she helps has her own path, family, diary and code on this phone.
@@ -1967,7 +2194,16 @@ let ACCOUNT = (() => { try{ return JSON.parse(localStorage.getItem('herevo.accou
 if (ACCOUNT && ACCOUNT.sid) S.sid = ACCOUNT.sid;  // her path, income record and memory follow her account
 const q = new URLSearchParams(location.search).get('lang');
 if (['bn', 'en', 'sw', 'es'].includes(q)){ S.lang = q; store.set('lang', q); }
-const t = (k) => (T[S.lang] && T[S.lang][k] !== undefined ? T[S.lang][k] : T.en[k]);
+const t = (k) => {
+  const here = T_COUNTRY[S.country]?.[S.lang]?.[k];  // a text that depends on where she is, not only on her language
+  return here !== undefined ? here : T[S.lang] && T[S.lang][k] !== undefined ? T[S.lang][k] : T.en[k];
+};
+/* One place for the language of dates and numbers: never English for a woman who reads another language. */
+const LOCALES = {bn:'bn-BD', en:'en-GB', sw:'sw-KE', es:'es-MX'};
+const locale = () => LOCALES[S.lang] || 'en-GB';
+const asciiDigits = (x) => x.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+/* Today where she is. toISOString() is the date in London: still yesterday in Dhaka until six in the morning. */
+const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const LANGS = [['bn','বাংলা','Bangla'], ['en','English','English'], ['sw','Kiswahili','Swahili'], ['es','Español','Spanish']];
 const BN = '০১২৩৪৫৬৭৮৯';
 const num = (x) => S.lang === 'bn' ? String(x).replace(/[0-9]/g, (d) => BN[d]) : String(x);
@@ -1994,6 +2230,7 @@ function fill(el, ...kids){ el.replaceChildren(...kids.flat(Infinity).filter((k)
 const ICONS = {
   thumbUp:'<path d="M7 10.5V20H4.2a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1H7zm0 0l3.6-6.3a1.6 1.6 0 0 1 3 .9L13 9h5.3a2 2 0 0 1 2 2.4l-1.3 6.8a2.2 2.2 0 0 1-2.2 1.8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
   thumbDown:'<path d="M17 13.5V4h2.8a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1H17zm0 0l-3.6 6.3a1.6 1.6 0 0 1-3-.9L11 15H5.7a2 2 0 0 1-2-2.4L5 5.8A2.2 2.2 0 0 1 7.2 4H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+  note:'<path d="M20 12v4H9l-5 4V5h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 3.2l2 2-6.4 6.4-2.6.6.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   leaf:'<path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14zm0 0l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   sun:'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
@@ -2353,7 +2590,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.21';
+const HEREVO_VERSION = '2026.12.24';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2381,10 +2618,10 @@ function navs(key){
     h('details', {class:'navgrp', open: isDesk() || PARTNER_KEYS.includes(key) || null}, h('summary', {class:'grp'}, t('gPartners')),
       PARTNER_NAV.map((n) => item(n))),
     h('span', {class:'sp'}),
-    h('button', {class:'it fbmenu', type:'button', onclick: () => { closeDrawer(); openFeedback(); }}, h('i', null, icon('thumbUp')), h('span', {class:'nl'}, t('fbAppH'))),
+    h('button', {class:'it fbmenu', type:'button', onclick: () => { closeDrawer(); openFeedback(); }}, h('i', null, icon('note')), h('span', {class:'nl'}, t('fbAppH'))),
     h('div', {class:'accbox'}, ACCOUNT ? [h('span', {class:'av'}, initial(ACCOUNT.name)), h('b', null, ACCOUNT.name), h('button', {type:'button', onclick: openAccount}, t('account'))]
       : [h('span', {class:'av'}, icon('user')), h('b', null, t('guest')), h('button', {type:'button', class:'loginbtn', onclick: openAccount}, t('login'))]),
-    h('p', {class:'about kmono'}, 'HerEvo v' + HEREVO_VERSION + ' · ' + (S.lang === 'bn' ? 'পরীক্ষামূলক' : 'test mode')));
+    h('p', {class:'about kmono'}, 'HerEvo v' + HEREVO_VERSION + ' · ' + t('testMode')));
   loadHistory(hist, key);
 }
 async function loadHistory(box, key){
@@ -2411,9 +2648,25 @@ function openPicker(){
 const FLAG = {BD:'🇧🇩', KE:'🇰🇪', MX:'🇲🇽'};
 const COUNTRY_SUB = {BD:{bn:'বাংলা · নমুনা প্যাক', en:'Bangla · demo pack'}, KE:{bn:'কিসওয়াহিলি, ইংরেজি · নমুনা প্যাক', en:'Kiswahili, English · demo pack', sw:'Kiswahili, Kiingereza · kifurushi cha majaribio'}, MX:{bn:'স্প্যানিশ · নমুনা প্যাক', en:'Spanish · demo pack', es:'Español · paquete de demostración'}};
 function sheet(...content){
-  const layer = $('#layer'); fill(layer);
-  const close = () => fill(layer);
-  layer.append(h('div', {class:'scrim', onclick: close}), h('div', {class:'sheet', role:'dialog', 'aria-modal':'true'}, h('div', {class:'grab'}), h('button', {class:'x', type:'button', 'aria-label':'Close', onclick: close}, '×'), ...content));
+  // A dialog a keyboard or a screen reader can use: focus goes in, Tab stays in, Escape closes, focus goes back.
+  const layer = $('#layer'), from = document.activeElement; fill(layer);
+  const close = () => { fill(layer); document.removeEventListener('keydown', keys); if (from && from.isConnected && from !== document.body) from.focus({preventScroll:true}); };
+  const box = h('div', {class:'sheet', role:'dialog', 'aria-modal':'true', tabindex:'-1'}, h('div', {class:'grab'}),
+    h('button', {class:'x', type:'button', 'aria-label': t('closeL'), onclick: () => close()}, '×'), ...content);
+  const title = box.querySelector('h2'); if (title) box.setAttribute('aria-label', title.textContent);
+  const keys = (e) => {
+    if (!box.isConnected){ document.removeEventListener('keydown', keys); return; }
+    if (e.key === 'Escape'){ e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const can = [...box.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea, select')].filter((x) => x.offsetParent);
+    if (!can.length) return;
+    const first = can[0], last = can[can.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === box)){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  };
+  document.addEventListener('keydown', keys);
+  layer.append(h('div', {class:'scrim', onclick: () => close()}), box);
+  if (!box.contains(document.activeElement)) box.focus({preventScroll:true});
   return close;
 }
 function openSOS(){
@@ -2594,7 +2847,7 @@ function FileView(){
   const root = h('div');
   const path = store.get('path', null), papers = store.get('papers', []), mins = store.get('minutes', []), diary = {length: diaryCount()}, fam = store.get('family', null);
   const who = currentProfile();
-  const today = new Date().toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const today = new Date().toLocaleDateString(locale(), {day:'numeric', month:'long', year:'numeric'});
   if (!path && !papers.length && !mins.length && !diary.length){ fill(root, h('h1', {class:'title'}, t('fileT')), h('p', {class:'empty'}, t('fileEmpty')), tellBox()); return root; }
   const shareSlot = h('div');
   const situation = path ? path.plan.understood : '';
@@ -2622,7 +2875,7 @@ function FileView(){
     shareSlot,
     papers.length ? [h('h2', null, t('filePapers')), papers.map((p) => h('div', {class:'pp'}, h('b', null, p.title, h('span', {class:'tag ' + p.verdict}, t('v_' + p.verdict))), h('p', null, p.summary),
       p.facts.length ? h('ul', null, p.facts.map((f) => h('li', null, f.label + ': ' + f.value))) : null, p.dates.map((d) => h('p', null, '🗓 ' + d.what + ': ' + fmtDay(d.date) + (d.time ? ', ' + num(d.time) : '')))))] : null,
-    mins.length ? [h('h2', null, t('fileMeetings')), mins.map((m) => h('div', {class:'pp'}, h('b', null, new Date(m.at).toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB')), h('p', null, m.summary),
+    mins.length ? [h('h2', null, t('fileMeetings')), mins.map((m) => h('div', {class:'pp'}, h('b', null, new Date(m.at).toLocaleDateString(locale())), h('p', null, m.summary),
       m.promises.length ? h('ul', null, m.promises.map((p) => h('li', null, `${p.who}: ${p.what}${p.when ? ' (' + p.when + ')' : ''}`))) : null))] : null,
     path ? [h('h2', null, t('fileSteps')), h('ul', null, path.plan.steps.map((st, i) => h('li', null, st.title + ' — ' + (path.done[i] ? t('doneMark') : t('todoMark')))))] : null,
     diary.length ? h('p', {style:'margin-top:14px'}, '🔒 ' + t('fileDiary')(num(diary.length))) : null,
@@ -2701,9 +2954,9 @@ const WHY_T = {
   es: {byAI:'HerEvo · IA', bySaved:'HerEvo · información revisada', byRule:'HerEvo', bySafety:'HerEvo · seguridad', whyQ:'¿Por qué esta respuesta?',
        why_ai:'La escribió la IA, usando solo los textos revisados de abajo, y luego la revisó el código de HerEvo.', why_aiNone:'La escribió la IA. Ningún texto revisado de HerEvo cubría esto, tómalo como orientación general.',
        why_saved:'La IA no estaba disponible, así que es la información revisada más cercana de HerEvo, palabra por palabra.', why_rule:'Respuesta fija de HerEvo, siempre igual, sin IA.',
-       why_safety:'El filtro de seguridad de HerEvo encontró peligro en tu mensaje y avisó a una persona capacitada. Ninguna IA lo decidió.', why_sense:'HerEvo Sense, nuestro propio modelo, reconoció peligro en tu mensaje y avisó a una persona capacitada.',
-       why_relay:'Tu mensaje fue a tu acompañante.', srcL:'Fuentes', draftL:'aún sin revisar por abogada o médica', lawUsed:'Respondido con la ley de {c}.',
-       lawOf:'Ley de', lawQ:'¿En qué país está tu tierra o tu caso?', lawSub:'Puedes vivir en un país y tener tierra o un caso en otro. Las líneas de ayuda siguen siendo las del país donde vives.',
+       why_safety:'El filtro de seguridad de HerEvo encontró peligro en su mensaje y avisó a una persona capacitada. Ninguna IA lo decidió.', why_sense:'HerEvo Sense, nuestro propio modelo, reconoció peligro en su mensaje y avisó a una persona capacitada.',
+       why_relay:'Su mensaje fue a su acompañante.', srcL:'Fuentes', draftL:'aún sin revisar por abogada o médica', lawUsed:'Respondido con la ley de {c}.',
+       lawOf:'Ley de', lawQ:'¿En qué país está su tierra o su caso?', lawSub:'Puede vivir en un país y tener tierra o un caso en otro. Las líneas de ayuda siguen siendo las del país donde vive.',
        lawSame:'Donde vivo ({c})', cn_BD:'Bangladesh', cn_KE:'Kenia', cn_MX:'México'},
 };
 for (const k of Object.keys(WHY_T)) Object.assign(T[k], WHY_T[k]);
@@ -3101,22 +3354,26 @@ const FB2 = {
        fbR_repeats:'Repeats itself', fbR_not_understood:'Did not understand me', fbR_too_long:'Too long', fbR_app_problem:'Something did not work', fbR_other:'Something else',
        fbNote:'Tell us more (optional)', fbNoteGood:'What do you like? (optional)', fbNoteHint:'Please don’t write names or phone numbers.', fbSend:'Send',
        fbThanks2:'Thank you. The HerEvo team reads every note.', fbAppH:'Send feedback', fbAppSub:'Tell the HerEvo team what works and what doesn’t.',
-       fbAppGood:'I like something', fbAppBad:'Something is wrong'},
+       fbAppGood:'I like something', fbAppBad:'Something is wrong',
+       fbAnyQ:'Your message', fbAnyHint:'An idea, a question, a thank-you, anything', fbAnyEmpty:'Write a few words first, or choose a button above.', fbFailed:'Not sent. Check your internet and try again.'},
   bn: {fbQ2:'এটা কি কাজে লেগেছে?', fbUp:'কাজে লেগেছে', fbDown:'কাজে লাগেনি', fbWhy:'কী সমস্যা হয়েছে?', fbR_wrong:'ভুল তথ্য', fbR_not_helpful:'সাহায্য হয়নি',
        fbR_repeats:'একই কথা বারবার', fbR_not_understood:'আমার কথা বোঝেনি', fbR_too_long:'বেশি লম্বা', fbR_app_problem:'কিছু কাজ করেনি', fbR_other:'অন্য কিছু',
        fbNote:'আরও বলুন (ইচ্ছা হলে)', fbNoteGood:'কী ভালো লেগেছে? (ইচ্ছা হলে)', fbNoteHint:'দয়া করে নাম বা ফোন নম্বর লিখবেন না।', fbSend:'পাঠান',
        fbThanks2:'ধন্যবাদ। HerEvo দল প্রতিটি মতামত পড়ে।', fbAppH:'মতামত পাঠান', fbAppSub:'কী ভালো কাজ করছে আর কী করছে না, HerEvo দলকে জানান।',
-       fbAppGood:'কিছু ভালো লেগেছে', fbAppBad:'কিছু ঠিক নেই'},
+       fbAppGood:'কিছু ভালো লেগেছে', fbAppBad:'কিছু ঠিক নেই',
+       fbAnyQ:'আপনার কথা', fbAnyHint:'কোনো পরামর্শ, প্রশ্ন, ধন্যবাদ, যা খুশি', fbAnyEmpty:'আগে একটু লিখুন, অথবা ওপরের একটি বোতাম বেছে নিন।', fbFailed:'পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'},
   sw: {fbQ2:'Je, hili limesaidia?', fbUp:'Imesaidia', fbDown:'Haijasaidia', fbWhy:'Nini kilienda vibaya?', fbR_wrong:'Taarifa si sahihi', fbR_not_helpful:'Haikunisaidia',
        fbR_repeats:'Inarudia', fbR_not_understood:'Haikunielewa', fbR_too_long:'Ndefu sana', fbR_app_problem:'Kitu hakikufanya kazi', fbR_other:'Kitu kingine',
        fbNote:'Tuambie zaidi (hiari)', fbNoteGood:'Unapenda nini? (hiari)', fbNoteHint:'Tafadhali usiandike majina au namba za simu.', fbSend:'Tuma',
        fbThanks2:'Asante. Timu ya HerEvo inasoma kila ujumbe.', fbAppH:'Tuma maoni', fbAppSub:'Iambie timu ya HerEvo kinachofanya kazi na kisichofanya.',
-       fbAppGood:'Napenda kitu', fbAppBad:'Kuna tatizo'},
+       fbAppGood:'Napenda kitu', fbAppBad:'Kuna tatizo',
+       fbAnyQ:'Ujumbe wako', fbAnyHint:'Wazo, swali, shukrani, chochote', fbAnyEmpty:'Andika maneno machache kwanza, au chagua kitufe hapo juu.', fbFailed:'Haikutumwa. Angalia intaneti yako kisha ujaribu tena.'},
   es: {fbQ2:'¿Le sirvió esto?', fbUp:'Me sirvió', fbDown:'No me sirvió', fbWhy:'¿Qué salió mal?', fbR_wrong:'Información equivocada', fbR_not_helpful:'No me ayudó',
        fbR_repeats:'Se repite', fbR_not_understood:'No me entendió', fbR_too_long:'Demasiado largo', fbR_app_problem:'Algo no funcionó', fbR_other:'Otra cosa',
        fbNote:'Cuéntenos más (opcional)', fbNoteGood:'¿Qué le gusta? (opcional)', fbNoteHint:'Por favor no escriba nombres ni números de teléfono.', fbSend:'Enviar',
        fbThanks2:'Gracias. El equipo de HerEvo lee cada comentario.', fbAppH:'Enviar comentarios', fbAppSub:'Cuéntele al equipo de HerEvo qué funciona y qué no.',
-       fbAppGood:'Algo me gusta', fbAppBad:'Algo está mal'},
+       fbAppGood:'Algo me gusta', fbAppBad:'Algo está mal',
+       fbAnyQ:'Su mensaje', fbAnyHint:'Una idea, una pregunta, un agradecimiento, lo que quiera', fbAnyEmpty:'Escriba unas palabras primero o elija un botón de arriba.', fbFailed:'No se envió. Revise su internet e intente de nuevo.'},
 };
 for (const k of Object.keys(FB2)) Object.assign(T[k], FB2[k]);
 function postFeedback(place, helpful, reason, note, answer, meta){
@@ -3149,14 +3406,50 @@ function rateRow(m){  // the chat's answers (not the helper's own words, not the
   if (!x.by || x.by === 'safety_rule' || x.by === 'helper_relay') return null;
   return feedbackBar('chat', m.text || '', {intent: x.intent, by: x.by});
 }
+// 'Send feedback' in the menu. One message box, open from the start: she can just write or say anything (general feedback,
+// no thumb). The two buttons only say what the message is about: pressing one asks the matching question and makes the
+// words optional, pressing it again goes back to a general message. What she already wrote always stays.
 function openFeedback(){
+  let kind = null, pick = null, sending = false, queued = false;
   const body = h('div');
   const close = sheet(h('h2', null, t('fbAppH')), h('p', {class:'sub'}, t('fbAppSub')), body);
-  const finish = () => { fill(body, h('p', {class:'fbdone'}, icon('check'), t('fbThanks2'))); setTimeout(close, 1800); };
-  fill(body, h('div', {class:'fbapp'},
-    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm([], 'fbNoteGood', (r, note) => { postFeedback('app', true, null, note, null); finish(); }))}, icon('thumbUp'), t('fbAppGood')),
-    h('button', {class:'btn ghost', type:'button', onclick: () => fill(body, reasonForm(['app_problem', 'wrong', 'not_understood', 'repeats', 'other'], 'fbNote', (r, note) => {
-      postFeedback('app', false, r || (note ? 'other' : 'app_problem'), note, null); finish(); }))}, icon('thumbDown'), t('fbAppBad'))));
+  const micOff = () => { queued = false; if (rec && mic.classList.contains('on')) rec.abort(); };
+  const label = h('label', {for:'fbtext'});
+  const note = h('textarea', {id:'fbtext', rows:'2', maxlength:'500', oninput: () => fill(err)});
+  const err = h('p', {class:'fberr', role:'alert'});
+  const chips = h('div', {class:'fbchips', role:'group', 'aria-label': t('fbWhy')}, ['app_problem', 'wrong', 'not_understood', 'repeats', 'other'].map((r) =>
+    h('button', {type:'button', class:'fbchip', 'aria-pressed':'false', 'data-r': r, onclick: () => { pick = pick === r ? null : r; draw(); }}, t('fbR_' + r))));
+  const mic = h('button', {type:'button', class:'fbmic', onclick: () => { const before = note.value.trim() ? note.value.trim() + ' ' : '';
+    hear(mic, (x) => { note.value = (before + x).slice(0, 500); fill(err); }, () => { if (queued){ queued = false; send.disabled = false; submit(); } }); }}, icon('mic'), t('tapSpeak'));
+  const kindBtn = (k, ic, key) => h('button', {type:'button', class:'fbkind', 'data-k': k, onclick: () => { kind = kind === k ? null : k; pick = null; draw(); }}, icon(ic), t(key));
+  const send = h('button', {type:'button', class:'btn', onclick: submit}, icon('send'), t('fbSend'));
+  const form = h('div', {class:'fbapp'},
+    h('div', {class:'fbkinds'}, kindBtn('good', 'thumbUp', 'fbAppGood'), kindBtn('bad', 'thumbDown', 'fbAppBad')),
+    h('div', {class:'fbtalk'}, label, chips, note, canHear() ? mic : null),
+    err, h('div', {class:'fbfoot'}, h('small', {class:'fbhint'}, t('fbNoteHint')), send));
+  function draw(){
+    if (kind) form.dataset.kind = kind; else delete form.dataset.kind;
+    form.querySelectorAll('.fbkind').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === kind)));
+    chips.hidden = kind !== 'bad';
+    chips.querySelectorAll('.fbchip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === pick)));
+    fill(label, t(kind === 'good' ? 'fbNoteGood' : kind === 'bad' ? 'fbWhy' : 'fbAnyQ'));
+    note.placeholder = kind === 'good' ? '' : t(kind === 'bad' ? 'fbNote' : 'fbAnyHint');
+    fill(err);
+  }
+  async function submit(){
+    if (sending || queued) return;
+    if (mic.matches('.on, .busy')){ queued = send.disabled = true; if (mic.matches('.on') && rec) rec.stop(); return; }  // still speaking: write it down first
+    const text = note.value.trim();
+    if (!kind && !text){ fill(err, t('fbAnyEmpty')); note.focus(); return; }
+    sending = true; send.disabled = true; fill(err);
+    const sent = await postFeedback('app', kind ? kind === 'good' : null, kind === 'bad' ? pick || (text ? 'other' : 'app_problem') : null, text, null);
+    sending = false; send.disabled = false;
+    if (!sent){ fill(err, t('fbFailed')); return; }  // her words stay in the box
+    fill(body, h('p', {class:'fbdone', role:'status'}, icon('check'), t('fbThanks2')));
+    setTimeout(() => { if (body.isConnected) close(); }, 1800);
+  }
+  document.querySelectorAll('#layer .scrim, #layer .sheet > .x').forEach((x) => x.addEventListener('click', micOff));
+  draw(); fill(body, form);
 }
 const READINESS_T = {
   en: {locationPick:'Where you are', locationUse:'This sets local help. You can choose a different case country in chat.',
@@ -3198,19 +3491,19 @@ const READINESS_T = {
     shareLegal:'Aina za matukio na tarehe, idadi, mashahidi na hali ya muhuri.', shareProgramme:'Idadi kwa aina, kipindi, mashahidi na hali ya muhuri.', expires:'Inaisha',
     helperRequest:'Nataka kuzungumza na mtu aliyefunzwa.', helperSend:'Kagua ombi lako kisha litume kwenye mazungumzo.',
     cachedSource:'Kifurushi cha nchi kilichohifadhiwa', cachedUnsent:'Hiki ni kifungu kilichohifadhiwa kwenye simu hii. Ujumbe wako haukutumwa.'},
-  es: {locationPick:'Dónde estás', locationUse:'Esto selecciona la ayuda local. Puedes elegir otro país para tu caso en el chat.',
+  es: {locationPick:'Dónde está', locationUse:'Esto selecciona la ayuda local. Puede elegir otro país para su caso en el chat.',
     usedPack:'Paquete del país', draftPack:'Orientación en borrador', demoPack:'Paquete de demostración', reviewedPack:'Revisado', noPackMatch:'El paquete de este país no contiene información suficiente para responder.',
-    usedSources:'El modelo citó estos pasajes. Abre una fuente para consultar el original.', usedSaved:'Se usó una respuesta alternativa. Abajo aparecen las fuentes disponibles.',
-    helperSent:'El canal de asistencia recibió el aviso.', helperUnconfirmed:'La entrega del aviso no está confirmada. Usa las opciones de ayuda local.',
-    differentCase:'Vuelve al país original del caso para continuar con esta respuesta.', draftTitle:'Registro', draftAmount:'Importe', draftCurrency:'Moneda', draftDate:'Fecha',
-    draftReview:'Revisa los datos antes de guardar. Puedes editarlos o desmarcar un registro.', noDraft:'No se propuso un registro. Intenta describir un solo hecho.',
-    draftFailed:'No se pudo preparar un borrador. Tu texto sigue aquí. Vuelve a intentar cuando tengas conexión.', saveUnconfirmed:'No se confirmó el guardado. Abre tu khata y comprueba el registro antes de reintentar.',
+    usedSources:'El modelo citó estos pasajes. Abra una fuente para consultar el original.', usedSaved:'Se usó una respuesta alternativa. Abajo aparecen las fuentes disponibles.',
+    helperSent:'El canal de asistencia recibió el aviso.', helperUnconfirmed:'La entrega del aviso no está confirmada. Use las opciones de ayuda local.',
+    differentCase:'Vuelva al país original del caso para continuar con esta respuesta.', draftTitle:'Registro', draftAmount:'Importe', draftCurrency:'Moneda', draftDate:'Fecha',
+    draftReview:'Revise los datos antes de guardar. Puede editarlos o desmarcar un registro.', noDraft:'No se propuso un registro. Intenta describir un solo hecho.',
+    draftFailed:'No se pudo preparar un borrador. Su texto sigue aquí. Vuelva a intentar cuando tenga conexión.', saveUnconfirmed:'No se confirmó el guardado. Abra su khata y compruebe el registro antes de reintentar.',
     sourceAI:'IA en vivo', sourceSense:'HerEvo Sense', sourceRules:'Reglas de HerEvo', sourceFallback:'Respuesta alternativa', sourceSaved:'Lectura guardada de un ejemplo ficticio', sourceOff:'Lectura no disponible',
-    paperOnline:'Una foto nueva necesita conexión. Sin conexión puedes abrir un ejemplo ficticio.',
+    paperOnline:'Una foto nueva necesita conexión. Sin conexión puede abrir un ejemplo ficticio.',
     proofShares:'Datos compartidos', shareCredit:'Conteos, totales por moneda, periodo, cantidad de testigos y estado del sello.',
     shareLegal:'Tipos de hechos con fecha, conteos, testigos y estado del sello.', shareProgramme:'Conteos por tipo, periodo, testigos y estado del sello.', expires:'Vence',
-    helperRequest:'Necesito hablar con alguien capacitado.', helperSend:'Revisa y envía tu solicitud en el chat.',
-    cachedSource:'Paquete del país guardado', cachedUnsent:'Este fragmento está guardado en el teléfono. Tu mensaje no se envió.'},
+    helperRequest:'Necesito hablar con alguien capacitado.', helperSend:'Revise y envíe su solicitud en el chat.',
+    cachedSource:'Paquete del país guardado', cachedUnsent:'Este fragmento está guardado en el teléfono. Su mensaje no se envió.'},
 };
 for (const lang of Object.keys(READINESS_T)) Object.assign(T[lang], READINESS_T[lang]);
 const lawCountry = () => { const c = store.get('lawCountry', null); return ['BD', 'KE', 'MX'].includes(c) ? c : S.country; };
@@ -3508,6 +3801,7 @@ function openAccount(){
   const sw = h('button', {class:'linkbtn', type:'button', onclick: () => { create = !create; contactRow.hidden = !create; nameLab.textContent = create ? t('nameL') : t('loginNameL'); title.textContent = create ? t('createH') : t('loginH'); go.textContent = create ? t('createGo') : t('loginGo'); sw.textContent = create ? t('haveAcc') : t('noAcc'); err.textContent = ''; }}, t('noAcc'));
   async function submit(){
     err.textContent = '';
+    for (const field of [pin, contact]) field.value = asciiDigits(field.value);  // ০১৭… is 017…
     if (name.value.trim().length < 2 || !/^[0-9]{4,6}$/.test(pin.value)){ err.textContent = t('pinL'); return; }
     const c = contact.value.trim();
     if (create && !(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) || c.replace(/\D/g, '').length >= 7)){ err.textContent = t('contactNeed'); contact.focus(); return; }
@@ -3590,24 +3884,26 @@ function Money(){
     try{
       const r = await api('/v1/ledger/' + S.sid, null, 20000, true);
       const rows = r.sales || [];
-      const cur = rows[0] ? rows[0].currency : ({BD:'Tk', KE:'KSh', MX:'$'}[S.country]);
+      const totals = Object.entries(r.totals || {});  // one line per currency: taka and pesos are never added together
+      const total = totals.length ? totals.map(([cur, n]) => kMoney(n, cur)).join(' + ') : kMoney(0, KHATA_CURRENCY[khataCC()]);
+      const mixed = totals.length > 1;
       const consent = store.get('lenderOk', false);
       fill(book, h('div', {class:'ledger'},
-        h('div', {class:'ltop'}, h('div', null, h('small', null, t('moneyTotal')), h('b', null, cur + ' ' + num(Math.round(r.total || 0).toLocaleString('en-US')))), h('span', null, t('moneyCount')(num(rows.length)))),
+        h('div', {class:'ltop'}, h('div', null, h('small', null, t('moneyTotal')), h('b', null, total)), h('span', null, t('moneyCount')(num(rows.length)))),
         rows.length ? h('table', null, h('tbody', null, rows.slice().reverse().map((x) => h('tr', null,
-          h('td', null, new Date(x.created_at).toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric', month:'short'})),
+          h('td', null, new Date(x.created_at).toLocaleDateString(locale(), {day:'numeric', month:'short'})),
           h('td', null, [x.quantity ? num(x.quantity) + ' ' + (x.unit || '') : '', x.product].join(' ').trim()),
-          h('td', {class:'num'}, num(Math.round(x.amount))))))) : h('p', {class:'empty'}, t('moneyEmpty')),
+          h('td', {class:'num'}, mixed ? kMoney(x.amount, x.currency) : fmt(x.amount)))))) : h('p', {class:'empty'}, t('moneyEmpty')),
         h('label', {class:'consentrow'}, h('button', {class:'toggle', type:'button', 'aria-pressed': String(consent), onclick: (e) => { const v = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(v)); store.set('lenderOk', v); }}), t('moneyLender')),
         rows.length ? h('button', {class:'btn block', type:'button', style:'margin-top:12px', onclick: statement}, icon('scroll'), t('moneyStatement')) : null));
-    }catch(e){}
+    }catch(e){ fill(book, h('div', {class:'ledger'}, h('p', {class:'empty'}, t('moneyErr')), h('button', {class:'btn ghost block', type:'button', onclick: load}, t('tryAgain')))); }
   }
   async function record(text){
     set('thinking', t('writeShort'));
     try{
       const q = await api('/v1/sale', {session_id:S.sid, text, country:S.country}, 30000);
       if (q.ok){  // written down at once, no AI needed
-        const x = q.sale, line = t('moneySaved') + ': ' + [x.quantity ? num(x.quantity) + ' ' + (x.unit || '') : '', x.product].join(' ').replace(/\s+/g, ' ').trim() + ', ' + num(x.amount) + ' ' + ({BD:'টাকা', KE:'KSh', MX:'pesos'}[S.country] || '');
+        const x = q.sale, line = t('moneySaved') + ': ' + [x.quantity ? num(x.quantity) + ' ' + (x.unit || '') : '', x.product].join(' ').replace(/\s+/g, ' ').trim() + ', ' + kMoney(x.amount, x.currency);
         said.prepend(h('div', {class:'answer'}, h('p', {class:'q'}, '“' + text + '”'), h('div', {class:'a'}, h('p', null, '✓ ' + line))));
         speak(line); set('idle', t('moneyTap')); load(); return;
       }
@@ -3617,14 +3913,13 @@ function Money(){
       speak(r.reply); set('idle', t('moneyTap')); load();
     }catch(e){ set('idle', t('moneyTap')); }
   }
+  // Built from her own record by the server, word for word the same every time: no AI, so it works when the AI is busy.
   async function statement(){
     const close = sheet(h('h2', null, t('moneyStatement')), h('div', {class:'empty'}, h('span', {class:'spinner'})));
     try{
-      const r = await api('/v1/ask', {session_id:S.sid, text: S.lang === 'bn' ? 'আমার বিক্রির খাতা থেকে ঋণের জন্য আয়ের হিসাবপত্র (income statement) তৈরি করে দিন' : 'Please make my income statement for a loan from my sales record', country:S.country}, 60000);
-      const doc = r.document;
-      const text = doc ? (doc.text || doc.body || doc.local || JSON.stringify(doc)) : r.reply;
-      sheet(h('h2', null, doc && doc.title ? doc.title : t('moneyStatement')), h('div', {class:'statement'}, text),
-        h('div', {class:'row', style:'margin-top:14px'}, h('button', {class:'btn', type:'button', onclick: async () => { try{ await navigator.clipboard.writeText(text); toast(t('copied')); }catch(e){} }}, icon('copy'), t('copy')), h('button', {class:'btn ghost', type:'button', onclick: () => window.print()}, t('print'))));
+      const doc = await api('/v1/ledger/' + S.sid + '/statement?lang=' + S.lang, null, 30000);
+      sheet(h('h2', null, doc.title), h('div', {class:'statement'}, doc.text),
+        h('div', {class:'row', style:'margin-top:14px'}, h('button', {class:'btn', type:'button', onclick: async () => { try{ await navigator.clipboard.writeText(doc.text); toast(t('copied')); }catch(e){} }}, icon('copy'), t('copy')), h('button', {class:'btn ghost', type:'button', onclick: () => window.print()}, t('print'))));
     }catch(e){ close(); }
   }
   const mic = micButton(() => {
@@ -3676,7 +3971,12 @@ function World(){
     }).catch(() => { fill(meta, t('busy')); });
     return h('div', {class:'card'}, h('b', null, FLAG[code] + ' ' + t('cn_' + code)), meta);
   };
-  const channels = [['Web app', 'wLive', 'Android and browser demo'], ['Telegram', 'wLive', 'Bot and helper routing in test mode'], ['Offline', 'wLive', 'Cached app, supported tools and fictional readings'], ['Voice call / IVR', 'wPlanned', 'Future phone delivery'], ['SMS', 'wPlanned', 'Reminders and check-ins'], ['WhatsApp', 'wPlanned', 'Photos and documents']];
+  const channels = ({
+    bn:[['ওয়েব অ্যাপ', 'wLive', 'যেকোনো ফোনের ব্রাউজারে'], ['টেলিগ্রাম', 'wLive', 'বট আর সহায়তাকর্মীর সঙ্গে কথা'], ['সংযোগ ছাড়া', 'wLive', 'ফোনে রাখা টুল ও তথ্য'], ['ভয়েস কল', 'wPlanned', 'সাধারণ ফোনে কথা'], ['এসএমএস / USSD', 'wPilot', 'সাক্ষী ও সমিতির হিসাব নিশ্চিত করা; এখন সিমুলেটরে'], ['WhatsApp', 'wPlanned', 'ছবি ও কাগজ']],
+    en:[['Web app', 'wLive', 'In any phone browser'], ['Telegram', 'wLive', 'Bot, and talking with a helper'], ['Offline', 'wLive', 'Tools and facts kept on the phone'], ['Voice call', 'wPlanned', 'For basic phones'], ['SMS / USSD', 'wPilot', 'Confirming records and group books; in the simulator until a gateway is connected'], ['WhatsApp', 'wPlanned', 'Photos and documents']],
+    sw:[['Programu ya wavuti', 'wLive', 'Kwenye kivinjari cha simu yoyote'], ['Telegram', 'wLive', 'Boti, na kuzungumza na msaidizi'], ['Bila intaneti', 'wLive', 'Zana na taarifa zilizo kwenye simu'], ['Simu ya sauti', 'wPlanned', 'Kwa simu za kawaida'], ['SMS / USSD', 'wPilot', 'Kuthibitisha rekodi na daftari la kikundi; sasa kwenye kiigaji'], ['WhatsApp', 'wPlanned', 'Picha na karatasi']],
+    es:[['Aplicación web', 'wLive', 'En el navegador de cualquier teléfono'], ['Telegram', 'wLive', 'Bot y plática con una persona capacitada'], ['Sin conexión', 'wLive', 'Herramientas e información guardadas en el teléfono'], ['Llamada de voz', 'wPlanned', 'Para teléfonos básicos'], ['SMS / USSD', 'wPilot', 'Confirmar registros y cuentas del grupo; por ahora en el simulador'], ['WhatsApp', 'wPlanned', 'Fotos y documentos']],
+  })[S.lang];
   fill(root, h('h1', {class:'title'}, t('worldH')), h('p', {class:'sub'}, t('worldSub')), mapBox,
     h('h2', {class:'section'}, t('demoPack')),
     h('div', {class:'wgrid'}, WORLD.demo.map(packRow)),
@@ -3938,7 +4238,7 @@ function Lens(){
       (res.steps || []).length ? [h('h2', {class:'section'}, t('steps')), h('ol', {class:'steps'}, res.steps.map((s) => h('li', null, s)))] : null,
       nextLinks.length ? h('div', {class:'next'}, nextLinks) : null,
       res.source !== 'unavailable' && !sample ? khataBtn(() => ({entries:[{kind:'paper', title:(res.title || res.doc_type || t('lensH')).slice(0, 150) + (v === 'do_not_sign' ? ' · ' + t('v_do_not_sign') : ''), source:'paper'}],
-        coming:(res.dates || []).filter((d) => d.date && d.date >= new Date().toISOString().slice(0, 10)).slice(0, 3).map((d) => ({what:String(d.what).slice(0, 190), due_at:d.date + 'T09:00:00', kind:'office'}))})) : null,
+        coming:(res.dates || []).filter((d) => d.date && d.date >= localDay()).slice(0, 3).map((d) => ({what:String(d.what).slice(0, 190), due_at:d.date + 'T09:00:00', kind:'office'}))})) : null,
       res.source === 'ai' && !sample ? feedbackBar('tool', res.summary || '', {intent:'lens', by:'ai'}) : null,
       h('button', {class:'btn ghost block', type:'button', style:'margin-top:14px', onclick: () => intro()}, icon('camera'), t('again')),
       h('p', {class:'fine'}, icon('lock'), t('privacy')));
@@ -3948,7 +4248,7 @@ function Lens(){
   intro();
   return root;
 }
-function fmtDay(d){ try{ return new Date(d + 'T12:00:00').toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric', month:'long', year:'numeric'}); }catch(e){ return d; } }
+function fmtDay(d){ try{ return new Date(d + 'T12:00:00').toLocaleDateString(locale(), {day:'numeric', month:'long', year:'numeric'}); }catch(e){ return d; } }
 function toB64(blob){ return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); }); }
 async function shrink(file){
   const url = URL.createObjectURL(file);
@@ -4053,9 +4353,11 @@ const qm = (x, y) => Q(x[0] * y[0], x[1] * y[1]), qd = (x, y) => Q(x[0] * y[1], 
 const roundEven = (v) => { const fl = Math.floor(v); return Math.abs(v - fl - .5) < 1e-9 ? (fl % 2 === 0 ? fl : fl + 1) : Math.round(v); };  // like Python's round()
 function shareOffline(f){
   const male = ['husband', 'father'].includes(f.deceased);
-  const lang = S.lang === 'bn' ? 'bn' : 'en';
-  const disc = lang === 'bn' ? 'এটি বাংলাদেশে প্রযোজ্য মুসলিম আইনের সাধারণ হিসাব (ফোনে রাখা নিয়ম থেকে)। কোনো পদক্ষেপ নেওয়ার আগে বিনামূল্যে আইনি সহায়তা (১৬৪৩০) থেকে মিলিয়ে নিন।'
-    : 'General calculation under Muslim law as applied in Bangladesh (from the rules saved on this phone). Check with free legal aid (16430) before acting.';
+  const disc = {
+    bn:'এটি বাংলাদেশে প্রযোজ্য মুসলিম আইনের সাধারণ হিসাব (ফোনে রাখা নিয়ম থেকে)। কোনো পদক্ষেপ নেওয়ার আগে বিনামূল্যে আইনি সহায়তা (১৬৪৩০) থেকে মিলিয়ে নিন।',
+    en:'en',
+    sw:'Hesabu ya jumla ya sheria ya Kiislamu inayotumika Bangladesh (kanuni zilizohifadhiwa kwenye simu hii). Hakikisha na msaada wa kisheria bila malipo (16430) kabla ya kuchukua hatua.',
+    es:'Cálculo general según la ley musulmana que se aplica en Bangladesh (con las reglas guardadas en este teléfono). Confírmelo con la asesoría legal gratuita (16430) antes de actuar.'}[S.lang];
   const kids = f.sons + f.daughters > 0;
   if (!kids && !f.father) return {ok:false, reason:'other relatives', disclaimer:disc};
   if (!kids && f.mother && f.siblings == null) return {ok:false, reason:'siblings needed', disclaimer:disc};
@@ -4093,7 +4395,7 @@ function shareOffline(f){
 
 /* ============================================================== rehearsal */
 let SCEN = {};
-async function scenarios(){ if (!SCEN[S.lang]) SCEN[S.lang] = await api('/v1/scenarios?lang=' + S.lang, null, 60000); return SCEN[S.lang]; }
+async function scenarios(){ const key = S.lang + S.country; if (!SCEN[key]) SCEN[key] = await api('/v1/scenarios?lang=' + S.lang + '&country=' + khataCC(), null, 60000); return SCEN[key]; }
 function Rehearse(id){
   const root = h('div', null, h('div', {class:'empty'}, h('span', {class:'spinner'})));
   scenarios().then((data) => { const s = data.scenarios.find((x) => x.id === id); fill(root, s ? session(s) : list(data.scenarios)); }).catch(() => {});
@@ -4123,7 +4425,7 @@ function session(s){
   function them(text){ const b = h('div', {class:'bub them'}, h('span', {class:'who'}, s.role), text); log.append(b); return b; }
   function updateMeter(){ const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length); meterVal.textContent = num(avg) + '%'; [...bars.children].forEach((b, i) => b.classList.toggle('on', i < Math.round(avg / 10))); return avg; }
   async function submit(finish){
-    const said = finish ? (input.value.trim() || (S.lang === 'bn' ? 'আমি আজ এখানেই শেষ করছি।' : "I'll stop here for today.")) : input.value.trim();
+    const said = finish ? (input.value.trim() || ({bn:'আমি আজ এখানেই শেষ করছি।', sw:'Ninaishia hapa kwa leo.', es:'Por hoy lo dejo aquí.'}[S.lang] || "I'll stop here for today.")) : input.value.trim();
     if (!said || busy || over) return;
     busy = true; input.value = ''; grow(); sendB.disabled = true; stopSpeech();
     log.append(h('div', {class:'bub her'}, said));
@@ -4187,7 +4489,7 @@ function Counter(arg){
       on ? h('div', {class:'live'}, h('i'), t('listeningLive')(num(heardAll.length))) : [h('b', {style:'font-family:var(--f-display);font-size:18px'}, t('listenAll')), h('p', null, t('listenAllSub'))],
       h('div', {class:'row'},
         on ? h('button', {class:'btn', type:'button', style:'background:var(--danger)', onclick: () => { stopLive(); drawLive(); }}, icon('stop'), t('stopListen'))
-           : h('button', {class:'btn', type:'button', style:'background:var(--counter)', onclick: () => { startLive((x) => { heardAll.push(x); input.value = x; ask(true); drawLive(); }, drawLive); drawLive(); }}, icon('mic'), t('listenAll')),
+           : h('button', {class:'btn', type:'button', style:'', onclick: () => { startLive((x) => { heardAll.push(x); input.value = x; ask(true); drawLive(); }, drawLive); drawLive(); }}, icon('mic'), t('listenAll')),
         heardAll.length && !on ? h('button', {class:'btn ghost', type:'button', onclick: () => makeMinutes(place, heardAll.slice())}, icon('book'), t('makeMinutes')) : null));
   }
   async function ask(live){
@@ -4369,7 +4671,7 @@ function lockScreen(root, mode){
 async function diary(root){
   const entries = await readDiary(diaryKey);
   if (entries === null){ fill(root, h('h1', {class:'title'}, t('witnessH')), h('div', {class:'seal bad'}, icon('alert'), h('span', null, t('sealBad')))); return; }
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const text = h('textarea', {placeholder: t('addPh')});
   const date = h('input', {type:'date', value: today, max: today});
   const micB = h('button', {class:'mic', type:'button', 'aria-label':'Mic', onclick: () => { const before = text.value ? text.value + ' ' : ''; hear(micB, (x) => { text.value = before + x; }); }}, icon('mic'));
@@ -4382,7 +4684,7 @@ async function diary(root){
   // verify the chain
   let prev = 'genesis', okAll = true; const ok = [];
   for (const e of entries){ const good = (await sealOf(prev, e)) === e.seal; ok.push(good); okAll = okAll && good; prev = e.seal; }
-  const fmtDate = (d) => { try{ return new Date(d + 'T12:00:00').toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric', month:'long', year:'numeric'}); }catch(e){ return d; } };
+  const fmtDate = (d) => { try{ return new Date(d + 'T12:00:00').toLocaleDateString(locale(), {day:'numeric', month:'long', year:'numeric'}); }catch(e){ return d; } };
   const tl = entries.length ? h('ol', {class:'timeline'}, entries.map((e, i) => h('li', {style:`animation-delay:${i * 40}ms`},
       h('div', {class:'when'}, fmtDate(e.at)), h('p', null, e.text),
       khataBtn(async () => { const u = await cApi('POST', '/v1/khata/understand', {text:e.text, lang:S.lang, country: ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD'}, 30000);
@@ -4401,7 +4703,7 @@ async function diary(root){
     h('div', {class:'write'}, text, h('div', {class:'row'}, micB, date, saveB)),
     h('div', {style:'display:grid;gap:10px;margin-top:14px'},
       entries.length ? h('button', {class:'btn block', type:'button', style:'background:var(--witness)', onclick: () => makeStatement(entries)}, icon('book'), t('makeStatement')) : null,
-      h('button', {class:'btn ghost block', type:'button', onclick: async () => { for (const [s0, days] of t('samples')){ const d = new Date(Date.now() + days * 864e5).toISOString().slice(0, 10); await add(s0, d); } diary(root); }}, t('addSample'))),
+      h('button', {class:'btn ghost block', type:'button', onclick: async () => { for (const [s0, days] of t('samples')){ const d = localDay(new Date(Date.now() + days * 864e5)); await add(s0, d); } diary(root); }}, t('addSample'))),
     entries.length ? h('p', {class:'fine'}, icon('lock'), t('sendNote')) : null,
     tl, delArea);
 }
@@ -4518,13 +4820,13 @@ const CT = {
   },
   es: {
     circleT:'Reunión del grupo', programmeT:'Programa', myGroups:'Mis grupos', newGroup:'Nuevo grupo',
-    cWelcomeH:'Pon el teléfono en medio de la reunión. HerEvo lleva las cuentas del grupo.',
+    cWelcomeH:'Ponga el teléfono en medio de la reunión. HerEvo lleva las cuentas del grupo.',
     cWelcomeP:'Hablen como siempre. Quién ahorró cuánto, quién pidió un préstamo, quién tiene un problema: HerEvo escucha, lo anota y al final les lee el resumen a todas. Nadie escribe.',
     cNew:'Crear un grupo', cSample:'Ver grupos de ejemplo', cAlone:'Preguntar a HerEvo a solas', cProgramme:'Programa y prestamistas',
-    cName:'Nombre del grupo', cPlace:'Pueblo / zona', cWeekly:'Ahorro semanal por socia', cOpening:'Dinero que ya hay en el fondo', cMembers:'Socias (un nombre por línea)', cCreate:'Crear el grupo', cNeed2:'Agrega al menos 2 socias',
-    cStart:'Empezar la reunión', cOpenIdle:'Reunión abierta · toca para escuchar', cListen:'Empezar a escuchar', cListening:'Escuchando la reunión…', cIdle:'Toca para empezar la reunión', cStop:'Pausa', cResume:'Escuchar otra vez', cEnd:'Terminar · leer el resumen', cTypeLine:'O escribe lo que se dijo…', cPlay:'Reproducir una reunión de ejemplo', cWorking:'Anotando…', cClosed:'La reunión terminó', cNextMeeting:'Empezar la próxima reunión',
+    cName:'Nombre del grupo', cPlace:'Pueblo / zona', cWeekly:'Ahorro semanal por socia', cOpening:'Dinero que ya hay en el fondo', cMembers:'Socias (un nombre por línea)', cCreate:'Crear el grupo', cNeed2:'Agregue al menos 2 socias',
+    cStart:'Empezar la reunión', cOpenIdle:'Reunión abierta · toque para escuchar', cListen:'Empezar a escuchar', cListening:'Escuchando la reunión…', cIdle:'Toque para empezar la reunión', cStop:'Pausa', cResume:'Escuchar otra vez', cEnd:'Terminar · leer el resumen', cTypeLine:'O escriba lo que se dijo…', cPlay:'Reproducir una reunión de ejemplo', cWorking:'Anotando…', cClosed:'La reunión terminó', cNextMeeting:'Empezar la próxima reunión',
     cCame:'Vinieron hoy', cSaved:'Ahorro de hoy', cFund:'Fondo del grupo', cLent:'Prestado', cProblems:'Problemas',
-    cMembersH:'Socias', cTapHint:'Toca un nombre para cambiarlo: pagó → faltó → disculpada → pendiente', cPaid:'Pagó', cAbsent:'Faltó', cExcused:'Disculpada', cWait:'Pendiente',
+    cMembersH:'Socias', cTapHint:'Toque un nombre para cambiarlo: pagó → faltó → disculpada → pendiente', cPaid:'Pagó', cAbsent:'Faltó', cExcused:'Disculpada', cWait:'Pendiente',
     cHeardH:'Lo que HerEvo escuchó', cNothing:'Nada todavía. Empiecen la reunión y hablen como siempre.', cNotHeard:'No se escuchó bien',
     cLoansH:'Préstamos', cCasesH:'Problemas planteados · HerEvo ya empezó', cUndo:'Deshacer', cNoCases:'Todavía no hay problemas.',
     k_saving:'Ahorro', k_dividend:'Dividendo de prueba', k_repayment:'Abono', k_fine:'Multa', k_loan_out:'Préstamo entregado', k_absent:'Faltó', k_excused:'Disculpada', k_loan_request:'Pidió préstamo', k_loan_declined:'Préstamo rechazado', k_case:'Caso abierto', k_bribe:'Mordida · al mapa de alertas', k_fail:'No se anotó',
@@ -4538,7 +4840,7 @@ const CT = {
     pipeH:'Problemas planteados en reuniones y hasta dónde llegaron', officesH:'Dónde la ley no se cumple', officesP:'Contado de lo que las mujeres dijeron en las reuniones. Ningún nombre sale del grupo.',
     whoPays:'Quién paga HerEvo · nunca las mujeres ni los grupos', pay1:'Programas que acompañan grupos', pay1d:'Por grupo activo, por mes. Sustituye libretas y visitas de seguimiento.', pay2:'Bancos y microfinancieras', pay2d:'Por cada préstamo a un grupo con perfil compartido.', pay3:'Gobiernos y donantes', pay3d:'Licencia de los datos de "dónde la ley no se cumple".', price:'[precio por definir]',
     colGroup:'Grupo', colPlace:'Lugar', colLast:'Última reunión', colCame:'Vinieron', colSaved:'Ahorro del mes', colOnTime:'A tiempo', colCredit:'Crédito', colOpen:'Casos abiertos',
-    sampleTag:'Datos de ejemplo', noGroupsProg:'Todavía no hay grupos. Prueba los grupos de ejemplo.', loadingT:'Cargando…', groupsH:'Grupos · llenados por sus propias reuniones', deleteGroup:'Borrar grupo',
+    sampleTag:'Datos de ejemplo', noGroupsProg:'Todavía no hay grupos. Pruebe los grupos de ejemplo.', loadingT:'Cargando…', groupsH:'Grupos · llenados por sus propias reuniones', deleteGroup:'Borrar grupo',
   },
 };
 for (const k of Object.keys(CT)) Object.assign(T[k], CT[k]);
@@ -4547,7 +4849,7 @@ const CUR = {BD:'Tk', KE:'KSh', MX:'$'};
 const bnDigits = (s) => String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 function cMoney(n, country){
   n = Math.round(n || 0);
-  if (S.lang === 'bn') return bnDigits(n.toLocaleString('en-IN')) + ' টাকা';
+  if (S.lang === 'bn') return country === 'KE' || country === 'MX' ? (CUR[country] || '$') + ' ' + bnDigits(n.toLocaleString('en-US')) : bnDigits(n.toLocaleString('en-IN')) + ' টাকা';
   if (country === 'BD') return 'Tk ' + n.toLocaleString('en-IN');
   if (country === 'MX') return '$' + n.toLocaleString('en-US');
   return (CUR[country] || '') + ' ' + n.toLocaleString('en-US');
@@ -4581,7 +4883,7 @@ function CircleHub(){
     h('h2', {class:'ch2'}, t('myGroups')), list);
   async function loadSamples(e){
     const b = e.currentTarget; b.disabled = true;
-    try{ await cApi('POST', '/v1/groups/sample', {country: S.lang === 'sw' || S.country === 'KE' ? 'KE' : 'BD'}); }catch(err){ toast(t('busy')); }
+    try{ await cApi('POST', '/v1/groups/sample', {country: khataCC()}); }catch(err){ toast(t('busy')); }
     b.disabled = false; draw();
   }
   async function draw(){
@@ -4816,7 +5118,7 @@ function GroupBoard(gid){
     if (!B) return;
     drawConfirm();
     const g = B.group, c = g.country, td = B.today;
-    fill(head, h('div', null, h('h1', {class:'ch1'}, g.name), h('p', {class:'sub'}, [g.place, B.meeting ? B.meeting.held_on : null].filter(Boolean).join(' · '))),
+    fill(head, h('div', null, h('h1', {class:'ch1'}, g.name), h('p', {class:'sub'}, [g.place, B.meeting ? fmtD(B.meeting.held_on) : null].filter(Boolean).join(' · '))),
       h('a', {class:'btn ghost', href:'#programme'}, icon('chart'), t('programmeT')));
     fill(kpis, kpi(t('cCame'), td.present == null ? '—' : cNum(td.present) + ' / ' + cNum(td.total)), kpi(t('cSaved'), cMoney(td.saved, c), 'good'),
       kpi(t('cFund'), cMoney(B.totals.fund, c)), kpi(t('cLent'), cMoney(B.totals.lent_out, c), 'warn'),
@@ -4923,7 +5225,7 @@ function Programme(){
     const c = p.countries.length === 1 ? p.countries[0] : (S.country || 'BD');
     if (!p.groups.length){
       fill(root, h('h1', {class:'ch1'}, t('programmeT')), h('p', {class:'sub'}, t('noGroupsProg')),
-        h('button', {class:'btn', type:'button', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/groups/sample', {country: S.lang === 'sw' || S.country === 'KE' ? 'KE' : 'BD'}); }catch(err){} draw(); }}, t('cSample')), joinBox());
+        h('button', {class:'btn', type:'button', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/groups/sample', {country: khataCC()}); }catch(err){} draw(); }}, t('cSample')), joinBox());
       return;
     }
     const k = p.kpis;
@@ -4935,7 +5237,7 @@ function Programme(){
     const pname = (pl) => ({land_office:{bn:'ভূমি অফিস', en:'Land office', sw:'Ofisi ya ardhi', es:'Oficina de tierras'}, union_parishad:{bn:'ইউনিয়ন পরিষদ', en:'Union / local office', sw:'Ofisi ya chifu', es:'Presidencia municipal'}, police:{bn:'থানা', en:'Police', sw:'Polisi', es:'Policía'}, clinic:{bn:'হাসপাতাল', en:'Hospital', sw:'Hospitali', es:'Centro de salud'}, bank:{bn:'ব্যাংক', en:'Bank', sw:'Benki', es:'Banco'}}[pl] || {})[S.lang] || pl;
     fill(root,
       h('div', {class:'phead'}, h('h1', {class:'ch1'}, t('programmeT')), p.groups.some((g) => g.sample) ? h('span', {class:'tag'}, t('sampleTag')) : null),
-      h('section', {class:'ckpis six'}, kpi(t('kGroups'), cNum(k.groups)), kpi(t('kMembers'), cNum(k.members)), kpi(t('kSavedMonth'), cMoney(k.saved_month, c)),
+      h('section', {class:'ckpis six'}, kpi(t('kGroups'), cNum(k.groups)), kpi(t('kMembers'), cNum(k.members)), kpi(t('kSavedMonth'), Object.entries(k.saved_by_country || {}).map(([cc, n]) => cMoney(n, cc)).join(' + ') || cMoney(0, c)),
         kpi(t('kOnTime'), k.on_time == null ? '—' : cNum(k.on_time) + '%'), kpi(t('kReady'), cNum(k.credit_ready)), kpi(t('kOpen'), cNum(k.open_cases))),
       h('section', {class:'card'}, h('h2', null, t('groupsH')),
         h('div', {class:'tscroll'}, h('table', {class:'ptable'},
@@ -5015,20 +5317,20 @@ const BT = {
     cmdH:'Kituo cha Amri', cmdSub:'HerEvo kwa mtazamo mmoja: mfumo, AI, maarifa na matokeo. Namba tu, hakuna data binafsi.', cHealth:'Hali ya mfumo', allOk:'Mifumo yote inafanya kazi', testMode:'Hali ya majaribio: data ya mfano tu', cAI:'Shughuli za AI', readyL:'tayari', restingL:'inapumzika', answers30:'Majibu (siku 30)', fallback30:'Majibu yaliyohifadhiwa', medianL:'Muda wa kawaida wa jibu', p90L:'Majibu 9 kati ya 10 ndani ya', cPacks:'Vifurushi vya maarifa', entriesL:'taarifa zilizohakikiwa', needsReview:'Inasubiri wakili', reviewedL:'Imehakikiwa', cImpact:'Matokeo (siku 30)', womenL:'Wanawake', helpersL:'Kesi za wasaidizi', salesL:'Mauzo yaliyoandikwa', warnL:'Tahadhari', cCircle:'Vikundi na malengo', goalsL:'Malengo', goalsDoneL:'Malengo yaliyofikiwa', accountsL:'Akaunti', groupsL:'Vikundi', meetingsL:'Mikutano (siku 30)', cPrivacy:'Faragha', pr1:'Namba za simu zinahifadhiwa zikiwa zimesimbwa tu', pr2:'PIN zimefichwa (PBKDF2-SHA256)', pr3:'Ramani inataja eneo baada ya ripoti 3 tu', pr4:'AI ya bure kwa data ya mfano tu', liveC:'Vifurushi vya nchi (rasimu)', secs:'s',
   },
   es: {
-    welcomeBack:'BIENVENIDA DE NUEVO', helloName:'¡Hola, {n}!', hello:'¡Hola!', achieve:'¿Qué te gustaría lograr hoy?',
-    talkBig:'Habla con HerEvo', talkSub:'Di tu meta o tu problema. HerEvo te arma un plan.', ownLang:'Puedes hablar en tu idioma.', typeGoal:'o escríbelo', goalPh:'p. ej. Tengo 5,000 pesos y quiero empezar un negocio desde casa', makingPlan:'Armando tu plan…', listeningGoal:'Escuchando… toca otra vez al terminar',
-    yourJourney:'Tu camino', tFin:'Mis finanzas', tFinD:'Ingresos, gastos y ahorro', tBiz:'Mi negocio', tBizD:'Empezar, manejar y crecer', tLearn:'Aprende y crece', tLearnD:'Habilidades y educación', tRights:'Mis derechos', tRightsD:'Información legal y apoyo', tFarm:'Mi campo', tFarmD:'Cultivos, animales, mercados', tOpp:'Buscar oportunidades', tOppD:'Servicios, capacitación, apoyo', tGroup:'Mi grupo', tGroupD:'Reunión del grupo de ahorro',
-    currentGoal:'Tu meta actual', nextStep:'Siguiente paso', openStep:'Abrir', noGoal:'Todavía no hay meta. Toca el micrófono y di lo que quieres lograr.',
-    suggH:'Sugerido para ti', whyL:'Por qué', sug1:'Dile a HerEvo una meta', sug1d:'La meta se vuelve un plan paso a paso que puedes ir marcando.', sug2:'Únete o crea un grupo de ahorro', sug2d:'Las mujeres que ahorran juntas piden prestado de forma justa y crean historial de crédito.', sug3:'Anota las ventas de hoy', sug3d:'Tu registro de ingresos te ayuda a conseguir un préstamo después.', sug4:'Aprende: {x}', sug4d:'Es el siguiente paso de tu plan.',
-    nHome:'Inicio', nGoals:'Mis metas', nAsk:'Pregunta', nSafety:'Seguridad', nProfile:'Perfil',
+    welcomeBack:'BIENVENIDA DE NUEVO', helloName:'¡Hola, {n}!', hello:'¡Hola!', achieve:'¿Qué le gustaría lograr hoy?',
+    talkBig:'Hable con HerEvo', talkSub:'Diga su meta o su problema. HerEvo le arma un plan.', ownLang:'Puede hablar en su idioma.', typeGoal:'o escríbelo', goalPh:'p. ej. Tengo 5,000 pesos y quiero empezar un negocio desde casa', makingPlan:'Armando su plan…', listeningGoal:'Escuchando… toque otra vez al terminar',
+    yourJourney:'Su camino', tFin:'Mis finanzas', tFinD:'Ingresos, gastos y ahorro', tBiz:'Mi negocio', tBizD:'Empezar, manejar y crecer', tLearn:'Aprenda y crezca', tLearnD:'Habilidades y educación', tRights:'Mis derechos', tRightsD:'Información legal y apoyo', tFarm:'Mi campo', tFarmD:'Cultivos, animales, mercados', tOpp:'Buscar oportunidades', tOppD:'Servicios, capacitación, apoyo', tGroup:'Mi grupo', tGroupD:'Reunión del grupo de ahorro',
+    currentGoal:'Su meta actual', nextStep:'Siguiente paso', openStep:'Abrir', noGoal:'Todavía no hay meta. Toque el micrófono y diga lo que quiere lograr.',
+    suggH:'Sugerido para usted', whyL:'Por qué', sug1:'Dígale a HerEvo una meta', sug1d:'La meta se vuelve un plan paso a paso que puede ir marcando.', sug2:'Únase o cree un grupo de ahorro', sug2d:'Las mujeres que ahorran juntas piden prestado de forma justa y crean historial de crédito.', sug3:'Anote las ventas de hoy', sug3d:'Su registro de ingresos le ayuda a conseguir un préstamo después.', sug4:'Aprenda: {x}', sug4d:'Es el siguiente paso de su plan.',
+    nHome:'Inicio', nGoals:'Mis metas', nAsk:'Pregunte', nSafety:'Seguridad', nProfile:'Perfil',
     sg_discover:'Descubrir', sg_plan:'Planear', sg_learn:'Aprender', sg_act:'Actuar', sg_earn:'Ganar', sg_grow:'Crecer',
-    tl_business:'Calcula costos y ganancia con tus propios precios', tl_money:'Anota cada venta y gasto', tl_learn:'Lección corta', tl_group:'Ahorra cada semana en un grupo', tl_share:'Ve tu parte de la tierra', tl_lens:'Que te lean tus papeles', tl_rehearse:'Ensaya la conversación difícil', tl_counter:'Recibe ayuda en la oficina', tl_witness:'Lleva un diario privado', tl_opportunities:'Ve servicios verificados cerca de ti', tl_chat:'Cuéntale a HerEvo tus habilidades, tiempo y dinero', tl_call:'Llama para pedir ayuda ya',
-    goalsH:'Mis metas', newGoal:'Nueva meta', doneL:'hecho', askNext:'HerEvo pregunta', dropGoal:'Quitar', goalDone:'¡Meta lograda!', heardYou:'Dijiste',
-    bizH:'Mi negocio', bizSub:'Tus propios números. HerEvo nunca adivina precios: la calculadora hace las cuentas.', bizIdea:'¿Qué vas a vender?', bizIdeaPh:'p. ej. huevos', bizStart:'Lo que hay que comprar para empezar', bizItem:'Cosa', bizCost:'Costo', bizAdd:'Agregar', bizUnit:'Pagas por uno', bizPrice:'Vendes uno en', bizWeek:'Vendes tantos por semana', bizOther:'Otros gastos por semana (transporte, renta)', bizRes:'Tus números', rStart:'Dinero para empezar', rUnit:'Ganancia por cada uno', rMargin:'Margen', rWeek:'Ganancia por semana', rBack:'Semanas para recuperar lo invertido', rNever:'Pierdes dinero en cada uno: sube el precio o baja el costo.', rNoSales:'Agrega cuántos vendes por semana.', bizSaved:'Guardado en este teléfono', weeksW:'semanas', readNumbers:'Léeme mis números',
-    learnH:'Aprende y crece', learnSub:'Lecciones cortas, leídas en voz alta. Toca una.', lessonDone:'Aprendida', checkH:'Pregunta rápida', rightA:'¡Correcto!', wrongA:'No exactamente. Escucha otra vez.', backLessons:'Todas las lecciones',
-    oppH:'Buscar oportunidades', oppSub:'Servicios verificados que ayudan a las mujeres en tu país. Empleos, compradores y capacitaciones aparecerán aquí cuando se unan organizaciones aliadas; HerEvo nunca los inventa.', freeL:'Gratis', kd_emergency:'Emergencia', kd_helpline:'Línea de ayuda', kd_legal_aid:'Asesoría legal', kd_other:'Servicio', callL:'Llamar', oppGroup:'Grupos de ahorro', oppGroupD:'Crea un grupo o mira cómo funciona una reunión.',
-    rightsH:'Mis derechos', rightsSub:'Conoce tus derechos y hazlos valer, paso a paso.',
-    safetyH:'Seguridad', safetySub:'Si estás en peligro ahora, llama primero.', safeDiary:'Diario privado', safeOffice:'Ayuda en una oficina', safeHelper:'Hablar con una acompañante capacitada',
+    tl_business:'Calcule costos y ganancia con sus propios precios', tl_money:'Anote cada venta y gasto', tl_learn:'Lección corta', tl_group:'Ahorre cada semana en un grupo', tl_share:'Vea su parte de la tierra', tl_lens:'Que le lean sus papeles', tl_rehearse:'Ensaye la conversación difícil', tl_counter:'Recibe ayuda en la oficina', tl_witness:'Lleve un diario privado', tl_opportunities:'Vea servicios verificados cerca de usted', tl_chat:'Cuéntele a HerEvo sus habilidades, tiempo y dinero', tl_call:'Llame para pedir ayuda ya',
+    goalsH:'Mis metas', newGoal:'Nueva meta', doneL:'hecho', askNext:'HerEvo pregunta', dropGoal:'Quitar', goalDone:'¡Meta lograda!', heardYou:'Usted dijo',
+    bizH:'Mi negocio', bizSub:'Sus propios números. HerEvo nunca adivina precios: la calculadora hace las cuentas.', bizIdea:'¿Qué va a vender?', bizIdeaPh:'p. ej. huevos', bizStart:'Lo que hay que comprar para empezar', bizItem:'Cosa', bizCost:'Costo', bizAdd:'Agregar', bizUnit:'Paga por uno', bizPrice:'Vende uno en', bizWeek:'Vende tantos por semana', bizOther:'Otros gastos por semana (transporte, renta)', bizRes:'Sus números', rStart:'Dinero para empezar', rUnit:'Ganancia por cada uno', rMargin:'Margen', rWeek:'Ganancia por semana', rBack:'Semanas para recuperar lo invertido', rNever:'Pierde dinero en cada uno: suba el precio o baje el costo.', rNoSales:'Agregue cuántos vende por semana.', bizSaved:'Guardado en este teléfono', weeksW:'semanas', readNumbers:'Léeme mis números',
+    learnH:'Aprenda y crezca', learnSub:'Lecciones cortas, leídas en voz alta. Toque una.', lessonDone:'Aprendida', checkH:'Pregunta rápida', rightA:'¡Correcto!', wrongA:'No exactamente. Escuche otra vez.', backLessons:'Todas las lecciones',
+    oppH:'Buscar oportunidades', oppSub:'Servicios verificados que ayudan a las mujeres en su país. Empleos, compradores y capacitaciones aparecerán aquí cuando se unan organizaciones aliadas; HerEvo nunca los inventa.', freeL:'Gratis', kd_emergency:'Emergencia', kd_helpline:'Línea de ayuda', kd_legal_aid:'Asesoría legal', kd_other:'Servicio', callL:'Llamar', oppGroup:'Grupos de ahorro', oppGroupD:'Cree un grupo o vea cómo funciona una reunión.',
+    rightsH:'Mis derechos', rightsSub:'Conozca sus derechos y hágalos valer, paso a paso.',
+    safetyH:'Seguridad', safetySub:'Si está en peligro ahora, llame primero.', safeDiary:'Diario privado', safeOffice:'Ayuda en una oficina', safeHelper:'Hablar con una acompañante capacitada',
     profileH:'Perfil', langL:'Idioma', voiceL:'Leer respuestas en voz alta', accountL:'Cuenta', forTeams:'Para equipos y aliados',
     portalH:'Portal de Expertas y Aliados', portalSub:'Casos planteados en reuniones de grupo, para abogadas, asesoría legal y acompañantes.', pOpen:'Casos abiertos', pUnassigned:'Sin asignar', pDue:'Con cita esta semana', pResp:'Primera respuesta (mediana)', pResolved:'Resueltos este mes', hoursL:'horas', allL:'Todos', assignedTo:'A cargo', nextDate:'Próxima cita', addNote:'Agregar nota', saveL:'Guardar', assignPh:'p. ej. Abogada de asesoría legal', notePh:'Qué pasó, qué sigue', openedL:'Abierto', noPortal:'Todavía no hay casos. Aparecen aquí cuando se plantea un problema en una reunión.',
     cmdH:'Centro de Mando', cmdSub:'HerEvo de un vistazo: sistema, IA, conocimiento e impacto. Solo números, sin datos personales.', cHealth:'Estado del sistema', allOk:'Todo funciona', testMode:'Modo de prueba: solo datos inventados', cAI:'Operaciones de IA', readyL:'lista', restingL:'en pausa', answers30:'Respuestas (30 días)', fallback30:'Respuestas guardadas usadas', medianL:'Tiempo típico de respuesta', p90L:'9 de 10 respondidas en', cPacks:'Paquetes de conocimiento', entriesL:'datos verificados', needsReview:'Falta revisión legal', reviewedL:'Revisado', cImpact:'Impacto (30 días)', womenL:'Mujeres', helpersL:'Casos con acompañante', salesL:'Ventas anotadas', warnL:'Alertas', cCircle:'Grupos y metas', goalsL:'Metas', goalsDoneL:'Metas logradas', accountsL:'Cuentas', groupsL:'Grupos', meetingsL:'Reuniones (30 días)', cPrivacy:'Privacidad', pr1:'Los teléfonos se guardan solo cifrados', pr2:'PIN cifrados (PBKDF2-SHA256)', pr3:'El mapa nombra una zona solo tras 3 reportes', pr4:'IA gratuita solo con datos inventados', liveC:'Paquetes de país (borrador)', secs:' s',
@@ -5479,7 +5781,7 @@ const KT = {
     sh_paper:'Piga picha ya karatasi', sh_office:'Anza kusikiliza ofisini', sh_meet:'Fungua kikundi changu', sh_talk:'Anza mazoezi', myCases:'Kesi zangu', askL:'Uliza', pickMoment:'Nini kinatokea sasa?',
   },
   es: {
-    lensDanger:'Regala tu tierra', lensDate:'Fecha guardada',
+    lensDanger:'Regala su tierra', lensDate:'Fecha guardada',
     consoleT:'Consola HerEvo', crumbs:'herevo / console', hTag:'International AI Builders Congress 2026 · Bangladés · Kenia · México',
     hTitle:'IA a su lado en los cuatro momentos en que se deciden sus derechos',
     hSub:'Para mujeres que no saben leer: HerEvo le lee el papel que le piden firmar, le susurra la tarifa oficial en la ventanilla, ensaya con ella la conversación difícil con la familia y lleva las cuentas de su grupo de ahorro. Con la voz, en bengalí, suajili, español o inglés.',
@@ -5488,7 +5790,7 @@ const KT = {
     kt1:'MUJERES', k1:'Mujeres ayudadas', k1s:'últimos 30 días', kt2:'RESPUESTAS', k2:'Respuestas de IA', k2s:'típica {s} s', kt3:'SEGURIDAD', k3:'Pasadas a una persona', k3s:'acompañantes capacitadas', kt4:'MAPA DE ALERTAS', k4:'Mordidas reportadas', k4s:'anónimas · 30 días',
     s1:'Lector multimodal Gemini', s1d:'Voz, papeles y reuniones en un paso', s2:'Voz de entrada y salida', s2d:'De voz a texto y de vuelta · 4 idiomas', s3:'Paquetes legales verificados', s3d:'Leyes y tarifas solo de fuentes', s4:'Privacidad desde el diseño', s4d:'Sin teléfonos · PIN cifrados · solo conteos',
     stActive:'Activo', stReady:'Listo', stReview:'Falta revisión legal', stOn:'Encendido',
-    m_lens:'Lector de Papeles', m_lensD:'Apunta la cámara a una escritura o aviso. HerEvo marca el peligro y se lo lee antes de que firme.', m_lensP:'cámara → visión Gemini → revisión legal → voz',
+    m_lens:'Lector de Papeles', m_lensD:'Apunte la cámara a una escritura o aviso. HerEvo marca el peligro y se lo lee antes de que firme.', m_lensP:'cámara → visión Gemini → revisión legal → voz',
     m_office:'Susurro en la oficina', m_officeD:'En la oficina, HerEvo escucha y le susurra la tarifa oficial en cuanto le piden dinero de más.', m_officeP:'micrófono → voz → revisión de tarifa → susurro',
     m_talk:'Ensayo', m_talkD:'HerEvo hace del cuñado. Ella ensaya cómo reclamar su parte hasta decirlo con claridad.', m_talkP:'su voz → IA que actúa → consejo → puntaje',
     m_meet:'Reunión del grupo', m_meetD:'El teléfono en medio del grupo de ahorro lleva las cuentas, abre casos y lee el resumen en voz alta.', m_meetP:'audio de la reunión → eventos → revisión por código → cuentas',
@@ -5499,8 +5801,8 @@ const KT = {
     footBuilt:'HerEvo · equipo Headless Chickens · International AI Builders Congress 2026',
     gMoments:'Momentos', gHer:'Para ella', gPartners:'Aliados y sistema', nConsole:'Consola', nCases:'Sus casos', nAskH:'Preguntar a HerEvo', nDiary:'Diario privado', nShare:'Parte de la tierra', nWorld:'En el mundo', nBiz:'Modelo de negocio', tagline:'Déjala florecer',
     mPaper:'PAPEL', mOffice:'OFICINA', mMeet:'REUNIÓN', mTalk:'ENSAYO',
-    lc_paper:'Apunta a cualquier papel. HerEvo te lo lee y te avisa antes de firmar.', lc_office:'En la ventanilla, toca y HerEvo escucha. Si piden dinero de más, te susurra la tarifa oficial.', lc_meet:'Pon el teléfono en medio de tu grupo. HerEvo lleva las cuentas.', lc_talk:'Ensaya primero la conversación difícil. HerEvo hace de la otra persona.',
-    ls_paper:'“Si firmas esto, la tierra se va para siempre. No firmes.”', ls_office:'“Pide la lista de tarifas oficiales y un recibo. No pagues de más.”', ls_meet:'“Lucía ahorró 50 · Rosa abonó 200 · el fondo quedó anotado.”', ls_talk:'“La ley me da una parte. No la voy a firmar.”',
+    lc_paper:'Apunte a cualquier papel. HerEvo se lo lee y le avisa antes de firmar.', lc_office:'En la ventanilla, toque y HerEvo escucha. Si piden dinero de más, le dice al oído la verdad.', lc_meet:'Ponga el teléfono en medio de su grupo. HerEvo lleva las cuentas.', lc_talk:'Ensaye primero la conversación difícil. HerEvo hace de la otra persona.',
+    ls_paper:'“Si firma esto, la tierra se va para siempre. No firme.”', ls_office:'“Pida la lista de tarifas oficiales y un recibo. No pague de más.”', ls_meet:'“Lucía ahorró 50 · Rosa abonó 200 · el fondo quedó anotado.”', ls_talk:'“La ley me da una parte. No la voy a firmar.”',
     sh_paper:'Tomar foto del papel', sh_office:'Empezar a escuchar', sh_meet:'Abrir mi grupo', sh_talk:'Empezar el ensayo', myCases:'Mis casos', askL:'Preguntar', pickMoment:'¿Qué está pasando ahora?',
   },
 };
@@ -5591,7 +5893,7 @@ const KS = {
     u3:'Kwa wanawake wasioweza kusoma', u3d:'Kila kitu kwa sauti na picha, kwa Kibangla, Kiswahili, Kihispania au Kiingereza.',
     tryLive:'Jaribu sasa', exBD:'MFANO · BANGLADESH', exHere:'MFANO', liveL:'onyesho hai',
     pFlag:'Inatoa ardhi yako milele', pDate:'Tarehe ya sahihi imehifadhiwa · 15 Des', readAloud:'inasomwa kwa lugha yake', pCheck:'Imelinganishwa na kifurushi cha sheria cha Bangladesh',
-    clerk:'Karani', clerkSays:'“Namjari? Lipa Tk 5,000 na itaisha haraka.”', alarm:'Pesa ya ziada imeombwa: Tk 5,000', whisperL:'HerEvo inamnong’oneza', whisper:'“Ada rasmi ni Tk 1,170, hulipwa mtandaoni. Omba risiti. Usilipe ziada.”',
+    clerk:'Karani', clerkSays:'“Namjari? Lipa Tk 5,000 na itaisha haraka.”', alarm:'Pesa ya ziada imeombwa: Tk 5,000', whisperL:'HerEvo inamnong’oneza', whisper:'“Omba ada rasmi kwa maandishi, na risiti. Usilipe zaidi ya hapo.”',
     fee1:'Ada ya mahakama', fee2:'Ada ya notisi', fee3:'Kurekebisha rekodi', fee4:'Nakala ya khatian', feeT:'Jumla rasmi', feeSrc:'Chanzo: kiwango cha Wizara ya Ardhi (2022) · kifurushi cha Bangladesh',
     otherL:'HerEvo kama shemeji yake', otherSays:'“Wanawake wa familia hii hawachukui ardhi. Tia sahihi tu.”', herL:'Yeye', coachL:'Mkufunzi · baada ya majaribio 3',
     sc1:'Alisema wazi', sc2:'Alitaja sheria', sc3:'Alibaki mtulivu', ready:'Yuko tayari kwa mazungumzo halisi',
@@ -5628,8 +5930,8 @@ const KS = {
     u2:'La IA lee, las reglas deciden', u2d:'Dinero, préstamos, tarifas y leyes salen de reglas y fuentes verificadas, nunca de lo que adivina la IA.',
     u3:'Hecho para mujeres que no saben leer', u3d:'Todo funciona con voz e imágenes, en bengalí, suajili, español o inglés.',
     tryLive:'Probar en vivo', exBD:'EJEMPLO · BANGLADÉS', exHere:'EJEMPLO', liveL:'demo en vivo',
-    pFlag:'Regala tu tierra para siempre', pDate:'Fecha de firma guardada · 15 dic', readAloud:'leído en voz alta en su idioma', pCheck:'Comparado con el paquete legal de Bangladés',
-    clerk:'Empleado', clerkSays:'“¿Namjari? Dame Tk 5,000 y sale rápido.”', alarm:'Piden dinero de más: Tk 5,000', whisperL:'HerEvo le susurra', whisper:'“La tarifa oficial es Tk 1,170, se paga en línea. Pide recibo. No pagues de más.”',
+    pFlag:'Regala su tierra para siempre', pDate:'Fecha de firma guardada · 15 dic', readAloud:'leído en voz alta en su idioma', pCheck:'Comparado con el paquete legal de Bangladés',
+    clerk:'Empleado', clerkSays:'“¿Namjari? Dame Tk 5,000 y sale rápido.”', alarm:'Piden dinero de más: Tk 5,000', whisperL:'HerEvo le susurra', whisper:'“Pida la tarifa oficial por escrito y un recibo. No pague de más.”',
     fee1:'Tasa judicial', fee2:'Aviso', fee3:'Corrección del registro', fee4:'Copia del khatian', feeT:'Total oficial', feeSrc:'Fuente: tarifa del Ministerio de Tierras (2022) · paquete de Bangladés',
     otherL:'HerEvo como su cuñado', otherSays:'“Las mujeres de esta familia no heredan tierra. Firma y ya.”', herL:'Ella', coachL:'Entrenadora · tras 3 intentos',
     sc1:'Lo dijo claro', sc2:'Usó la ley', sc3:'Mantuvo la calma', ready:'Lista para la conversación real',
@@ -5640,8 +5942,8 @@ const KS = {
     exTitle:'Obtener mi parte de la tierra', exSub:'10 decimales de los 80 que dejó su esposo', stepsDone:'{d} de {n} hechos',
     e1:'Parte calculada · 1/8', e1d:'Esposa con hijos, ley musulmana', e2:'Escritura de donación leída · no firmó', e2d:'El Lector de Papeles le avisó a tiempo', e3:'Ensayó con el cuñado', e3d:'Dijo la ley y la cifra con claridad',
     e4:'Oficina de tierras · mar 15 dic, 10:30', e4d:'Tarifa oficial Tk 1,170 · HerEvo susurra si piden más', e4b:'Iniciar modo oficina', e5:'Tierra registrada a su nombre', e5d:'Después de la audiencia',
-    startCase:'Empezar mi caso con la voz', openCase:'Abrir mis casos', exampleNote:'Esto es un ejemplo. Di tu meta y HerEvo arma tus pasos.', nextStep:'Abrir este paso',
-    grpK:'SU GRUPO DE AHORRO', grpNone:'Aún no hay grupo', grpNoneD:'Crea uno o mira tres grupos de ejemplo con meses de reuniones.', grpSample:'Ver grupos de ejemplo', grpWeeks:'{w} semanas de ahorro registradas', grpOpen:'Abrir el grupo ›',
+    startCase:'Empezar mi caso con la voz', openCase:'Abrir mis casos', exampleNote:'Esto es un ejemplo. Diga su meta y HerEvo arma sus pasos.', nextStep:'Abrir este paso',
+    grpK:'SU GRUPO DE AHORRO', grpNone:'Aún no hay grupo', grpNoneD:'Cree uno o vea tres grupos de ejemplo con meses de reuniones.', grpSample:'Ver grupos de ejemplo', grpWeeks:'{w} semanas de ahorro registradas', grpOpen:'Abrir el grupo ›',
     chK:'CON ELLA', chT:'Una acompañante capacitada', chD:'Una mujer de su zona va con ella a la oficina. HerEvo pasa a una persona cuando hace falta.', chOpen:'Modo acompañante ›',
     newK:'HECHO Y FUNCIONANDO', newH:'Todo lo que hace HerEvo', newSub:'Los cuatro momentos y las nuevas herramientas de nuestro plan. Cada tarjeta abre una página que funciona.', nw:'NUEVO', openL:'Abrir ›',
     f_goals:'Navegador de vida', f_goalsD:'Ella dice una meta. HerEvo la convierte en 4–6 pasos, el peligro primero.',
@@ -5654,7 +5956,7 @@ const KS = {
     f_opp:'Oportunidades', f_oppD:'Capacitación y apoyo según su meta, solo de fuentes verificadas.',
     f_biz:'Mi negocio', f_bizD:'Ventas y gastos dichos en voz alta, guardados como números simples.',
     f_share:'Parte de la tierra', f_shareD:'Su parte legal de la tierra heredada, paso a paso.',
-    f_diary:'Diario privado', f_diaryD:'Graba lo que pasó, con PIN. Puede volverse una declaración.',
+    f_diary:'Diario privado', f_diaryD:'Grabe lo que pasó, con PIN. Puede volverse una declaración.',
     f_model:'Modelo de negocio', f_modelD:'Gratis para ella. ONG, programas y prestamistas pagan las herramientas.',
     f_world:'En el mundo', f_worldD:'Paquetes legales por país: Bangladés, Kenia y México hoy, listos para más.',
     liveK:'SISTEMA EN VIVO', liveH:'Números reales del sistema en marcha', liveSub:'Últimos 30 días. Contados sin nombres, palabras ni teléfonos.',
@@ -5753,7 +6055,7 @@ function caseTracker(goal){
 }
 function groupCard(box){
   const none = () => fill(box, h('div', {class:'kmini grp'}, h('small', null, t('grpK')), h('b', null, t('grpNone')), h('span', null, t('grpNoneD')),
-    h('button', {class:'kbtn sm', type:'button', style:'justify-self:start;margin-top:6px', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/groups/sample', {session_id: S.sid, country: S.country === 'KE' ? 'KE' : 'BD'}); }catch(err){} route(); }}, t('grpSample'))));
+    h('button', {class:'kbtn sm', type:'button', style:'justify-self:start;margin-top:6px', onclick: async (e) => { e.currentTarget.disabled = true; try{ await cApi('POST', '/v1/groups/sample', {session_id: S.sid, country: khataCC()}); }catch(err){} route(); }}, t('grpSample'))));
   cApi('GET', '/v1/groups').then(async (r) => {
     if (!r.groups.length) return none();
     const g = r.groups[0]; const b = await cApi('GET', '/v1/groups/' + g.id);
@@ -5867,13 +6169,13 @@ const RT = {
        helperHere:'এই চ্যাটে একজন প্রশিক্ষিত সহায়তাকর্মী (মানুষ) আছেন। তাঁকে উত্তর দিতে তাঁর বার্তায় ↩ চাপ দিন। অন্য প্রশ্নের উত্তর দেবে HerEvo AI।'},
   sw: {replyL:'Jibu', replyingTo:'Unajibu', aiLabel:'HerEvo · AI', sentHelper:'Imetumwa kwa msaidizi wako', tapStep:'Gusa kuchagua hatua hii',
        helperHere:'Msaidizi aliyefunzwa (mtu) yuko kwenye mazungumzo haya. Kumjibu, gusa ↩ Jibu kwenye ujumbe wake. Maswali mengine yanajibiwa na HerEvo AI.'},
-  es: {replyL:'Responder', replyingTo:'Respondiendo a', aiLabel:'HerEvo · IA', sentHelper:'Enviado a tu acompañante', tapStep:'Toca para elegir este paso',
-       helperHere:'Una persona capacitada está en este chat. Para responderle, toca ↩ Responder en su mensaje. Las demás preguntas las responde HerEvo IA.'},
+  es: {replyL:'Responder', replyingTo:'Respondiendo a', aiLabel:'HerEvo · IA', sentHelper:'Enviado a su acompañante', tapStep:'Toque para elegir este paso',
+       helperHere:'Una persona capacitada está en este chat. Para responderle, toque ↩ Responder en su mensaje. Las demás preguntas las responde HerEvo IA.'},
 };
 for (const k of Object.keys(RT)) Object.assign(T[k], RT[k]);
 Object.assign(ICONS, {reply:'<path d="M10 7 5 12l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 12H14a5 5 0 0 1 5 5v1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'});
 Object.assign(T.en, {resend:'Not sent. Tap to try again'}); Object.assign(T.bn, {resend:'যায়নি। আবার পাঠাতে চাপ দিন'});
-Object.assign(T.sw, {resend:'Haikutumwa. Gusa kujaribu tena'}); Object.assign(T.es, {resend:'No se envió. Toca para reintentar'});
+Object.assign(T.sw, {resend:'Haikutumwa. Gusa kujaribu tena'}); Object.assign(T.es, {resend:'No se envió. Toque para reintentar'});
 // ---------------------------------------------------------------- the khata: one button every tool can offer
 const KB = {
   en: {kSave:'Keep in my khata', kSaved:'Sealed in your khata', kSaving:'Sealing…', kDiarySave:'Add to my khata (so a helper or lawyer can check it)'},
@@ -5945,19 +6247,19 @@ const HT = {
     typeIt:'Andika', typeItP:'andika swali lako kwa lugha yoyote', phType:'Andika swali lako hapa…', healthP:'akili · ujauzito · hedhi', healthK:'AFYA YAKE',
   },
   es: {
-    hH:'Su salud', hSub:'Hablar de cómo te sientes, embarazo y maternidad, y la regla. Información verificada, leída en voz alta. HerEvo no hace diagnósticos.',
-    t_mind:'Mente: habla de cómo te sientes', t_mindD:'HerEvo escucha y responde con calma. Si estás en peligro, una persona capacitada toma el caso.',
+    hH:'Su salud', hSub:'Hablar de cómo se siente, embarazo y maternidad, y la regla. Información verificada, leída en voz alta. HerEvo no hace diagnósticos.',
+    t_mind:'Mente: hable de cómo se siente', t_mindD:'HerEvo escucha y responde con calma. Si está en peligro, una persona capacitada toma el caso.',
     t_mat:'Embarazo y maternidad', t_matD:'Señales de alarma, control prenatal, después del parto y licencia de maternidad pagada.',
     t_per:'La regla', t_perD:'Qué es normal, higiene y cuándo ir al centro de salud.',
     nMind:'Mente', nMat:'Embarazo y maternidad', nPer:'La regla', gHealth:'Su salud',
-    helpH:'Alguien con quien hablar', freeL:'gratis', askHealth:'Escribe o di una pregunta de salud…', askBtn:'Preguntar',
+    helpH:'Alguien con quien hablar', freeL:'gratis', askHealth:'Escriba o diga una pregunta de salud…', askBtn:'Preguntar',
     draftNote:'Comparado con fuentes de la OMS y del gobierno. Falta revisión médica.', openL2:'Abrir ›', goodKnow:'Bueno saber',
-    mindH:'Habla de cómo te sientes', mindIntro:'Di o escribe lo que traes en la mente. HerEvo escucha. No es médico, y esta plática no se guarda en el teléfono.',
-    mindHello:'Aquí estoy y te escucho. ¿Cómo te sientes hoy?',
+    mindH:'Hable de cómo se siente', mindIntro:'Diga o escriba lo que trae en la mente. HerEvo escucha. No es médico, y esta plática no se guarda en el teléfono.',
+    mindHello:'Aquí estoy y la escucho. ¿Cómo se siente hoy?',
     st1:'Me siento sola', st2:'No puedo dormir', st3:'Me preocupo todo el tiempo', st4:'Desde que nació el bebé me siento triste',
-    feelL:'Parece que sientes', stepL:'Un paso pequeño', personL:'Una persona puede ayudar', personD:'Hablar con alguien capacitado ayuda mucho. Puedes llamar:',
-    alertedL:'Ya avisamos a una persona capacitada; te responderá aquí.', sosBtn:'Pedir ayuda ya', aboutThis:'Preguntar sobre esto',
-    typeIt:'Escribir', typeItP:'escribe tu pregunta en cualquier idioma', phType:'Escribe tu pregunta aquí…', healthP:'mente · embarazo · regla', healthK:'SU SALUD',
+    feelL:'Parece que siente', stepL:'Un paso pequeño', personL:'Una persona puede ayudar', personD:'Hablar con alguien capacitado ayuda mucho. Puede llamar:',
+    alertedL:'Ya avisamos a una persona capacitada; le responderá aquí.', sosBtn:'Pedir ayuda ya', aboutThis:'Preguntar sobre esto',
+    typeIt:'Escribir', typeItP:'escriba su pregunta en cualquier idioma', phType:'Escriba su pregunta aquí…', healthP:'mente · embarazo · regla', healthK:'SU SALUD',
   },
 };
 for (const k of Object.keys(HT)) Object.assign(T[k], HT[k]);
@@ -6157,16 +6459,16 @@ const KT2 = {
     momentsFeed:'Nyakati nne zinazojaza khata yake',
   },
   es: {
-    kH:'Mi khata', kSub:'El registro de lo que te pasa, sellado para que nadie lo cambie. Tú decides quién lo ve.',
-    kSealOk:'{n} registros · sello intacto', kSealBad:'Sello roto en el registro {n}: alguien lo cambió', kEmpty:'Tu khata está vacía.',
-    kEmptyD:'Di lo que pasó: un ahorro, un pago, una promesa, una amenaza, un papel. HerEvo lo anota y lo sella.',
+    kH:'Mi khata', kSub:'El registro de lo que le pasa, sellado para que nadie lo cambie. Usted decide quién lo ve.',
+    kSealOk:'{n} registros · sello intacto', kSealBad:'Sello roto en el registro {n}: alguien lo cambió', kEmpty:'Su khata está vacía.',
+    kEmptyD:'Diga lo que pasó: un ahorro, un pago, una promesa, una amenaza, un papel. HerEvo lo anota y lo sella.',
     kSample:'Ver una khata de ejemplo', kSay:'¿Qué pasó? Dilo', kSayD:'o escríbelo, o toma foto de un papel',
-    kCheck:'¿Está bien?', kCheckD:'No se escribe nada hasta que digas que sí. Quita la marca de lo que esté mal.', kSeal:'Sí, sellar',
-    kComingH:'Lo que viene', kComingD:'HerEvo te llama antes de cada uno', kCall:'Escuchar la llamada de HerEvo', kCalling:'HerEvo está llamando…',
-    kAnswer:'Contestar', kDecline:'Rechazar', kRecordH:'Mi registro', kWhoH:'Quién puede verlo', kWhoD:'Una institución ve una prueba solo mientras tú lo permitas: totales y fechas, nunca tus palabras.',
+    kCheck:'¿Está bien?', kCheckD:'No se escribe nada hasta que diga que sí. Quite la marca de lo que esté mal.', kSeal:'Sí, sellar',
+    kComingH:'Lo que viene', kComingD:'HerEvo le llama antes de cada uno', kCall:'Escuchar la llamada de HerEvo', kCalling:'HerEvo está llamando…',
+    kAnswer:'Contestar', kDecline:'Rechazar', kRecordH:'Mi registro', kWhoH:'Quién puede verlo', kWhoD:'Una institución ve una prueba solo mientras usted lo permita: totales y fechas, nunca sus palabras.',
     kGive:'Permitir a alguien', kRevoke:'Detener', kPartner:'¿Quién es? (prestamista, ayuda legal, programa)', kPurpose:'¿Para qué?',
     p_credit:'Un préstamo (solo dinero)', p_legal:'Ayuda legal (hechos con fecha)', p_programme:'Un programa (solo conteos)',
-    kCodeH:'Da este código a la institución', kCodeD:'Lo verifican en herevo.onrender.com/#proof. Deja de servir cuando pulses Detener, o en 30 días.',
+    kCodeH:'Da este código a la institución', kCodeD:'Lo verifican en herevo.onrender.com/#proof. Deja de servir cuando pulse Detener, o en 30 días.',
     kWitness:'Una testigo confirma', kWitnessName:'Nombre de la testigo', kWitnessSaid:'Lo que dice (opcional)', kVoid:'Esto está mal',
     kVoided:'anulado', kWitnessed:'testigo', kSaved:'ahorrado', kRepaid:'abonado', kWit:'con testigo', kViews:'verificado {n} veces',
     kStats:'Ahorrado · abonado · con testigo', kHelp:'Cómo funciona el sello', kHelpD:'Cada registro lleva una huella de sí mismo y del anterior. Si alguien cambia o borra uno, todas las huellas siguientes dejan de coincidir, y HerEvo lo muestra.',
@@ -6189,13 +6491,12 @@ const KIND_LOOK = {saving:['coin', '#16A05C'], repayment:['check', '#21894A'], l
   paper:['book', '#2F6BFF'], health:['heart', '#D6336C'], land:['land', '#21894A'], event:['info', '#5B5784'], void:['x', '#8F89A3']};
 const khataCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
 const KHATA_CURRENCY = {BD:'BDT', KE:'KES', MX:'MXN'};
-const fmtD = (d, opt) => { try{ return new Date(d.length <= 10 ? d + 'T12:00:00' : d).toLocaleDateString({bn:'bn-BD', sw:'sw-KE', es:'es-MX'}[S.lang] || 'en-GB', opt || {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return d; } };
+const fmtD = (d, opt) => { try{ return new Date(d.length <= 10 ? d + 'T12:00:00' : d).toLocaleDateString(locale(), opt || {day:'numeric', month:'short', year:'numeric'}); }catch(e){ return d; } };
 const kMoney = (amount, currency) => {
   if (amount == null) return '';
-  const locale = {bn:'bn-BD', sw:'sw-KE', es:'es-MX'}[S.lang] || 'en-GB';
-  const options = {minimumFractionDigits:0, maximumFractionDigits:2};
+    const options = {minimumFractionDigits:0, maximumFractionDigits:2};
   if (/^[A-Z]{3}$/.test(currency || '')) Object.assign(options, {style:'currency', currency, currencyDisplay:'code'});
-  return new Intl.NumberFormat(locale, options).format(amount);
+  return new Intl.NumberFormat(locale(), options).format(amount);
 };
 const kAmounts = (group) => group?.amounts
   ? Object.entries(group.amounts).sort(([a], [b]) => a.localeCompare(b)).map(([currency, amount]) => kMoney(amount, currency))
@@ -6211,7 +6512,7 @@ function playCall(rem){
       h('button', {type:'button', class:'yes', onclick: async (e) => {
         const box = e.currentTarget.closest('.kcall');
         try{
-          const r = await api('/v1/reminders/' + rem.id + '/call', {session_id:S.sid, lang:S.lang}, 20000);
+          const r = await api('/v1/reminders/' + rem.id + '/call', {session_id:S.sid, lang:S.lang, country:khataCC()}, 20000);
           if (ended) return;
           fill(box, h('div', {class:'kring on'}, h('span', null, logo())), h('b', null, 'HerEvo'), h('p', {class:'kscript'}, r.script),
             h('button', {type:'button', class:'btn', onclick: () => { stopSpeech(); close(); }}, icon('x'), t('kDecline')));
@@ -6378,7 +6679,7 @@ function CaseFile(id){
   }
   function noteSheet(){
     const ta = h('textarea', {rows:'5', maxlength:'4000', placeholder: t('cfNoteP')});
-    const day = h('input', {type:'date', value: new Date().toISOString().slice(0, 10)});
+    const day = h('input', {type:'date', value: localDay()});
     const close = sheet(h('h2', null, t('cfNote')), ta, h('label', {class:'cflab'}, t('cfWhen'), day),
       h('button', {type:'button', class:'btn block', onclick: () => { if (!ta.value.trim()) return ta.focus(); close(); addItem({kind:'note', text: ta.value, happened_on: day.value}); }}, icon('check'), t('cfSave')));
   }
@@ -6429,7 +6730,7 @@ function CaseFile(id){
     const role = sel([['daughter', 'clDaughter'], ['wife', 'clWife']], fx.role), dec = sel([['father', 'clFa'], ['mother', 'clMo'], ['husband', 'clHus']], fx.deceased);
     const wives = num(fx.wives ?? 1), sons = num(fx.sons), daus = num(fx.daughters ?? 1);
     const fa = h('input', {type:'checkbox', checked: !!fx.father}), mo = h('input', {type:'checkbox', checked: !!fx.mother});
-    const land = h('input', {type:'number', min:'0', step:'any', inputmode:'decimal', value: fx.land ?? ''}), unit = h('input', {type:'text', maxlength:'20', value: fx.unit || (S.lang === 'bn' ? 'শতাংশ' : 'decimals')});
+    const land = h('input', {type:'number', min:'0', step:'any', inputmode:'decimal', value: fx.land ?? ''}), unit = h('input', {type:'text', maxlength:'20', value: fx.unit || t('unit')});
     const her = h('input', {type:'text', maxlength:'60', value: fx.her_name || ''}), dn = h('input', {type:'text', maxlength:'60', value: fx.deceased_name || ''});
     const died = h('input', {type:'text', maxlength:'30', value: fx.died_on || ''}), to = h('input', {type:'text', maxlength:'120', value: fx.to || ''});
     const msg = h('p', {class:'sub', role:'status'});
@@ -6540,7 +6841,7 @@ function PartnersView(){
             const v = await (await fetch('/v1/passport/verify', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({passport: r.passport, signature: r.signature})})).json();
             const pc = Object.assign({}, r.passport, {factors: r.passport.factors.map((f) => Object.assign({}, f)), raise: null});
             fill(res, v.valid ? h('p', {class:'ptok'}, icon('check'), t('ptSigned')) : null, passportCard(pc),
-              h('p', {class:'sub'}, t('ptBill').replace('{f}', money(r.billing.fee)).replace('{d}', money(r.billing.dividend_to_her_group))));
+              h('p', {class:'sub'}, t('ptBill').replace('{f}', money(r.billing.fee)).replace('{d}', cMoney(r.billing.dividend_to_her_group, CC_OF[r.billing.dividend_currency] || cc))));
           }catch(err){ fill(res, h('p', {class:'ppflag'}, icon('alert'), err.message)); } }}, icon('lock'), code, h('button', {type:'submit'}, t('ptCheck'))), res));
       parts.push(h('section', {class:'card'}, h('h2', null, t('ptUseH')), h('div', {class:'ckpis'}, kpi('ptChecks', cNum(u.checks)), kpi('ptFees', money(u.fees)), kpi('ptDivs', money(u.dividends_to_groups)),
         u.pilot_checks_left ? kpi('ptPilotLeft', cNum(u.pilot_checks_left)) : null)));
@@ -6549,7 +6850,7 @@ function PartnersView(){
       const g = u.programme || {};
       parts.push(h('section', {class:'card'}, h('h2', null, t('ptProgCode')), h('div', {class:'kcode'}, P.id), h('p', {class:'sub'}, t('ptProgCodeD'))),
         h('section', {class:'card'}, h('h2', null, t('ptUseH')), h('div', {class:'ckpis'}, kpi('ptGroups', cNum(g.groups || 0)), kpi('ptActive', cNum(g.active_women || 0)),
-          kpi('ptSaved', money(g.saved || 0)), kpi('ptConf', g.confirmed_pct == null ? '—' : cNum(g.confirmed_pct) + '%'), kpi('ptDivs', money(g.dividends || 0)))));
+          kpi('ptSaved', Object.entries(g.saved_by_currency || {}).map(([cur, n]) => cMoney(n, CC_OF[cur])).join(' + ') || money(0)), kpi('ptConf', g.confirmed_pct == null ? '—' : cNum(g.confirmed_pct) + '%'), kpi('ptDivs', money(g.dividends || 0)))));
     }
     if (inv && P.kind !== 'legal') parts.push(h('section', {class:'card ptinv'}, h('h2', null, t('ptInvH') + ' ' + inv.number), h('p', {class:'sub'}, inv.month),
       h('div', {class:'tablewrap'}, h('table', {class:'kptable stable'}, h('tbody', null, inv.lines.map((l) => h('tr', null, h('td', null, l.what, l.note ? h('small', null, ' · ' + l.note) : null), h('td', null, cNum(l.qty) + ' × ' + money(l.unit)), h('td', null, h('b', null, money(l.amount))))),
@@ -6778,12 +7079,12 @@ const ST = {
        sLimits:'Mipaka, kwa uwazi', sLimitsD:'Imejifunza kutoka mifano iliyobuniwa na timu, si ujumbe halisi wa wanawake. Ni safu ya ziada: isipokuwa na uhakika, AI kubwa inaamua, na ukaguzi wa usalama wa HerEvo hufanya kazi kila wakati.',
        u_none:'hakuna haraka', u_soon:'karibuni', u_now:'hatari sasa', offlineDanger:'Hakuna mtandao, lakini hii inaonekana hatari. Piga simu sasa:'},
   es: {sH:'HerEvo Sense: nuestro propio modelo', sSub:'Entrenado por el equipo de HerEvo para una tarea: entender lo que dice una mujer, en bengalí, inglés, suajili y español. Corre aquí mismo, en este dispositivo.',
-       sTry:'Escribe algo que ella podría decir…', sOnDevice:'corriendo en este dispositivo', sMoment:'Momento', sUrg:'Urgencia', sKind:'Va a su khata', sFound:'Encontrado',
+       sTry:'Escriba algo que ella podría decir…', sOnDevice:'corriendo en este dispositivo', sMoment:'Momento', sUrg:'Urgencia', sKind:'Va a su khata', sFound:'Encontrado',
        sLoading:'Cargando el modelo (cerca de 5 MB, una sola vez)…', sFail:'El modelo no pudo cargar en este navegador.', sScores:'Resultados en {n} ejemplos escritos a mano antes del entrenamiento (apartados y evaluados una sola vez)',
        sMetric:'Qué se mide', sOurs:'HerEvo Sense', sRules:'Reglas de HerEvo', sBig:'IA grande', sWeights:'{w} pesos · {mb} MB en el teléfono · entrenado con ejemplos inventados',
        sm_moment:'Qué momento (13 tipos)', sm_now:'Detecta un mensaje de “peligro ahora”', sm_urg:'Urgencia (no, pronto, ahora)', sm_kind:'Qué registrar (14 tipos)', sm_paper:'Frase de un papel: seguro, revisar o peligro', sm_amt:'Encuentra la cantidad',
        sLimits:'Límites, dichos claro', sLimitsD:'Aprendió de ejemplos inventados por el equipo, no de mensajes reales. Es una capa extra: si no está seguro, decide la IA grande, y el filtro de seguridad de HerEvo siempre corre.',
-       u_none:'sin prisa', u_soon:'pronto', u_now:'peligro ahora', offlineDanger:'Sin señal, pero esto suena a peligro. Llama ya:'},
+       u_none:'sin prisa', u_soon:'pronto', u_now:'peligro ahora', offlineDanger:'Sin señal, pero esto suena a peligro. Llame ya:'},
 };
 for (const k of Object.keys(ST)) Object.assign(T[k], ST[k]);
 // ================================================================ the phone home: what does she need?
@@ -6820,16 +7121,16 @@ const CAT_T = {
        i_groups:'Chama', i_groupsD:'Simu inaweka hesabu za kikundi', i_biz:'Biashara yangu', i_bizD:'Mauzo na gharama, kwa sauti', i_goals:'Malengo yangu', i_goalsD:'Lengo kuwa hatua ndogo',
        i_office:'Ofisi kwa siri', i_officeD:'Ada rasmi, na onyo wakiomba zaidi', i_diary:'Shajara ya siri', i_diaryD:'Andika kilichotokea, imefungwa kwa PIN',
        i_farmAsk:'Swali la mazao au mifugo', i_farmAskD:'Wadudu, mifugo wagonjwa, wakati wa kupanda', i_opp:'Mafunzo na msaada', i_oppD:'Kulingana na lengo lako, kutoka vyanzo vilivyokaguliwa', i_learn:'Masomo ya sauti', i_learnD:'Masomo mafupi ya kusikiliza'},
-  es: {cq:'¿Con qué necesitas ayuda?', recordWhat:'Registra lo que pasó', recordReview:'Dilo o escríbelo. Revisa el registro antes de guardarlo.', sosNowH:'¿Estás en peligro ahora?', sosHelper:'Habla con una persona capacitada', sosMore:'Más ayuda', sosExit:'Salida rápida',
-       c_health:'Salud', c_healthD:'Ánimo, embarazo, regla', c_land:'Tierra y derechos', c_landD:'Tu parte de la tierra, pensión, papeles, la ley',
-       c_money:'Dinero y ahorro', c_moneyD:'Tu khata, tanda, negocio', c_office:'Papeles y oficinas', c_officeD:'Leer un papel, antes de un trámite',
-       c_work:'Trabajo y campo', c_workD:'Cultivos, animales, capacitación, empleo', c_ask:'Pregunta lo que sea', c_askD:'Escribe o habla, en tu idioma',
-       i_healthAsk:'Pregunta de salud', i_healthAskD:'Líneas de ayuda y una respuesta revisada', i_rights:'Tierra y herencia', i_rightsD:'Cuál es tu parte y cómo reclamarla',
-       i_lens:'Lee un papel antes de firmar', i_lensD:'Toma una foto; HerEvo lo lee en voz alta y marca el peligro', i_talk:'Practica una plática difícil', i_talkD:'Con suegros, hermanos o un funcionario, antes del día',
-       i_legal:'Pregunta legal', i_legalD:'Pensión, divorcio, matrimonio infantil, abogado gratis', i_khata:'Mi khata', i_khataD:'Di lo que pasó; queda escrito y sellado',
+  es: {cq:'¿Con qué necesita ayuda?', recordWhat:'Registre lo que pasó', recordReview:'Dígalo o escríbalo. Revise el registro antes de guardarlo.', sosNowH:'¿Está en peligro ahora?', sosHelper:'Hablar con una persona capacitada', sosMore:'Más ayuda', sosExit:'Salida rápida',
+       c_health:'Salud', c_healthD:'Ánimo, embarazo, regla', c_land:'Tierra y derechos', c_landD:'Su parte de la tierra, pensión, papeles, la ley',
+       c_money:'Dinero y ahorro', c_moneyD:'Su khata, tanda, negocio', c_office:'Papeles y oficinas', c_officeD:'Leer un papel, antes de un trámite',
+       c_work:'Trabajo y campo', c_workD:'Cultivos, animales, capacitación, empleo', c_ask:'Pregunte lo que sea', c_askD:'Escriba o hable, en su idioma',
+       i_healthAsk:'Pregunta de salud', i_healthAskD:'Líneas de ayuda y una respuesta revisada', i_rights:'Tierra y herencia', i_rightsD:'Cuál es su parte y cómo reclamarla',
+       i_lens:'Leer un papel antes de firmar', i_lensD:'Tome una foto; HerEvo lo lee en voz alta y marca el peligro', i_talk:'Practique una plática difícil', i_talkD:'Con suegros, hermanos o un funcionario, antes del día',
+       i_legal:'Pregunta legal', i_legalD:'Pensión, divorcio, matrimonio infantil, abogado gratis', i_khata:'Mi khata', i_khataD:'Diga lo que pasó; queda escrito y sellado',
        i_groups:'Tanda o grupo de ahorro', i_groupsD:'El teléfono lleva las cuentas del grupo', i_biz:'Mi negocio', i_bizD:'Ventas y gastos, en voz alta', i_goals:'Mis metas', i_goalsD:'Una meta en pasos pequeños',
-       i_office:'Susurro en la oficina', i_officeD:'El costo oficial, y aviso si piden más', i_diary:'Diario privado', i_diaryD:'Escribe lo que pasó, con candado de PIN',
-       i_farmAsk:'Pregunta de cultivos o animales', i_farmAskD:'Plagas, animales enfermos, cuándo sembrar', i_opp:'Capacitación y apoyos', i_oppD:'Según tu meta, de fuentes revisadas', i_learn:'Lecciones en voz', i_learnD:'Lecciones cortas para escuchar'},
+       i_office:'Susurro en la oficina', i_officeD:'El costo oficial, y aviso si piden más', i_diary:'Diario privado', i_diaryD:'Escriba lo que pasó, con candado de PIN',
+       i_farmAsk:'Pregunta de cultivos o animales', i_farmAskD:'Plagas, animales enfermos, cuándo sembrar', i_opp:'Capacitación y apoyos', i_oppD:'Según su meta, de fuentes revisadas', i_learn:'Lecciones en voz', i_learnD:'Lecciones cortas para escuchar'},
 };
 for (const k of Object.keys(CAT_T)) Object.assign(T[k], CAT_T[k]);
 const CATS = [
@@ -6933,11 +7234,11 @@ function senseLocal(){
 // When there is no signal at all, HerEvo Sense still reads her message on the phone: danger gets the numbers at once.
 async function offlineDanger(text, where, country){
   const pack = await cachedCountryPack(country);
-  const normalized = ' ' + packWords(text).join(' ') + ' ';
-  const matched = (pack?.safety_terms || []).some((term) => {
-    const words = packWords(term);
-    return words.length && normalized.includes(' ' + words.join(' ') + ' ');
-  });
+  // The same rule as the server: every word of a term must match, and the last one may carry an ending ("threat" also finds
+  // "threatens"). Accents are ignored, because phones leave them out; "me corresponde" is an inheritance word, not danger.
+  const bare = (x) => packWords(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).join(' ');
+  const normalized = ' ' + bare(text).replace(/\bcorrespond\w*/g, '');
+  const matched = (pack?.safety_terms || []).some((term) => { const words = bare(term); return words && normalized.includes(' ' + words); });
   if (!matched){
     try{ if ((await (await senseLocal())(text)).urgency !== 'now') return false; }
     catch(e){ return false; }

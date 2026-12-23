@@ -16,6 +16,8 @@ Women never pay.
 """
 from __future__ import annotations
 
+import math
+
 DIVIDEND_SHARE = 0.25  # of each lender check fee, back to her group
 
 # per country: currency, lender fee per passport check, NGO fee per active woman per month
@@ -38,12 +40,17 @@ def price(country: str) -> dict:
     return PRICES.get(country, PRICES["BD"])
 
 
+def dividend_for(country: str) -> int:
+    """The share of one check, in this country's own money, half a unit rounded up in the group's favour."""
+    return math.floor(price(country)["check"] * DIVIDEND_SHARE + 0.5)
+
+
 def check_fee(country: str, plan: str, free_left: int) -> tuple[int, int, str]:
     """(fee, dividend, currency) for one passport check. During a pilot the fee is waived but the dividend is still
     paid: the women's groups never wait for a partner's trial to end."""
     p = price(country)
     full = p["check"]
-    dividend = round(full * DIVIDEND_SHARE)
+    dividend = dividend_for(country)
     fee = 0 if plan == "pilot" and free_left > 0 else full
     return fee, dividend, p["currency"]
 

@@ -3,7 +3,7 @@ import datetime as dt
 
 from fastapi.testclient import TestClient
 
-from app import db, khata, llm
+from app import localtime, db, khata, llm
 from app.main import app
 
 client = TestClient(app)
@@ -61,7 +61,7 @@ def test_the_ai_reads_a_longer_story(fake_llm):
     finally:
         llm.set_llm(None)
     assert r["source"] == "ai" and r["entries"][0]["kind"] == "bribe_ask"
-    assert r["entries"][0]["happened_on"] == str(dt.date.today() - dt.timedelta(days=1))
+    assert r["entries"][0]["happened_on"] == str(localtime.today("BD") - dt.timedelta(days=1))  # her yesterday, not the server's
     saved = client.post("/v1/khata", json={"session_id": SID, "entries": r["entries"], "coming": r["coming"], "lang": "en"}).json()
     assert saved["coming"][0]["kind"] == "hearing"
 

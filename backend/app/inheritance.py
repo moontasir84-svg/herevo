@@ -128,12 +128,20 @@ def compute(f: Family) -> tuple[Result | None, str]:
 NAMES = {
     "en": {"wife": ("wife", "wives"), "husband": ("husband", "husband"), "son": ("son", "sons"),
            "daughter": ("daughter", "daughters"), "mother": ("mother", "mother"), "father": ("father", "father")},
+    "sw": {"wife": ("mke", "wake"), "husband": ("mume", "mume"), "son": ("mwana wa kiume", "wana wa kiume"),
+           "daughter": ("binti", "mabinti"), "mother": ("mama", "mama"), "father": ("baba", "baba")},
+    "es": {"wife": ("esposa", "esposas"), "husband": ("esposo", "esposo"), "son": ("hijo", "hijos"),
+           "daughter": ("hija", "hijas"), "mother": ("madre", "madre"), "father": ("padre", "padre")},
     "bn": {"wife": ("স্ত্রী", "স্ত্রী"), "husband": ("স্বামী", "স্বামী"), "son": ("ছেলে", "ছেলে"),
            "daughter": ("মেয়ে", "মেয়ে"), "mother": ("মা", "মা"), "father": ("বাবা", "বাবা")},
 }
 DISCLAIMER = {
     "en": ("This is the general calculation under Muslim law as applied in Bangladesh. Check it with free legal aid "
            "(16430) before acting. Hindu, Christian and Buddhist families follow different rules."),
+    "sw": ("Hii ni hesabu ya jumla ya sheria ya Kiislamu inayotumika Bangladesh. Hakikisha na msaada wa kisheria bila malipo "
+           "(16430) kabla ya kuchukua hatua. Familia za Kihindu, Kikristo na Kibudha zina kanuni tofauti."),
+    "es": ("Este es el cálculo general según la ley musulmana que se aplica en Bangladesh. Confírmelo con la asesoría legal "
+           "gratuita (16430) antes de actuar. Las familias hindúes, cristianas y budistas tienen otras reglas."),
     "bn": ("এটি বাংলাদেশে প্রযোজ্য মুসলিম আইনের সাধারণ হিসাব। কোনো পদক্ষেপ নেওয়ার আগে বিনামূল্যে আইনি সহায়তা (১৬৪৩০) "
            "থেকে মিলিয়ে নিন। হিন্দু, খ্রিষ্টান ও বৌদ্ধ পরিবারের নিয়ম আলাদা।"),
 }
@@ -156,8 +164,9 @@ def describe(result: Result, lang: str, unit: str | None = None) -> str:
             who = f"প্রত্যেক {one}" if s.count > 1 else one
             line = f"{who}: {frac} ({pct}%){land}".translate(BN_DIGITS)
         else:
-            who = f"Each {one}" if s.count > 1 else one.capitalize()
+            each = {"sw": f"Kila {one}", "es": f"Cada {one}"}.get(lang, f"Each {one}")
+            who = each if s.count > 1 else one.capitalize()
             line = f"{who}: {frac} ({pct}%){land}"
         lines.append("• " + line)
-    head = "সম্পত্তির ভাগ:" if lang == "bn" else "Shares of the estate:"
+    head = {"bn": "সম্পত্তির ভাগ:", "sw": "Mgawo wa urithi:", "es": "Partes de la herencia:"}.get(lang, "Shares of the estate:")
     return head + "\n" + "\n".join(lines) + "\n\n" + DISCLAIMER[lang]

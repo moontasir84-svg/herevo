@@ -24,6 +24,7 @@ from .documents import render as render_document
 from .inheritance import Family, compute, describe
 from .packs import entry_gap, load_pack, local_entry
 from .retrieval import retrieve
+from .text import canon
 
 log = logging.getLogger("herevo.pipeline")
 
@@ -127,9 +128,9 @@ _SALE_WORDS = re.compile(r"(বিক্রি|বেচেছি|\b(?:sold|nime
 _SALE_QUESTION = re.compile(r"[?？]|কীভাবে|কিভাবে|পারব|করব|\b(?:how|could|should|cómo|nawezaje)\b", re.IGNORECASE)
 
 
-def fallback_intent(text: str) -> str:
+def fallback_intent(text: str, country: str | None = None) -> str:
     norm = text.translate(_BN_DIGITS)
-    if fallback_sale(norm):
+    if fallback_sale(norm, country):
         return "EARN"
     if re.search(r"(জমি|সম্পত্তি|উত্তরাধিকার|দেনমোহর|ভরণপোষণ|খোরপোশ|তালাক|বেতন|মজুরি|যৌতুক|land|inherit|wage|salary|"
                  r"divorce|dowry|child support|pensión|mshahara)", norm, re.IGNORECASE):
@@ -145,8 +146,8 @@ def is_greeting(text: str) -> bool:
     return bool(_GREETING.match(text.strip()))
 
 
-def fallback_sale(text: str) -> dict | None:
-    stated = stated_money(text)
+def fallback_sale(text: str, country: str | None = None) -> dict | None:
+    stated = stated_money(text, country)
     if not stated or not stated[0] or not _SALE_WORDS.search(text) or _SALE_QUESTION.search(text):
         return None
     return {"product": None, "quantity": None, "unit": None,
@@ -197,6 +198,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     t0 = time.monotonic()
     text = text.strip()[:2000]
     quote = " ".join((quote or "").split())[:400] or None
+    text = canon(text)
     picked = " ".join((picked or "").split())[:300] or None
     pack = load_pack(country or "BD")
     cc = pack["country"]
@@ -342,7 +344,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             return _finish(result, uid, channel, lang, text, t0, model=None)
 
     # A sale is a write. Check the reported amount and currency against the user's words before accepting it.
-    stated_sale = fallback_sale(text)
+    stated_sale = fallback_sale(text, cc)
     if parsed is not None and parsed.sale and (_SALE_QUESTION.search(text) or not sale_backed(
             parsed.sale.amount, parsed.sale.currency, text, CURRENCY.get(cc))):
         parsed, failure = None, ValueError("sale failed amount or currency checks")
@@ -380,7 +382,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
         _solve(result, parsed, law_pack, law_cc, lang, uid)
     else:
         # 4. Fallback: rules + pre-checked text only. Never an unvalidated answer.
-        intent = fallback_intent(text)
+        intent = fallback_intent(text, cc)
         cites: list[Citation] = []
         sale = stated_sale if intent == "EARN" else None
         if sale:
@@ -570,6 +572,8 @@ def _relay(case, uid: str, pack: dict, lang: str, text: str, kind: str = "danger
 REFER_TO_LAWYER = {
     "bn": "এই পরিবারের ভাগ হিসাব করতে আইনজীবী দরকার। বিনামূল্যে আইনি সহায়তা: ১৬৪৩০ (টোল-ফ্রি)।",
     "en": "Working out the shares for this family needs a lawyer. Free legal aid: 16430 (toll-free).",
+    "sw": "Kugawa urithi wa familia hii kunahitaji wakili. Msaada wa kisheria bila malipo nchini Bangladesh: 16430.",
+    "es": "Calcular las partes de esta familia requiere un abogado. Asesoría legal gratuita en Bangladesh: 16430.",
 }
 
 

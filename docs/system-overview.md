@@ -75,6 +75,8 @@ Schema: [`backend/db/schema.sql`](../backend/db/schema.sql). It is idempotent an
 | `group_invites`, `group_links` (new) | a leader's one-time partner code (hash only, 7 days); which partner accounts follow a group | Partner's account id | Until the leader ends it | Leader ends it, group delete, or the partner's account deletion |
 | `users` | salted hash of channel id, country, language, consent; Telegram chat id for replies | Pseudonymous | Until erased | Telegram `/delete`, erasure (new) |
 | `turns` | AI audit log: intent, safety, cited ids, model, latency; message and reply text | Text: yes | **Text purged after 30 days** | Purge job, erasure (cascade) |
+| `sms_outbox` | text messages sent to witnesses and members (number as a keyed fingerprint) | Yes | **30 days** (since 23 Dec) | Purge job |
+| `login_fails` | time of each wrong PIN, by account id | No name or number | 2 days | Purge job, a correct login |
 | `sales`, `escalations`, `inbox` | income records, safety escalations, helper replies | Yes | Inbox 30 days; others until erased | Erasure (cascade from `users`) |
 | `cases`, `radar`, `feedback`, `activity` | anonymous counts: country, gap type, tool, latency | No | Kept | Not personal |
 | `pack_chunks`, `contacts`, `tts_cache` | public pack content and voice clips | No | Kept | Not personal |
@@ -101,8 +103,8 @@ Tests: [`backend/tests/test_privacy.py`](../backend/tests/test_privacy.py). The 
 ### Protection that was already in place
 
 - No phone number or email is stored. Only an HMAC fingerprint is kept, so login by phone still works.
-- PINs use PBKDF2-SHA256 with a per-account salt, compared in constant time. Login attempts are limited to 8 per
-  name per 10 minutes.
+- PINs use PBKDF2-SHA256 with a per-account salt, compared in constant time. Wrong PINs are limited to 8 per account in
+  10 minutes and 40 in a day, counted in Postgres (`login_fails`).
 - A partner proof never shows her words, other people's names or free-text titles for legal and programme purposes.
   It shows counts and totals only, and `views` counts every opening.
 - `DATA_MODE=live` refuses providers whose free tier may train on submitted content
@@ -133,11 +135,32 @@ These are known and still open. Each needs a decision or a migration.
 
 | Gap | Risk | Recommendation |
 |---|---|---|
-| 4–6 digit PINs | An offline attack on a stolen database can try all 10⁶ PINs per account | Keep the online limit, add a lockout that survives a restart (stored in Postgres), and offer a longer passphrase |
-| Rate limits are in memory and per process | They reset on every deploy or restart. Without `--proxy-headers` in the Dockerfile, IP-based limits (Sense, LLM check) see Render's proxy address, so all users share one bucket. | Move limits to Postgres or Redis. Run uvicorn with `--proxy-headers --forwarded-allow-ips` set to Render's proxy. |
+| 4–6 digit PINs | An offline attack on a stolen database can try all 10⁶ PINs per account | The online lockout now survives a restart (fixed 23 Dec). Still to do: offer a longer passphrase |
+| Message and tool rate limits are in memory and per process | They reset on every deploy or restart. (Fixed 23 Dec: each phone has its own limit behind Render's proxy, memory no longer grows, and helpers and open safety cases are never cut off.) | Move them to Postgres or Redis before running more than one process. |
 | Khata entries, her own words in `said`, and chat text are plain text inside the database (the disk and backups are AES-256 encrypted by the host) | Someone with database access can read them | Before real data: field-level encryption of `said` and chat text with a key held outside the database, like `CONTACT_KEY` |
 | The guest session id sits in `localStorage` and travels as a URL query on GET and DELETE | It can appear in server access logs. Anyone holding the unlocked phone holds the record. | Send it in a header. Offer a PIN lock for guest data, or encourage an account. |
 | Bangladesh's Personal Data Protection Ordinance 2025 requires explicit consent, classes personal data, and keeps "confidential/restricted" data in the country | The server runs outside Bangladesh (Render, US Oregon), and the database too (Supabase, Singapore, per the deploy guide). | Classify khata and health data. Decide hosting with the pilot partner and counsel before real data. |
+
+### Final verification pass (23 December 2026)
+
+Every item was reproduced first, fixed, and has a regression test in
+[`backend/tests/test_final_verification.py`](../backend/tests/test_final_verification.py).
+
+| Area | What was wrong | Now |
+|---|---|---|
+| Safety | Plain danger messages in Swahili, Spanish, romanized Bangla and English passed the word rules ("Nimebakwa", "Me violaron", "amar shami amake mare"). Bangla typed with one-character য়/ড় matched nothing. "¿Qué parte me corresponde?" and "how to kill rice pests" woke a helper. | Terms for each language, accents ignored, one spelling per letter (`text.canon`), exceptions for inheritance and farming words. The same list works offline on the phone. |
+| Khata | A bad date could seal half a save; reminders were at 9:00 UTC (3 pm in Dhaka, 3 am in Mexico); a partner saw only the last 200 entries | One transaction per confirmation, local time per country (`localtime.py`), no limit on proofs |
+| Money | "৫ হাজার টাকা", "elfu tano", "2 mil pesos", "500/=" were not understood; taka, shillings and pesos were added into one total in five places | Number words in four languages (`money.py`); totals are per currency everywhere |
+| Accounts | ০১৭… did not match 017…; a +91 number was stored as Bangladeshi; login failed on a phone set to another country | One spelling per number; older fingerprints still work and are renewed at login |
+| Savings groups | Groups over 20 did not all get their line; a confirmed line looked "changed" after the next meeting; "repaid 200 on her loan" became a new loan; share-out could differ from the fund by a few taka | Fixed, with tests |
+| Search | Sources with an equal score came back in whatever order the database held them, so one question could get another answer after a restart | A fixed order (`ORDER BY score DESC, id`) |
+| Reading | In the dark theme members' names, case details and chips were nearly invisible; in the light theme two group buttons were white on white | Colours follow the theme; every screen was checked for contrast in both themes |
+| Offline copy | The service worker kept a guest's groups, passport and case files on the phone | Only public data under `/v1/` is kept (`PUBLIC_API` in `web/sw.js`) |
+| Live mode | Browser voice would not have worked with Google speech; the public default secrets were accepted | Fixed; `DATA_MODE=live` now refuses `ID_SALT` and `TELEGRAM_WEBHOOK_SECRET` left at their defaults |
+| Phone numbers of witnesses | Their encryption key was in the same database | Derived from `CONTACT_KEY` when set; numbers sealed earlier still open |
+
+**Still needs people, not code:** a native speaker of Kiswahili and of Mexican Spanish must review the new texts and the
+danger words (277 screen texts per language were written in this pass); a lawyer and a clinician must sign off the packs.
 
 ## 4. Sidebar review
 
@@ -188,5 +211,6 @@ partner login. On a shared phone they also show that the phone runs HerEvo.
 
 - Backend tests: `cd backend && python -m pytest -q` with Postgres and pgvector (`TEST_DATABASE_URL`). CI runs them on
   pushes to `main` and to `feature/**` branches, and on pull requests.
+- Evaluation: `python scripts/run_eval.py ../eval/<set>.yaml --gate` for Bangladesh, romanized Bangla, Kenya and Mexico.
 - Browser regression: `python eval/readiness_browser.py` (Playwright Chromium, simulated API, 36 checks).
 - Live probes: `/health`, `/health/ai`, `/v1/command` (AI p50/p90, fallbacks, pack review state).

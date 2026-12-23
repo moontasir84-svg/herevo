@@ -32,7 +32,7 @@ meeting, chat           what to record, amounts      voice, append-only         
 | [`data/packs/`](data/packs/) | Three demo packs for Bangladesh, Kenya and Mexico. Source links and review status travel with the guidance. The supplied packs are draft. |
 | [`web/`](web/) | PWA and Android WebView frontend. A connected visit can cache the shell, packs, fictional Paper Lens samples and Sense assets. Live chat, new photo analysis and remote record operations require a connection. |
 | [`mcp/`](mcp/) | Partner servers for country-pack search, aggregated evidence and pack validation. The app calls model providers directly. |
-| [`eval/`](eval/) | Evaluation set (62 questions). CI scores it on every push and fails on a missed danger message or a false alarm. |
+| [`eval/`](eval/) | Evaluation sets (132 questions: Bangladesh, romanized Bangla, Kenya, Mexico). CI scores them on every push and fails on a missed danger message or a false alarm. |
 | [`docs/`](docs/) | [Architecture](docs/architecture.md), [how the system, database and privacy work](docs/system-overview.md), [market scope, business model and global readiness](docs/business-model.md), [AI integration, training, response time and evaluation](docs/ai-and-evaluation.md). |
 
 ## How one message is handled
@@ -146,6 +146,8 @@ The historical Bangladesh baseline used 62 team-written questions in Bangla and 
 | Right knowledge in the top 3 | **44 / 44 (100%)** |
 | Right knowledge first | 43 / 44 (98%) |
 | Sale amounts recorded correctly | **6 / 6** |
+
+On 23 December 2026 three sets were added and are gated in CI too: Kenya (24 questions), Mexico (24) and Bangla typed in English letters (22). All danger messages were caught with no false alarms; the right source was in the top 3 for 14/14, 14/14 and 15/15. The team wrote both the questions and the rules, so these are regression checks, not a measure of real-world accuracy.
 
 With the free offline search, keyword matches rank first and the simple embedder only fills empty places; a
 semantic embedder (Voyage) is the next step for questions worded unlike any keyword.

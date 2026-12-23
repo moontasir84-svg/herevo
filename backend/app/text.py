@@ -6,6 +6,7 @@ or \\w; split on whitespace and punctuation instead."""
 from __future__ import annotations
 
 import re
+import unicodedata
 
 SPLIT = re.compile(r"[\s\.,!?।॥;:\"'“”‘’()\[\]{}\-–—/&|<>*@#%^+=~`\\]+")
 BANGLA = re.compile(r"[ঀ-৿]")
@@ -26,8 +27,23 @@ STOPWORDS = {"আমার", "আমি", "আমাকে", "আমারে", 
              "আমাদের", "কার", "গেছে", "চাই", "তাদের", "দিয়ে", "দেয়", "নিয়ে", "পারব", "পারি", "বলছে", "হয়েছে"}
 
 
+def canon(text: str) -> str:
+    """One spelling for letters that keyboards type in two ways.
+
+    Many Bangla phone keyboards send য়, ড় and ঢ় as one character; the packs and word lists store them as a letter plus
+    a dot. They look the same and never compare equal, so "ভয়" typed on one phone matched nothing. Accented Latin
+    letters have the same problem. Every message is brought to this form before anything reads it."""
+    return unicodedata.normalize("NFC", text)
+
+
+def fold(text: str) -> str:
+    """canon + no Latin accents: people type "me amenazo" and "violacion" on a phone. Bangla signs are untouched."""
+    bare = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", text))
+    return unicodedata.normalize("NFC", bare)
+
+
 def tokens(text: str) -> list[str]:
-    return [t for t in SPLIT.split(text.lower()) if t]
+    return [t for t in SPLIT.split(canon(text).lower()) if t]
 
 
 EN_SUFFIXES = ("ingly", "ings", "ing", "edly", "ers", "er", "ies", "ied", "es", "ed", "s")
@@ -49,6 +65,7 @@ def _stem_en(word: str) -> str:
 
 
 def stem(word: str) -> str:
+    word = canon(word)
     if not BANGLA.search(word):
         return _stem_en(word)
     if BANGLA.search(word):
