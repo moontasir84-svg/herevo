@@ -76,8 +76,11 @@ The partner page, the lender API, invoices and the in-app Business model page al
 | The woman | Everything | Free | |
 
 - **Proof dividend:** 25% of every lender check fee goes back to the savings group of the woman who was checked and is
-  added to the group's fund.
-- **Pilot plan:** a new partner's first 3 months are free, for up to 300 active women and 50 passport checks.
+  added to the group's fund: Tk 15, KSh 18 or MXN 3, rounded in the group's favour. If the lender is in another
+  country, the group gets its own country's amount in its own money.
+- **One look, one fee:** the same lender opening the same code again within 24 hours is not charged again.
+- **Pilot plan:** a new partner's first 3 months are free, for up to 300 active women and 50 passport checks. A
+  programme that grows past 300 pays only for the women above 300; the first 300 stay free until the pilot ends.
   Dividends are still paid during the pilot.
 
 These are the prices the hypotheses below are tested against. They sit inside the ranges in the next table, so a
@@ -130,10 +133,11 @@ per-message cost.
 
 | Capability | State in the code |
 |---|---|
-| Languages | Bangla, romanized Bangla, English, Kiswahili, Spanish (UI, Sense, packs) |
+| Languages | Bangla, English, Kiswahili and Spanish on every screen, in the saved (no-AI) answers and the packs. Bangla typed in English letters is understood by the safety rules, Sense and search. The Kiswahili and Spanish texts await native-speaker review. |
 | Countries | Bangladesh, Kenya and Mexico packs (22, 14 and 13 draft entries, with source links; not yet lawyer-reviewed) |
 | Independent settings | Interface language, law country (`law_country`) and current location (helplines) are separate. Entry currency is kept per entry: BDT, KES and MXN totals stay separate. |
-| Adding a country | Data-only: a YAML pack checked by the pack-review MCP (`mcp/herevo_pack_review.py`), with country-scoped retrieval. The UI string table and the currency list are code changes today. |
+| Adding a country | Data-only: a YAML pack checked by the pack-review MCP (`mcp/herevo_pack_review.py`), with country-scoped retrieval. Still code changes: UI strings, currency and time zone (`money.py`, `localtime.py`), practice talks and legal-aid lines (`tools.py`). |
+| Practice and local facts | Practice talks: 4 for Bangladesh, 2 for Kenya (land, unpaid wages), 2 for Mexico (ejido, child support), each in the local language. When the AI is down, each country gets its own fees, offices and helplines. The income statement works in all three without AI. |
 | Offline | Shell, packs, fictional Paper Lens samples and Sense are cached after one connected visit |
 | Data protection | Erasure, consent proofs, 30-day message purge, no stored phone numbers ([system overview](system-overview.md#3-the-database-what-is-kept-for-how-long-and-how-it-is-deleted)) |
 

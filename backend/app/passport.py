@@ -340,6 +340,7 @@ def check(partner: dict, token: str) -> dict:
     if s["dividend_gid"] and dividend:
         groups.add_event(s["dividend_gid"], None, "dividend", None, dividend,
                          f"Proof dividend: a lender checked a passport (check {c['id']})", "hand")
-    out = signed(p, token, partner)
     out["billing"] = {"fee": fee, "currency": cur, "dividend_to_her_group": dividend}
+    if div_cur != cur:
+        out["billing"]["dividend_currency"] = div_cur
     return out

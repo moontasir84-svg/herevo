@@ -96,7 +96,7 @@ always-on service fits inside Render's 750 free hours a month.
 | Method | Path | |
 |---|---|---|
 | GET | `/health` | Status and which features are configured |
-| GET | `/health/ai` | Tests the AI with one made-up question and shows the provider's exact answer or error (never the key; cached 60 s) |
+| GET | `/health/ai` | Tests the AI with one made-up question and shows the provider's exact answer or error (never the key; a good result is kept 10 minutes, a failure 1 minute) |
 | POST | `/v1/ask` | `{session_id, text, country, district}` → answer, intent, confidence, safety, citations, sale, gap |
 | GET | `/v1/ledger/{session_id}` | Her income record (web) |
 | GET | `/v1/evidence?min_count=5` | Anonymized counts for the evidence map; small cells hidden |

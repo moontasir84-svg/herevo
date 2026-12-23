@@ -426,3 +426,32 @@ def test_a_yes_in_bangla_digits_counts():
     proofs.ask(SID, "khata", str(e["seq"]), [person["id"]], "Fixture", "bn")
     code = proofs._q("SELECT code FROM witness_requests WHERE owner = %s", (SID,), one=True)["code"]
     assert proofs.answer_text("01710000009", "হ্যাঁ " + code.translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")))["status"] == "yes"
+
+
+@pytest.mark.parametrize(("lang", "country", "said", "words"), [
+    ("sw", "KE", "Nimeuza mayai kwa shilingi 450", ("Jumla ya mapato: 450 KES", "Sahihi")),
+    ("es", "MX", "Vendí tamales por $300", ("Ingreso total: 300 MXN", "Firma o huella")),
+    ("bn", "BD", "ডিম বিক্রি করলাম ৩৯০ টাকায়", ("মোট আয়: ৩৯০ BDT",)),
+])
+def test_income_statement_in_every_country_without_ai(lang, country, said, words):
+    assert client.get(f"/v1/ledger/{SID}/statement").status_code == 404
+    client.post("/v1/sale", json={"session_id": SID, "text": said, "country": country})
+    doc = client.get(f"/v1/ledger/{SID}/statement", params={"lang": lang}).json()
+    assert doc["language"] == lang and all(w in doc["text"] for w in words), doc["text"]
+
+
+def test_the_phone_keeps_only_public_data():
+    """The offline copy used to hold a guest's groups, passport and case files, readable by the next person on a shared phone."""
+    sw = client.get("/sw.js").text
+    public = sw.split("PUBLIC_API = [")[1].split("]")[0]
+    assert set(public.replace("'", "").split(", ")) == {"/v1/packs", "/v1/scenarios", "/v1/contacts", "/v1/pricing"}
+    assert "!PUBLIC_API.some" in sw and "isPrivate(url.pathname)) return" in sw
+
+
+def test_every_screen_text_exists_in_swahili_and_spanish():
+    page = client.get("/").text
+    for lang in ("sw", "es"):
+        block = page.split("Object.assign(T.%s, {\n  langBtn" % lang)[1].split("\n});")[0]
+        for key in ("sosH", "micDenied", "dangerH", "v_do_not_sign", "witnessH", "letter", "offline", "closeL"):
+            assert f"{key}:" in block, (lang, key)
+    assert "Dharura: polisi" in page and "S.lang === 'bn' ? 'bn-BD' : 'en-GB'" not in page

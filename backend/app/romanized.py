@@ -97,8 +97,8 @@ def _vocabulary(country: str) -> tuple[dict[tuple[str, ...], list[tuple[Sound, s
         text = f"{e.get('keywords', '')} {((e.get('local') or {}).get('bn') or {}).get('title', '')}"
         words |= {t for t in tokens(text) if re.search("[\u0980-\u09ff]", t) and t not in STOPWORDS}
     by: dict[tuple[str, ...], list[tuple[Sound, str]]] = {}
-    for w in words:
-        for form in {w, stem(w)}:
+    for w in sorted(words):  # sorted: the same question must find the same sources on every server start
+        for form in dict.fromkeys((w, stem(w))):
             s = sound_bn(form)
             if sum(1 for c, _ in s if c) >= 2:
                 by.setdefault(tuple(c for c, _ in s), []).append((s, stem(w)))

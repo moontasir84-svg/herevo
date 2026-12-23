@@ -693,6 +693,17 @@ def ledger(session_id: str, authorization: str | None = Header(default=None)):
     return {"sales": rows, "totals": totals, "total": next(iter(totals.values())) if len(totals) == 1 else (None if totals else 0.0)}
 
 
+@app.get("/v1/ledger/{session_id}/statement")
+def income_statement(session_id: str, lang: str = "bn", authorization: str | None = Header(default=None)):
+    """Her sales as a paper for a lender, in her language: built from her own record, without any AI."""
+    from .documents import render
+    from .packs import load_pack
+    uid = db.user_id_for("web", _owner(session_id, authorization))
+    if not db.ledger(uid):
+        raise HTTPException(404, "No sales written down yet")
+    return render(load_pack("BD"), "income_statement", {}, lang if lang in LANGS else "en", uid)
+
+
 @app.get("/v1/evidence")
 def evidence(min_count: int = 1):
     return {"cells": db.evidence(max(1, min_count))}

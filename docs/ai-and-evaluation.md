@@ -14,7 +14,7 @@ every decision that involves money, law or danger. The big model writes words on
 |---|---|---|---|
 | 1. Word rules (`safety.py`, `khata.py`) | Danger words, including disguised ones; amounts next to a currency word | Server | 0 |
 | 2. **HerEvo Sense** (`sense/`, `sense.py`) | Our own 5 MB model: situation (13 kinds), urgency, what to record (14 kinds), amount, people and date spans, paper-sentence risk | Server **and the phone, offline** | 0 |
-| 3. Retrieval (`retrieval.py`) | Hybrid keyword + vector search, only in the chosen law country's pack | Server, Postgres + pgvector | 0 |
+| 3. Retrieval (`retrieval.py`) | Hybrid keyword + vector search, only in the chosen law country's pack. Bangla typed in English letters ("jomir vag") is matched by sound to the pack's Bangla words (`romanized.py`, no AI) | Server, Postgres + pgvector | 0 |
 | 4. Big model (`llm.py`) | One structured call: intent, safety double-check, answer in her language, English audit copy, citation IDs, sale | Gemini (test mode) or Claude (live mode) | ≈ US$0.001 |
 | 5. Code checks (`llm.parse`) | Schema, allowed intents, citation IDs must be among the passages given | Server | 0 |
 | 6. Fallback | Pack text and rules when the model is down, slow or invalid. Labelled as such on screen. | Server | 0 |
@@ -121,8 +121,11 @@ change is needed.
 
 | What | Result | How to rerun |
 |---|---|---|
-| Backend tests | 210 existing, plus 5 new in this branch (privacy and Claude provider) | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
+| Backend tests | 440 passed on 23 Dec 2026, 143 of them new in the final verification pass | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
 | Offline pipeline eval (Bangladesh) | **62 questions, CI run of 14 Dec 2026 (`c4a4964`):** safety recall 1.0, false escalations 0, retrieval hit@1 0.977, hit@3 1.0, sale amounts 1.0. The old committed report covered an earlier 54-question version and was removed. CI now fails on a missed danger or a false alarm (`--gate`) and posts the scores as a notice on the run. | `python backend/scripts/run_eval.py eval/bd_questions.yaml --gate` |
+| Offline eval, Kenya | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 0.929, hit@3 1.0 (0.857 / 0.929 on the first run, before farm keywords were added to the pack), sale amounts 3/3 | `… eval/ke_questions.yaml --gate` |
+| Offline eval, Mexico | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |
+| Offline eval, Bangla in English letters | **22 questions, 23 Dec 2026:** safety 5/5, false alarms 0, hit@1 0.667, hit@3 **1.0** (0.133 / 0.200 before `romanized.py`), sale amounts 2/2 | `… eval/bd_romanized_questions.yaml --gate` |
 | Sense vs big model | Table in section 2 | `sense/evaluate.py`, `sense/compare_live.py` (`sense-compare` workflow) |
 | Three-country UI regression | 36/36 on 14 Dec, after this branch's changes | `python eval/readiness_browser.py` |
 | Live answer helpfulness | "Did this help?" buttons: 0 ratings so far | `/v1/impact` → `helped` |
@@ -134,8 +137,9 @@ change is needed.
    date and model.
 2. **No grounding score.** Nobody yet checks whether each cited passage supports the claim. A team member other than
    the implementer should score 30 answers (10 per country): supported, partly supported, or not supported.
-3. **Kenya and Mexico have no pipeline eval.** Add 12 cases per pack (3 record, 3 grounded help, 2 safety, 2 locale,
-   2 outage), as in the plan, and freeze them before tuning.
+3. **The Kenya, Mexico and romanized sets were written by the same people who wrote the rules**, so they show that
+   nothing is broken, not how well HerEvo does with real women's words. Native speakers should replace them with
+   sentences from interviews.
 4. **Latency is not a release gate.** Add the p50 and p90 targets above to the pre-release check from `/v1/command`.
 
 ### Release gates (from the plan, kept)

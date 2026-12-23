@@ -75,7 +75,9 @@ a hard talk: the menu then Rehearsal. Savings group: the menu then Group Meeting
 health (mind, pregnancy, periods). In danger: the red Help button at the top; a trained person answers in the \
 chat. To answer one message: tap Reply under it."""
 
-LANGUAGE_NAMES = {"bn": "Bangla", "en": "English", "sw": "Swahili", "es": "Spanish"}
+# How the AI is told to write, not only which language: the same respectful "usted" as the rest of the app.
+LANGUAGE_NAMES = {"bn": "Bangla", "en": "English", "sw": "Swahili (plain Kenyan Kiswahili)",
+                  "es": "Spanish (plain Mexican Spanish, always \"usted\", never \"tú\")"}
 
 RESPOND_TOOL = {
     "name": "respond",

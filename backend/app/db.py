@@ -188,7 +188,7 @@ def vector_search(country: str, embedding, k: int) -> list[dict]:
         return conn.execute(
             """SELECT id, module, topic, title, context, body, source_name, source_url, review_status,
                       1 - (embedding <=> %s) AS score
-               FROM pack_chunks WHERE country = %s ORDER BY embedding <=> %s LIMIT %s""",
+               FROM pack_chunks WHERE country = %s ORDER BY embedding <=> %s, id LIMIT %s""",
             (embedding, country, embedding, k),
         ).fetchall()
 
@@ -203,7 +203,7 @@ def keyword_search(country: str, terms: list[str], k: int) -> list[dict]:
             """SELECT id, module, topic, title, context, body, source_name, source_url, review_status,
                       ts_rank(tsv, to_tsquery('simple', %s)) AS score
                FROM pack_chunks WHERE country = %s AND tsv @@ to_tsquery('simple', %s)
-               ORDER BY score DESC LIMIT %s""",
+               ORDER BY score DESC, id LIMIT %s""",
             (tsq, country, tsq, k),
         ).fetchall()
 
