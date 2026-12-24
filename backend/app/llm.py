@@ -343,6 +343,17 @@ class GeminiLLM:
         gc = dict(body.get("generationConfig", {}), thinkingConfig={"thinkingBudget": 0})
         return dict(body, generationConfig=gc)
 
+    def _strike(self, model: str) -> float:
+        """How long a model that timed out or failed is tried last: 2 minutes the first time, then twice as long
+        each time it fails again within half an hour (up to 30 minutes). Questions often come minutes apart, so a
+        fixed 2 minutes let one slow model make nearly every answer wait for its timeout first."""
+        strikes = self.__dict__.setdefault("_strikes", {})
+        now = time.monotonic()
+        n, last = strikes.get(model, (0, 0.0))
+        n = n + 1 if now - last < 1800 else 1
+        strikes[model] = (n, now)
+        return min(1800.0, 120.0 * 2 ** (n - 1))
+
     def _run(self, httpx, body: dict, seconds: float = 25, prefer_lite: bool = False) -> dict:
         """POST to the first model that answers, with retries on overload. She is waiting: give up after
         `seconds` so the caller can use its checked fallback. prefer_lite: HerEvo's tools ask the lite model first
@@ -373,12 +384,13 @@ class GeminiLLM:
                     r = self._post(httpx, model, fast, timeout=min(per_model, left))
                 except httpx.HTTPError as exc:  # network trouble: class name only, never the URL (it may hold the key)
                     notes.append(f"{model} network {type(exc).__name__}")
-                    sick[model] = time.monotonic() + 120
+                    sick[model] = time.monotonic() + self._strike(model)
                     continue
                 if r.status_code == 200:
                     data = r.json()
                     self._request.model = model
                     sick.pop(model, None)
+                    self.__dict__.setdefault("_strikes", {}).pop(model, None)
                     break
                 try:
                     err = r.json().get("error", {})
@@ -399,7 +411,7 @@ class GeminiLLM:
                     break  # this model can't take the request (unknown or retired): try the next one
                 # Out of today's quota: try it last for an hour. Busy for a minute (429 without "quota"): 5 minutes.
                 daily = r.status_code == 429 and ("quota" in detail.lower() or status == "RESOURCE_EXHAUSTED")
-                sick[model] = time.monotonic() + (3600 if daily else 300 if r.status_code == 429 else 120)
+                sick[model] = time.monotonic() + (3600 if daily else 300 if r.status_code == 429 else self._strike(model))
                 if last:
                     time.sleep(min(1.5, max(0.0, deadline - time.monotonic())))
             if data is not None:
