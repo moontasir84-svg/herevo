@@ -7305,8 +7305,12 @@ async function offlineDanger(text, where, country){
   // The same rule as the server: every word of a term must match, and the last one may carry an ending ("threat" also finds
   // "threatens"). Accents are ignored, because phones leave them out; "me corresponde" is an inheritance word, not danger.
   const bare = (x) => packWords(x.normalize('NFD').replace(/[\u0300-\u036f]/g, '')).join(' ');
-  const normalized = ' ' + bare(text).replace(/\bcorrespond\w*/g, '');
-  const matched = (pack?.safety_terms || []).some((term) => { const words = bare(term); return words && normalized.includes(' ' + words); });
+  const rx = (list) => (list || []).flatMap((p) => { try{ return [new RegExp(p, 'g')]; }catch(e){ return []; } });
+  let normalized = ' ' + bare(text).replace(/\bcorrespond\w*/g, '') + ' ';
+  for (const r of rx(pack?.safety_harmless)) normalized = normalized.replace(r, ' ');
+  normalized = ' ' + normalized.trim().replace(/ +/g, ' ') + ' ';
+  const matched = (pack?.safety_terms || []).some((term) => { const words = bare(term); return words && normalized.includes(' ' + words); })
+    || rx(pack?.safety_patterns).some((r) => r.test(normalized));
   if (!matched){
     try{ if ((await (await senseLocal())(text)).urgency !== 'now') return false; }
     catch(e){ return false; }

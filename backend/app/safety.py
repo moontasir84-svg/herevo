@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .safety_patterns import DANGER_PATTERNS, HARMLESS_PATTERNS, SELF_HARM_PATTERNS
 from .text import canon, fold
 from .text import tokens as _split
 
@@ -146,10 +147,35 @@ def _about_pests(text: str) -> bool:
     return bool(_PEST.search(text)) and not _PERSON.search(text)
 
 
+def _compiled(lists: dict[str, list[str]]) -> list[tuple[str, re.Pattern]]:
+    return [(f"{lang}-{i}", re.compile(fold(rx))) for lang, rxs in lists.items() for i, rx in enumerate(rxs, 1)]
+
+
+_DANGER_RX, _SELF_RX = _compiled(DANGER_PATTERNS), _compiled(SELF_HARM_PATTERNS)
+_HARMLESS_RX = [re.compile(fold(rx)) for rx in HARMLESS_PATTERNS]
+
+
+def offline_patterns() -> list[str]:
+    return [fold(rx) for lists in (DANGER_PATTERNS, SELF_HARM_PATTERNS) for rxs in lists.values() for rx in rxs]
+
+
+def offline_harmless() -> list[str]:
+    return [fold(rx) for rx in HARMLESS_PATTERNS]
+
+
+def _patterns(line: str, rxs: list[tuple[str, re.Pattern]]) -> set[str]:
+    return {"pattern " + name for name, rx in rxs if rx.search(line)}
+
+
 def screen_plain(text: str) -> SafetyResult:
     text = _HARMLESS.sub(" ", text)
-    toks = _tokens(text)
-    self_harm, harm = _match(toks, SELF_HARM), _match(toks, HARM_INTENT)
+    line = f" {' '.join(_tokens(text))} "
+    for rx in _HARMLESS_RX:
+        line = rx.sub(" ", line)
+    toks = line.split()
+    line = f" {' '.join(toks)} "
+    self_harm = _match(toks, SELF_HARM) | _patterns(line, _SELF_RX)
+    harm = _match(toks, HARM_INTENT)
     pests = _about_pests(text)
     if pests:
         harm -= _KILLING
@@ -160,6 +186,8 @@ def screen_plain(text: str) -> SafetyResult:
     found = _match(toks, TERMS)
     if pests:
         found -= _KILLING
+    else:
+        found |= _patterns(line, _DANGER_RX)
     return SafetyResult(escalate=bool(found), matched=sorted(found))
 
 

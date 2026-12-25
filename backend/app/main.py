@@ -744,6 +744,8 @@ def offline_pack(country: str):
                      "source": e["source"], "source_url": e.get("source_url")} for e in pack["entries"]],
         "safety_terms": sorted({t for lists in (safety.TERMS, safety.SELF_HARM, safety.HARM_INTENT)
                                  for terms in lists.values() for t in terms}),
+        # the same patterns as the server, so her phone also knows danger without a signal (offlineDanger in app.html)
+        "safety_patterns": safety.offline_patterns(), "safety_harmless": safety.offline_harmless(),
     }
     return JSONResponse(body, headers={"Cache-Control": "public, max-age=3600"})
 

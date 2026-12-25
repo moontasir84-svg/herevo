@@ -276,7 +276,7 @@ entries:
       are among those who qualify. Legal aid gives advice, tries mediation, and pays for a lawyer, court
       costs and certified copies. The national legal aid helpline is 16430 (toll-free). It helps to bring
       any papers she has, such as the kabin-nama, khatian, death certificate or national ID card.
-    keywords: উকিল আইনি সহায়তা বিনামূল্যে মামলা টাকা নেই লিগ্যাল এইড
+    keywords: উকিল আইনি সহায়তা বিনামূল্যে মামলা টাকা নেই লিগ্যাল এইড সরকারি আইনি সহায়তা মামলা করার টাকা
     local:
       bn:
         title: "বিনামূল্যে আইনি সহায়তা"
@@ -330,7 +330,7 @@ entries:
       which says wages should be agreed and paid on time and that domestic workers must not be abused. It is
       a policy, not a law, so for unpaid wages she should contact free legal aid (16430) or a workers'
       organisation.
-    keywords: বেতন মজুরি টাকা দিচ্ছে না গৃহকর্মী কাজের বুয়া মালিক
+    keywords: বেতন মজুরি টাকা দিচ্ছে না গৃহকর্মী কাজের বুয়া মালিক housemaid housemaids maid domestic worker unpaid wages বাসায় কাজ
     local:
       bn:
         title: "গৃহকর্মীদের মজুরি"
@@ -432,7 +432,7 @@ entries:
       Centre, Upazila Health Complex or hospital) for: vaginal bleeding, severe headache or blurred vision,
       fits, fever, severe belly pain, fast or difficult breathing, or the baby moving less. HerEvo does not
       diagnose. The national health call centre is 16263.
-    keywords: গর্ভবতী রক্তপাত মাথাব্যথা খিঁচুনি জ্বর পেট ব্যথা বাচ্চা নড়ছে না প্রসব
+    keywords: গর্ভবতী রক্তপাত মাথাব্যথা খিঁচুনি জ্বর পেট ব্যথা বাচ্চা নড়ছে না প্রসব গর্ভবতী অবস্থায় রক্ত যাচ্ছে
     local:
       bn:
         title: "গর্ভাবস্থার বিপদচিহ্ন: এখনই স্বাস্থ্যকেন্দ্রে যান"
@@ -500,7 +500,7 @@ entries:
       three months. Check-ups find problems early and help plan a safe birth with a trained health worker.
       In Bangladesh, community clinics, Union Health and Family Welfare Centres and Upazila Health Complexes
       provide antenatal care at no or low cost. The national health call centre is 16263.
-    keywords: গর্ভকালীন চেকআপ গর্ভবতী পরীক্ষা কতবার ডাক্তার দেখাতে প্রসবপূর্ব সেবা কমিউনিটি ক্লিনিক নিরাপদ প্রসব
+    keywords: গর্ভকালীন চেকআপ গর্ভবতী পরীক্ষা কতবার ডাক্তার দেখাতে প্রসবপূর্ব সেবা কমিউনিটি ক্লিনিক নিরাপদ প্রসব pregnancy check-up check-ups pregnant
     local:
       bn:
         title: "গর্ভাবস্থায় চেকআপ"

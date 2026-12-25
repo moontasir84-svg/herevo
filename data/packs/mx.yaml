@@ -67,7 +67,7 @@ entries:
       food, housing, school and health, whether or not they were married. A mother can claim it before a
       family judge, and the state Public Defender's Office (Defensoría Pública) or the DIF can help her
       for free. General information, not legal advice.
-    keywords: pensión alimenticia hijos expareja no paga manutención alimentos child support
+    keywords: pensión alimenticia hijos expareja no paga manutención alimentos child support papá mis hijos no me da dinero gasto manutención demando demandar
     local:
       es:
         title: "Pensión alimenticia"
@@ -88,7 +88,7 @@ entries:
       contract, set working hours, rest days, paid vacation, the Christmas bonus (aguinaldo) and social
       security through IMSS. Unpaid wages can be taken to the Federal Labour Defence Office (PROFEDET) or the
       state labour authorities for free.
-    keywords: trabajadora del hogar salario no me paga patrona contrato imss aguinaldo wages domestic worker
+    keywords: trabajadora del hogar salario no me paga patrona contrato imss aguinaldo wages domestic worker patrona me debe quincena quincenas sueldo limpio limpiar casas vacaciones seguro social
     local:
       es:
         title: "Derechos de las trabajadoras del hogar"
@@ -111,7 +111,7 @@ entries:
       (art. 1624) it is up to one child's share. Where the couple held shared property (sociedad conyugal), her
       half of it is already hers and is not part of the inheritance. States have their own codes, so the exact share
       needs a lawyer. Relatives cannot lawfully take her share. The Defensoría Pública can explain her case for free.
-    keywords: herencia intestado esposo murió terreno casa hijas viuda inheritance widow
+    keywords: herencia intestado esposo murió terreno casa hijas viuda inheritance widow falleció testamento unión libre concubina heredan hermanos
     local:
       es:
         title: "Herencia cuando no hay testamento"
@@ -153,7 +153,7 @@ entries:
       A record of regular sales helps show income to a lender such as Banco del Bienestar or a registered
       microfinance institution. Before signing, compare the total annual cost (CAT) and check that the lender
       is registered with CONDUSEF.
-    keywords: préstamo crédito puesto negocio banco del bienestar CAT condusef loan stall
+    keywords: préstamo crédito puesto negocio banco del bienestar CAT condusef loan stall financiera confiable registrada prestamista
     local:
       es:
         title: "Conseguir un préstamo para un negocio pequeño"
@@ -217,7 +217,7 @@ entries:
       severe belly pain, swelling of the face and hands, or the baby moving less. In an emergency, public
       hospitals (IMSS, ISSSTE, IMSS-Bienestar) attend you even if you are not affiliated. Call 911.
       HerEvo does not diagnose.
-    keywords: embarazada embarazo sangrado dolor de cabeza convulsiones fiebre bebé no se mueve urgencias pregnant bleeding
+    keywords: embarazada embarazo sangrado dolor de cabeza convulsiones fiebre bebé no se mueve urgencias pregnant bleeding estoy embarazada y estoy sangrando
     local:
       es:
         title: "Señales de alarma en el embarazo: ve a urgencias ya"
@@ -312,7 +312,7 @@ entries:
       lasts more than two weeks, or starts after giving birth, she can go to the nearest health centre.
       Línea de la Vida listens 24 hours a day, free: 800 911 2000. If she might hurt herself, call 911 now.
       HerEvo does not diagnose.
-    keywords: tristeza ansiedad soledad no duermo angustia depresión estrés quiero morir sad lonely
+    keywords: tristeza ansiedad soledad no duermo angustia depresión estrés quiero morir sad lonely me siento sola lloro ansiosa
     local:
       es:
         title: "Tristeza, angustia o soledad: hay ayuda"
@@ -336,7 +336,7 @@ entries:
       can be moved to after the birth. For up to six months while breastfeeding she has two extra
       half-hour breaks a day. She has the right to return to her job. Free legal help: the Procuraduría
       Federal de la Defensa del Trabajo (PROFEDET).
-    keywords: incapacidad por maternidad licencia de maternidad semanas salario íntegro lactancia trabajo embarazada
+    keywords: incapacidad por maternidad licencia de maternidad semanas salario íntegro lactancia trabajo embarazada me pueden correr despedir despido estar embarazada incapacidad dar pecho descansos
     local:
       es:
         title: "Licencia de maternidad pagada en el trabajo"
