@@ -124,13 +124,30 @@ def amount_of(span: str) -> float | None:
     return values.pop() if len(values) == 1 else None
 
 
+# "Leo nimeweka akiba" is "today I saved", not somebody called Leo: the model can mark a day word at the start as a name.
+_DAY_WORDS = {"bn": "আজ আজকে কাল গতকাল আগামীকাল aj ajke kal gotokal", "sw": "leo jana juzi kesho", "es": "hoy ayer anteayer mañana",
+              "en": "today yesterday tomorrow"}
+
+
+def _person(spans: list[dict], lang: str) -> str:
+    """The first name in the message, without a day word of her language in front of it."""
+    days = _DAY_WORDS.get(lang, "").split()
+    for x in spans:
+        words = x["text"].split() if x["label"] == "PER" else []
+        while words and words[0].lower() in days:
+            words.pop(0)
+        if len(" ".join(words)) >= 3:
+            return " ".join(words)
+    return ""
+
+
 def to_khata(s: dict, text: str, lang: str, country: str) -> dict:
     """Sense's reading as a khata proposal, in the same shape the AI and the rules give."""
     if s["kind"] == "none":
         return {"entries": [], "coming": [], "source": "sense"}
     amts = {amount_of(x["text"]) for x in s["spans"] if x["label"] == "AMT"} - {None}
     amt = amts.pop() if len(amts) == 1 else None  # two amounts in one message: ask her, never pick the first
-    person = next((x["text"] for x in s["spans"] if x["label"] == "PER"), "")
+    person = _person(s["spans"], lang)
     when = next((x["text"] for x in s["spans"] if x["label"] == "DATE"), "")
     future = s["urgency"] == "soon" and s["kind"] in ("event", "health", "paper")
     if future:
