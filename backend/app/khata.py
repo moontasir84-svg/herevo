@@ -325,7 +325,7 @@ CALL = {
     "bn": "আসসালামু আলাইকুম, আমি HerEvo। মনে করিয়ে দিচ্ছি: {what}, {when}। দরকার হলে HerEvo খুলে আমাকে জিজ্ঞাসা করুন। ভালো থাকবেন।",
     "en": "Hello, this is HerEvo. A reminder: {what}, {when}. If you need help, open HerEvo and ask me. Take care.",
     "sw": "Habari, mimi ni HerEvo. Ninakukumbusha: {what}, {when}. Ukihitaji msaada, fungua HerEvo uniulize. Kwaheri.",
-    "es": "Hola, soy HerEvo. Te recuerdo: {what}, {when}. Si necesitas ayuda, abre HerEvo y pregúntame. Cuídate.",
+    "es": "Hola, soy HerEvo. Le recuerdo: {what}, {when}. Si necesita ayuda, abra HerEvo y pregúnteme. Cuídese.",
 }
 DAYS = {"bn": ("আজ", "আগামীকাল", "{n} দিন পর"), "en": ("today", "tomorrow", "in {n} days"),
         "sw": ("leo", "kesho", "baada ya siku {n}"), "es": ("hoy", "mañana", "en {n} días")}

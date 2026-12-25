@@ -154,10 +154,15 @@ class GeminiSpeech:
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": name}}}}}
         tried = quota = 0
+        t0 = time.monotonic()
+        known = self._tts_model
         for model in self._tts_models()[:4]:
+            left = 25 - (time.monotonic() - t0)
+            if left < 4:  # she is waiting: the phone's own voice reads it instead
+                break
             tried += 1
             try:
-                r = httpx.post(self.URL.format(model=model), headers={"x-goog-api-key": self.key}, json=body, timeout=45)
+                r = httpx.post(self.URL.format(model=model), headers={"x-goog-api-key": self.key}, json=body, timeout=min(left, 15))
             except httpx.HTTPError as exc:
                 log.warning("TTS %s network %s", model, type(exc).__name__)
                 continue
@@ -181,6 +186,8 @@ class GeminiSpeech:
             if m:
                 rate = int(m.group(1))
             return pcm_to_wav(pcm, rate)
+        if known:  # the model that used to answer did not: look at all of them again next time
+            self._tts_model = None
         if tried and quota == tried:
             self._rest_until = time.monotonic() + 120  # every model is out of quota: stop asking for two minutes
         return None

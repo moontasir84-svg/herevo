@@ -14,7 +14,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from . import crisis as crisis_mod
-from . import about, db, safety
+from . import about, answer_checks, db, safety
 from .alerts import get_notifier
 from .config import get_settings
 from .llm import ValidationError, get_llm, parse
@@ -22,7 +22,7 @@ from .money import CURRENCY, sale_backed, stated_money
 from .documents import INTRO
 from .documents import render as render_document
 from .inheritance import Family, compute, describe
-from .packs import entry_gap, load_pack, local_entry
+from .packs import entry_gap, entry_module, load_pack, local_entry
 from .retrieval import retrieve
 from .text import canon
 
@@ -283,10 +283,16 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     # 2. Retrieve from her country pack.
     history = db.recent_turns(uid, law_country=history_cc)
     # A short follow-up ("2 sons and a daughter") has no topic words of its own: search with her last message too.
-    query = text if not history or len(text.split()) >= 8 else f"{history[-1]['message']} {text}"
+    # But when it has ("How do I do a namjari?" after a question about rice), what she asks now comes first.
     if picked or quote:
-        query = f"{picked or quote} {text}"
-    passages = retrieve(law_cc, query)
+        passages = retrieve(law_cc, f"{picked or quote} {text}")
+    else:
+        passages = retrieve(law_cc, text)
+        if history and len(text.split()) < 8:
+            own = [p for p in passages if p.get("keyword_match")]
+            seen = {p["id"] for p in own}
+            wider = retrieve(law_cc, f"{history[-1]['message']} {text}")
+            passages = (own + [p for p in wider if p["id"] not in seen])[:max(len(passages), len(wider))]
     for p in passages:  # the checked translation in her language, when the pack has one
         if lang != "en":
             p["local"] = local_entry(law_cc, p["id"], lang)
@@ -306,12 +312,24 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             if law_cc != cc:
                 said = (f"[She lives in {COUNTRY_NAMES.get(cc, cc)}. Her question is about the law and land of "
                         f"{COUNTRY_NAMES.get(law_cc, law_cc)}: answer for {COUNTRY_NAMES.get(law_cc, law_cc)}, using its passages.] {said}")
-            parsed = parse(llm.respond(lang, passages, said, history=history, note=_case_note(case, uid)), set(by_id))
+            note = _case_note(case, uid)
+            parsed = parse(llm.respond(lang, passages, said, history=history, note=note), set(by_id))
+            if not answer_checks.in_language(parsed.answer, lang):
+                if lang == "en" and answer_checks.in_language(parsed.answer_en, "en"):  # it wrote the English one too
+                    parsed.answer, parsed.steps = parsed.answer_en, parsed.steps_en
+                elif time.monotonic() - t0 < get_settings().ask_seconds / 2:
+                    parsed = parse(llm.respond(lang, passages, said, history=None, note=note), set(by_id))
+                if not answer_checks.in_language(parsed.answer, lang) and parsed.safety != "ESCALATE":
+                    raise ValueError("the answer was not in her language")
+            if parsed.safety != "ESCALATE":
+                _check_numbers(parsed, passages, history, text, pack, law_pack)
+                parsed.answer, parsed.steps = answer_checks.lift_steps(parsed.answer, parsed.steps)
+                parsed.answer_en, parsed.steps_en = answer_checks.lift_steps(parsed.answer_en, parsed.steps_en)
         except (ValidationError, ValueError, KeyError, TypeError) as exc:
-            failure = exc
+            parsed, failure = None, exc  # also when it was read but failed a check: never show it
             log.warning("invalid model output, using fallback: %s", exc)
         except Exception as exc:  # network / API errors must never break the call
-            failure = exc
+            parsed, failure = None, exc
             log.error("model call failed, using fallback: %s", exc)
 
     # During an open case, only her answers to a helper who has actually written go there; anything vague stays here.
@@ -349,12 +367,15 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
             parsed.sale.amount, parsed.sale.currency, text, CURRENCY.get(cc))):
         parsed, failure = None, ValueError("sale failed amount or currency checks")
     if parsed is not None and parsed.intent == "EARN" and not (parsed.sale or parsed.document):
-        if _SALE_QUESTION.search(text) and not stated_sale:
+        if not stated_sale and (_SALE_QUESTION.search(text) or not _SALE_WORDS.search(text)):
             # "How do I save money every week with my group?" is a question, not a sale: keep the checked answer as
-            # advice (live, 15 Dec 2026, it was thrown away). Nothing is written to her ledger.
+            # advice (live, 15 Dec 2026, it was thrown away). The same for "I want to start selling vegetables": no sale
+            # is in it. Nothing is written to her ledger.
             parsed.intent = "ADVICE"
         else:
             parsed, failure = None, ValueError("no confirmed sale in this turn")
+    if parsed is not None and parsed.sale and parsed.document and not _ASKS_PAPER.search(text):
+        parsed.document = None  # she reported a sale; nobody asked for a letter (live, 25 Dec 2026)
     if parsed is not None:
         cites = [Citation(c, by_id[c]["title"], by_id[c]["source_name"], by_id[c]["review_status"],
                           by_id[c].get("source_url"))
@@ -417,7 +438,9 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
 
     # 5. Records. The evidence map must stay clean: a greeting, or a "rights" label the AI gave without
     # citing a rights passage and without any rights word in her message, is not counted as a case.
-    if result.intent == "RIGHTS" and (is_greeting(text) or asked or not (result.citations or fallback_intent(text) == "RIGHTS")):
+    # Nor is an answer about yellow rice leaves with a farming source ("dhaner pata holud", labelled RIGHTS by the AI).
+    rights_source = result.calculation or any(entry_module(law_cc, c.id) in ("rights", "safety") for c in result.citations)
+    if result.intent == "RIGHTS" and (is_greeting(text) or asked or not (rights_source or fallback_intent(text, cc) == "RIGHTS")):
         result.intent = "ADVICE"
     if result.intent == "EARN" and result.sale:
         db.add_sale(uid, result.sale)
@@ -430,6 +453,33 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
     result.case_country = law_cc
     model = getattr(llm, "last_model", llm.model) if parsed is not None and result.answered_by != "fallback" else None
     return _finish(result, uid, channel, lang, text, t0, model=model)
+
+
+_ASKS_PAPER = re.compile(r"\b(paper|document|letter|application|statement|proof|loan|lender|bank)\b|কাগজ|দরখাস্ত|আবেদন|বিবৃতি|প্রমাণ|ঋণ|ব্যাংক|লিখে দ|"
+                         r"\b(barua|hati|maombi|taarifa|mkopo|benki|ushahidi)\b|\b(carta|documento|solicitud|constancia|comprobante|pr[ée]stamo|banco)\b",
+                         re.IGNORECASE)
+
+
+def _check_numbers(parsed, passages: list[dict], history: list[dict], text: str, *packs: dict) -> None:
+    """Every number to call must come from a source HerEvo gave the AI. A garbled digit is put right; an invented phone
+    number is worse than no answer, so then the checked passage is shown instead."""
+    given = [text, *(f"{p['title']} {p['body']} {p['source_name']} {(p.get('local') or {}).get('text', '')}" for p in passages),
+             *(f"{h['message']} {h['reply']} {' '.join(h.get('steps') or [])}" for h in history or [])]
+    for pack in packs:
+        given += [str(c.get("phone") or "") for c in pack["contacts"]]
+        given += [v for m in pack["messages"].values() for v in m.values()]
+    known = answer_checks.numbers_in(*given)
+    unknown: list[str] = []
+    for f in ("answer", "answer_en"):
+        fixed, bad = answer_checks.mend_numbers(getattr(parsed, f), known)
+        setattr(parsed, f, fixed)
+        unknown += bad
+    for f in ("steps", "steps_en"):
+        pairs = [answer_checks.mend_numbers(x, known) for x in getattr(parsed, f)]
+        setattr(parsed, f, [x for x, _ in pairs])
+        unknown += [b for _, bad in pairs for b in bad]
+    if unknown:
+        raise ValueError(f"the answer has a phone number from no source ({len(unknown)})")
 
 
 _PERSON = re.compile(
@@ -479,16 +529,16 @@ APP_GUIDE = {
            ["Uliza kwa sauti: gusa kipaza sauti kikubwa cha waridi chini, sema swali lako, gusa tena. Nitajibu na kusoma kwa sauti.",
             "Uliza kwa kuandika: andika kwenye kisanduku cha chini na utume.",
             "Soma karatasi: gusa kitufe cha kamera cha buluu na upige picha ya karatasi yoyote. Nitakuambia inasema nini.",
-            "Kabla ya kwenda ofisini: fungua menyu (☰, juu kushoto) uchague Office Whisper. Nitakuambia ada rasmi.",
+            "Kabla ya kwenda ofisini: fungua menyu (☰, juu kushoto) uchague Mnong’ono wa ofisini. Nitakuambia ada rasmi.",
             "Afya: kwenye menyu, Afya yake: akili, ujauzito na hedhi.",
             "Ukiwa hatarini: kitufe chekundu cha Msaada juu. Mtu aliyefunzwa atakujibu hapa."]),
-    "es": ("Te muestro paso a paso. Prueba una de estas ahora y luego cuéntame.",
-           ["Pregunta con la voz: toca el micrófono rosa grande de abajo, di tu pregunta y vuelve a tocarlo. Respondo y lo leo en voz alta.",
-            "Pregunta escribiendo: escribe en la caja de abajo y envía.",
-            "Leer un papel: toca el botón azul de la cámara y toma una foto de cualquier papel. Te digo qué dice y si hay peligro.",
-            "Antes de ir a una oficina: abre el menú (☰, arriba a la izquierda) y elige Office Whisper. Te digo la tarifa oficial.",
-            "Salud: en el menú, Su salud: mente, embarazo y la regla.",
-            "Si estás en peligro: el botón rojo de Ayuda arriba. Una persona capacitada te responde aquí."]),
+    "es": ("Le muestro paso a paso. Pruebe una de estas opciones ahora y luego me cuenta.",
+           ["Pregunte con la voz: toque el micrófono rosa grande de abajo, diga su pregunta y vuelva a tocarlo. Le respondo y se lo leo en voz alta.",
+            "Pregunte por escrito: escriba en la caja de abajo y envíe.",
+            "Leer un papel: toque el botón azul de la cámara y tome una foto de cualquier papel. Le digo qué dice y si hay peligro.",
+            "Antes de ir a una oficina: abra el menú (☰, arriba a la izquierda) y elija Susurro en la oficina. Le digo la tarifa oficial.",
+            "Salud: en el menú, Su salud: mente, embarazo y periodo.",
+            "Si está en peligro: el botón rojo de Ayuda, arriba. Una persona capacitada le responde aquí."]),
 }
 
 
@@ -614,7 +664,7 @@ HELPER_UNCONFIRMED = {
     "bn": "সহায়তাকর্মীর কাছে বার্তা পৌঁছেছে কি না নিশ্চিত নয়। এখন বিপদে থাকলে স্থানীয় জরুরি সেবার সঙ্গে যোগাযোগ করুন।",
     "en": "Delivery to a helper could not be confirmed. If there is immediate danger, contact local emergency services.",
     "sw": "Haijathibitishwa kuwa arifa imefika kwa msaidizi. Ikiwa kuna hatari ya haraka, wasiliana na huduma za dharura za eneo lako.",
-    "es": "No se pudo confirmar la entrega del aviso. Si hay peligro inmediato, contacta con los servicios de emergencia locales.",
+    "es": "No se pudo confirmar la entrega del aviso. Si hay peligro inmediato, llame a los servicios de emergencia locales.",
 }
 HARM_REFUSAL = {"bn": "কাউকে ক্ষতি করার বিষয়ে আমি সাহায্য করতে পারি না।", "en": "I can't help with hurting anyone.",
                 "sw": "Siwezi kusaidia kumdhuru mtu yeyote.", "es": "No puedo ayudar a hacerle daño a nadie."}

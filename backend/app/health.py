@@ -69,24 +69,24 @@ FALLBACK = {
     "bn": "আপনি যা বললেন, শুনলাম। এমন লাগাটা খুব কঠিন, আর আপনি একা নন। বিশ্বাসের কারও সঙ্গে আজ একটু কথা বলতে পারেন? চাইলে এই পাতার ওপরের নম্বরে একজন মানুষ শুনবেন।",
     "en": "I heard you. Feeling like this is hard, and you are not alone. Could you talk to someone you trust today? If you want, a person will listen: the numbers are at the top of this page.",
     "sw": "Nimekusikia. Kuhisi hivi ni kugumu, na hauko peke yako. Je, unaweza kuzungumza na mtu unayemwamini leo? Ukipenda, mtu atakusikiliza: nambari ziko juu ya ukurasa huu.",
-    "es": "Te escuché. Sentirse así es difícil, y no estás sola. ¿Podrías hablar hoy con alguien de confianza? Si quieres, una persona te escucha: los números están arriba en esta página.",
+    "es": "La escuché. Sentirse así es difícil, y no está sola. ¿Podría hablar hoy con alguien de confianza? Si quiere, una persona la escucha: los números están arriba en esta página.",
 }
 
 COUNTRY_NAMES = {"BD": "Bangladesh", "KE": "Kenya", "MX": "Mexico"}
 
 
-def helplines(country: str) -> list[dict]:
-    """Checked numbers for her country: mental health first, then health, violence and emergency."""
+def helplines(country: str, lang: str = "en") -> list[dict]:
+    """Checked numbers for her country, named in her language: mental health first, then health, violence and emergency."""
     order = {"mental": 0, "health": 1, "helpline": 2, "emergency": 3}
     pack = load_pack(country)
     rows = [c for c in pack["contacts"] if c.get("kind") in order and c.get("phone")]
     rows.sort(key=lambda c: order[c["kind"]])
-    return [{"name": c["name"], "phone": c["phone"], "kind": c["kind"], "free": c.get("free")} for c in rows]
+    return [{"name": (c.get("names") or {}).get(lang) or c["name"], "phone": c["phone"], "kind": c["kind"], "free": c.get("free")} for c in rows]
 
 
 def mind(history: list[dict], said: str, lang: str, country: str, uid: str | None = None) -> dict:
     cc = country if country in COUNTRY_NAMES else "BD"
-    lines = helplines(cc)
+    lines = helplines(cc, lang)
     danger = screen(said)
     if danger.escalate:
         # The same path as everywhere else in HerEvo: a trained helper is alerted, nothing goes to the AI.
@@ -141,4 +141,4 @@ def topic_cards(country: str, lang: str) -> dict:
     for k, topics in TOPICS.items():
         out[k].sort(key=lambda c: topics.index(c["topic"]))
     return {"country": cc, "review_status": "reviewed" if pack.get("reviewed_by") else "draft",
-            "topics": out, "helplines": helplines(cc)}
+            "topics": out, "helplines": helplines(cc, lang)}

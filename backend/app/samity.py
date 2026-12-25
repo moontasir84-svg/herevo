@@ -142,7 +142,7 @@ def ask_members(owner: str, gid: str, meeting_id: int, base_url: str = "") -> di
 
 
 def confirmations(owner: str, gid: str, meeting_id: int) -> list[dict]:
-    g = _owned(owner, gid)
+    _owned(owner, gid)  # only her own group
     out = []
     for m in groups.members(gid):
         reqs = proofs.requests_for(owner, "meeting", f"{gid}:{meeting_id}:{m['id']}")

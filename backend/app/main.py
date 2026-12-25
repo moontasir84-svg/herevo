@@ -711,7 +711,12 @@ def evidence(min_count: int = 1):
 
 @app.get("/v1/contacts/{country}")
 def contacts(country: str):
-    return {"contacts": db.contacts(country.upper())}
+    """Free help contacts, with each name in the country's own languages where the pack has it."""
+    from .packs import load_pack
+    cc = country.upper()
+    local = {c["id"]: {"names": c.get("names") or {}, "areas": c.get("areas") or {}} for c in load_pack(cc)["contacts"]} \
+        if cc in available_countries() else {}
+    return {"contacts": [{**c, **local.get(c["id"], {})} for c in db.contacts(cc)]}
 
 
 @app.get("/v1/packs/{country}")
@@ -1297,7 +1302,7 @@ class CaseStatusIn(BaseModel):
     status: str = Field(pattern="^(open|rights|papers|office|resolved)$")
 
 
-class ConsentIn(BaseModel):
+class GroupConsentIn(BaseModel):
     session_id: str = Field(min_length=8, max_length=100)
     agreed: int = Field(ge=0, le=100)
 
@@ -1412,7 +1417,7 @@ def group_case_status(gid: str, cid: int, body: CaseStatusIn, authorization: str
 
 
 @app.post("/v1/groups/{gid}/consent")
-def group_consent(gid: str, body: ConsentIn, authorization: str | None = Header(default=None)):
+def group_consent(gid: str, body: GroupConsentIn, authorization: str | None = Header(default=None)):
     """How many members voted, in a meeting, to share the group's credit profile with a lender."""
     from . import groups
     g = _group(gid, body.session_id, authorization)

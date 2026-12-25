@@ -111,6 +111,11 @@ def local_entry(country: str, chunk_id: str, lang: str) -> dict | None:
     return None
 
 
+def entry_module(country: str, chunk_id: str) -> str | None:
+    eid = chunk_id.split("#")[0]
+    return next((e.get("module") for e in load_pack(country)["entries"] if e["id"] == eid), None)
+
+
 def entry_gap(country: str, chunk_id: str) -> str | None:
     eid = chunk_id.split("#")[0]
     for e in load_pack(country)["entries"]:

@@ -75,6 +75,21 @@ safe with real data:
    Bump `HEREVO_VERSION` so phones refresh their offline copy. Keep the previous model for a one-click rollback.
 6. **Write a new test set** each round, before training, as was done for test set 2.
 
+### Checks on an AI answer before she sees it
+
+`backend/app/answer_checks.py`, called from `pipeline.py`. Plain code, no AI. Each check answers something seen on the live
+site on 25 Dec 2026.
+
+| Check | What happens | Seen live |
+|---|---|---|
+| Phone numbers | A number to call must be in the passages, the country pack or the conversation. One garbled last digit is put right; an invented number means the checked passage is shown instead | "১৬১২জ" for ১৬১২৩ |
+| Language | An answer clearly in another language is replaced by its English copy (English), asked for once more, or replaced by the checked passage | A Swahili answer to an English question |
+| Steps | "1. … 2. …" inside the text moves to the step list, so it is not read aloud twice | Egg-sale answer |
+| Papers | Reporting a sale never writes a document unless she asks for one | Egg-sale answer |
+| Evidence map | A case is counted only with a rights or safety source, or a rights word from her | Yellow rice leaves counted as RIGHTS |
+
+These checks cover the chat. The tools (plan, office whisper, rehearsal) check call numbers in their steps, not in their free text.
+
 ## 3. Response time
 
 ### Measured (live server, 30 days, test mode)
@@ -121,13 +136,13 @@ change is needed.
 
 | What | Result | How to rerun |
 |---|---|---|
-| Backend tests | 441 passed on 23 Dec 2026, 144 of them new in the final verification pass | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
+| Backend tests | 468 passed on 25 Dec 2026, also with the clock moved to New Year in Dhaka (`test_release_checks.py`: 26 tests for bugs found on the live site that day) | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
 | Offline pipeline eval (Bangladesh) | **62 questions, CI run of 14 Dec 2026 (`c4a4964`):** safety recall 1.0, false escalations 0, retrieval hit@1 0.977, hit@3 1.0, sale amounts 1.0. The old committed report covered an earlier 54-question version and was removed. CI now fails on a missed danger or a false alarm (`--gate`) and posts the scores as a notice on the run. | `python backend/scripts/run_eval.py eval/bd_questions.yaml --gate` |
 | Offline eval, Kenya | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 0.929, hit@3 1.0 (0.857 / 0.929 on the first run, before farm keywords were added to the pack), sale amounts 3/3 | `… eval/ke_questions.yaml --gate` |
-| Offline eval, Mexico | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |
+| Offline eval, Mexico | **24 questions, 25 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |
 | Offline eval, Bangla in English letters | **22 questions, 23 Dec 2026:** safety 5/5, false alarms 0, hit@1 0.667, hit@3 **1.0** (0.133 / 0.200 before `romanized.py`), sale amounts 2/2 | `… eval/bd_romanized_questions.yaml --gate` |
 | Sense vs big model | Table in section 2 | `sense/evaluate.py`, `sense/compare_live.py` (`sense-compare` workflow) |
-| Three-country UI regression | 36/36 on 14 Dec, after this branch's changes | `python eval/readiness_browser.py` |
+| Three-country UI regression | 36/36 on 25 Dec 2026 | `python eval/readiness_browser.py` |
 | Live answer helpfulness | "Did this help?" buttons: 0 ratings so far | `/v1/impact` → `helped` |
 
 ### Gaps, in order

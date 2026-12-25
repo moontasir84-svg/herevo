@@ -46,7 +46,7 @@ had). HerEvo adds the exact shares to your answer. Until then, ask for the missi
 fill `document` with its type and the facts she gave (never her name, phone or address: those stay blank for her \
 to fill in by hand). Types: legal_aid_request (to the District Legal Aid Office), maintenance_application (to the \
 Union Parishad chairman), namjari_checklist (land mutation checklist), child_marriage_report (to the UNO), \
-income_statement (her recorded sales, for a lender).
+income_statement (her recorded sales, for a lender). Never fill `document` only because she reported a sale.
 7. Send her to a helpline, lawyer, doctor or office only as one of the steps, when a person is truly needed, and \
 tell her what to bring. Never give legal advice: say what the law generally says, plus free legal aid.
 8. Never give fertilizer, pesticide or medicine doses, and never diagnose. For health, name the danger signs from \
@@ -238,6 +238,22 @@ def format_passages(passages: list[dict]) -> str:
     return "\n".join(lines) or "(no passages found)"
 
 
+# The menu names she sees, so an answer never sends her to a button that has another name on her screen.
+_MENU_NAMES = {"bn": "Office Whisper = অফিসে কানে কানে, Rehearsal = কথার মহড়া, Group Meeting = সমিতির সভা, Her health = তাঁর স্বাস্থ্য",
+               "sw": "Office Whisper = Mnong’ono wa ofisini, Rehearsal = Mazoezi, Group Meeting = Mkutano wa kikundi, Her health = Afya yake",
+               "es": "Office Whisper = Susurro en la oficina, Rehearsal = Ensayo, Group Meeting = Reunión del grupo, Her health = Su salud"}
+
+
+def reply_in(language: str) -> str:
+    """The last thing the AI reads. Her earlier messages may be in another language, and it followed those."""
+    name = LANGUAGE_NAMES.get(language)
+    if not name:
+        return ""
+    menu = f" Menu names on her screen: {_MENU_NAMES[language]}." if language in _MENU_NAMES else ""
+    return (f"(Write `answer` and `steps` in {name}, whatever language the earlier conversation was in. Do not number "
+            f"steps inside `answer`. Copy every phone number digit by digit from the passages.{menu})")
+
+
 class ClaudeLLM:
     def __init__(self, api_key: str, model: str, max_tokens: int):
         import anthropic
@@ -249,7 +265,7 @@ class ClaudeLLM:
     def respond(self, language: str, passages: list[dict], message: str, history: list[dict] | None = None,
                 note: str | None = None) -> dict:
         system = SYSTEM_PROMPT.format(language_name=LANGUAGE_NAMES.get(language, "the caller's language"))
-        user = f"{format_history(history)}{(note + chr(10) + chr(10)) if note else ''}Knowledge passages:\n{format_passages(passages)}\n\nCaller says now:\n{message}"
+        user = f"{format_history(history)}{(note + chr(10) + chr(10)) if note else ''}Knowledge passages:\n{format_passages(passages)}\n\nCaller says now:\n{message}\n\n{reply_in(language)}"
         # She is waiting: one try within the Ask deadline (the SDK would otherwise retry and wait up to minutes),
         # then the pipeline shows its checked fallback.
         from .config import get_settings
@@ -471,7 +487,7 @@ class GeminiLLM:
         import httpx
 
         system = SYSTEM_PROMPT.format(language_name=LANGUAGE_NAMES.get(language, "the caller's language"))
-        user = f"{format_history(history)}{(note + chr(10) + chr(10)) if note else ''}Knowledge passages:\n{format_passages(passages)}\n\nCaller says now:\n{message}"
+        user = f"{format_history(history)}{(note + chr(10) + chr(10)) if note else ''}Knowledge passages:\n{format_passages(passages)}\n\nCaller says now:\n{message}\n\n{reply_in(language)}"
         body = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": user}]}],

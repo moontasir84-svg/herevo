@@ -50,14 +50,14 @@ messages:
     en: "Thank you. Now type or say your question."
 
 contacts:
-  - {id: ke-999, kind: emergency, name: Police emergency, phone: "999 / 112", free: true, source: "National Police Service, Kenya"}
-  - {id: ke-1195, kind: helpline, name: National Gender-Based Violence Helpline (24 hours), phone: "1195", free: true, source: "State Department for Gender and Affirmative Action, Kenya (migecah.go.ke)"}
-  - {id: ke-nlas, kind: legal_aid, name: National Legal Aid Service (NLAS), phone: null, free: true, source: "Legal Aid Act 2016; nlas.go.ke"}
-  - {id: ke-fida, kind: legal_aid, name: FIDA Kenya (Federation of Women Lawyers), phone: null, free: true, source: "fidakenya.org"}
-  - {id: ke-labour, kind: legal_aid, name: County Labour Office, phone: null, area: every county, free: true, source: "Ministry of Labour and Social Protection, Kenya"}
+  - {id: ke-999, names: {sw: "Polisi: dharura"}, kind: emergency, name: Police emergency, phone: "999 / 112", free: true, source: "National Police Service, Kenya"}
+  - {id: ke-1195, names: {sw: "Simu ya kitaifa ya ukatili wa kijinsia (saa 24)"}, kind: helpline, name: National Gender-Based Violence Helpline (24 hours), phone: "1195", free: true, source: "State Department for Gender and Affirmative Action, Kenya (migecah.go.ke)"}
+  - {id: ke-nlas, names: {sw: "Huduma ya Kitaifa ya Msaada wa Kisheria (NLAS)"}, kind: legal_aid, name: National Legal Aid Service (NLAS), phone: null, free: true, source: "Legal Aid Act 2016; nlas.go.ke"}
+  - {id: ke-fida, names: {sw: "FIDA Kenya (Shirikisho la Mawakili Wanawake)"}, kind: legal_aid, name: FIDA Kenya (Federation of Women Lawyers), phone: null, free: true, source: "fidakenya.org"}
+  - {id: ke-labour, names: {sw: "Ofisi ya Kazi ya Kaunti"}, areas: {sw: "kila kaunti"}, kind: legal_aid, name: County Labour Office, phone: null, area: every county, free: true, source: "Ministry of Labour and Social Protection, Kenya"}
 
-  - {id: ke-befrienders, kind: mental, name: "Befrienders Kenya (Mon to Fri, 9 am to 5 pm)", phone: "+254 722 178 177", free: true, source: "Befrienders Kenya (findahelpline.com)"}
-  - {id: ke-1199, kind: mental, name: Kenya Red Cross toll-free line (24 hours), phone: "1199", free: true, source: "Kenya Red Cross Society (redcross.or.ke, Contact Us)"}
+  - {id: ke-befrienders, names: {sw: "Befrienders Kenya: msaada wa kihisia (Jumatatu hadi Ijumaa, saa 3 asubuhi hadi saa 11 jioni)"}, kind: mental, name: "Befrienders Kenya (Mon to Fri, 9 am to 5 pm)", phone: "+254 722 178 177", free: true, source: "Befrienders Kenya (findahelpline.com)"}
+  - {id: ke-1199, names: {sw: "Msalaba Mwekundu Kenya, simu ya bure (saa 24)"}, kind: mental, name: Kenya Red Cross toll-free line (24 hours), phone: "1199", free: true, source: "Kenya Red Cross Society (redcross.or.ke, Contact Us)"}
 entries:
   - id: ke-rights-wages-domestic
     module: rights

@@ -50,12 +50,12 @@ messages:
     en: "Thank you. Now type or say your question."
 
 contacts:
-  - {id: mx-911, kind: emergency, name: Emergencias, phone: "911", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
-  - {id: mx-089, kind: helpline, name: Denuncia anónima, phone: "089", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
-  - {id: mx-defensoria, kind: legal_aid, name: Defensoría Pública del estado (e.g. Oaxaca), phone: null, area: every state, free: true, source: "State public defender offices"}
-  - {id: mx-dif, kind: legal_aid, name: "DIF: Procuraduría de Protección de Niñas, Niños y Adolescentes", phone: null, free: true, source: "Sistema Nacional DIF (gob.mx/difnacional)"}
+  - {id: mx-911, names: {en: "Emergency services"}, kind: emergency, name: Emergencias, phone: "911", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
+  - {id: mx-089, names: {en: "Anonymous reports"}, kind: helpline, name: Denuncia anónima, phone: "089", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
+  - {id: mx-defensoria, names: {en: "State public defender (Defensoría Pública, e.g. Oaxaca)", es: "Defensoría Pública del estado (por ejemplo, Oaxaca)"}, areas: {es: "todos los estados"}, kind: legal_aid, name: Defensoría Pública del estado (e.g. Oaxaca), phone: null, area: every state, free: true, source: "State public defender offices"}
+  - {id: mx-dif, names: {en: "DIF: protection office for children and teenagers"}, kind: legal_aid, name: "DIF: Procuraduría de Protección de Niñas, Niños y Adolescentes", phone: null, free: true, source: "Sistema Nacional DIF (gob.mx/difnacional)"}
 
-  - {id: mx-lineavida, kind: mental, name: "Línea de la Vida (24 horas)", phone: "800 911 2000", free: true, source: "Línea de la Vida, Gobierno de México (lineadelavida.gob.mx)"}
+  - {id: mx-lineavida, names: {en: "Línea de la Vida: emotional support (24 hours)"}, kind: mental, name: "Línea de la Vida (24 horas)", phone: "800 911 2000", free: true, source: "Línea de la Vida, Gobierno de México (lineadelavida.gob.mx)"}
 entries:
   - id: mx-rights-child-support
     module: rights
@@ -107,7 +107,10 @@ entries:
     text: >-
       When a person dies without a will in Mexico, the civil codes name the heirs: the surviving spouse or
       partner (concubina) and the children are among the first heirs, and daughters inherit equally with
-      sons. Relatives cannot lawfully take her share. The Defensoría Pública can explain her case for free.
+      sons. What a widow receives beside children depends on what she already owns: under the Federal Civil Code
+      (art. 1624) it is up to one child's share. Where the couple held shared property (sociedad conyugal), her
+      half of it is already hers and is not part of the inheritance. States have their own codes, so the exact share
+      needs a lawyer. Relatives cannot lawfully take her share. The Defensoría Pública can explain her case for free.
     keywords: herencia intestado esposo murió terreno casa hijas viuda inheritance widow
     local:
       es:
@@ -115,10 +118,13 @@ entries:
         text: >-
           Cuando una persona muere sin testamento en México, los códigos civiles señalan a los herederos: el
           cónyuge o la concubina y los hijos están entre los primeros herederos, y las hijas heredan en partes
-          iguales con los hijos varones. Los familiares no pueden quitarle legalmente su parte. La Defensoría
+          iguales con los hijos varones. La parte de la viuda, cuando hay hijos, depende de los bienes
+          propios: según el Código Civil Federal (art. 1624), hasta la parte de un hijo. En sociedad conyugal, la mitad
+          de esos bienes ya le pertenece y no entra en la herencia. Cada estado tiene su propio código, por eso la
+          parte exacta la calcula un abogado. Los familiares no pueden quitarle legalmente su parte. La Defensoría
           Pública puede explicarle su caso gratis.
-    source: "Código Civil Federal, Book III (successions); state civil codes"
-    source_url: https://www.gob.mx/
+    source: "Código Civil Federal, Book III (successions), arts. 1607-1624; state civil codes"
+    source_url: https://mexico.justia.com/federales/codigos/codigo-civil-federal/libro-tercero/titulo-cuarto/capitulo-iv
   - id: mx-safety-violence
     module: safety
     topic: domestic_violence
