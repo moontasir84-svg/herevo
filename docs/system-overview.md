@@ -159,6 +159,19 @@ Every item was reproduced first, fixed, and has a regression test in
 | Live mode | Browser voice would not have worked with Google speech; the public default secrets were accepted | Fixed; `DATA_MODE=live` now refuses `ID_SALT` and `TELEGRAM_WEBHOOK_SECRET` left at their defaults |
 | Phone numbers of witnesses | Their encryption key was in the same database | Derived from `CONTACT_KEY` when set; numbers sealed earlier still open |
 
+**Second round on the live site, 25 Dec 2026** (tests: [`test_release_checks.py`](../backend/tests/test_release_checks.py)):
+
+| Area | What was wrong | Now |
+|---|---|---|
+| Emergency calls | Kenya's "999 / 112" button dialled 999112. In the help list, numbers with spaces were cut: 800 911 2000 dialled 800 | One number is dialled, the emergency number comes first, and helplines are named in her language |
+| Laptop layout | The styles of the credit passport, witness, evidence, partner and programme pages sat inside a rule for small phones, so icons filled the screen on anything wider | Styles apply at every width; the passport page and its code sheets were redesigned, with a Copy button on every code |
+| Map | Names of countries she had pointed at stayed as plain text under the menu | The label is styled, in her language, and cleared when she leaves the page |
+| Credit passport | A group leader's list showed the code sent to a member's own phone | She sees that a code exists and can stop it, never the code |
+| AI answers | A garbled helpline, an answer in another language, a document nobody asked for | [Checks before she sees it](ai-and-evaluation.md#checks-on-an-ai-answer-before-she-sees-it) |
+| Search | "¿Es…" searched for every word starting with "es"; a new short question got the last topic's answer when the AI was off | Punctuation and little words are ignored; what she asks now comes first |
+| Mexico, inheritance | The pack did not say that a widow's share beside children depends on her own property (Federal Civil Code, art. 1624) | Added in both languages. Still a draft until a Mexican lawyer reviews it |
+| Outside services | The QR and map libraries came from other companies' servers | Served by HerEvo (`web/lib/`), so they also work offline |
+
 **Still needs people, not code:** a native speaker of Kiswahili and of Mexican Spanish must review the new texts and the
 danger words (277 screen texts per language were written in this pass); a lawyer and a clinician must sign off the packs.
 

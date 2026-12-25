@@ -163,8 +163,21 @@ def spoken_numbers(text: str) -> str:
 
 
 # ---------------------------------------------------------------- the amount
+def _said_as_money(text: str, country: str | None) -> str:
+    """Money said without naming the currency, where the way it is said leaves no doubt: "250/=" in Kenya and "250/-" in
+    Bangladesh are prices, and "nimeuza mahindi kwa elfu tatu" is "for three thousand". Only when no currency is named."""
+    home = {"KE": "shilingi", "BD": "টাকা"}.get(country or "")
+    if not home or re.search(rf"(?<![a-z])(?:{'|'.join(map(re.escape, _UNITS))})(?![a-z])", text, re.IGNORECASE):
+        return text
+    text = re.sub(r"(?<=[0-9০-৯])\s?/[-=](?![0-9])", f" {home}", text)
+    if country == "KE":
+        text = re.sub(r"\b(kwa) (?=(?:elfu|mia|laki)\b)", rf"\1 {home} ", text, flags=re.IGNORECASE)
+    return text
+
+
 def find_money(text: str, country: str | None = None) -> tuple[float, str, str, int, int] | None:
     """(amount, currency, the text in digits, start, end) for the one amount she named with its currency, else None."""
+    text = _said_as_money(text, country)
     plain = re.sub(r"(?<=[0-9])\s?/[-=](?![0-9])", "", spoken_numbers(text))  # "500/=" and "500/-" are just 500
     matches = list((_AMOUNT_MX if country == "MX" else _AMOUNT).finditer(plain))
     if len(matches) != 1:

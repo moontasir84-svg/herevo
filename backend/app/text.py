@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-SPLIT = re.compile(r"[\s\.,!?।॥;:\"'“”‘’()\[\]{}\-–—/&|<>*@#%^+=~`\\]+")
+SPLIT = re.compile(r"[\s\.,!?¿¡…•«»।॥;:\"'“”‘’()\[\]{}\-–—/&|<>*@#%^+=~`\\]+")
 BANGLA = re.compile(r"[ঀ-৿]")
 
 # Common Bangla inflection suffixes (case markers, classifiers, plurals). Longest first.
@@ -19,6 +19,10 @@ STOPWORDS = {"আমার", "আমি", "আমাকে", "আমারে", 
              "how", "do", "for", "in", "on", "it", "can", "you", "your", "with", "help", "about", "this", "that", "have",
              "has", "are", "was", "be", "will", "would", "could", "should", "please", "kind", "information", "get",
              "need", "want", "tell", "give", "gets", "got", "does", "any", "some", "there", "they", "them", "who", "which", "where", "when", "mi", "el", "la", "de", "que", "y", "na", "ya", "wa",
+             # Spanish and Swahili function words. Search matches the start of a word, so "es" found every word in "es-".
+             "es", "en", "un", "una", "los", "las", "del", "al", "por", "para", "con", "se", "su", "sus", "mis", "lo", "le", "como",
+             "cómo", "qué", "cuál", "cuándo", "dónde", "son", "o", "si", "no", "ni", "kwa", "za", "cha", "vya", "je", "gani", "nini",
+             "wapi", "yangu", "wangu", "au", "kama",
              # Bangla function words that say nothing about the topic ("from", "after", "how", "will take"...)
              "থেকে", "পর", "পরে", "আগে", "কীভাবে", "কিভাবে", "কত", "কতটুকু", "কতবার", "দেখে", "নেব", "দেব", "পাব",
              "হবে", "করে", "করা", "ঠিক", "কোথায়", "কখন", "এখন", "খুব", "দিচ্ছে", "হচ্ছে", "যায়", "আছে", "নেই",

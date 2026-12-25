@@ -253,6 +253,7 @@ def case_note(owner: str, cid: int, text: str | None, next_date: dt.date | None,
 # ------------------------------------------------------------------------------------------------- command center
 def command() -> dict:
     """The platform at a glance: health, AI operations, knowledge packs, impact. Counts only, no personal data."""
+    from . import reviews
     from .config import get_settings
     from .packs import available_countries, load_pack
     s = get_settings()
@@ -265,7 +266,8 @@ def command() -> dict:
         p = load_pack(cc)
         packs.append({"country": cc, "name": p.get("name"), "version": p.get("version"), "languages": p.get("languages"),
                       "entries": len(p.get("entries") or []), "contacts": len(p.get("contacts") or []),
-                      "reviewed_by": p.get("reviewed_by"), "translations_reviewed_by": p.get("translations_reviewed_by")})
+                      "reviewed_by": p.get("reviewed_by"), "translations_reviewed_by": p.get("translations_reviewed_by"),
+                      "signed": reviews.counts(cc)["facts"]})
     imp = db.impact(30)
     with db.pool().connection() as conn:
         def one(sql, *a):

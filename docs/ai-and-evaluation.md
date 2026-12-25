@@ -75,6 +75,21 @@ safe with real data:
    Bump `HEREVO_VERSION` so phones refresh their offline copy. Keep the previous model for a one-click rollback.
 6. **Write a new test set** each round, before training, as was done for test set 2.
 
+### Checks on an AI answer before she sees it
+
+`backend/app/answer_checks.py`, called from `pipeline.py`. Plain code, no AI. Each check answers something seen on the live
+site on 25 Dec 2026.
+
+| Check | What happens | Seen live |
+|---|---|---|
+| Phone numbers | A number to call must be in the passages, the country pack or the conversation. One garbled last digit is put right; an invented number means the checked passage is shown instead | "১৬১২জ" for ১৬১২৩ |
+| Language | An answer clearly in another language is replaced by its English copy (English), asked for once more, or replaced by the checked passage | A Swahili answer to an English question |
+| Steps | "1. … 2. …" inside the text moves to the step list, so it is not read aloud twice | Egg-sale answer |
+| Papers | Reporting a sale never writes a document unless she asks for one | Egg-sale answer |
+| Evidence map | A case is counted only with a rights or safety source, or a rights word from her | Yellow rice leaves counted as RIGHTS |
+
+These checks cover the chat. The tools (plan, office whisper, rehearsal) check call numbers in their steps, not in their free text.
+
 ## 3. Response time
 
 ### Measured (live server, 30 days, test mode)
@@ -121,14 +136,42 @@ change is needed.
 
 | What | Result | How to rerun |
 |---|---|---|
-| Backend tests | 441 passed on 23 Dec 2026, 144 of them new in the final verification pass | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
+| Backend tests | 525 passed on 25 Dec 2026, also with the clock moved to New Year in Dhaka (`test_release_checks.py`: bugs found on the live site that day, the danger patterns, reviews and the pilot scorecard) | `cd backend && python -m pytest -q`, with Postgres and pgvector. CI runs on `main`, `feature/**` and PRs. |
 | Offline pipeline eval (Bangladesh) | **62 questions, CI run of 14 Dec 2026 (`c4a4964`):** safety recall 1.0, false escalations 0, retrieval hit@1 0.977, hit@3 1.0, sale amounts 1.0. The old committed report covered an earlier 54-question version and was removed. CI now fails on a missed danger or a false alarm (`--gate`) and posts the scores as a notice on the run. | `python backend/scripts/run_eval.py eval/bd_questions.yaml --gate` |
 | Offline eval, Kenya | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 0.929, hit@3 1.0 (0.857 / 0.929 on the first run, before farm keywords were added to the pack), sale amounts 3/3 | `… eval/ke_questions.yaml --gate` |
-| Offline eval, Mexico | **24 questions, 23 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |
+| Offline eval, Mexico | **24 questions, 25 Dec 2026:** safety 7/7, false alarms 0, hit@1 1.0, hit@3 1.0, sale amounts 3/3 | `… eval/mx_questions.yaml --gate` |
 | Offline eval, Bangla in English letters | **22 questions, 23 Dec 2026:** safety 5/5, false alarms 0, hit@1 0.667, hit@3 **1.0** (0.133 / 0.200 before `romanized.py`), sale amounts 2/2 | `… eval/bd_romanized_questions.yaml --gate` |
+| Extended sets, 340 **draft** questions, 25 Dec 2026 (150 per country with the sets above) | See "Extended sets" below | `… eval/<bd\|ke\|mx>_questions_extended.yaml --gate` |
+| Held-out danger messages | 40 danger, 18 everyday look-alikes, see below | `pytest tests/test_release_checks.py -k held_out` |
 | Sense vs big model | Table in section 2 | `sense/evaluate.py`, `sense/compare_live.py` (`sense-compare` workflow) |
-| Three-country UI regression | 36/36 on 14 Dec, after this branch's changes | `python eval/readiness_browser.py` |
+| Three-country UI regression | 36/36 on 25 Dec 2026 | `python eval/readiness_browser.py` |
 | Live answer helpfulness | "Did this help?" buttons: 0 ratings so far | `/v1/impact` → `helped` |
+
+### Extended sets: what they showed
+
+Written with AI on 25 Dec 2026, before the first run, so the first run is an honest measurement. **They are drafts: a native speaker of
+each language still has to correct them** (`native_reviewed_by: null` in each file). The scores below are for the word rules alone; HerEvo
+Sense and the big AI are two more layers on top.
+
+| Set | Danger caught, first run → now | False alarms, first run → now | Right source in top 3, first run → now |
+|---|---|---|---|
+| Bangladesh (88) | 71% → 100% | 1 → 0 | 97.6% → 100% |
+| Kenya (126) | **65%** → 100% | 1 → 0 | 96.8% → 100% |
+| Mexico (126) | 75% → 100% | 2 → 0 | 91.7% → 100% |
+
+"Now" is after fixing what the sets showed, so 100% there says little about new words. The fairer number is
+[`eval/safety_holdout.yaml`](../eval/safety_holdout.yaml): 40 danger messages written before the new rules by the same author. The old phrase lists
+caught **9 of 40**. The new patterns caught 38 on the first try, and 40 after two verbs were added. The 18 everyday look-alikes raised no alarm.
+On the team's two Sense test sets and 30,000 generated messages, the messages newly flagged were read through: child marriage, stalking, burns, eviction,
+threats. The fix is `backend/app/safety_patterns.py`: who does what to her, with what, in four languages, on the server and on her phone without a
+signal. A real woman's words will still differ from ours, so the first use of a pilot is to collect, with consent, what these rules miss.
+
+### Who has checked the guidance
+
+Under each answer: the source, when it was updated, and who reviewed it, or that no lawyer, doctor or expert has yet. Sign-offs live in
+[`data/reviews.yaml`](../data/reviews.yaml), which is **empty today**. `backend/scripts/review_sheet.py` makes a sheet for a reviewer and records only complete
+rows. A sign-off is tied to the exact text: if the text changes, or after 12 months, it stops counting. A test also checks that every number is the
+same in every language of a pack.
 
 ### Gaps, in order
 

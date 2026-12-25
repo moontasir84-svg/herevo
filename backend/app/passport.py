@@ -21,6 +21,7 @@ samity member who has only a basic phone ("member": her line in the group's book
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import secrets
 
 from . import db, groups, khata, localtime, partners, pricing, proofs
@@ -288,11 +289,24 @@ def share_out(r: dict) -> dict:
                         "currency": c["currency"]} for c in checks]}
 
 
+def _ref(token: str) -> str:
+    return "ref-" + hashlib.sha256(token.encode()).hexdigest()[:16]
+
+
 def shares(owner: str) -> list[dict]:
-    return [share_out(r) for r in _q("SELECT * FROM passport_shares WHERE owner = %s ORDER BY created_at DESC LIMIT 30", (owner,)) or []]
+    """The codes she made. A code made for a member went to that member's own phone: her group leader sees that it
+    exists, for whom, and can stop it, but never the code itself."""
+    rows = _q("""SELECT s.*, m.name AS member FROM passport_shares s LEFT JOIN group_members m ON m.id = s.member_id
+                 WHERE s.owner = %s ORDER BY s.created_at DESC LIMIT 30""", (owner,)) or []
+    return [{**share_out(r), "ref": _ref(r["token"]), **({"token": None, "member": r["member"]} if r["holder"] == "member" else {})}
+            for r in rows]
 
 
 def cancel(owner: str, token: str) -> bool:
+    """By the code itself, or by its `ref` when the code is not hers to see."""
+    if token.startswith("ref-"):
+        rows = _q("SELECT token FROM passport_shares WHERE owner = %s", (owner,)) or []
+        token = next((r["token"] for r in rows if _ref(r["token"]) == token), "")
     return bool(_q("UPDATE passport_shares SET revoked = true WHERE owner = %s AND token = %s RETURNING token",
                    (owner, token.upper()), one=True))
 

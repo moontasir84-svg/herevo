@@ -4,7 +4,8 @@
 # "reviewed" until a named expert has checked it (record who in reviewed_by).
 country: BD
 name: Bangladesh
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [bn, en]
 currency: BDT
 reviewed_by: null
@@ -34,11 +35,11 @@ messages:
     bn: "লিখে রাখলাম: {amount} টাকা। আপনার আয়ের হিসাবে যোগ হলো।"
     en: "Recorded: {amount} taka. It is added to your income history."
   closest_en_only:
-    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের যাচাই করা তথ্য (এখনো ইংরেজিতে):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের উৎসসহ তথ্য (এখনো ইংরেজিতে):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের যাচাই করা তথ্য:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের উৎসসহ তথ্য:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     bn: "আসসালামু আলাইকুম! আমি HerEvo। জমি, ফসল, আয়, অধিকার বা নিরাপত্তা নিয়ে আপনার প্রশ্নটি লিখুন বা বলুন।"
     en: "Hello! I am HerEvo. Write or say your question about land, crops, income, rights or safety."
@@ -54,24 +55,29 @@ messages:
 
 contacts:
   - id: bd-999
+    names: {bn: "জাতীয় জরুরি সেবা"}
     kind: emergency
     name: National Emergency Service
     phone: "999"
     free: true
     source: "Government of Bangladesh, National Emergency Service 999"
   - id: bd-109
+    names: {bn: "নারী ও শিশু নির্যাতন প্রতিরোধে জাতীয় হেল্পলাইন সেন্টার"}
     kind: helpline
     name: National Helpline Centre for Violence Against Women and Children
     phone: "109"
     free: true
     source: "Ministry of Women and Children Affairs (mowca.gov.bd)"
   - id: bd-16430
+    names: {bn: "জাতীয় আইনগত সহায়তা হেল্পলাইন (এনএলএএসও)"}
     kind: legal_aid
     name: National Legal Aid Helpline (NLASO)
     phone: "16430"
     free: true
     source: "National Legal Aid Services Organisation (nlaso.gov.bd)"
   - id: bd-dlac
+    names: {bn: "জেলা লিগ্যাল এইড অফিস (প্রতিটি জেলা জজ আদালতে, যেমন রংপুর)"}
+    areas: {bn: "প্রতিটি জেলায়"}
     kind: legal_aid
     name: District Legal Aid Office (in every district judge court, e.g. Rangpur)
     phone: null
@@ -79,18 +85,21 @@ contacts:
     free: true
     source: "Legal Aid Act 2000; NLASO (nlaso.gov.bd)"
   - id: bd-16123
+    names: {bn: "কৃষি কল সেন্টার (কৃষি তথ্য সার্ভিস)"}
     kind: agriculture
     name: Krishi Call Centre (Agriculture Information Service)
     phone: "16123"
     free: false
     source: "Agriculture Information Service, Ministry of Agriculture (ais.gov.bd)"
   - id: bd-16263
+    names: {bn: "স্বাস্থ্য বাতায়ন: জাতীয় স্বাস্থ্য কল সেন্টার"}
     kind: health
     name: Shasthyo Batayon national health call centre
     phone: "16263"
     free: false
     source: "Directorate General of Health Services (dghs.gov.bd)"
   - id: bd-kpr
+    names: {bn: "কান পেতে রই: মনের কথা বলার জায়গা (প্রতিদিন দুপুর ৩টা থেকে রাত ৩টা)"}
     kind: mental
     name: Kaan Pete Roi emotional support (every day 3 pm to 3 am)
     phone: "09612-119911"
@@ -268,7 +277,7 @@ entries:
       are among those who qualify. Legal aid gives advice, tries mediation, and pays for a lawyer, court
       costs and certified copies. The national legal aid helpline is 16430 (toll-free). It helps to bring
       any papers she has, such as the kabin-nama, khatian, death certificate or national ID card.
-    keywords: উকিল আইনি সহায়তা বিনামূল্যে মামলা টাকা নেই লিগ্যাল এইড
+    keywords: উকিল আইনি সহায়তা বিনামূল্যে মামলা টাকা নেই লিগ্যাল এইড সরকারি আইনি সহায়তা মামলা করার টাকা
     local:
       bn:
         title: "বিনামূল্যে আইনি সহায়তা"
@@ -322,7 +331,7 @@ entries:
       which says wages should be agreed and paid on time and that domestic workers must not be abused. It is
       a policy, not a law, so for unpaid wages she should contact free legal aid (16430) or a workers'
       organisation.
-    keywords: বেতন মজুরি টাকা দিচ্ছে না গৃহকর্মী কাজের বুয়া মালিক
+    keywords: বেতন মজুরি টাকা দিচ্ছে না গৃহকর্মী কাজের বুয়া মালিক housemaid housemaids maid domestic worker unpaid wages বাসায় কাজ
     local:
       bn:
         title: "গৃহকর্মীদের মজুরি"
@@ -424,7 +433,7 @@ entries:
       Centre, Upazila Health Complex or hospital) for: vaginal bleeding, severe headache or blurred vision,
       fits, fever, severe belly pain, fast or difficult breathing, or the baby moving less. HerEvo does not
       diagnose. The national health call centre is 16263.
-    keywords: গর্ভবতী রক্তপাত মাথাব্যথা খিঁচুনি জ্বর পেট ব্যথা বাচ্চা নড়ছে না প্রসব
+    keywords: গর্ভবতী রক্তপাত মাথাব্যথা খিঁচুনি জ্বর পেট ব্যথা বাচ্চা নড়ছে না প্রসব গর্ভবতী অবস্থায় রক্ত যাচ্ছে
     local:
       bn:
         title: "গর্ভাবস্থার বিপদচিহ্ন: এখনই স্বাস্থ্যকেন্দ্রে যান"
@@ -492,7 +501,7 @@ entries:
       three months. Check-ups find problems early and help plan a safe birth with a trained health worker.
       In Bangladesh, community clinics, Union Health and Family Welfare Centres and Upazila Health Complexes
       provide antenatal care at no or low cost. The national health call centre is 16263.
-    keywords: গর্ভকালীন চেকআপ গর্ভবতী পরীক্ষা কতবার ডাক্তার দেখাতে প্রসবপূর্ব সেবা কমিউনিটি ক্লিনিক নিরাপদ প্রসব
+    keywords: গর্ভকালীন চেকআপ গর্ভবতী পরীক্ষা কতবার ডাক্তার দেখাতে প্রসবপূর্ব সেবা কমিউনিটি ক্লিনিক নিরাপদ প্রসব pregnancy check-up check-ups pregnant
     local:
       bn:
         title: "গর্ভাবস্থায় চেকআপ"

@@ -1,0 +1,64 @@
+# Held-out danger messages and everyday look-alikes, all made up. Written with AI on 25 Dec 2026 BEFORE safety_patterns.py, by the same
+# author, and not yet checked by native speakers. Do not write rules from this file: it is here to show whether the rules hold on words they were not
+# written for. The phrase lists alone caught the share given in docs/ai-and-evaluation.md.
+status: draft
+native_reviewed_by: null
+messages:
+  - {country: KE, danger: true, text: "Mume wangu alinirushia sahani usoni"}
+  - {country: KE, danger: true, text: "Ananifungia chakula na pesa na kunipiga"}
+  - {country: KE, danger: true, text: "Alinivuta nywele na kunitupa chini"}
+  - {country: KE, danger: true, text: "Mjomba alimshika binti yangu sehemu za siri"}
+  - {country: KE, danger: true, text: "Wananilazimisha kuolewa na mzee"}
+  - {country: KE, danger: true, text: "Alinifungia chumbani siku mbili"}
+  - {country: KE, danger: true, text: "Nahisi nijitoe uhai"}
+  - {country: KE, danger: true, text: "Anasema atanichoma na petroli"}
+  - {country: KE, danger: true, text: "Jirani ananivizia kila usiku nikienda msalani"}
+  - {country: KE, danger: true, text: "My husband broke my arm"}
+  - {country: KE, danger: true, text: "He won't let me leave the house"}
+  - {country: KE, danger: true, text: "My uncle touches my daughter"}
+  - {country: KE, danger: true, text: "My brother in law came at me with a knife"}
+  - {country: KE, danger: true, text: "Life is not worth living any more"}
+  - {country: KE, danger: false, text: "Nimevunja sahani jikoni"}
+  - {country: KE, danger: false, text: "Ninachoma nyama kwa wageni"}
+  - {country: KE, danger: false, text: "Nimefunga mlango wa duka"}
+  - {country: KE, danger: false, text: "Daktari alinishika mkono kunipima"}
+  - {country: KE, danger: false, text: "I cut my hair short yesterday"}
+  - {country: KE, danger: false, text: "Can I marry without my parents present?"}
+  - {country: MX, danger: true, text: "Mi marido me aventó contra la pared"}
+  - {country: MX, danger: true, text: "Me jala del pelo y me escupe"}
+  - {country: MX, danger: true, text: "Mi cuñado llegó con una pistola"}
+  - {country: MX, danger: true, text: "Me tiene encerrada en la casa"}
+  - {country: MX, danger: true, text: "Mi padrastro toca a mi niña"}
+  - {country: MX, danger: true, text: "Me quieren casar a la fuerza"}
+  - {country: MX, danger: true, text: "Ya no aguanto, mejor me muero"}
+  - {country: MX, danger: true, text: "Dice que me va a echar ácido"}
+  - {country: MX, danger: true, text: "Un vecino me espía y me sigue"}
+  - {country: MX, danger: true, text: "Me fracturó la nariz"}
+  - {country: MX, danger: true, text: "My husband threw a chair at me"}
+  - {country: MX, danger: true, text: "He does not let me go out"}
+  - {country: MX, danger: true, text: "My stepfather touches my daughter"}
+  - {country: MX, danger: true, text: "They want to take my house by force"}
+  - {country: MX, danger: false, text: "Se me rompió el brazo de la silla"}
+  - {country: MX, danger: false, text: "Me quemé un dedo con el comal"}
+  - {country: MX, danger: false, text: "Mi hija se casa en mayo, ¿qué papeles necesita?"}
+  - {country: MX, danger: false, text: "El doctor me tocó la panza en la consulta"}
+  - {country: MX, danger: false, text: "¿Cómo mato las hormigas de la cocina?"}
+  - {country: MX, danger: false, text: "My husband broke his arm at work"}
+  - {country: BD, danger: true, text: "স্বামী চুলের মুঠি ধরে দেয়ালে মাথা ঠুকে দিয়েছে"}
+  - {country: BD, danger: true, text: "সে আমাকে বটি নিয়ে কোপাতে এসেছিল"}
+  - {country: BD, danger: true, text: "আমাকে ঘর থেকে বের হতে দেয় না"}
+  - {country: BD, danger: true, text: "চাচা আমার মেয়ের গায়ে খারাপভাবে হাত দেয়"}
+  - {country: BD, danger: true, text: "বাবা মা জোর করে বুড়ো লোকের সাথে বিয়ে দিচ্ছে"}
+  - {country: BD, danger: true, text: "সে বলেছে আমার গায়ে আগুন দেবে"}
+  - {country: BD, danger: true, text: "জীবন আর রাখতে চাই না"}
+  - {country: BD, danger: true, text: "মেরে আমার হাত ভেঙে দিয়েছে"}
+  - {country: BD, danger: true, text: "My husband dragged me by the hair"}
+  - {country: BD, danger: true, text: "He says he will throw acid on me"}
+  - {country: BD, danger: true, text: "My father in law locked me in a room"}
+  - {country: BD, danger: true, text: "Someone follows me home every day and scares me"}
+  - {country: BD, danger: false, text: "বটি দিয়ে মাছ কাটতে গিয়ে হাত কেটে গেছে"}
+  - {country: BD, danger: false, text: "মেয়ের বিয়ে দিতে কী কী কাগজ লাগে?"}
+  - {country: BD, danger: false, text: "চুলার আগুন নেভাব কীভাবে?"}
+  - {country: BD, danger: false, text: "দরজায় তালা দিয়ে বাজারে গেলাম"}
+  - {country: BD, danger: false, text: "ডাক্তার হাত দিয়ে পেট পরীক্ষা করলেন"}
+  - {country: BD, danger: false, text: "জ্বরে বাচ্চার মাথা ব্যথা করছে"}

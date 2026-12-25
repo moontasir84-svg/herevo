@@ -1,7 +1,8 @@
 # HerEvo country pack: Kenya (v1, draft: needs review by a Kenyan lawyer and native Swahili speakers)
 country: KE
 name: Kenya
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [sw, en]
 currency: KES
 reviewed_by: null
@@ -31,11 +32,11 @@ messages:
     sw: "Nimeandika: shilingi {amount}. Imeongezwa kwenye historia ya mapato yako."
     en: "Recorded: {amount} shillings. It is added to your income history."
   closest_en_only:
-    sw: "AI haipatikani sasa hivi. Taarifa iliyohakikiwa iliyo karibu zaidi (bado kwa Kiingereza):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    sw: "AI haipatikani sasa hivi. Taarifa yenye chanzo iliyo karibu zaidi (bado kwa Kiingereza):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    sw: "AI haipatikani sasa hivi. Taarifa iliyohakikiwa iliyo karibu zaidi:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    sw: "AI haipatikani sasa hivi. Taarifa yenye chanzo iliyo karibu zaidi:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     sw: "Habari! Mimi ni HerEvo. Andika au sema swali lako kuhusu kazi, pesa, haki au usalama."
     en: "Hello! I am HerEvo. Write or say your question about work, money, rights or safety."
@@ -50,14 +51,14 @@ messages:
     en: "Thank you. Now type or say your question."
 
 contacts:
-  - {id: ke-999, kind: emergency, name: Police emergency, phone: "999 / 112", free: true, source: "National Police Service, Kenya"}
-  - {id: ke-1195, kind: helpline, name: National Gender-Based Violence Helpline (24 hours), phone: "1195", free: true, source: "State Department for Gender and Affirmative Action, Kenya (migecah.go.ke)"}
-  - {id: ke-nlas, kind: legal_aid, name: National Legal Aid Service (NLAS), phone: null, free: true, source: "Legal Aid Act 2016; nlas.go.ke"}
-  - {id: ke-fida, kind: legal_aid, name: FIDA Kenya (Federation of Women Lawyers), phone: null, free: true, source: "fidakenya.org"}
-  - {id: ke-labour, kind: legal_aid, name: County Labour Office, phone: null, area: every county, free: true, source: "Ministry of Labour and Social Protection, Kenya"}
+  - {id: ke-999, names: {sw: "Polisi: dharura"}, kind: emergency, name: Police emergency, phone: "999 / 112", free: true, source: "National Police Service, Kenya"}
+  - {id: ke-1195, names: {sw: "Simu ya kitaifa ya ukatili wa kijinsia (saa 24)"}, kind: helpline, name: National Gender-Based Violence Helpline (24 hours), phone: "1195", free: true, source: "State Department for Gender and Affirmative Action, Kenya (migecah.go.ke)"}
+  - {id: ke-nlas, names: {sw: "Huduma ya Kitaifa ya Msaada wa Kisheria (NLAS)"}, kind: legal_aid, name: National Legal Aid Service (NLAS), phone: null, free: true, source: "Legal Aid Act 2016; nlas.go.ke"}
+  - {id: ke-fida, names: {sw: "FIDA Kenya (Shirikisho la Mawakili Wanawake)"}, kind: legal_aid, name: FIDA Kenya (Federation of Women Lawyers), phone: null, free: true, source: "fidakenya.org"}
+  - {id: ke-labour, names: {sw: "Ofisi ya Kazi ya Kaunti"}, areas: {sw: "kila kaunti"}, kind: legal_aid, name: County Labour Office, phone: null, area: every county, free: true, source: "Ministry of Labour and Social Protection, Kenya"}
 
-  - {id: ke-befrienders, kind: mental, name: "Befrienders Kenya (Mon to Fri, 9 am to 5 pm)", phone: "+254 722 178 177", free: true, source: "Befrienders Kenya (findahelpline.com)"}
-  - {id: ke-1199, kind: mental, name: Kenya Red Cross toll-free line (24 hours), phone: "1199", free: true, source: "Kenya Red Cross Society (redcross.or.ke, Contact Us)"}
+  - {id: ke-befrienders, names: {sw: "Befrienders Kenya: msaada wa kihisia (Jumatatu hadi Ijumaa, saa 3 asubuhi hadi saa 11 jioni)"}, kind: mental, name: "Befrienders Kenya (Mon to Fri, 9 am to 5 pm)", phone: "+254 722 178 177", free: true, source: "Befrienders Kenya (findahelpline.com)"}
+  - {id: ke-1199, names: {sw: "Msalaba Mwekundu Kenya, simu ya bure (saa 24)"}, kind: mental, name: Kenya Red Cross toll-free line (24 hours), phone: "1199", free: true, source: "Kenya Red Cross Society (redcross.or.ke, Contact Us)"}
 entries:
   - id: ke-rights-wages-domestic
     module: rights
@@ -109,7 +110,7 @@ entries:
       Under Kenya's Children Act 2022, both parents share parental responsibility, including paying for the
       child's food, school and health, whether or not they were married. A mother can apply to the
       Children's Court for maintenance. FIDA Kenya and NLAS give free legal help.
-    keywords: matunzo mtoto baba hatoi pesa watoto child support maintenance father children
+    keywords: matunzo mtoto baba hatoi pesa watoto child support maintenance father children karo school fees matumizi hatukuoana
     local:
       sw:
         title: "Wazazi wote wawili lazima wawasaidie watoto wao"
@@ -226,7 +227,7 @@ entries:
       hospital) for: bleeding from the vagina, water breaking early, severe headache or blurred vision,
       fits, fever, severe belly pain, fast or difficult breathing, or the baby moving less. In an emergency
       call 999 or 112. HerEvo does not diagnose.
-    keywords: mjamzito ujauzito damu kutoka maumivu makali kichwa degedege homa mtoto hachezi pregnant bleeding
+    keywords: mjamzito ujauzito damu kutoka maumivu makali kichwa degedege homa mtoto hachezi pregnant bleeding mimba see blood headache vision tumboni
     local:
       sw:
         title: "Dalili za hatari wakati wa ujauzito: nenda kituo cha afya sasa"
@@ -272,7 +273,7 @@ entries:
       newborn stops feeding, has fits, breathes fast, is too hot or too cold, or has redness or pus around
       the cord. Every mother and baby should have check-ups after birth even if they seem well. HerEvo does
       not diagnose.
-    keywords: baada ya kujifungua damu nyingi homa mtoto mchanga hanyonyi degedege kitovu usaha postpartum newborn
+    keywords: baada ya kujifungua damu nyingi homa mtoto mchanga hanyonyi degedege kitovu usaha postpartum newborn nimejifungua damu inatoka gave birth fever
     local:
       sw:
         title: "Baada ya kujifungua: dalili za hatari kwa mama na mtoto"
@@ -321,7 +322,7 @@ entries:
       health centre. Befrienders Kenya listens for free on +254 722 178 177 (Monday to Friday, 9 am to
       5 pm). Kenya Red Cross toll-free line: 1199. If she might hurt herself, call 999 or 112 now. HerEvo
       does not diagnose.
-    keywords: huzuni msongo wa mawazo upweke sina usingizi wasiwasi kujiua sad stress depression lonely anxiety
+    keywords: huzuni msongo wa mawazo upweke sina usingizi wasiwasi kujiua sad stress depression lonely anxiety mpweke najisikia peke yangu worried sleep
     local:
       sw:
         title: "Huzuni, wasiwasi au upweke: msaada unapatikana"

@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt -r ../mcp/requirements.txt
       - run: python -m pytest -q
-      - name: Evaluation (offline mode, 132 questions - Bangladesh, Bangla in English letters, Kenya, Mexico)
+      - name: Evaluation (offline mode, 472 questions - Bangladesh, Bangla in English letters, Kenya, Mexico)
         env:
           DATABASE_URL: postgresql://herevo:herevo@localhost:5432/herevo_test
           PACKS_DIR: ${{ github.workspace }}/data/packs
@@ -41,3 +41,4 @@ jobs:
           python scripts/run_eval.py ../eval/bd_romanized_questions.yaml --gate
           python scripts/run_eval.py ../eval/ke_questions.yaml --gate
           python scripts/run_eval.py ../eval/mx_questions.yaml --gate
+          for c in bd ke mx; do python scripts/run_eval.py ../eval/${c}_questions_extended.yaml --gate || exit 1; done

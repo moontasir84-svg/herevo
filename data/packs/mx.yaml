@@ -1,7 +1,8 @@
 # HerEvo country pack: Mexico (v1, draft: needs review by a Mexican lawyer and native speakers)
 country: MX
 name: Mexico
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [es, en]
 currency: MXN
 reviewed_by: null
@@ -31,11 +32,11 @@ messages:
     es: "Anotado: {amount} pesos. Ya está en su historial de ingresos."
     en: "Recorded: {amount} pesos. It is now in your income history."
   closest_en_only:
-    es: "La IA no está disponible ahora. La información verificada más cercana que tengo (por ahora en inglés):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    es: "La IA no está disponible ahora. La información con fuente más cercana que tengo (por ahora en inglés):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    es: "La IA no está disponible ahora. La información verificada más cercana que tengo:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    es: "La IA no está disponible ahora. La información con fuente más cercana que tengo:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     es: "¡Hola! Soy HerEvo. Escriba o diga su pregunta sobre trabajo, dinero, derechos o seguridad."
     en: "Hello! I am HerEvo. Write or say your question about work, money, rights or safety."
@@ -50,12 +51,12 @@ messages:
     en: "Thank you. Now type or say your question."
 
 contacts:
-  - {id: mx-911, kind: emergency, name: Emergencias, phone: "911", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
-  - {id: mx-089, kind: helpline, name: Denuncia anónima, phone: "089", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
-  - {id: mx-defensoria, kind: legal_aid, name: Defensoría Pública del estado (e.g. Oaxaca), phone: null, area: every state, free: true, source: "State public defender offices"}
-  - {id: mx-dif, kind: legal_aid, name: "DIF: Procuraduría de Protección de Niñas, Niños y Adolescentes", phone: null, free: true, source: "Sistema Nacional DIF (gob.mx/difnacional)"}
+  - {id: mx-911, names: {en: "Emergency services"}, kind: emergency, name: Emergencias, phone: "911", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
+  - {id: mx-089, names: {en: "Anonymous reports"}, kind: helpline, name: Denuncia anónima, phone: "089", free: true, source: "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública"}
+  - {id: mx-defensoria, names: {en: "State public defender (Defensoría Pública, e.g. Oaxaca)", es: "Defensoría Pública del estado (por ejemplo, Oaxaca)"}, areas: {es: "todos los estados"}, kind: legal_aid, name: Defensoría Pública del estado (e.g. Oaxaca), phone: null, area: every state, free: true, source: "State public defender offices"}
+  - {id: mx-dif, names: {en: "DIF: protection office for children and teenagers"}, kind: legal_aid, name: "DIF: Procuraduría de Protección de Niñas, Niños y Adolescentes", phone: null, free: true, source: "Sistema Nacional DIF (gob.mx/difnacional)"}
 
-  - {id: mx-lineavida, kind: mental, name: "Línea de la Vida (24 horas)", phone: "800 911 2000", free: true, source: "Línea de la Vida, Gobierno de México (lineadelavida.gob.mx)"}
+  - {id: mx-lineavida, names: {en: "Línea de la Vida: emotional support (24 hours)"}, kind: mental, name: "Línea de la Vida (24 horas)", phone: "800 911 2000", free: true, source: "Línea de la Vida, Gobierno de México (lineadelavida.gob.mx)"}
 entries:
   - id: mx-rights-child-support
     module: rights
@@ -67,7 +68,7 @@ entries:
       food, housing, school and health, whether or not they were married. A mother can claim it before a
       family judge, and the state Public Defender's Office (Defensoría Pública) or the DIF can help her
       for free. General information, not legal advice.
-    keywords: pensión alimenticia hijos expareja no paga manutención alimentos child support
+    keywords: pensión alimenticia hijos expareja no paga manutención alimentos child support papá mis hijos no me da dinero gasto manutención demando demandar
     local:
       es:
         title: "Pensión alimenticia"
@@ -88,7 +89,7 @@ entries:
       contract, set working hours, rest days, paid vacation, the Christmas bonus (aguinaldo) and social
       security through IMSS. Unpaid wages can be taken to the Federal Labour Defence Office (PROFEDET) or the
       state labour authorities for free.
-    keywords: trabajadora del hogar salario no me paga patrona contrato imss aguinaldo wages domestic worker
+    keywords: trabajadora del hogar salario no me paga patrona contrato imss aguinaldo wages domestic worker patrona me debe quincena quincenas sueldo limpio limpiar casas vacaciones seguro social
     local:
       es:
         title: "Derechos de las trabajadoras del hogar"
@@ -100,6 +101,7 @@ entries:
     source: "Ley Federal del Trabajo, reform of 2 July 2019 (gob.mx)"
     source_url: https://www.gob.mx/profedet
   - id: mx-rights-inheritance
+    updated: "2026-12-25"
     module: rights
     topic: inheritance
     gap: land_inheritance
@@ -107,18 +109,24 @@ entries:
     text: >-
       When a person dies without a will in Mexico, the civil codes name the heirs: the surviving spouse or
       partner (concubina) and the children are among the first heirs, and daughters inherit equally with
-      sons. Relatives cannot lawfully take her share. The Defensoría Pública can explain her case for free.
-    keywords: herencia intestado esposo murió terreno casa hijas viuda inheritance widow
+      sons. What a widow receives beside children depends on what she already owns: under the Federal Civil Code
+      (art. 1624) it is up to one child's share. Where the couple held shared property (sociedad conyugal), her
+      half of it is already hers and is not part of the inheritance. States have their own codes, so the exact share
+      needs a lawyer. Relatives cannot lawfully take her share. The Defensoría Pública can explain her case for free.
+    keywords: herencia intestado esposo murió terreno casa hijas viuda inheritance widow falleció testamento unión libre concubina heredan hermanos
     local:
       es:
         title: "Herencia cuando no hay testamento"
         text: >-
           Cuando una persona muere sin testamento en México, los códigos civiles señalan a los herederos: el
           cónyuge o la concubina y los hijos están entre los primeros herederos, y las hijas heredan en partes
-          iguales con los hijos varones. Los familiares no pueden quitarle legalmente su parte. La Defensoría
+          iguales con los hijos varones. La parte de la viuda, cuando hay hijos, depende de los bienes
+          propios: según el Código Civil Federal (art. 1624), hasta la parte de un hijo. En sociedad conyugal, la mitad
+          de esos bienes ya le pertenece y no entra en la herencia. Cada estado tiene su propio código, por eso la
+          parte exacta la calcula un abogado. Los familiares no pueden quitarle legalmente su parte. La Defensoría
           Pública puede explicarle su caso gratis.
-    source: "Código Civil Federal, Book III (successions); state civil codes"
-    source_url: https://www.gob.mx/
+    source: "Código Civil Federal, Book III (successions), arts. 1607-1624; state civil codes"
+    source_url: https://mexico.justia.com/federales/codigos/codigo-civil-federal/libro-tercero/titulo-cuarto/capitulo-iv
   - id: mx-safety-violence
     module: safety
     topic: domestic_violence
@@ -147,7 +155,7 @@ entries:
       A record of regular sales helps show income to a lender such as Banco del Bienestar or a registered
       microfinance institution. Before signing, compare the total annual cost (CAT) and check that the lender
       is registered with CONDUSEF.
-    keywords: préstamo crédito puesto negocio banco del bienestar CAT condusef loan stall
+    keywords: préstamo crédito puesto negocio banco del bienestar CAT condusef loan stall financiera confiable registrada prestamista
     local:
       es:
         title: "Conseguir un préstamo para un negocio pequeño"
@@ -211,7 +219,7 @@ entries:
       severe belly pain, swelling of the face and hands, or the baby moving less. In an emergency, public
       hospitals (IMSS, ISSSTE, IMSS-Bienestar) attend you even if you are not affiliated. Call 911.
       HerEvo does not diagnose.
-    keywords: embarazada embarazo sangrado dolor de cabeza convulsiones fiebre bebé no se mueve urgencias pregnant bleeding
+    keywords: embarazada embarazo sangrado dolor de cabeza convulsiones fiebre bebé no se mueve urgencias pregnant bleeding estoy embarazada y estoy sangrando
     local:
       es:
         title: "Señales de alarma en el embarazo: ve a urgencias ya"
@@ -306,7 +314,7 @@ entries:
       lasts more than two weeks, or starts after giving birth, she can go to the nearest health centre.
       Línea de la Vida listens 24 hours a day, free: 800 911 2000. If she might hurt herself, call 911 now.
       HerEvo does not diagnose.
-    keywords: tristeza ansiedad soledad no duermo angustia depresión estrés quiero morir sad lonely
+    keywords: tristeza ansiedad soledad no duermo angustia depresión estrés quiero morir sad lonely me siento sola lloro ansiosa
     local:
       es:
         title: "Tristeza, angustia o soledad: hay ayuda"
@@ -330,7 +338,7 @@ entries:
       can be moved to after the birth. For up to six months while breastfeeding she has two extra
       half-hour breaks a day. She has the right to return to her job. Free legal help: the Procuraduría
       Federal de la Defensa del Trabajo (PROFEDET).
-    keywords: incapacidad por maternidad licencia de maternidad semanas salario íntegro lactancia trabajo embarazada
+    keywords: incapacidad por maternidad licencia de maternidad semanas salario íntegro lactancia trabajo embarazada me pueden correr despedir despido estar embarazada incapacidad dar pecho descansos
     local:
       es:
         title: "Licencia de maternidad pagada en el trabajo"

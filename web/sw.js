@@ -2,9 +2,9 @@
    opens fast on a weak signal and still answers (from the reviewed pack, with emergency numbers for safety)
    without one. Personal data is never cached. That used to be a list of addresses to skip, and new ones (groups, passport,
    case files) were forgotten: now everything under /v1/ goes to the network unless it is on the short public list. */
-const CACHE = 'herevo-offline-v49';
+const CACHE = 'herevo-offline-v51';
 const SCENARIOS = [['bn', 'BD'], ['en', 'BD'], ['en', 'KE'], ['sw', 'KE'], ['en', 'MX'], ['es', 'MX']].map(([l, c]) => `/v1/scenarios?lang=${l}&country=${c}`);
-const PRECACHE = ['/', '/v', '/health', '/v1/packs/BD', '/v1/packs/KE', '/v1/packs/MX', '/samples/samples.json', '/samples/heba.jpg', '/samples/notice.jpg', '/samples/kabin.jpg', ...SCENARIOS];
+const PRECACHE = ['/', '/v', '/health', '/v1/packs/BD', '/v1/packs/KE', '/v1/packs/MX', '/lib/qrcode-1.4.4.js', '/samples/samples.json', '/samples/heba.jpg', '/samples/notice.jpg', '/samples/kabin.jpg', ...SCENARIOS];
 const PUBLIC_API = ['/v1/packs', '/v1/scenarios', '/v1/contacts', '/v1/pricing'];  // the same for everyone, nothing about her
 const isPrivate = (path) => path.startsWith('/telegram') || path === '/health/ai' || (path.startsWith('/v1/') && !PUBLIC_API.some((p) => path === p || path.startsWith(p + '/')));
 const NETWORK_WAIT_MS = 4000;  // on a weak signal, show the saved copy instead of a blank page
@@ -27,7 +27,7 @@ function save(req, res) {
   return res;
 }
 
-// Fonts and the map library never change at a given address: use the saved copy, download only once.
+// Fonts and libraries never change at a given address: use the saved copy, download only once.
 function cacheFirst(req) {
   return caches.match(req).then((hit) => hit || fetch(req).then((res) => save(req, res)));
 }
@@ -57,7 +57,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirst(req));
     return;
   }
-  if (sameOrigin && url.pathname.startsWith('/sense/')) {  // our own model: kept for offline use
+  if (sameOrigin && /^\/(sense|lib)\//.test(url.pathname)) {  // our own model, and the QR and map libraries (version in the name)
     event.respondWith(cacheFirst(req));
     return;
   }

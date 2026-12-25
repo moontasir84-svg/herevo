@@ -957,7 +957,11 @@ def _clean_steps(steps, country: str, text: str = "") -> list[dict]:
         item = {"tool": st["tool"], "title": _clip(st["title"], 80), "why": _clip(st.get("why"), 200)}
         if st["tool"] == "rehearse":
             sc = st.get("scenario")
-            item["scenario"] = sc if sc in SCENARIOS and SCENARIOS[sc]["country"] == country else _scenario_for(text, country)
+            fits = _scenario_for(text, country)
+            # "My employer has not paid me" got the practice talk about losing her home (live, 25 Dec 2026): when her words
+            # are clearly about pay or child support, that decides.
+            sure = fits in ("ke_wages", "mx_pension")
+            item["scenario"] = fits if sure or sc not in SCENARIOS or SCENARIOS[sc]["country"] != country else sc
         if st["tool"] == "counter":
             item["place"] = st.get("place") if st.get("place") in PLACES else "land_office"
         if st["tool"] == "lens":
@@ -1064,7 +1068,7 @@ _TOPIC_WORDS = {
     "office": ("ঘুষ", "bribe", "অফিস", "office", "টাকা চাই", "fee", "hongo", "kitu kidogo", "ofisi", "mordida", "soborno", "oficina", "ghush"),
     "bribe": ("ঘুষ", "bribe", "হাজার টাকা", "thousand taka", "hongo", "kitu kidogo", "mordida", "soborno", "ghush"),
     "dower": ("দেনমোহর", "মোহর", "খোরপোষ", "কাবিন", "dower", "maintenance", "kabin", "denmohor"),
-    "wages": ("বেতন", "মজুরি", "wage", "salary", "mshahara", "mwajiri", "hajanilipa", "sueldo", "salario", "patrona", "patrón", "beton"),
+    "wages": ("বেতন", "মজুরি", "wage", "salary", "employer", "not paid me", "unpaid", "mshahara", "mwajiri", "hajanilipa", "sueldo", "salario", "patrona", "patrón", "beton"),
     "child": ("child support", "matunzo", "pensión", "pension", "manutención", "expareja"),
 }
 
