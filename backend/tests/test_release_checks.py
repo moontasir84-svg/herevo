@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import answer_checks, db, groups, passport, pipeline, sms, tools
+from app import answer_checks, db, groups, passport, pipeline, sense, sms, tools
 from app.main import app
 from app.pipeline import handle
 
@@ -355,3 +355,24 @@ def test_guidance_nobody_reviewed_is_not_called_checked():
         for k in ("closest", "closest_en_only"):
             for v in load_pack(cc)["messages"][k].values():
                 assert not re.search(r"checked|verificada|iliyohakikiwa|যাচাই", v), (cc, k)
+
+
+def test_a_day_word_is_not_saved_as_a_person():
+    """Live, 26 Dec 2026: "Leo nimeweka akiba" (today I saved) was filed with somebody called Leo."""
+    def person(text, lang, country, *names):
+        read = {"kind": "saving", "urgency": "none", "spans": [{"text": n, "label": "PER"} for n in names]}
+        return sense.to_khata(read, text, lang, country)["entries"][0]["person"]
+    assert person("Leo nimeweka akiba", "sw", "KE", "Leo ni") == ""
+    assert person("Leo Achieng aliahidi", "sw", "KE", "Leo", "Achieng") == "Achieng"
+    assert person("Ayer Juan me prometió", "es", "MX", "Ayer", "Juan") == "Juan"
+    assert person("Ayer Juan me prometió", "es", "MX", "Ayer Juan") == "Juan"
+    assert person("Leo me prometió 500", "es", "MX", "Leo") == "Leo"  # in Spanish it is a name
+    assert person("রহিম টাকা দেবে", "bn", "BD", "রহিম") == "রহিম"
+
+
+def test_test_mode_never_calls_our_sessions_women():
+    """With made-up data the command center must not look like pilot results, and unreviewed entries are not "checked"."""
+    assert "pilotCard(d.pilot, kpi, d.health.data_mode === 'test')" in PAGE
+    for key in ("testSess:'", "piTest:'", "packsChip:'", "entriesL:'"):
+        assert PAGE.count(key) == 4, key
+    assert "checked law entries" not in PAGE and "'checked entries'" not in PAGE
