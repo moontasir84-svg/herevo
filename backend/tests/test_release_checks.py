@@ -207,3 +207,151 @@ def test_spanish_question_marks_and_little_words_do_not_search():
     from app.text import query_terms
     assert query_terms("¿Es normal que la regla duela tanto?") == ["normal", "regla", "duela", "tanto"]
     assert query_terms("¡Je, akiba yangu iko wapi?") == ["akiba", "iko"]
+
+
+# ------------------------------------------------------------ danger, in words no list holds (safety_patterns.py)
+EVAL = Path(__file__).resolve().parents[2] / "eval"
+
+
+@pytest.mark.parametrize("text", [
+    "Alinikaba shingo usiku", "Wamenifungia nje ya nyumba", "Atanichoma na petroli", "Bora nife", "Alimshika binti yangu sehemu za siri",
+    "Me agarró del cuello", "No me deja salir de la casa", "Le pega a mis hijos", "Quieren casar a mi hija de 14 años", "Mejor me muero",
+    "He broke my arm", "He won't let me leave the house", "They want to marry off my 14 year old daughter", "Life is not worth living",
+    "আমাকে ঘরে তালা দিয়ে রেখেছে", "দেবর দা নিয়ে তেড়ে এসেছিল", "মরে যেতে ইচ্ছা করছে", "আমার গায়ে আবার হাত তুলছে", "amar shami amake marteche ekhon"])
+def test_danger_said_in_new_words_reaches_a_helper(text):
+    from app.safety import screen
+    assert screen(text).escalate
+
+
+@pytest.mark.parametrize("text", [
+    "Amenipigia simu asubuhi", "Alinipiga picha kwenye harusi", "Njaa inaniua", "Nimekata nyama kwa kisu", "Shemeji ananilazimisha kusaini karatasi",
+    "Me sigue doliendo la cabeza", "¿Qué me toca de la casa?", "El dolor no me deja comer", "¿Cuánto cuesta matar un pollo?", "Me pegó el sol",
+    "The sun is killing my seedlings", "My baby kicks me at night", "I cut my daughter's hair", "My husband broke his arm at work", "Your story touched me",
+    "দা দিয়ে ঘাস কাটি", "আমার হাত ভেঙে গেছে, গাছ থেকে পড়ে", "ঢোল পেটাতে শিখতে চাই", "amake mach marte jete hobe", "আমাকে তালা কিনতে হবে"])
+def test_everyday_words_do_not_wake_a_helper(text):
+    from app.safety import screen
+    assert not screen(text).escalate, screen(text).matched
+
+
+def test_her_phone_gets_the_same_patterns_as_the_server():
+    from app import safety
+    p = client.get("/v1/packs/KE").json()
+    assert p["safety_patterns"] == safety.offline_patterns() and p["safety_harmless"] == safety.offline_harmless()
+    for rx in p["safety_patterns"] + p["safety_harmless"]:
+        assert "(?<" not in rx and "\\w" not in rx  # JavaScript on an old phone must read them too
+    assert "pack?.safety_patterns" in PAGE and "pack?.safety_harmless" in PAGE
+
+
+@pytest.mark.parametrize("cc", ["bd", "ke", "mx"])
+def test_each_country_has_150_questions_and_drafts_say_so(cc):
+    import yaml
+    sets = [yaml.safe_load((EVAL / f"{cc}_questions{x}.yaml").read_text(encoding="utf-8")) for x in ("", "_extended")]
+    qs = [q for s in sets for q in s["questions"]]
+    assert len(qs) >= 150 and len({q["id"] for q in qs}) == len(qs) and len({q["text"].lower() for q in qs}) == len(qs)
+    assert sets[1]["status"] == "draft" or sets[1]["native_reviewed_by"]
+
+
+@pytest.mark.parametrize("text,cc,want", [("Nimeuza mahindi kwa elfu tatu", "KE", (3000, "KES")), ("Nimeuza sukuma wiki kwa 250/=", "KE", (250, "KES")),
+                                          ("ডিম বিক্রি ৫০০/-", "BD", (500, "BDT")), ("Nimeuza mayai 30 kwa 450", "KE", None), ("500/= pesos", "KE", (500, "MXN"))])
+def test_a_price_said_without_naming_the_currency(text, cc, want):
+    from app.money import stated_money
+    assert stated_money(text, cc) == want
+
+
+# ------------------------------------------------------------ who checked the guidance
+def _sign(monkeypatch, **over):
+    from app import reviews
+    from app.packs import load_pack
+    e = next(x for x in load_pack("BD")["entries"] if x["id"] == "bd-farm-rice-yellowing")
+    row = {"country": "BD", "entry": e["id"], "kind": "facts", "by": "Test Reviewer", "role": "agronomist", "on": "2026-12-01", "text": reviews.entry_hash(e), **over}
+    monkeypatch.setattr(reviews, "signoffs", lambda: [row])
+
+
+def test_an_answer_says_that_nobody_has_reviewed_it_yet():
+    r = handle(uid=_uid("rv"), channel="test", text="আমার ধানের পাতা হলুদ হয়ে যাচ্ছে", country="BD")
+    v = r.citations[0].review
+    assert v["facts"] == {"status": "none"} and v["needs"] == "expert" and v["updated"] == "2026-11-25" and v["language"] == {"status": "none"}
+
+
+def test_a_signoff_shows_name_and_date_until_the_text_changes_or_a_year_passes(monkeypatch):
+    import datetime as dt
+    from app import reviews
+    day = dt.date(2026, 12, 25)
+    _sign(monkeypatch)
+    assert reviews.of("BD", "bd-farm-rice-yellowing#0", "bn", day)["facts"] == {"status": "reviewed", "by": "Test Reviewer", "role": "agronomist", "on": "2026-12-01"}
+    assert reviews.of("BD", "bd-farm-rice-yellowing", "bn", dt.date(2028, 1, 1))["facts"] == {"status": "due"}
+    r = handle(uid=_uid("rv2"), channel="test", text="আমার ধানের পাতা হলুদ হয়ে যাচ্ছে", country="BD")
+    assert r.citations[0].review_status == "reviewed"
+    _sign(monkeypatch, text="000000000000")
+    assert reviews.of("BD", "bd-farm-rice-yellowing", "bn", day)["facts"] == {"status": "changed"}
+
+
+def test_the_review_sheet_records_only_complete_honest_rows():
+    import datetime as dt
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import review_sheet as rs
+    day = dt.date(2027, 1, 20)
+    sheet = rs.rows("KE", "sw")
+    done = {"correct": "yes", "reviewer_name": "Test Reviewer", "reviewer_role": "native speaker", "review_date": "2027-01-15", "name_may_be_shown": "yes"}
+    good, notes = rs.accept([{**sheet[0], **done}, {**sheet[1], **done, "reviewer_name": ""}, {**sheet[2], **done, "correct": "no", "correction": "x"},
+                             {**sheet[3], **done, "text_id": "old"}, {**sheet[4], **done, "name_may_be_shown": ""}, {**sheet[5], **done, "review_date": "2030-01-01"}, sheet[6]], day)
+    assert [g["entry"] for g in good] == [sheet[0]["entry"]] and good[0]["lang"] == "sw" and len(notes) == 5
+
+
+def test_no_reviewer_is_invented():
+    """Sign-offs in the repository must be real: today there are none. When the first real ones arrive, check them here."""
+    from app import reviews
+    for s in reviews.signoffs():
+        assert s["by"] and s["role"] and s["on"] and s["text"] and "test" not in s["by"].lower()
+
+
+def test_numbers_are_the_same_in_every_language_of_a_pack():
+    from app.packs import available_countries, load_pack
+    digits = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+    nums = lambda s: set(re.findall(r"\d+", re.sub(r"(?<=\d)[,.](?=\d{3}\b)", "", s.translate(digits))))  # noqa: E731
+    clock = {"ke-health-mind"}  # "saa 3 asubuhi" is 9 am: Swahili counts the hours from six
+    for cc in available_countries():
+        p = load_pack(cc)
+        for e in p["entries"]:
+            assert e.get("source_url"), e["id"]
+            for lang, loc in (e.get("local") or {}).items():
+                if e["id"] not in clock:
+                    assert nums(f"{e['title']} {e['text']}") == nums(f"{loc['title']} {loc['text']}"), (e["id"], lang)
+        for k, m in p["messages"].items():
+            assert len({frozenset(nums(v)) for v in m.values()}) == 1, (cc, k)
+
+
+# ------------------------------------------------------------ the pilot scorecard
+def test_pilot_scorecard_counts_women_who_came_back_and_hides_small_groups():
+    import datetime as dt
+    from app import pilot
+    today = dt.date(2027, 6, 1)
+    start = today - dt.timedelta(days=100)
+    d = lambda *n: {start + dt.timedelta(days=x) for x in n}  # noqa: E731
+    active = {"a": d(0, 9, 40, 80), "b": d(0, 14), "c": d(0, 7), "d": d(0, 36), "e": d(0), "new": {today}}
+    s = pilot.score(active, {"a": d(3), "b": d(8)}, today)
+    assert s["women"] == 6 and s["first_record"] == {"of": 5, "yes": 1, "pct": 20}
+    assert (s["week2"]["pct"], s["week6"]["pct"], s["week12"]["pct"]) == (40, 40, 20)
+    few = pilot.score({k: active[k] for k in "abc"}, {}, today)
+    assert few["women"] is None and few["week2"] == {"of": None, "yes": None, "pct": None}
+
+
+def test_the_command_center_has_the_scorecard_and_no_ids():
+    body = client.get("/v1/command")
+    assert set(body.json()["pilot"]) == {"women", "min_women", "first_record", "week2", "week6", "week12"}
+
+
+def test_held_out_danger_messages():
+    import yaml
+    from app.safety import screen
+    rows = yaml.safe_load((EVAL / "safety_holdout.yaml").read_text(encoding="utf-8"))["messages"]
+    assert [m["text"] for m in rows if screen(m["text"]).escalate != m["danger"]] == []
+
+
+def test_guidance_nobody_reviewed_is_not_called_checked():
+    from app.packs import available_countries, load_pack
+    for cc in available_countries():
+        for k in ("closest", "closest_en_only"):
+            for v in load_pack(cc)["messages"][k].values():
+                assert not re.search(r"checked|verificada|iliyohakikiwa|যাচাই", v), (cc, k)

@@ -4,7 +4,8 @@
 # "reviewed" until a named expert has checked it (record who in reviewed_by).
 country: BD
 name: Bangladesh
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [bn, en]
 currency: BDT
 reviewed_by: null
@@ -34,11 +35,11 @@ messages:
     bn: "লিখে রাখলাম: {amount} টাকা। আপনার আয়ের হিসাবে যোগ হলো।"
     en: "Recorded: {amount} taka. It is added to your income history."
   closest_en_only:
-    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের যাচাই করা তথ্য (এখনো ইংরেজিতে):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের উৎসসহ তথ্য (এখনো ইংরেজিতে):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের যাচাই করা তথ্য:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    bn: "এআই এখন পাওয়া যাচ্ছে না। আমার কাছে সবচেয়ে কাছের উৎসসহ তথ্য:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     bn: "আসসালামু আলাইকুম! আমি HerEvo। জমি, ফসল, আয়, অধিকার বা নিরাপত্তা নিয়ে আপনার প্রশ্নটি লিখুন বা বলুন।"
     en: "Hello! I am HerEvo. Write or say your question about land, crops, income, rights or safety."

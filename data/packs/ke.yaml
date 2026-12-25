@@ -1,7 +1,8 @@
 # HerEvo country pack: Kenya (v1, draft: needs review by a Kenyan lawyer and native Swahili speakers)
 country: KE
 name: Kenya
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [sw, en]
 currency: KES
 reviewed_by: null
@@ -31,11 +32,11 @@ messages:
     sw: "Nimeandika: shilingi {amount}. Imeongezwa kwenye historia ya mapato yako."
     en: "Recorded: {amount} shillings. It is added to your income history."
   closest_en_only:
-    sw: "AI haipatikani sasa hivi. Taarifa iliyohakikiwa iliyo karibu zaidi (bado kwa Kiingereza):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    sw: "AI haipatikani sasa hivi. Taarifa yenye chanzo iliyo karibu zaidi (bado kwa Kiingereza):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    sw: "AI haipatikani sasa hivi. Taarifa iliyohakikiwa iliyo karibu zaidi:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    sw: "AI haipatikani sasa hivi. Taarifa yenye chanzo iliyo karibu zaidi:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     sw: "Habari! Mimi ni HerEvo. Andika au sema swali lako kuhusu kazi, pesa, haki au usalama."
     en: "Hello! I am HerEvo. Write or say your question about work, money, rights or safety."

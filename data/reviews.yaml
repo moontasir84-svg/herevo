@@ -1,0 +1,16 @@
+# Who checked which guidance, and when. EMPTY until real people sign: nothing in this file may be invented.
+#
+# Each line belongs to one entry of a country pack and to the exact text that was read (`text`). If the guidance changes
+# afterwards, the sign-off stops counting by itself. It also stops after 12 months, because laws and advice change.
+#
+#   - country: KE
+#     entry: ke-rights-child-support
+#     kind: facts            # facts: a lawyer, clinician or subject expert.   language: a native speaker of `lang`
+#     lang: sw               # only for kind: language
+#     by: Full name          # shown to women with the answer, so ask the reviewer first
+#     role: advocate         # advocate | doctor | midwife | agronomist | native speaker | ...
+#     on: 2027-01-15
+#     text: 1a2b3c4d5e6f     # written by the tool, never by hand
+#
+# Do not edit by hand: python backend/scripts/review_sheet.py export KE, let the reviewer fill in the sheet, then import it.
+signoffs: []

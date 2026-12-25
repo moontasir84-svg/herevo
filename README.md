@@ -32,8 +32,8 @@ meeting, chat           what to record, amounts      voice, append-only         
 | [`data/packs/`](data/packs/) | Three demo packs for Bangladesh, Kenya and Mexico. Source links and review status travel with the guidance. The supplied packs are draft. |
 | [`web/`](web/) | PWA and Android WebView frontend. A connected visit can cache the shell, packs, fictional Paper Lens samples and Sense assets. Live chat, new photo analysis and remote record operations require a connection. |
 | [`mcp/`](mcp/) | Partner servers for country-pack search, aggregated evidence and pack validation. The app calls model providers directly. |
-| [`eval/`](eval/) | Evaluation sets (132 questions: Bangladesh, romanized Bangla, Kenya, Mexico). CI scores them on every push and fails on a missed danger message or a false alarm. |
-| [`docs/`](docs/) | [Architecture](docs/architecture.md), [how the system, database and privacy work](docs/system-overview.md), [market scope, business model and global readiness](docs/business-model.md), [AI integration, training, response time and evaluation](docs/ai-and-evaluation.md). |
+| [`eval/`](eval/) | Evaluation sets (472 questions, at least 150 per country; 340 of them are drafts that native speakers still have to correct). CI scores them on every push and fails on a missed danger message or a false alarm. |
+| [`docs/`](docs/) | [Architecture](docs/architecture.md), [how the system, database and privacy work](docs/system-overview.md), [market scope, business model and global readiness](docs/business-model.md), [AI integration, training, response time and evaluation](docs/ai-and-evaluation.md), [pilot plan](docs/pilot-plan.md). |
 
 ## How one message is handled
 

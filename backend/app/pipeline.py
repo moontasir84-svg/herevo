@@ -14,7 +14,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from . import crisis as crisis_mod
-from . import about, answer_checks, db, safety
+from . import about, answer_checks, db, reviews, safety
 from .alerts import get_notifier
 from .config import get_settings
 from .llm import ValidationError, get_llm, parse
@@ -88,6 +88,7 @@ class Citation:
     source: str
     review_status: str
     source_url: str | None = None
+    review: dict | None = None  # who checked this source and when, or that nobody has yet (reviews.py)
 
 
 @dataclass
@@ -436,6 +437,7 @@ def handle(*, uid: str, channel: str, text: str, country: str | None = None, dis
                             answered_by="fallback", sale=sale, citations=cites,
                             fallback_reason=why_fallback(failure, llm is not None))
 
+    _add_reviews(result, law_cc, lang)
     # 5. Records. The evidence map must stay clean: a greeting, or a "rights" label the AI gave without
     # citing a rights passage and without any rights word in her message, is not counted as a case.
     # Nor is an answer about yellow rice leaves with a farming source ("dhaner pata holud", labelled RIGHTS by the AI).
@@ -480,6 +482,13 @@ def _check_numbers(parsed, passages: list[dict], history: list[dict], text: str,
         unknown += [b for _, bad in pairs for b in bad]
     if unknown:
         raise ValueError(f"the answer has a phone number from no source ({len(unknown)})")
+
+
+def _add_reviews(result: TurnResult, country: str, lang: str) -> None:
+    for c in result.citations:
+        c.review = reviews.of(country, c.id, lang)
+        if c.review and c.review["facts"]["status"] == "reviewed":
+            c.review_status = "reviewed"
 
 
 _PERSON = re.compile(

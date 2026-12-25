@@ -724,7 +724,7 @@ def offline_pack(country: str):
     """Public content, source and review metadata for display and offline use."""
     from fastapi.responses import JSONResponse
 
-    from . import safety
+    from . import reviews, safety
     from .packs import load_pack
 
     cc = country.upper()
@@ -741,7 +741,9 @@ def offline_pack(country: str):
                      "title": e["title"], "text": " ".join(e["text"].split()), "keywords": e.get("keywords", ""),
                      "local": {k: {"title": v["title"], "text": " ".join(v["text"].split())}
                                for k, v in (e.get("local") or {}).items()},
-                     "source": e["source"], "source_url": e.get("source_url")} for e in pack["entries"]],
+                     "source": e["source"], "source_url": e.get("source_url"),
+                     "review": {**reviews.of(cc, e["id"]), "language": {k: reviews.of(cc, e["id"], k)["language"] for k in (e.get("local") or {})}}}
+                    for e in pack["entries"]],
         "safety_terms": sorted({t for lists in (safety.TERMS, safety.SELF_HARM, safety.HARM_INTENT)
                                  for terms in lists.values() for t in terms}),
         # the same patterns as the server, so her phone also knows danger without a signal (offlineDanger in app.html)
@@ -1574,9 +1576,10 @@ def activity_feed():
 @app.get("/v1/command")
 def command_center():
     """The command center: health, AI operations, knowledge packs and impact. Counts only, no personal data."""
-    from . import desk, journey
+    from . import desk, journey, pilot
     out = journey.command()
     out["helpers"] = desk.stats()  # how fast women are answered by a person
+    out["pilot"] = pilot.scorecard()  # do they come back in weeks 2, 6 and 12
     return out
 
 

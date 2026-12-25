@@ -1,7 +1,8 @@
 # HerEvo country pack: Mexico (v1, draft: needs review by a Mexican lawyer and native speakers)
 country: MX
 name: Mexico
-version: "2026-11-25"
+version: "2026-12-25"
+entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [es, en]
 currency: MXN
 reviewed_by: null
@@ -31,11 +32,11 @@ messages:
     es: "Anotado: {amount} pesos. Ya está en su historial de ingresos."
     en: "Recorded: {amount} pesos. It is now in your income history."
   closest_en_only:
-    es: "La IA no está disponible ahora. La información verificada más cercana que tengo (por ahora en inglés):"
-    en: "The AI is not available right now. The closest checked information I have:"
+    es: "La IA no está disponible ahora. La información con fuente más cercana que tengo (por ahora en inglés):"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   closest:
-    es: "La IA no está disponible ahora. La información verificada más cercana que tengo:"
-    en: "The AI is not available right now. The closest checked information I have:"
+    es: "La IA no está disponible ahora. La información con fuente más cercana que tengo:"
+    en: "The AI is not available right now. The closest information I have, with its source:"
   hello:
     es: "¡Hola! Soy HerEvo. Escriba o diga su pregunta sobre trabajo, dinero, derechos o seguridad."
     en: "Hello! I am HerEvo. Write or say your question about work, money, rights or safety."
@@ -100,6 +101,7 @@ entries:
     source: "Ley Federal del Trabajo, reform of 2 July 2019 (gob.mx)"
     source_url: https://www.gob.mx/profedet
   - id: mx-rights-inheritance
+    updated: "2026-12-25"
     module: rights
     topic: inheritance
     gap: land_inheritance
