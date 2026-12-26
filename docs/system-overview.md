@@ -71,6 +71,7 @@ Schema: [`backend/db/schema.sql`](../backend/db/schema.sql). It is idempotent an
 | `khata` | sealed entries: kind, title, amount, currency, date, optional own words, witnesses, hash chain | Yes | Until erased | Account deletion or guest erase (new) |
 | `khata_consents` | partner proof codes: partner, purpose, expiry, revoked flag, view count | Yes | Until erased | Revoke stops it. Erasure deletes it (new). |
 | `reminders`, `goals` | dates she must not miss; her goals and steps | Yes | Until erased | Account deletion or guest erase (new) |
+| `day_items`, `health_checkins` | her to-dos, habits and medicines; her daily check-ins (numbers and chosen symptoms, no free text) | Yes | Until erased | Account deletion or guest erase |
 | `groups` (+ members, meetings, loans, events, cases) | savings-group books kept by the phone that runs the group | Yes (member names) | Until erased | Group delete, or erasure of the owner (new) |
 | `group_invites`, `group_links` (new) | a leader's one-time partner code (hash only, 7 days); which partner accounts follow a group | Partner's account id | Until the leader ends it | Leader ends it, group delete, or the partner's account deletion |
 | `users` | salted hash of channel id, country, language, consent; Telegram chat id for replies | Pseudonymous | Until erased | Telegram `/delete`, erasure (new) |

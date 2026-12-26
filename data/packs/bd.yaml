@@ -4,7 +4,7 @@
 # "reviewed" until a named expert has checked it (record who in reviewed_by).
 country: BD
 name: Bangladesh
-version: "2026-12-25"
+version: "2026-12-26"
 entries_updated: "2026-11-25"  # an entry changed later has its own `updated`
 languages: [bn, en]
 currency: BDT
@@ -611,6 +611,34 @@ entries:
           মাতৃত্বকালীন ছুটি পান। বিনামূল্যে আইনি সহায়তা: ১৬৪৩০।
     source: "Bangladesh Labour Act 2006, sections 45-50, as amended (gazette of 17 November 2025); Ministry of Public Administration"
     source_url: http://bdlaws.minlaw.gov.bd/
+
+  - id: bd-rights-birth-registration
+    module: rights
+    topic: birth_registration
+    gap: null
+    updated: "2026-12-26"
+    title: "Registering a birth"
+    text: >-
+      Under the Births and Deaths Registration Act 2004, a parent or guardian should register a child's birth
+      within 45 days. Registration within 45 days is free. From 45 days to five years the fee is 25 taka, and
+      after five years it is 50 taka. Apply online at bdris.gov.bd or at the Union Parishad, Pourashava or City
+      Corporation office, then submit the printed form with the papers asked for, such as the hospital birth
+      paper or the vaccination (EPI) card, and the parents' birth registration or national ID numbers. The birth
+      certificate is needed for school admission, a national ID, a passport and many services. To correct a date
+      of birth, the fee is 100 taka.
+    keywords: জন্ম নিবন্ধন জন্মনিবন্ধন জন্ম সনদ জন্মসনদ বার্থ সার্টিফিকেট শিশুর নিবন্ধন ইউনিয়ন পরিষদ পৌরসভা ৪৫ দিন birth registration birth certificate register a birth newborn certificate bdris jonmo nibondhon
+    local:
+      bn:
+        title: "জন্ম নিবন্ধন"
+        text: >-
+          জন্ম ও মৃত্যু নিবন্ধন আইন ২০০৪ অনুযায়ী মা-বাবা বা অভিভাবক শিশুর জন্মের ৪৫ দিনের মধ্যে জন্ম নিবন্ধন
+          করবেন। ৪৫ দিনের মধ্যে নিবন্ধন বিনামূল্যে। ৪৫ দিন থেকে পাঁচ বছর পর্যন্ত ফি ২৫ টাকা, আর পাঁচ বছরের পরে
+          ৫০ টাকা। bdris.gov.bd ওয়েবসাইটে অনলাইনে, অথবা ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশন অফিসে আবেদন
+          করুন। তারপর ছাপানো ফরমের সাথে চাওয়া কাগজ জমা দিন, যেমন হাসপাতালের জন্মের কাগজ বা টিকার (ইপিআই) কার্ড,
+          এবং মা-বাবার জন্ম নিবন্ধন বা জাতীয় পরিচয়পত্রের নম্বর। স্কুলে ভর্তি, জাতীয় পরিচয়পত্র, পাসপোর্ট এবং অনেক
+          সেবার জন্য জন্ম সনদ লাগে। জন্মতারিখ সংশোধনের ফি ১০০ টাকা।
+    source: "Births and Deaths Registration Act 2004, section 8; Office of the Registrar General, Birth and Death Registration (fee schedule)"
+    source_url: https://bdris.gov.bd/
 
 # Papers HerEvo writes for her. {field} is filled from the conversation; anything unknown, and always her
 # name, address and phone number, stays as a blank line for her to fill in by hand. Drafts for expert review.

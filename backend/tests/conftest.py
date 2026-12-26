@@ -84,9 +84,22 @@ def database():
 @pytest.fixture(autouse=True)
 def clean(database):
     with db.pool().connection() as conn:
-        conn.execute("TRUNCATE users, sales, cases, escalations, turns, radar, accounts, groups, goals, activity, tts_cache, khata, khata_consents, khata_requests, login_fails, reminders RESTART IDENTITY CASCADE")
+        conn.execute("TRUNCATE users, sales, cases, escalations, turns, radar, accounts, groups, goals, activity, tts_cache, khata, khata_consents, khata_requests, login_fails, reminders, day_items, health_checkins RESTART IDENTITY CASCADE")
     from app import main
     main._hits.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """No test reaches the internet: a call nobody faked fails the way a dead network does, at once.
+    A test that fakes httpx.get or httpx.post itself replaces this."""
+    import httpx
+
+    def offline(url, *a, **k):
+        raise httpx.ConnectError(f"network is off in tests: {str(url).split('?')[0][:60]}")
+    monkeypatch.setattr(httpx, "get", offline)
+    monkeypatch.setattr(httpx, "post", offline)
     yield
 
 

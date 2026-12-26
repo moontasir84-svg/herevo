@@ -1548,6 +1548,113 @@ def goal_drop(gid: int, session_id: str, authorization: str | None = Header(defa
     return {"ok": True}
 
 
+# My day (to-dos, habits, medicines) and the health check-in: her everyday life, not only her paperwork.
+
+class DaySay(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    text: str = Field(min_length=1, max_length=1500)
+    lang: str = Field(default="bn", pattern="^(bn|en|sw|es)$")
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+
+
+class DayItem(BaseModel):
+    kind: str = Field(default="task", pattern="^(task|habit|medicine)$")
+    title: str = Field(min_length=1, max_length=140)
+    due_on: dt.date | None = None
+    time: str | None = Field(default=None, pattern="^([01][0-9]|2[0-3]):[0-5][0-9]$")
+
+
+class DaySave(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    items: list[DayItem] = Field(min_length=1, max_length=10)
+    lang: str = Field(default="bn", pattern="^(bn|en|sw|es)$")
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+    source: str = Field(default="text", pattern="^(voice|text)$")
+
+
+class DayDone(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    done: bool = True
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+
+
+class CheckinIn(BaseModel):
+    session_id: str = Field(min_length=8, max_length=100)
+    country: str = Field(default="BD", pattern="^(BD|KE|MX)$")
+    sleep_h: float | None = Field(default=None, ge=0, le=24)
+    water: float | None = Field(default=None, ge=0, le=40)
+    mood: str | None = Field(default=None, pattern="^(great|good|okay|low|very_low)$")
+    bp_sys: int | None = Field(default=None, ge=50, le=260)
+    bp_dia: int | None = Field(default=None, ge=30, le=180)
+    symptoms: list[str] = Field(default_factory=list, max_length=19)
+    pregnant: bool = False
+
+
+@app.get("/v1/day")
+def day_get(session_id: str, country: str = "BD", authorization: str | None = Header(default=None)):
+    """Her day: what is due or late, her habits and medicines, what she did, and her timed plan."""
+    from . import day
+    return day.today_view(_owner(session_id, authorization), country if country in ("BD", "KE", "MX") else "BD")
+
+
+@app.post("/v1/day/understand")
+def day_understand(body: DaySay, authorization: str | None = Header(default=None)):
+    """What she said, as items for her to check first. Nothing is kept until she says yes."""
+    from . import day
+    _owner(body.session_id, authorization)
+    lang = _tool_guard(body.session_id, body.lang)
+    return _logged("day", lang, body.country, lambda: day.proposal(body.text, lang, body.country))
+
+
+@app.post("/v1/day/items")
+def day_save(body: DaySave, authorization: str | None = Header(default=None)):
+    from . import day
+    owner = _owner(body.session_id, authorization)
+    if rate_limited("day:" + owner, 120):
+        raise HTTPException(429, "Too many items. Please wait a few minutes.")
+    try:
+        return {"saved": day.save(owner, [{**i.model_dump(), "due_on": i.due_on.isoformat() if i.due_on else None} for i in body.items],
+                                  body.lang, body.country, body.source)}
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
+
+
+@app.post("/v1/day/items/{iid}/done")
+def day_done(iid: int, body: DayDone, authorization: str | None = Header(default=None)):
+    from . import day
+    r = day.set_done(_owner(body.session_id, authorization), iid, body.done, body.country)
+    if not r:
+        raise HTTPException(404, "No such item")
+    return r
+
+
+@app.delete("/v1/day/items/{iid}")
+def day_remove(iid: int, session_id: str, authorization: str | None = Header(default=None)):
+    from . import day
+    if not day.remove(_owner(session_id, authorization), iid):
+        raise HTTPException(404, "No such item")
+    return {"ok": True}
+
+
+@app.get("/v1/checkin")
+def checkin_get(session_id: str, country: str = "BD", authorization: str | None = Header(default=None)):
+    """Her check-ins of the last two weeks and what HerEvo says about them (fixed rules, never a diagnosis)."""
+    from . import checkin
+    return checkin.view(_owner(session_id, authorization), country if country in ("BD", "KE", "MX") else "BD")
+
+
+@app.post("/v1/checkin")
+def checkin_save(body: CheckinIn, authorization: str | None = Header(default=None)):
+    from . import checkin
+    owner = _owner(body.session_id, authorization)
+    if rate_limited("checkin:" + owner, 60):
+        raise HTTPException(429, "Too many check-ins. Please wait a few minutes.")
+    bad = [x for x in body.symptoms if x not in checkin.SYMPTOMS]
+    if bad:
+        raise HTTPException(422, "Unknown symptom: " + bad[0][:30])
+    return checkin.save(owner, body.model_dump(), body.country)
+
+
 @app.get("/v1/portal")
 def portal_view(session_id: str, authorization: str | None = Header(default=None)):
     """The expert & partner portal: cases raised in this programme's group meetings."""
