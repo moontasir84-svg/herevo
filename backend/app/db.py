@@ -120,7 +120,7 @@ def delete_user(uid: str) -> None:
 # Tables whose rows belong to one web session or account session id (the `owner` column).
 OWNER_TABLES = ("khata", "khata_consents", "reminders", "goals", "groups",
                 "witness_requests", "proofs", "circle", "passport_shares", "case_files",  # files: items and codes cascade
-                "khata_requests")
+                "khata_requests", "day_items", "health_checkins")
 
 
 def erase_owner(sid: str) -> dict[str, int]:

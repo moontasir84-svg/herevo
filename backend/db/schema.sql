@@ -564,3 +564,35 @@ CREATE TABLE IF NOT EXISTS login_fails (
 CREATE INDEX IF NOT EXISTS login_fails_who ON login_fails (who, at);
 -- A lender in one country, a group in another: the fee is in the lender's money, the dividend in the group's.
 ALTER TABLE passport_checks ADD COLUMN IF NOT EXISTS dividend_currency TEXT;
+
+-- My day: her to-dos ("task", once), habits and medicines (every day; `marks` holds the days she ticked them).
+CREATE TABLE IF NOT EXISTS day_items (
+    id          BIGSERIAL PRIMARY KEY,
+    owner       TEXT NOT NULL,                    -- her device or account session id
+    kind        TEXT NOT NULL DEFAULT 'task',     -- task | habit | medicine
+    title       TEXT NOT NULL,
+    due_on      DATE,                             -- a task's day in her country; NULL for "some time" and for habits
+    due_time    TEXT,                             -- "HH:MM" in her country, or NULL
+    marks       JSONB NOT NULL DEFAULT '[]',      -- habit and medicine: ISO days she ticked it
+    done_at     TIMESTAMPTZ,                      -- task: when she ticked it
+    lang        TEXT NOT NULL DEFAULT 'bn',
+    country     TEXT NOT NULL DEFAULT 'BD',
+    source      TEXT NOT NULL DEFAULT 'text',
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS day_items_owner ON day_items (owner, done_at);
+
+-- Health check-in: one row per day she checks in; only for her, removed with her account. No free text is kept.
+CREATE TABLE IF NOT EXISTS health_checkins (
+    owner       TEXT NOT NULL,
+    day         DATE NOT NULL,
+    sleep_h     NUMERIC(4,1),
+    water       NUMERIC(4,1),                     -- glasses
+    mood        TEXT,                             -- great | good | okay | low | very_low
+    bp_sys      NUMERIC(5,1),
+    bp_dia      NUMERIC(5,1),
+    symptoms    TEXT[] NOT NULL DEFAULT '{}',
+    pregnant    BOOLEAN NOT NULL DEFAULT false,
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (owner, day)
+);

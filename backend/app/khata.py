@@ -444,6 +444,47 @@ def understand(text: str, lang: str, country: str) -> dict:
     return rules_understand(text, lang, country)
 
 
+# "I saved 100 taka today, Joba saw it": the person she names as having seen it, by plain patterns in her four
+# languages. Used when the models found nobody, and to finish a name a model cut short ("Rin" for "Rina").
+_NOT_A_NAME = {"i", "we", "he", "she", "they", "it", "my", "me", "you", "today", "yesterday", "tomorrow", "everyone",
+               "nobody", "somebody", "someone", "the", "and", "but", "also", "who", "mother", "father", "husband",
+               "আমি", "আমরা", "আপা", "ভাবি", "বোন", "খালা", "আমার", "তোমার", "তার", "তাঁর", "ওনার", "উনার", "ওর", "সবার", "সে", "তিনি", "ও", "উনি", "তারা", "সবাই", "কেউ", "আজ", "আজকে", "কাল", "গতকাল", "এটা", "সেটা", "তা",
+               "yo", "ella", "él", "ellos", "nadie", "alguien", "todos", "hoy", "ayer", "mimi", "yeye", "wao", "leo", "jana", "kila", "mtu"}
+_W = r"[A-Z][a-zà-ÿ']{1,20}"
+_SAW = [
+    rf"\b({_W}(?: {_W})?)\s+(?:saw|watched|witnessed|was there|was with me|counted it|has seen|can confirm)",
+    rf"\b(?:in front of|witnessed by|seen by|watched by|with my friend|with my sister)\s+({_W})",
+    rf"\b({_W})\s+(?:aliona|ameona|alishuhudia|anaweza kuthibitisha)",
+    rf"\b(?:mbele ya)\s+({_W})",
+    rf"\b({_W})\s+(?:lo vio|la vio|lo vi[óo]|vio|fue testigo|estaba ah[íi])",
+    rf"\b(?:delante de|frente a|en presencia de)\s+({_W})",
+    r"([\u0980-\u09FF]{2,20})(?:\s+আপা|\s+ভাবি|\s+বোন)?\s+(?:দেখেছে|দেখেছেন|দেখেছিল|দেখল|দেখলেন|সাক্ষী)",
+    r"([\u0980-\u09FF]{2,20}?)(?:\s+আপা|\s+ভাবি|\s+বোন|\s+খালা)?(?:এর|র)?\s+সামনে",
+    r"\b([a-z]{3,15})\s+(?:dekheche|dekhechen|dekhlo|dekhse|saksi|sakkhi)\b",
+]
+
+
+def witness_named(text: str) -> str:
+    """The person she says saw it, or empty. Never a pronoun or a day word."""
+    for rx in _SAW:
+        for m in re.finditer(rx, text):
+            who = m.group(1).strip()
+            words = [w for w in who.split() if w.lower() not in _NOT_A_NAME and w + "র" not in _NOT_A_NAME]
+            if words and len(" ".join(words)) >= 2 and not any(ch.isdigit() for ch in who):
+                name = " ".join(words)
+                return name[:1].upper() + name[1:] if name.isascii() else name
+    return ""
+
+
+def full_name(person: str, text: str) -> str:
+    """A model's name, made whole when it cut a name in her words short ("Rin" in "Rina saw it")."""
+    person = (person or "").strip()
+    if not person:
+        return ""
+    m = re.search(r"(?<![\w\u0980-\u09FF])" + re.escape(person) + r"[\w\u0980-\u09FF]*", text, re.IGNORECASE)
+    return m.group(0) if m else person
+
+
 COMING_KINDS = {"event": "other", "health": "health", "paper": "office", "office_fee": "office", "land": "other"}
 
 
@@ -461,7 +502,8 @@ def proposal(text: str, lang: str, country: str) -> dict:
     for e in u["entries"]:
         ago = int(e.get("days_ago") or 0)
         amount, currency = money if money and len(u["entries"]) == 1 and e["kind"] in MONEY_KINDS else (None, CURRENCY.get(country))
-        props.append({"kind": e["kind"], "title": e["title"], "amount": amount, "person": e.get("person") or None,
+        who = full_name(e.get("person") or "", text) or (witness_named(text) if len(u["entries"]) == 1 else "")
+        props.append({"kind": e["kind"], "title": e["title"], "amount": amount, "person": who or None,
                       "place": e.get("place") or None, "happened_on": str(today - dt.timedelta(days=max(ago, 0))),
                       "currency": currency, "said": text[:600]})
     coming = []

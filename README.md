@@ -1,10 +1,10 @@
 # HerEvo
 
-**Her land. Her harvest. Her money. Her health. Her safety.**
+**Her day. Her money. Her land. Her health. Her safety.**
 
 *Let Her Bloom.* The name HerEvo comes from **Her Evolution**, and the flower in the logo stands for our motto: a woman who grows when her word counts.
 
-HerEvo helps women turn something they say, show or do into a record they control. The demo combines a browser and Android app, country-specific information, and selected features available offline after a connected visit.
+HerEvo is a friend for every woman, wherever she lives and whatever her situation: a student planning her day, a trader keeping her accounts, a farmer claiming her land share, a mother checking her health. It also helps women turn something they say, show or do into a record they control. The demo combines a browser and Android app, country-specific information, and selected features available offline after a connected visit.
 
 Finalist, International AI Builders Congress 2026 · Team Headless Chickens
 
@@ -23,6 +23,19 @@ meeting, chat           what to record, amounts      voice, append-only         
 - [`backend/app/khata.py`](backend/app/khata.py): the khata, its seal, witnesses, consent proofs and reminders.
 - [`sense/`](sense/): **HerEvo Sense**, our own model (4,978,152 parameters, trained from scratch on synthetic data, tested on a
   separate hand-written set): data generator, training, evaluation, export; [model card](sense/README.md).
+
+## Everyday life: My day and the health check-in
+
+- **My day** ([`backend/app/day.py`](backend/app/day.py)): she says or types "pay the school fee at 5", "drink water every day" or
+  "iron tablet every morning at 8". Word rules in Bangla, English, Kiswahili and Spanish read the day, the time and whether it
+  repeats, with no AI needed; she checks the items before anything is kept. To-dos, habits with a 7-day streak, medicines, a
+  timed plan for today, and reminders while the app is open.
+- **Health check-in** ([`backend/app/checkin.py`](backend/app/checkin.py)): sleep, water, mood, a blood pressure reading and
+  symptoms, in a minute a day. Fixed rules from WHO and national guidance look at today and the last two weeks: get care now
+  (for example chest pain, or 140/90 in pregnancy), see a health worker (a fever for three days, a cough for two weeks, low
+  mood most days), or a tip. It never names an illness or diagnoses, and every piece of advice shows its source.
+
+Both belong to her phone or her account only and are deleted with it.
 
 ## What is in this repo
 
@@ -166,16 +179,17 @@ See the business model above. The pilot would measure hosting, SMS and USSD sess
 
 ## Data and safety
 
-The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Deleting an account, or erasing a guest phone's data, removes her khata, proof codes, reminders, goals, groups, sales and message log in one step. Logins expire after 90 days. [What is kept and how it is protected](docs/system-overview.md#3-the-database-what-is-kept-for-how-long-and-how-it-is-deleted) Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
+The demo uses public source material and fictional records. Packs require local domain and language review before a field pilot. Account contact identifiers use a keyed fingerprint. A display name can be stored, and khata retention is separate from the message-history cleanup job. Deleting an account, or erasing a guest phone's data, removes her khata, proof codes, reminders, goals, day items, health check-ins, groups, sales and message log in one step. Logins expire after 90 days. [What is kept and how it is protected](docs/system-overview.md#3-the-database-what-is-kept-for-how-long-and-how-it-is-deleted) Partner proofs expose fields according to the selected purpose and can be revoked. The safety screen distinguishes a helper alert from confirmation that the helper channel received it.
 
 ## Team
 
-Five members, two of them women, including our NRB medical lead.
+Six members, two of them women, including our NRB medical lead.
 
 | Member | Role |
 |---|---|
-| Md. Moontasir Arafat | Team lead, backend |
+| Md. Moontasir Arafat | Team lead, backend, AI/ML engineer |
 | Md. Fahad Sarker | Full-stack developer |
 | Jannatul Ferdous Mredula | Product and UX designer |
 | Kazi Zubayer Ahmad | AI/ML engineer |
+| Md. Abu Kawser Hasib | AI/ML engineer |
 | Meftahul Jannat | NRB domain expert, health lead |

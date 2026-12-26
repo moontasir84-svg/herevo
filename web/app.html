@@ -1742,6 +1742,54 @@ select.chip{appearance:none;padding-right:30px;background:var(--surface) url("da
 .samples>*{min-width:0}.samples .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.2}
 .hline{flex-wrap:wrap;max-width:100%;box-sizing:border-box}.hline>*{min-width:0;overflow-wrap:anywhere}
 @media (max-width:340px){.top .sos,button.sos,.sos{padding-left:8px;padding-right:8px;gap:4px;font-size:13px}#view b,#view h1,#view h2,#view h3{overflow-wrap:anywhere}}
+
+/* ---- My day ---- */
+.dayhead{display:flex;gap:16px;align-items:center}.dayhead .dsub{font-size:14px!important}
+.dring{flex:none;width:74px;height:74px;border-radius:50%;display:flex;align-items:baseline;justify-content:center;padding-top:20px;background:radial-gradient(closest-side,var(--surface) 76%,transparent 78% 100%),conic-gradient(#7A3FB8 calc(var(--p)*1%),color-mix(in srgb,#7A3FB8 16%,var(--surface)) 0)}
+.dring b{font-family:var(--f-display);font-size:24px;line-height:1}.dring small{font-size:13px;color:var(--muted)}
+.daycap{margin:14px 0}.daybody{display:grid;gap:12px}
+.dsec h2,.dplan h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-family:var(--f-display);font-size:19px}.dplan h2 svg{width:20px;height:20px;color:#7A3FB8}
+.dcount{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);background:var(--paper);border-radius:99px;padding:1px 9px}
+.dlist{list-style:none;margin:0;padding:0;display:grid}
+.drow{display:flex;gap:12px;align-items:center;padding:10px 2px;border-top:1px solid color-mix(in srgb,var(--line) 35%,transparent)}.drow:first-child{border-top:none}
+.dchk{position:relative;flex:none;width:28px;height:28px}.dchk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.dchk .box{width:28px;height:28px;border-radius:50%;border:2px solid #7A3FB8;display:flex;align-items:center;justify-content:center;color:transparent}.dchk .box svg{width:16px;height:16px}
+.dchk input:checked+.box{background:#7A3FB8;color:#fff}.dchk input:focus-visible+.box{outline:3px solid var(--signal);outline-offset:2px}
+.dtx{flex:1;min-width:0;display:grid;gap:2px}.dtx b{font-weight:600;overflow-wrap:anywhere}.dtx small{color:var(--muted);font-size:13.5px}
+.drow.done .dtx b{text-decoration:line-through;color:var(--muted)}.drow.late .dtx small{color:var(--danger-text);font-weight:600}
+.dweek{display:flex;gap:4px;align-items:center;margin-top:3px}.dweek i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,#7A3FB8 16%,var(--surface));border:1px solid color-mix(in srgb,#7A3FB8 40%,transparent)}.dweek i.on{background:#7A3FB8}
+.dweek em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:6px}
+.ddel{flex:none;border:0;background:transparent;color:var(--muted);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}.ddel svg{width:18px;height:18px}.ddel:hover{background:var(--danger-2);color:var(--danger-text)}
+.dtl{list-style:none;margin:0;padding:0 0 0 4px;display:grid;gap:8px}.dtl li{display:grid;grid-template-columns:78px 1fr;gap:2px 10px;align-items:baseline}.dtl li.past{opacity:.55}
+.dtl li span{font-weight:700;color:#7A3FB8;font-size:14px}.dtl li small{grid-column:2;color:var(--muted);font-size:12.5px}
+.ddone summary{cursor:pointer;font-weight:700}
+/* ---- Health check-in ---- */
+.ckform{display:grid;gap:14px;margin-top:14px}.ckgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ckf{display:grid;gap:6px}.ckf>span{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px}.ckf>span svg{width:18px;height:18px;color:#0E7C86}
+.ckstep{display:flex;align-items:center;gap:6px}.ckstep input{width:72px;text-align:center;padding:9px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.ckstep button{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:20px;font-weight:700;line-height:1}.ckstep span{color:var(--muted);font-size:14px}
+.ckmoods,.cksyms{display:flex;flex-wrap:wrap;gap:8px}
+.ckmood,.cksym{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 13px;font-size:14.5px}
+.ckmood[aria-checked="true"]{background:#0E7C86;border-color:#0E7C86;color:#fff}.cksym.on{background:color-mix(in srgb,#0E7C86 16%,var(--surface));border-color:#0E7C86;font-weight:600}
+.ckbp{display:flex;align-items:center;gap:8px}.ckbp input{width:90px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}.ckbp small{color:var(--muted)}
+.ckpreg{background:var(--surface)}
+.ckadv{display:grid;gap:10px;margin-top:14px}.ckadv h2,.cktrend h2{margin:0;font-family:var(--f-display);font-size:19px}
+.ckitem{border-radius:16px;padding:12px 14px;display:grid;gap:6px;border:1px solid var(--line);background:var(--surface)}
+.ckitem p{margin:0}.ckitem small{color:var(--muted);font-size:12px}
+.cklv{display:flex;align-items:center;gap:6px;font-size:14px}.cklv svg{width:18px;height:18px}
+.ckitem.urgent{background:var(--danger-2);border-color:var(--danger)}.ckitem.urgent .cklv{color:var(--danger-text)}
+.ckitem.see{background:var(--warn-2);border-color:var(--warn)}.ckitem.see .cklv{color:var(--warning-text)}
+.ckitem.tip .cklv{color:#0E7C86}
+.ckcalls{display:flex;flex-wrap:wrap;gap:8px}.ckcalls .btn{text-decoration:none}
+.ckadv .mini-btn{display:inline-flex;align-items:center;gap:6px;justify-self:start;text-decoration:none}.ckadv .mini-btn svg{width:18px;height:18px;flex:none}
+.ckok{display:flex;gap:8px;align-items:center;margin:0}.ckok svg{width:20px;height:20px;color:var(--good)}
+.cktrend{margin-top:14px;display:grid;gap:12px}
+.ckbars{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:110px}
+.ckbar{display:grid;grid-template-rows:1fr 10px auto;gap:3px;height:100%;text-align:center}
+.ckbar i{align-self:end;display:block;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,#0E7C86 55%,var(--surface));min-height:2px}
+.ckbar b{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto}.ckbar small{font-size:11px;color:var(--muted)}
+.ckavg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ckavg div{display:grid}.ckavg small{color:var(--muted);font-size:12.5px}.ckavg b{font-size:16px}
+@media (max-width:520px){.ckgrid{grid-template-columns:1fr}.ckavg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -2566,7 +2614,7 @@ function hearBrowser(btn, onText, onEnd){
 }
 
 /* ============================================================== shell */
-const TITLES = {partners:'ptH', cases:'cfH', passport:'ppH', console:'consoleT', journey:'nHome', groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
+const TITLES = {day:'dayH', checkin:'ckH', partners:'ptH', cases:'cfH', passport:'ppH', console:'consoleT', journey:'nHome', groups:'myGroups', goals:'goalsH', mybiz:'bizH', learn:'learnH', opportunities:'oppH', rights:'rightsH', safety:'safetyH', profile:'profileH', portal:'portalH', command:'cmdH', newgroup:'newGroup', group:'myGroups', programme:'programmeT', chat:'home', partner:'partner', ask:'back', money:'money', world:'world', business:'business', more:'more', home:'home', voice:'vcT', talk:'talkT', file:'fileT', champion:'champ', path:'resume', lens:'lens', share:'share', rehearse:'rehearse', counter:'counter', witness:'witness'};
 function bar(name){
   const b = $('#bar'); fill(b);
   b.append(h('button', {class:'menubtn', type:'button', 'aria-label': t('menu'), onclick: openDrawer}, icon('menu')));
@@ -2616,7 +2664,7 @@ const NAV = [['home','home','var(--ink)','home'], ['talk','mic','var(--shapla)',
   ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], null,
   ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT'], ['champion','person','#B0457A','champ'], null,
   ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['more','grid','#5B5784','more']];
-const HEREVO_VERSION = '2026.12.26.1';
+const HEREVO_VERSION = '2026.12.26.2';
 const CIRCLE_NAV = [['home','home','#245A40','nHome'], ['goals','check','var(--her)','nGoals'], ['groups','person','#C2267A','tGroup'], ['chat','chat','var(--shapla)','cAlone'], ['programme','chart','#0E7C86','programmeT'], ['portal','scale','#7A3FB8','portalH'], ['command','grid','#5B5784','cmdH']];
 const TOOLS_NAV = [['talk','mic','var(--shapla)','talkT'], ['path','arrow','var(--her)','yourPath'], ['lens','camera','var(--lens)','pLens'], ['share','land','var(--share)','pShare'], ['rehearse','chat','var(--rehearse)','pRehearse'], ['counter','ear','var(--counter)','pCounter'], ['witness','lock','var(--witness)','pWitness'], ['money','coin','#B57400','money'], ['file','book','#5B5784','fileT']];
 const ABOUT_NAV = [['champion','person','#B0457A','champ'], ['world','globe','#1F5FD0','world'], ['partner','chart','#0E7C86','partner'], ['business','coin','#21894A','business'], ['voice','mic','#5B5784','vcT']];
@@ -2634,9 +2682,9 @@ function navs(key){
     [['lens', 'camera', '#2F6BFF', 'm_lens', 'bVision'], ['counter', 'ear', '#E8A200', 'm_office', 'bLive'], ['rehearse', 'chat', '#C2267A', 'm_talk', 'bVoice'], ['groups', 'person', '#16A05C', 'm_meet', 'bLive']]
       .map((n) => item(n, n[0] === 'counter' ? '#counter/land_office' : null)),
     h('div', {class:'grp'}, t('gHer')),
-    [['khata', 'book', '#E5508F', 'kH'], ['goals', 'check', '#B57400', 'goalsH'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
+    [['day', 'clock', '#7A3FB8', 'nDay'], ['khata', 'book', '#E5508F', 'kH'], ['goals', 'check', '#B57400', 'goalsH'], ['share', 'land', '#21894A', 'nShare'], ['witness', 'lock', '#0E7C86', 'nDiary']].map((n) => item(n)),
     h('div', {class:'grp'}, t('gHealth')),
-    item(['mind', 'heart', '#C2267A', 'nMind']), item([key === 'health' && location.hash.includes('maternity') ? 'health' : 'h-mat', 'baby', '#E07A00', 'nMat'], '#health/maternity'),
+    item(['checkin', 'chart', '#0E7C86', 'ckH']), item(['mind', 'heart', '#C2267A', 'nMind']), item([key === 'health' && location.hash.includes('maternity') ? 'health' : 'h-mat', 'baby', '#E07A00', 'nMat'], '#health/maternity'),
     item([key === 'health' && location.hash.includes('periods') ? 'health' : 'h-per', 'drop', '#D6336C', 'nPer'], '#health/periods'),
     h('details', {class:'navgrp', open: key === 'chat' || null}, h('summary', {class:'grp'}, t('nAskH')),
       h('button', {class:'newchat', type:'button', onclick: () => { closeDrawer(); startNewChat(); }}, icon('plus'), t('newChat')), hist),
@@ -2709,7 +2757,396 @@ function openSOS(){
 }
 function quickExit(){ stopSpeech(); document.body.innerHTML = ''; try{ sessionStorage.clear(); }catch(e){} location.replace('https://www.google.com/search?q=weather'); }
 
-const VIEWS = {partners: PartnersView, cases: CasesView, passport: PassportView, phone: PhoneSim, cat: CategoryView, sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
+// ---------------------------------------------------------------- My day: her to-dos, habits and medicines
+// She says or types it ("pay the school fee at 5", "drink water every day"); she checks it before it is kept.
+const DAY_T = {
+  en: {dayH:'My day', daySub:'Your to-dos, habits and medicines, in one list. Say it or type it.', dayPh:'e.g. Pay the school fee at 5 · Drink water every day',
+       daySay:'Add to my day', dayAdd:'Add', dayCheck:'Add these to your day?', dayCheckD:'Nothing is kept until you say yes. Change anything that is wrong.',
+       daySave:'Yes, add them', dayPlan:'Your plan for today', dayTodo:'To do', dayLate:'Late', dayHabits:'Every day', dayMeds:'Medicines', dayLater:'Coming up',
+       dayDone:'Done', dayNone:'Nothing here yet. Add your first thing above.', dayAllDone:'All done for today. Well done!', dayLeft:'{n} left today', dayOf:'{d} of {n} done',
+       dayStreak:'{n} days in a row', dayStreak1:'1 day', dayKind_task:'Once', dayKind_habit:'Every day', dayKind_medicine:'Medicine', dayWhen:'Day', dayTime:'Time',
+       dayTitle:'What', dayDue:'Time for: {x}', dayRemOn:'Remind me on this phone', dayRemOk:'Reminders are on while HerEvo is open.', dayRemNo:'Reminders show inside HerEvo while it is open.',
+       dayDel:'Remove', dayNoDraft:'I could not find anything to add. Try “Call Rina tomorrow at 10”.', dayToday:'Today', dayTomorrow:'Tomorrow', daySome:'Any day',
+       dayFull:'Your list is full. Tick off or remove some items first.', dayPrivate:'Only you can see your day. It is deleted with your account.',
+       t_day:'My day', t_dayD:'To-dos, habits, medicines', c_day:'My day', c_dayD:'To-dos, habits and medicines', nDay:'My day'},
+  bn: {dayH:'আমার দিন', daySub:'আপনার কাজ, অভ্যাস আর ওষুধ, এক তালিকায়। বলুন বা লিখুন।', dayPh:'যেমন: বিকাল ৫টায় স্কুলের বেতন দিতে হবে · প্রতিদিন পানি খাওয়া',
+       daySay:'আমার দিনে যোগ করুন', dayAdd:'যোগ করুন', dayCheck:'এগুলো আপনার দিনে যোগ করবেন?', dayCheckD:'আপনি হ্যাঁ না বলা পর্যন্ত কিছু রাখা হবে না। ভুল থাকলে বদলে দিন।',
+       daySave:'হ্যাঁ, যোগ করুন', dayPlan:'আজকের পরিকল্পনা', dayTodo:'করার কাজ', dayLate:'দেরি হয়েছে', dayHabits:'প্রতিদিন', dayMeds:'ওষুধ', dayLater:'সামনে',
+       dayDone:'শেষ হয়েছে', dayNone:'এখনো কিছু নেই। ওপরে প্রথম কাজটি যোগ করুন।', dayAllDone:'আজকের সব কাজ শেষ। খুব ভালো!', dayLeft:'আজ বাকি {n}টি', dayOf:'{n}টির মধ্যে {d}টি শেষ',
+       dayStreak:'টানা {n} দিন', dayStreak1:'১ দিন', dayKind_task:'একবার', dayKind_habit:'প্রতিদিন', dayKind_medicine:'ওষুধ', dayWhen:'দিন', dayTime:'সময়',
+       dayTitle:'কী', dayDue:'এখন সময়: {x}', dayRemOn:'এই ফোনে মনে করিয়ে দিন', dayRemOk:'HerEvo খোলা থাকলে মনে করিয়ে দেবে।', dayRemNo:'HerEvo খোলা থাকলে ভেতরেই মনে করিয়ে দেবে।',
+       dayDel:'মুছুন', dayNoDraft:'যোগ করার মতো কিছু পেলাম না। লিখে দেখুন: “আগামীকাল ১০টায় রিনাকে ফোন”।', dayToday:'আজ', dayTomorrow:'আগামীকাল', daySome:'যেকোনো দিন',
+       dayFull:'তালিকা ভরে গেছে। আগে কিছু কাজে টিক দিন বা মুছুন।', dayPrivate:'আপনার দিন শুধু আপনি দেখতে পান। অ্যাকাউন্ট মুছলে এটিও মুছে যায়।',
+       t_day:'আমার দিন', t_dayD:'কাজ, অভ্যাস, ওষুধ', c_day:'আমার দিন', c_dayD:'কাজ, অভ্যাস আর ওষুধ', nDay:'আমার দিন'},
+  sw: {dayH:'Siku yangu', daySub:'Kazi zako, mazoea na dawa, kwenye orodha moja. Sema au andika.', dayPh:'mf. Lipa karo saa 11 jioni · Kunywa maji kila siku',
+       daySay:'Ongeza kwenye siku yangu', dayAdd:'Ongeza', dayCheck:'Ongeza haya kwenye siku yako?', dayCheckD:'Hakuna kinachohifadhiwa hadi useme ndiyo. Badilisha kisicho sahihi.',
+       daySave:'Ndiyo, ongeza', dayPlan:'Mpango wa leo', dayTodo:'Kazi', dayLate:'Imechelewa', dayHabits:'Kila siku', dayMeds:'Dawa', dayLater:'Zijazo',
+       dayDone:'Zimekamilika', dayNone:'Bado hakuna kitu. Ongeza cha kwanza hapo juu.', dayAllDone:'Umemaliza zote za leo. Hongera!', dayLeft:'Zimebaki {n} leo', dayOf:'{d} kati ya {n} zimekamilika',
+       dayStreak:'Siku {n} mfululizo', dayStreak1:'Siku 1', dayKind_task:'Mara moja', dayKind_habit:'Kila siku', dayKind_medicine:'Dawa', dayWhen:'Siku', dayTime:'Saa',
+       dayTitle:'Nini', dayDue:'Ni wakati wa: {x}', dayRemOn:'Nikumbushe kwenye simu hii', dayRemOk:'Vikumbusho vinafanya kazi HerEvo ikiwa wazi.', dayRemNo:'Vikumbusho vinaonekana ndani ya HerEvo ikiwa wazi.',
+       dayDel:'Ondoa', dayNoDraft:'Sikupata cha kuongeza. Jaribu “Mpigie Amina kesho saa 4”.', dayToday:'Leo', dayTomorrow:'Kesho', daySome:'Siku yoyote',
+       dayFull:'Orodha imejaa. Weka alama au ondoa baadhi kwanza.', dayPrivate:'Ni wewe tu unayeona siku yako. Inafutwa pamoja na akaunti yako.',
+       t_day:'Siku yangu', t_dayD:'Kazi, mazoea, dawa', c_day:'Siku yangu', c_dayD:'Kazi, mazoea na dawa', nDay:'Siku yangu'},
+  es: {dayH:'Mi día', daySub:'Sus pendientes, hábitos y medicinas, en una sola lista. Dígalo o escríbalo.', dayPh:'p. ej. Pagar la colegiatura a las 5 · Tomar agua todos los días',
+       daySay:'Agregar a mi día', dayAdd:'Agregar', dayCheck:'¿Agregar esto a su día?', dayCheckD:'No se guarda nada hasta que diga que sí. Cambie lo que esté mal.',
+       daySave:'Sí, agregar', dayPlan:'Su plan de hoy', dayTodo:'Pendientes', dayLate:'Atrasado', dayHabits:'Todos los días', dayMeds:'Medicinas', dayLater:'Próximos',
+       dayDone:'Hecho', dayNone:'Aún no hay nada. Agregue lo primero arriba.', dayAllDone:'Terminó todo lo de hoy. ¡Muy bien!', dayLeft:'Faltan {n} hoy', dayOf:'{d} de {n} hechos',
+       dayStreak:'{n} días seguidos', dayStreak1:'1 día', dayKind_task:'Una vez', dayKind_habit:'Diario', dayKind_medicine:'Medicina', dayWhen:'Día', dayTime:'Hora',
+       dayTitle:'Qué', dayDue:'Es hora de: {x}', dayRemOn:'Recordarme en este teléfono', dayRemOk:'Los recordatorios funcionan mientras HerEvo está abierto.', dayRemNo:'Los recordatorios aparecen dentro de HerEvo mientras está abierto.',
+       dayDel:'Quitar', dayNoDraft:'No encontré nada que agregar. Pruebe “Llamar a Lupe mañana a las 10”.', dayToday:'Hoy', dayTomorrow:'Mañana', daySome:'Cualquier día',
+       dayFull:'Su lista está llena. Marque o quite algunos primero.', dayPrivate:'Solo usted ve su día. Se borra con su cuenta.',
+       t_day:'Mi día', t_dayD:'Pendientes, hábitos, medicinas', c_day:'Mi día', c_dayD:'Pendientes, hábitos y medicinas', nDay:'Mi día'},
+};
+for (const k of Object.keys(DAY_T)) Object.assign(T[k], DAY_T[k]);
+
+let dayCache = null;  // the last list, for the reminder check and for showing it when the network is slow
+const dayCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+const herNow = () => { try{ return new Intl.DateTimeFormat('en-GB', {timeZone: ZONES[dayCC()], hour:'2-digit', minute:'2-digit', hour12:false}).format(new Date()); }catch(e){ return ''; } };
+const fmtTime = (hm) => { if (!hm) return ''; const [hh, mm] = hm.split(':').map(Number); try{ return new Date(2000, 0, 1, hh, mm).toLocaleTimeString(locale(), {hour:'numeric', minute:'2-digit'}); }catch(e){ return hm; } };
+
+function DayView(){
+  const root = h('div', {class:'hl dayv'});
+  const head = h('header', {class:'hlhead dayhead'});
+  const body = h('div', {class:'daybody'}, h('p', {class:'sub'}, h('span', {class:'spinner'})));
+  const status = h('p', {class:'savelabel', role:'status', hidden:true});
+  const inp = h('input', {type:'text', maxlength:'1500', placeholder: t('dayPh'), 'aria-label': t('daySay'), enterkeyhint:'send'});
+  let src = 'text';
+  const send = h('button', {type:'submit'}, t('dayAdd'));
+  const go = async () => {
+    const text = inp.value.trim(); if (!text) return inp.focus();
+    status.hidden = true; send.disabled = true;
+    try{
+      const p = await cApi('POST', '/v1/day/understand', {text, lang:S.lang, country:dayCC()}, 30000);
+      if (!p.items?.length){ status.textContent = t('dayNoDraft'); status.hidden = false; return; }
+      dayCheck(p.items, () => { inp.value = ''; src = 'text'; draw(); }, src);
+    }catch(e){ status.textContent = t('busy'); status.hidden = false; }
+    finally{ send.disabled = false; }
+  };
+  const mic = h('button', {type:'button', class:'kmic', 'aria-label': t('daySay'), onclick: () => hear(mic, (x) => { inp.value = x; src = 'voice'; go(); })}, icon('mic'));
+  const add = h('div', {class:'kcap daycap'}, mic, h('div', {class:'kcapr'}, h('b', null, t('daySay')),
+    h('form', {class:'ktype', onsubmit: (e) => { e.preventDefault(); go(); }}, inp, send), status));
+  fill(root, head, add, body, h('p', {class:'hnote'}, icon('lock'), t('dayPrivate')));
+
+  function row(i, late){
+    const meta = [i.time ? fmtTime(i.time) : null, late ? t('dayLate') + ' · ' + fmtD(i.due_on) : i.kind === 'task' && i.due_on && i.due_on !== dayCache?.today ? fmtD(i.due_on) : null].filter(Boolean).join(' · ');
+    const chk = h('input', {type:'checkbox', checked: i.done || null, 'aria-label': i.title, onchange: async (e) => {
+      try{ await cApi('POST', '/v1/day/items/' + i.id + '/done', {done:e.target.checked, country:dayCC()}); draw(); }catch(x){ e.target.checked = !e.target.checked; toast(t('busy')); } }});
+    return h('li', {class:'drow' + (i.done ? ' done' : '') + (late ? ' late' : '')},
+      h('label', {class:'dchk'}, chk, h('span', {class:'box'}, icon('check'))),
+      h('div', {class:'dtx'}, h('b', null, i.title), meta ? h('small', null, meta) : null,
+        i.kind !== 'task' ? h('span', {class:'dweek', 'aria-label': i.streak === 1 ? t('dayStreak1') : t('dayStreak').replace('{n}', num(String(i.streak)))},
+          i.week.map((on) => h('i', {class: on ? 'on' : ''})), i.streak ? h('em', null, i.streak === 1 ? t('dayStreak1') : t('dayStreak').replace('{n}', num(String(i.streak)))) : null) : null),
+      h('button', {type:'button', class:'ddel', 'aria-label': t('dayDel') + ': ' + i.title, title: t('dayDel'), onclick: async () => {
+        try{ await cApi('DELETE', '/v1/day/items/' + i.id); draw(); }catch(x){ toast(t('busy')); } }}, icon('trash')));
+  }
+  const section = (title, items, late, cls) => items.length ? h('section', {class:'kcard dsec ' + (cls || '')}, h('h2', null, title, h('span', {class:'dcount'}, num(String(items.length)))),
+    h('ul', {class:'dlist'}, items.map((i) => row(i, late)))) : null;
+
+  async function draw(){
+    let d;
+    try{ d = await cApi('GET', '/v1/day?country=' + dayCC()); dayCache = d; }
+    catch(e){ if (!dayCache){ fill(body, h('p', {class:'sub'}, t('busy'))); return; } d = dayCache; }
+    const s = d.summary, pct = s.of ? Math.round(s.done / s.of * 100) : 0;
+    let dateLine = ''; try{ dateLine = new Date(d.today + 'T12:00:00').toLocaleDateString(locale(), {weekday:'long', day:'numeric', month:'long'}); }catch(e){ dateLine = d.today; }
+    fill(head, h('div', {class:'dring', style:`--p:${pct}`, role:'img', 'aria-label': t('dayOf').replace('{d}', num(String(s.done))).replace('{n}', num(String(s.of)))},
+        h('b', null, num(String(s.done))), h('small', null, '/' + num(String(s.of)))),
+      h('div', null, h('h1', null, t('dayH')), h('p', null, dateLine + (s.of ? ' · ' + (s.left ? t('dayLeft').replace('{n}', num(String(s.left))) : t('dayAllDone')) : '')), h('p', {class:'dsub'}, t('daySub'))));
+    const plan = d.plan.length ? h('section', {class:'kcard dplan'}, h('h2', null, icon('clock'), t('dayPlan')),
+      h('ol', {class:'dtl'}, d.plan.map((i) => h('li', {class: i.time < herNow() ? 'past' : ''}, h('span', {class:'kmono'}, fmtTime(i.time)), h('b', null, i.title),
+        i.kind !== 'task' ? h('small', null, t('dayKind_' + i.kind)) : null)))) : null;
+    const empty = !d.all.length ? h('div', {class:'nogoal'}, icon('check'), h('p', null, t('dayNone'))) : null;
+    const remind = !('Notification' in window) ? null : Notification.permission === 'granted' ? h('p', {class:'hnote'}, icon('clock'), t('dayRemOk'))
+      : Notification.permission === 'default' && d.plan.length ? h('button', {type:'button', class:'btn ghost block', onclick: async () => { try{ await Notification.requestPermission(); }catch(e){} draw(); }}, icon('clock'), t('dayRemOn')) : null;
+    fill(body, empty, plan, section(t('dayLate'), d.late, true, 'dlate'), section(t('dayTodo'), d.now), section(t('dayHabits'), d.habits), section(t('dayMeds'), d.medicines),
+      section(t('dayLater'), d.later), d.done.length ? h('details', {class:'kcard dsec ddone'}, h('summary', null, t('dayDone') + ' · ' + num(String(d.done.length))), h('ul', {class:'dlist'}, d.done.map((i) => row(i)))) : null,
+      remind);
+  }
+  draw();
+  return root;
+}
+
+function dayCheck(items, onSaved, source){
+  const today = new Date(); const iso = (n) => { const x = new Date(today); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+  const picks = items.map((it) => ({it, on:true}));
+  const edit = (x) => {
+    x.title = h('input', {type:'text', maxlength:140, required:true, value:x.it.title});
+    x.kind = h('select', {onchange: () => { x.day.disabled = x.kind.value !== 'task'; }}, ['task', 'habit', 'medicine'].map((k) => h('option', {value:k}, t('dayKind_' + k)))); x.kind.value = x.it.kind;
+    x.day = h('input', {type:'date', value:x.it.due_on || '', min:iso(0), disabled: x.it.kind !== 'task' || null});
+    x.time = h('input', {type:'time', value:x.it.time || ''});
+    return h('div', {class:'card'}, h('label', {class:'kconf'}, h('input', {type:'checkbox', checked:true, onchange: (e) => { x.on = e.target.checked; }}), h('b', null, x.it.title)),
+      h('div', {class:'kconf-fields'}, h('label', null, t('dayTitle'), x.title), h('label', null, t('dayKind_task') + ' / ' + t('dayKind_habit'), x.kind),
+        h('label', null, t('dayWhen'), x.day), h('label', null, t('dayTime'), x.time)));
+  };
+  const err = h('p', {class:'savelabel', role:'status', hidden:true});
+  const save = h('button', {class:'btn block', type:'submit'}, icon('check'), t('daySave'));
+  const form = h('form', {novalidate:true, onsubmit: async (e) => {
+    e.preventDefault(); if (save.disabled) return;
+    const sel = picks.filter((x) => x.on);
+    for (const x of sel) if (!x.title.value.trim()){ x.title.focus(); return; }
+    if (!sel.length){ close(); return; }
+    save.disabled = true;
+    try{
+      await cApi('POST', '/v1/day/items', {lang:S.lang, country:dayCC(), source, items: sel.map((x) => ({kind:x.kind.value, title:x.title.value.trim(),
+        due_on: x.kind.value === 'task' && x.day.value ? x.day.value : null, time: x.time.value || null}))});
+      close(); toast(t('kSaved')); onSaved();
+    }catch(x){ err.textContent = x && x.status === 409 ? t('dayFull') : t('busy'); err.hidden = false; save.disabled = false; }
+  }}, h('div', {class:'kconfs'}, picks.map(edit)), save, err);
+  const close = sheet(h('h2', null, t('dayCheck')), h('p', {class:'sub'}, t('dayCheckD')), form);
+}
+
+// A reminder while HerEvo is open: at the minute she set, a message on the screen (and on the phone, if she allowed it).
+setInterval(async () => {
+  if (!dayCache || document.hidden && !('Notification' in window && Notification.permission === 'granted')) return;
+  const now = herNow(), key = 'dayRem:' + dayCache.today;
+  let told = []; try{ told = JSON.parse(sessionStorage.getItem(key) || '[]'); }catch(e){}
+  for (const i of dayCache.plan || []){
+    if (i.done || i.time !== now || told.includes(i.id)) continue;
+    told.push(i.id); try{ sessionStorage.setItem(key, JSON.stringify(told)); }catch(e){}
+    const msg = t('dayDue').replace('{x}', i.title);
+    toast(msg);
+    try{ if ('Notification' in window && Notification.permission === 'granted') new Notification('HerEvo', {body: msg, tag: 'day-' + i.id, icon: '/icons/icon-192.png'}); }catch(e){}
+  }
+}, 20000);
+
+// ---------------------------------------------------------------- Health check-in: a minute a day for body and mind
+const CK_T = {
+  en: {t_ck:'Health check-in', t_ckD:'Sleep, water, mood, blood pressure and symptoms: a minute a day, with clear advice.', ckH:'Health check-in', ckSub:'A minute a day for your body and your mind. HerEvo does not diagnose: it tells you when to rest, when to see a health worker and when to get care now.',
+       ckSleep:'Sleep last night', ckHours:'hours', ckWater:'Water today', ckGlasses:'glasses', ckMood:'How do you feel?', ckBP:'Blood pressure (if you have a reading)', ckSys:'Top number', ckDia:'Bottom number',
+       ckSym:'Anything you feel today?', ckPreg:'I am pregnant', ckSave:'Save today’s check-in', ckSaved:'Saved. Here is what HerEvo sees.', ckAgain:'You checked in today. Change anything and save again.',
+       ckWhat:'What HerEvo sees', ckNothing:'Nothing worrying today. Keep looking after yourself.', ckWeek:'Your last two weeks', ckAvgSleep:'Average sleep', ckAvgWater:'Average water', ckAvgBP:'Average blood pressure',
+       ckSource:'From', ckCallNow:'Call now', ckMind:'Talk about how you feel', ckAsk:'Ask a health question', ckPrivate:'Only you can see your check-ins. They are deleted with your account.',
+       ckLv_urgent:'Get care now', ckLv_see:'See a health worker', ckLv_tip:'For you', ckDays:'{n} days',
+       mood_great:'Great', mood_good:'Good', mood_okay:'Okay', mood_low:'Low', mood_very_low:'Very low',
+       sym_fever:'Fever', sym_headache:'Headache', sym_cough:'Cough', sym_tired:'Very tired', sym_dizzy:'Dizzy', sym_stomach_pain:'Stomach pain', sym_vomiting:'Vomiting', sym_diarrhoea:'Diarrhoea',
+       sym_pain_urine:'Pain when peeing', sym_rash:'Rash', sym_heavy_bleeding:'Very heavy bleeding', sym_chest_pain:'Chest pain', sym_breathing:'Hard to breathe', sym_fainting:'Fainted',
+       sym_severe_headache:'Very bad headache', sym_blurred_vision:'Blurred vision', sym_swelling:'Swollen face or hands', sym_preg_bleeding:'Bleeding in pregnancy', sym_baby_less:'Baby moves less',
+       ck_u_chest_pain:'Chest pain needs care now. Call the emergency number or go to the nearest hospital, especially if the pain spreads to your arm, jaw or back, or you feel sweaty or sick.',
+       ck_u_breathing:'If it is hard to breathe, get care now: call the emergency number or go to the nearest hospital.',
+       ck_u_fainting:'Fainting needs a check today. If you hurt your head, have chest pain or it happens again, go to a hospital now.',
+       ck_u_heavy_bleeding:'Very heavy bleeding (soaking a pad every hour, or feeling faint) needs care now. Go to the nearest hospital.',
+       ck_u_head_vision:'A very bad headache with blurred vision needs care now. Go to the nearest hospital.',
+       ck_p_severe_headache:'In pregnancy, a very bad headache is a danger sign. Go to a hospital or health centre today, now if it is with blurred vision or swelling.',
+       ck_p_blurred_vision:'In pregnancy, blurred vision is a danger sign. Go to a hospital or health centre now.',
+       ck_p_swelling:'In pregnancy, a swollen face or hands is a danger sign. Go to a health centre today to check your blood pressure.',
+       ck_p_fever:'In pregnancy, a fever is a danger sign. Go to a health centre today.',
+       ck_p_preg_bleeding:'Any bleeding in pregnancy is a danger sign. Go to a hospital now.',
+       ck_p_baby_less:'If your baby moves less than usual, go to a hospital or health centre today. Do not wait until tomorrow.',
+       ck_bp_crisis:'This reading is very high. Rest for five minutes and measure again. If it stays this high, or you have a headache, chest pain, weakness or trouble seeing, get care now.',
+       ck_bp_preg:'In pregnancy, 140/90 or higher is a danger sign. Go to a health centre today.',
+       ck_bp_high:'This reading is high. Rest and measure again on another day. If it stays at 140/90 or more, see a health worker: high blood pressure can be treated.',
+       ck_bp_high_again:'Your blood pressure has been high more than once. Please see a health worker soon: it can be treated, and early is better.',
+       ck_bp_low:'Your blood pressure is low and you feel dizzy. Sit or lie down, drink water, and see a health worker if it keeps happening.',
+       ck_bp_ok:'Your blood pressure reading looks normal.',
+       ck_fever:'Rest, drink plenty of water, and check your temperature again. If the fever lasts three days, see a health worker.',
+       ck_fever_days:'You have had a fever for {n} days. Please see a health worker.',
+       ck_cough_weeks:'You have been coughing for two weeks or more. Please see a health worker to get it checked. Tests are free in many places.',
+       ck_stomach:'Drink plenty of clean water or ORS (oral rehydration salts) in small sips. See a health worker if there is blood, high fever, or you cannot keep water down.',
+       ck_stomach_days:'This has lasted {n} days. Please see a health worker, and keep drinking ORS.',
+       ck_pain_urine:'Pain when peeing should be checked by a health worker or pharmacist, sooner if you also have a fever or back pain.',
+       ck_mood_today:'It sounds like a hard day. You do not have to carry it alone: talk to someone you trust, or talk with HerEvo.',
+       ck_mood_weeks:'You have felt low on many days in the last two weeks. That is worth talking about with a health worker or counsellor. Help works.',
+       ck_water_low:'Try a few more glasses of clean water today, more in the heat or if you are breastfeeding.',
+       ck_sleep_short:'You have slept about {n} hours a night lately. Most adults need seven or more. A regular bedtime can help.'},
+  bn: {t_ck:'স্বাস্থ্য চেক-ইন', t_ckD:'ঘুম, পানি, মন, রক্তচাপ আর উপসর্গ: দিনে এক মিনিট, পরিষ্কার পরামর্শসহ।', ckH:'স্বাস্থ্য চেক-ইন', ckSub:'শরীর আর মনের জন্য দিনে এক মিনিট। HerEvo রোগ নির্ণয় করে না: কখন বিশ্রাম নেবেন, কখন স্বাস্থ্যকর্মীর কাছে যাবেন আর কখন এখনই চিকিৎসা নেবেন, তা বলে।',
+       ckSleep:'গত রাতের ঘুম', ckHours:'ঘণ্টা', ckWater:'আজ পানি', ckGlasses:'গ্লাস', ckMood:'কেমন লাগছে?', ckBP:'রক্তচাপ (মাপা থাকলে)', ckSys:'ওপরের সংখ্যা', ckDia:'নিচের সংখ্যা',
+       ckSym:'আজ কিছু অনুভব করছেন?', ckPreg:'আমি গর্ভবতী', ckSave:'আজকের চেক-ইন রাখুন', ckSaved:'রাখা হলো। HerEvo যা দেখছে:', ckAgain:'আজ চেক-ইন করেছেন। কিছু বদলে আবার রাখতে পারেন।',
+       ckWhat:'HerEvo যা দেখছে', ckNothing:'আজ চিন্তার কিছু নেই। নিজের যত্ন নিন।', ckWeek:'গত দুই সপ্তাহ', ckAvgSleep:'গড় ঘুম', ckAvgWater:'গড় পানি', ckAvgBP:'গড় রক্তচাপ',
+       ckSource:'সূত্র', ckCallNow:'এখনই কল করুন', ckMind:'মনের কথা বলুন', ckAsk:'স্বাস্থ্য প্রশ্ন করুন', ckPrivate:'আপনার চেক-ইন শুধু আপনি দেখতে পান। অ্যাকাউন্ট মুছলে এগুলোও মুছে যায়।',
+       ckLv_urgent:'এখনই চিকিৎসা নিন', ckLv_see:'স্বাস্থ্যকর্মীর কাছে যান', ckLv_tip:'আপনার জন্য', ckDays:'{n} দিন',
+       mood_great:'খুব ভালো', mood_good:'ভালো', mood_okay:'মোটামুটি', mood_low:'মন খারাপ', mood_very_low:'খুব খারাপ',
+       sym_fever:'জ্বর', sym_headache:'মাথাব্যথা', sym_cough:'কাশি', sym_tired:'খুব ক্লান্ত', sym_dizzy:'মাথা ঘোরা', sym_stomach_pain:'পেটব্যথা', sym_vomiting:'বমি', sym_diarrhoea:'ডায়রিয়া',
+       sym_pain_urine:'প্রস্রাবে ব্যথা', sym_rash:'র‍্যাশ', sym_heavy_bleeding:'খুব বেশি রক্তপাত', sym_chest_pain:'বুকে ব্যথা', sym_breathing:'শ্বাসকষ্ট', sym_fainting:'অজ্ঞান হয়েছিলাম',
+       sym_severe_headache:'তীব্র মাথাব্যথা', sym_blurred_vision:'চোখে ঝাপসা দেখা', sym_swelling:'মুখ বা হাত ফোলা', sym_preg_bleeding:'গর্ভাবস্থায় রক্তপাত', sym_baby_less:'বাচ্চা কম নড়ছে',
+       ck_u_chest_pain:'বুকে ব্যথা হলে এখনই চিকিৎসা দরকার। জরুরি নম্বরে কল করুন বা নিকটতম হাসপাতালে যান, বিশেষ করে ব্যথা হাত, চোয়াল বা পিঠে ছড়ালে, অথবা ঘাম বা বমিভাব হলে।',
+       ck_u_breathing:'শ্বাস নিতে কষ্ট হলে এখনই চিকিৎসা নিন: জরুরি নম্বরে কল করুন বা নিকটতম হাসপাতালে যান।',
+       ck_u_fainting:'অজ্ঞান হলে আজই পরীক্ষা করান। মাথায় আঘাত, বুকে ব্যথা বা আবার এমন হলে এখনই হাসপাতালে যান।',
+       ck_u_heavy_bleeding:'খুব বেশি রক্তপাত হলে (প্রতি ঘণ্টায় প্যাড ভিজে গেলে বা দুর্বল লাগলে) এখনই চিকিৎসা দরকার। নিকটতম হাসপাতালে যান।',
+       ck_u_head_vision:'তীব্র মাথাব্যথার সাথে চোখে ঝাপসা দেখলে এখনই চিকিৎসা দরকার। নিকটতম হাসপাতালে যান।',
+       ck_p_severe_headache:'গর্ভাবস্থায় তীব্র মাথাব্যথা বিপদচিহ্ন। আজই হাসপাতাল বা স্বাস্থ্যকেন্দ্রে যান; চোখে ঝাপসা বা ফোলা থাকলে এখনই।',
+       ck_p_blurred_vision:'গর্ভাবস্থায় চোখে ঝাপসা দেখা বিপদচিহ্ন। এখনই হাসপাতাল বা স্বাস্থ্যকেন্দ্রে যান।',
+       ck_p_swelling:'গর্ভাবস্থায় মুখ বা হাত ফোলা বিপদচিহ্ন। রক্তচাপ মাপাতে আজই স্বাস্থ্যকেন্দ্রে যান।',
+       ck_p_fever:'গর্ভাবস্থায় জ্বর বিপদচিহ্ন। আজই স্বাস্থ্যকেন্দ্রে যান।',
+       ck_p_preg_bleeding:'গর্ভাবস্থায় যেকোনো রক্তপাত বিপদচিহ্ন। এখনই হাসপাতালে যান।',
+       ck_p_baby_less:'বাচ্চা স্বাভাবিকের চেয়ে কম নড়লে আজই হাসপাতাল বা স্বাস্থ্যকেন্দ্রে যান। কালকের জন্য অপেক্ষা করবেন না।',
+       ck_bp_crisis:'এই রক্তচাপ খুব বেশি। পাঁচ মিনিট বিশ্রাম নিয়ে আবার মাপুন। তবুও এত বেশি থাকলে, অথবা মাথাব্যথা, বুকে ব্যথা, দুর্বলতা বা দেখতে সমস্যা হলে এখনই চিকিৎসা নিন।',
+       ck_bp_preg:'গর্ভাবস্থায় রক্তচাপ ১৪০/৯০ বা বেশি হলে তা বিপদচিহ্ন। আজই স্বাস্থ্যকেন্দ্রে যান।',
+       ck_bp_high:'এই রক্তচাপ বেশি। বিশ্রাম নিয়ে অন্য দিন আবার মাপুন। ১৪০/৯০ বা বেশি থাকলে স্বাস্থ্যকর্মীর কাছে যান: উচ্চ রক্তচাপের চিকিৎসা আছে।',
+       ck_bp_high_again:'আপনার রক্তচাপ একাধিকবার বেশি এসেছে। শিগগির স্বাস্থ্যকর্মীর কাছে যান: চিকিৎসা আছে, আর আগে শুরু করাই ভালো।',
+       ck_bp_low:'রক্তচাপ কম আর মাথা ঘুরছে। বসুন বা শুয়ে পড়ুন, পানি খান; বারবার হলে স্বাস্থ্যকর্মীর কাছে যান।',
+       ck_bp_ok:'আপনার রক্তচাপ স্বাভাবিক দেখাচ্ছে।',
+       ck_fever:'বিশ্রাম নিন, বেশি করে পানি খান, আবার তাপমাত্রা মাপুন। জ্বর তিন দিন থাকলে স্বাস্থ্যকর্মীর কাছে যান।',
+       ck_fever_days:'আপনার {n} দিন ধরে জ্বর। স্বাস্থ্যকর্মীর কাছে যান।',
+       ck_cough_weeks:'দুই সপ্তাহ বা তার বেশি সময় ধরে কাশি। পরীক্ষা করাতে স্বাস্থ্যকর্মীর কাছে যান। অনেক জায়গায় পরীক্ষা বিনামূল্যে।',
+       ck_stomach:'অল্প অল্প করে পরিষ্কার পানি বা খাবার স্যালাইন খান। রক্ত গেলে, বেশি জ্বর হলে বা পানি পেটে না থাকলে স্বাস্থ্যকর্মীর কাছে যান।',
+       ck_stomach_days:'{n} দিন ধরে চলছে। স্বাস্থ্যকর্মীর কাছে যান, আর খাবার স্যালাইন চালিয়ে যান।',
+       ck_pain_urine:'প্রস্রাবে ব্যথা হলে স্বাস্থ্যকর্মী বা ফার্মাসিস্টকে দেখান; জ্বর বা পিঠে ব্যথা থাকলে আরও আগে।',
+       ck_mood_today:'আজকের দিনটা কঠিন মনে হচ্ছে। একা বইতে হবে না: বিশ্বাসের কারও সাথে কথা বলুন, বা HerEvo-র সাথে কথা বলুন।',
+       ck_mood_weeks:'গত দুই সপ্তাহে অনেক দিন মন খারাপ ছিল। এ নিয়ে স্বাস্থ্যকর্মী বা কাউন্সেলরের সাথে কথা বলা ভালো। সাহায্যে কাজ হয়।',
+       ck_water_low:'আজ আরও কয়েক গ্লাস পরিষ্কার পানি খান; গরমে বা বুকের দুধ খাওয়ালে আরও বেশি।',
+       ck_sleep_short:'ইদানীং রাতে প্রায় {n} ঘণ্টা ঘুমাচ্ছেন। বেশিরভাগ প্রাপ্তবয়স্কের সাত ঘণ্টা বা বেশি দরকার। নির্দিষ্ট সময়ে ঘুমাতে যাওয়া সাহায্য করে।'},
+  sw: {t_ck:'Ukaguzi wa afya', t_ckD:'Usingizi, maji, hisia, shinikizo la damu na dalili: dakika moja kwa siku, na ushauri wazi.', ckH:'Ukaguzi wa afya', ckSub:'Dakika moja kwa siku kwa mwili na akili yako. HerEvo haitambui magonjwa: inakuambia lini upumzike, lini umwone mhudumu wa afya na lini upate huduma sasa.',
+       ckSleep:'Usingizi jana usiku', ckHours:'saa', ckWater:'Maji leo', ckGlasses:'glasi', ckMood:'Unajisikiaje?', ckBP:'Shinikizo la damu (kama umepima)', ckSys:'Namba ya juu', ckDia:'Namba ya chini',
+       ckSym:'Unahisi nini leo?', ckPreg:'Nina mimba', ckSave:'Hifadhi ukaguzi wa leo', ckSaved:'Imehifadhiwa. Hiki ndicho HerEvo inachoona.', ckAgain:'Umeshajikagua leo. Badilisha kitu na uhifadhi tena.',
+       ckWhat:'HerEvo inachoona', ckNothing:'Hakuna cha kutia wasiwasi leo. Endelea kujitunza.', ckWeek:'Wiki mbili zilizopita', ckAvgSleep:'Usingizi wa wastani', ckAvgWater:'Maji ya wastani', ckAvgBP:'Shinikizo la wastani',
+       ckSource:'Chanzo', ckCallNow:'Piga sasa', ckMind:'Ongea kuhusu unavyojisikia', ckAsk:'Uliza swali la afya', ckPrivate:'Ni wewe tu unayeona ukaguzi wako. Unafutwa pamoja na akaunti yako.',
+       ckLv_urgent:'Pata huduma sasa', ckLv_see:'Mwone mhudumu wa afya', ckLv_tip:'Kwa ajili yako', ckDays:'Siku {n}',
+       mood_great:'Vizuri sana', mood_good:'Vizuri', mood_okay:'Sawa', mood_low:'Chini', mood_very_low:'Chini sana',
+       sym_fever:'Homa', sym_headache:'Maumivu ya kichwa', sym_cough:'Kikohozi', sym_tired:'Uchovu mwingi', sym_dizzy:'Kizunguzungu', sym_stomach_pain:'Maumivu ya tumbo', sym_vomiting:'Kutapika', sym_diarrhoea:'Kuhara',
+       sym_pain_urine:'Maumivu ukikojoa', sym_rash:'Upele', sym_heavy_bleeding:'Kutokwa damu nyingi sana', sym_chest_pain:'Maumivu ya kifua', sym_breathing:'Shida ya kupumua', sym_fainting:'Nilizimia',
+       sym_severe_headache:'Maumivu makali ya kichwa', sym_blurred_vision:'Kuona ukungu', sym_swelling:'Uso au mikono kuvimba', sym_preg_bleeding:'Kutokwa damu wakati wa mimba', sym_baby_less:'Mtoto anacheza kidogo',
+       ck_u_chest_pain:'Maumivu ya kifua yanahitaji huduma sasa. Piga namba ya dharura au nenda hospitali iliyo karibu, hasa maumivu yakienea mkononi, tayani au mgongoni, au ukitoka jasho au kujisikia vibaya.',
+       ck_u_breathing:'Ukipata shida ya kupumua, pata huduma sasa: piga namba ya dharura au nenda hospitali iliyo karibu.',
+       ck_u_fainting:'Kuzimia kunahitaji uchunguzi leo. Ukiumia kichwa, ukiwa na maumivu ya kifua au ikitokea tena, nenda hospitali sasa.',
+       ck_u_heavy_bleeding:'Kutokwa damu nyingi sana (pedi kujaa kila saa, au kujisikia kuzimia) kunahitaji huduma sasa. Nenda hospitali iliyo karibu.',
+       ck_u_head_vision:'Maumivu makali ya kichwa pamoja na kuona ukungu yanahitaji huduma sasa. Nenda hospitali iliyo karibu.',
+       ck_p_severe_headache:'Wakati wa mimba, maumivu makali ya kichwa ni ishara ya hatari. Nenda hospitali au kituo cha afya leo, sasa hivi ukiona ukungu au uvimbe.',
+       ck_p_blurred_vision:'Wakati wa mimba, kuona ukungu ni ishara ya hatari. Nenda hospitali au kituo cha afya sasa.',
+       ck_p_swelling:'Wakati wa mimba, uso au mikono kuvimba ni ishara ya hatari. Nenda kituo cha afya leo upimwe shinikizo la damu.',
+       ck_p_fever:'Wakati wa mimba, homa ni ishara ya hatari. Nenda kituo cha afya leo.',
+       ck_p_preg_bleeding:'Kutokwa damu yoyote wakati wa mimba ni ishara ya hatari. Nenda hospitali sasa.',
+       ck_p_baby_less:'Mtoto akicheza kidogo kuliko kawaida, nenda hospitali au kituo cha afya leo. Usisubiri kesho.',
+       ck_bp_crisis:'Kipimo hiki ni cha juu sana. Pumzika dakika tano upime tena. Kikibaki juu hivi, au ukiwa na maumivu ya kichwa, ya kifua, udhaifu au shida ya kuona, pata huduma sasa.',
+       ck_bp_preg:'Wakati wa mimba, 140/90 au zaidi ni ishara ya hatari. Nenda kituo cha afya leo.',
+       ck_bp_high:'Kipimo hiki ni cha juu. Pumzika upime tena siku nyingine. Kikibaki 140/90 au zaidi, mwone mhudumu wa afya: shinikizo la juu linatibika.',
+       ck_bp_high_again:'Shinikizo lako la damu limekuwa juu zaidi ya mara moja. Tafadhali mwone mhudumu wa afya mapema: linatibika, na mapema ni bora.',
+       ck_bp_low:'Shinikizo lako ni la chini na unahisi kizunguzungu. Kaa au lala, kunywa maji, na mwone mhudumu wa afya likiendelea.',
+       ck_bp_ok:'Kipimo chako cha shinikizo kinaonekana cha kawaida.',
+       ck_fever:'Pumzika, kunywa maji mengi, na upime joto tena. Homa ikidumu siku tatu, mwone mhudumu wa afya.',
+       ck_fever_days:'Umekuwa na homa kwa siku {n}. Tafadhali mwone mhudumu wa afya.',
+       ck_cough_weeks:'Umekohoa kwa wiki mbili au zaidi. Tafadhali mwone mhudumu wa afya upimwe. Vipimo ni bure sehemu nyingi.',
+       ck_stomach:'Kunywa maji safi mengi au ORS kidogo kidogo. Mwone mhudumu wa afya kukiwa na damu, homa kali, au maji yasipokaa tumboni.',
+       ck_stomach_days:'Hii imedumu siku {n}. Tafadhali mwone mhudumu wa afya, na uendelee kunywa ORS.',
+       ck_pain_urine:'Maumivu ukikojoa yanapaswa kuangaliwa na mhudumu wa afya au mfamasia, mapema zaidi ukiwa na homa au maumivu ya mgongo.',
+       ck_mood_today:'Inaonekana ni siku ngumu. Huna haja ya kubeba peke yako: ongea na mtu unayemwamini, au ongea na HerEvo.',
+       ck_mood_weeks:'Umejisikia chini siku nyingi katika wiki mbili zilizopita. Inafaa kuzungumza na mhudumu wa afya au mshauri. Msaada unasaidia.',
+       ck_water_low:'Jaribu glasi chache zaidi za maji safi leo, zaidi wakati wa joto au ukinyonyesha.',
+       ck_sleep_short:'Umelala karibu saa {n} kwa usiku hivi karibuni. Watu wazima wengi wanahitaji saba au zaidi. Kulala saa ileile kila siku husaidia.'},
+  es: {t_ck:'Revisión de salud', t_ckD:'Sueño, agua, ánimo, presión y síntomas: un minuto al día, con consejos claros.', ckH:'Revisión de salud', ckSub:'Un minuto al día para su cuerpo y su mente. HerEvo no diagnostica: le dice cuándo descansar, cuándo ver a personal de salud y cuándo buscar atención ya.',
+       ckSleep:'Sueño anoche', ckHours:'horas', ckWater:'Agua hoy', ckGlasses:'vasos', ckMood:'¿Cómo se siente?', ckBP:'Presión arterial (si se la tomó)', ckSys:'Número de arriba', ckDia:'Número de abajo',
+       ckSym:'¿Siente algo hoy?', ckPreg:'Estoy embarazada', ckSave:'Guardar la revisión de hoy', ckSaved:'Guardado. Esto es lo que ve HerEvo.', ckAgain:'Ya hizo su revisión hoy. Cambie algo y guarde otra vez.',
+       ckWhat:'Lo que ve HerEvo', ckNothing:'Nada preocupante hoy. Siga cuidándose.', ckWeek:'Sus últimas dos semanas', ckAvgSleep:'Sueño promedio', ckAvgWater:'Agua promedio', ckAvgBP:'Presión promedio',
+       ckSource:'Fuente', ckCallNow:'Llamar ahora', ckMind:'Hablar de cómo se siente', ckAsk:'Hacer una pregunta de salud', ckPrivate:'Solo usted ve sus revisiones. Se borran con su cuenta.',
+       ckLv_urgent:'Busque atención ya', ckLv_see:'Vea a personal de salud', ckLv_tip:'Para usted', ckDays:'{n} días',
+       mood_great:'Muy bien', mood_good:'Bien', mood_okay:'Regular', mood_low:'Decaída', mood_very_low:'Muy decaída',
+       sym_fever:'Fiebre', sym_headache:'Dolor de cabeza', sym_cough:'Tos', sym_tired:'Muy cansada', sym_dizzy:'Mareo', sym_stomach_pain:'Dolor de estómago', sym_vomiting:'Vómito', sym_diarrhoea:'Diarrea',
+       sym_pain_urine:'Dolor al orinar', sym_rash:'Sarpullido', sym_heavy_bleeding:'Sangrado muy abundante', sym_chest_pain:'Dolor en el pecho', sym_breathing:'Le cuesta respirar', sym_fainting:'Me desmayé',
+       sym_severe_headache:'Dolor de cabeza muy fuerte', sym_blurred_vision:'Visión borrosa', sym_swelling:'Cara o manos hinchadas', sym_preg_bleeding:'Sangrado en el embarazo', sym_baby_less:'El bebé se mueve menos',
+       ck_u_chest_pain:'El dolor en el pecho necesita atención ya. Llame al número de emergencias o vaya al hospital más cercano, sobre todo si el dolor llega al brazo, la mandíbula o la espalda, o si suda o tiene náuseas.',
+       ck_u_breathing:'Si le cuesta respirar, busque atención ya: llame al número de emergencias o vaya al hospital más cercano.',
+       ck_u_fainting:'Un desmayo necesita revisión hoy. Si se golpeó la cabeza, tiene dolor en el pecho o vuelve a pasar, vaya al hospital ya.',
+       ck_u_heavy_bleeding:'Un sangrado muy abundante (empapar una toalla cada hora, o sentir que se desmaya) necesita atención ya. Vaya al hospital más cercano.',
+       ck_u_head_vision:'Un dolor de cabeza muy fuerte con visión borrosa necesita atención ya. Vaya al hospital más cercano.',
+       ck_p_severe_headache:'En el embarazo, un dolor de cabeza muy fuerte es una señal de peligro. Vaya hoy a un hospital o centro de salud, ya si hay visión borrosa o hinchazón.',
+       ck_p_blurred_vision:'En el embarazo, la visión borrosa es una señal de peligro. Vaya ya a un hospital o centro de salud.',
+       ck_p_swelling:'En el embarazo, la cara o las manos hinchadas son una señal de peligro. Vaya hoy a un centro de salud para que le tomen la presión.',
+       ck_p_fever:'En el embarazo, la fiebre es una señal de peligro. Vaya hoy a un centro de salud.',
+       ck_p_preg_bleeding:'Cualquier sangrado en el embarazo es una señal de peligro. Vaya al hospital ya.',
+       ck_p_baby_less:'Si su bebé se mueve menos de lo normal, vaya hoy a un hospital o centro de salud. No espere a mañana.',
+       ck_bp_crisis:'Esta lectura es muy alta. Descanse cinco minutos y vuelva a medir. Si sigue así de alta, o tiene dolor de cabeza, dolor en el pecho, debilidad o problemas para ver, busque atención ya.',
+       ck_bp_preg:'En el embarazo, 140/90 o más es una señal de peligro. Vaya hoy a un centro de salud.',
+       ck_bp_high:'Esta lectura es alta. Descanse y vuelva a medir otro día. Si sigue en 140/90 o más, vea a personal de salud: la presión alta tiene tratamiento.',
+       ck_bp_high_again:'Su presión ha salido alta más de una vez. Vea pronto a personal de salud: tiene tratamiento, y mejor si empieza pronto.',
+       ck_bp_low:'Su presión es baja y se siente mareada. Siéntese o acuéstese, tome agua, y vea a personal de salud si sigue pasando.',
+       ck_bp_ok:'Su lectura de presión se ve normal.',
+       ck_fever:'Descanse, tome mucha agua y vuelva a medir su temperatura. Si la fiebre dura tres días, vea a personal de salud.',
+       ck_fever_days:'Lleva {n} días con fiebre. Por favor vea a personal de salud.',
+       ck_cough_weeks:'Lleva dos semanas o más con tos. Por favor vea a personal de salud para revisarla. En muchos lugares la prueba es gratis.',
+       ck_stomach:'Tome mucha agua limpia o suero oral (VSO) a sorbos. Vea a personal de salud si hay sangre, fiebre alta o no retiene el agua.',
+       ck_stomach_days:'Esto lleva {n} días. Por favor vea a personal de salud, y siga tomando suero oral.',
+       ck_pain_urine:'El dolor al orinar debe revisarlo personal de salud o en la farmacia, antes si también tiene fiebre o dolor de espalda.',
+       ck_mood_today:'Parece un día difícil. No tiene que cargarlo sola: hable con alguien de confianza, o hable con HerEvo.',
+       ck_mood_weeks:'Se ha sentido decaída muchos días en las últimas dos semanas. Vale la pena hablarlo con personal de salud o un consejero. La ayuda funciona.',
+       ck_water_low:'Intente tomar unos vasos más de agua limpia hoy, más con calor o si está amamantando.',
+       ck_sleep_short:'Últimamente duerme unas {n} horas por noche. La mayoría de los adultos necesita siete o más. Acostarse a la misma hora ayuda.'},
+};
+for (const k of Object.keys(CK_T)) Object.assign(T[k], CK_T[k]);
+const PREG_ONLY = ['preg_bleeding', 'baby_less'];
+
+function CheckinView(){
+  const root = h('div', {class:'hl ckv'});
+  const body = h('div', null, h('p', {class:'sub'}, h('span', {class:'spinner'})));
+  fill(root, h('header', {class:'hlhead tone', style:'--c:#0E7C86'}, h('span', {class:'hi'}, icon('heart')), h('div', null, h('h1', null, t('ckH')), h('p', null, t('ckSub')))), body);
+  const cc = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
+  const stepper = (val, step, max, unit) => {
+    const inp = h('input', {type:'number', min:'0', max:String(max), step:String(step), inputmode:'decimal', value: val ?? ''});
+    const bump = (d) => { const v = Math.max(0, Math.min(max, (parseFloat(inp.value) || 0) + d)); inp.value = String(Math.round(v * 10) / 10); };
+    return [inp, h('div', {class:'ckstep'}, h('button', {type:'button', 'aria-label':'−', onclick: () => bump(-step)}, '−'), inp, h('span', null, unit), h('button', {type:'button', 'aria-label':'+', onclick: () => bump(step)}, '+'))];
+  };
+  function advice(v){
+    const em = v.contacts.find((c) => c.kind === 'emergency'), hl = v.contacts.find((c) => c.kind === 'health');
+    const nm = (c) => (c.names && c.names[S.lang]) || c.name;
+    if (!v.advice.length) return h('section', {class:'kcard ckadv'}, h('h2', null, t('ckWhat')), h('p', {class:'ckok'}, icon('check'), t('ckNothing')));
+    const firstUrgent = v.advice.find((a) => a.level === 'urgent');
+    return h('section', {class:'kcard ckadv'}, h('h2', null, t('ckWhat')), v.advice.map((a) => h('article', {class:'ckitem ' + a.level},
+      h('b', {class:'cklv'}, icon(a.level === 'urgent' ? 'alert' : a.level === 'see' ? 'person' : 'info'), t('ckLv_' + a.level)),
+      h('p', null, (t('ck_' + a.key) || '').replace('{n}', num(String(a.n ?? '')))),
+      a === firstUrgent && em ? h('div', {class:'ckcalls'}, h('a', {class:'btn', href:'tel:' + telNum(em.phone)}, icon('phone'), t('ckCallNow') + ' · ' + num(em.phone)),
+        hl ? h('a', {class:'btn ghost', href:'tel:' + telNum(hl.phone)}, icon('phone'), shortName(nm(hl) || '') + ' · ' + num(hl.phone)) : null) : null,
+      ['mood_today', 'mood_weeks'].includes(a.key) ? h('a', {class:'mini-btn', href:'#mind'}, icon('heart'), t('ckMind')) : null,
+      h('small', null, t('ckSource') + ': ' + a.source))),
+      h('a', {class:'mini-btn', href:'#health'}, icon('chat'), t('ckAsk')));
+  }
+  function trend(v){
+    if (v.days < 2) return null;
+    const days = []; const end = new Date(v.today + 'T12:00:00');
+    for (let i = 13; i >= 0; i--){ const d = new Date(end); d.setDate(d.getDate() - i); days.push(d.toISOString().slice(0, 10)); }
+    const by = Object.fromEntries(v.history.map((x) => [x.day, x]));
+    const moodC = {great:'#2E9E5B', good:'#7BBF5A', okay:'#E3A72F', low:'#E07A50', very_low:'#C2412D'};
+    const maxS = 10;
+    return h('section', {class:'kcard cktrend'}, h('h2', null, t('ckWeek')),
+      h('div', {class:'ckbars', role:'img', 'aria-label': t('ckAvgSleep') + ': ' + (v.averages.sleep_h ?? '—')}, days.map((d) => { const x = by[d];
+        return h('div', {class:'ckbar', title: d}, h('i', {style:`height:${x && x.sleep_h != null ? Math.min(100, x.sleep_h / maxS * 100) : 0}%`}), h('b', {style:`background:${x && x.mood ? moodC[x.mood] : 'transparent'}`}),
+          h('small', null, new Date(d + 'T12:00:00').toLocaleDateString(locale(), {weekday:'narrow'}))); })),
+      h('div', {class:'ckavg'}, h('div', null, h('small', null, t('ckAvgSleep')), h('b', null, v.averages.sleep_h != null ? num(String(v.averages.sleep_h)) + ' ' + t('ckHours') : '—')),
+        h('div', null, h('small', null, t('ckAvgWater')), h('b', null, v.averages.water != null ? num(String(v.averages.water)) + ' ' + t('ckGlasses') : '—')),
+        h('div', null, h('small', null, t('ckAvgBP')), h('b', null, v.averages.bp ? num(v.averages.bp) : '—'))));
+  }
+  function draw(v, justSaved){
+    const c = v.checkin || {};
+    const [sleep, sleepUI] = stepper(c.sleep_h, 0.5, 24, t('ckHours'));
+    const [water, waterUI] = stepper(c.water, 1, 40, t('ckGlasses'));
+    let mood = c.mood || null;
+    const moods = h('div', {class:'ckmoods', role:'radiogroup', 'aria-label': t('ckMood')}, v.moods.map((m) => h('button', {type:'button', role:'radio', class:'ckmood m-' + m, 'aria-checked': String(mood === m),
+      onclick: (e) => { mood = mood === m ? null : m; [...moods.children].forEach((b) => b.setAttribute('aria-checked', String(b === e.currentTarget && mood === m))); }}, t('mood_' + m))));
+    const sys = h('input', {type:'number', min:'50', max:'260', inputmode:'numeric', placeholder:'120', value: c.bp_sys ?? '', 'aria-label': t('ckSys')});
+    const dia = h('input', {type:'number', min:'30', max:'180', inputmode:'numeric', placeholder:'80', value: c.bp_dia ?? '', 'aria-label': t('ckDia')});
+    const preg = h('input', {type:'checkbox', checked: c.pregnant || null, onchange: () => drawSym()});
+    const chosen = new Set(c.symptoms || []);
+    const symBox = h('div', {class:'cksyms'});
+    function drawSym(){
+      fill(symBox, v.symptoms.filter((s) => preg.checked || !PREG_ONLY.includes(s)).map((s) => h('button', {type:'button', class:'cksym' + (chosen.has(s) ? ' on' : ''), 'aria-pressed': String(chosen.has(s)),
+        onclick: (e) => { chosen.has(s) ? chosen.delete(s) : chosen.add(s); e.currentTarget.classList.toggle('on'); e.currentTarget.setAttribute('aria-pressed', String(chosen.has(s))); }}, t('sym_' + s))));
+    }
+    drawSym();
+    const err = h('p', {class:'savelabel', role:'status', hidden:true});
+    const save = h('button', {class:'btn block', type:'submit'}, icon('check'), t('ckSave'));
+    const form = h('form', {class:'kcard ckform', novalidate:true, onsubmit: async (e) => {
+      e.preventDefault(); err.hidden = true;
+      const n = (x) => x.value === '' ? null : Number(x.value);
+      if ((sys.value === '') !== (dia.value === '')){ (sys.value === '' ? sys : dia).focus(); return; }
+      for (const x of [sleep, water, sys, dia]) if (!x.reportValidity()) return;
+      save.disabled = true;
+      try{
+        const nv = await cApi('POST', '/v1/checkin', {country:cc(), sleep_h:n(sleep), water:n(water), mood, bp_sys:n(sys), bp_dia:n(dia),
+          symptoms:[...chosen].filter((s) => preg.checked || !PREG_ONLY.includes(s)), pregnant:preg.checked});
+        draw(nv, true); toast(t('ckSaved'));
+      }catch(x){ err.textContent = t('busy'); err.hidden = false; save.disabled = false; }
+    }},
+      v.checkin ? h('p', {class:'hnote'}, icon('check'), t('ckAgain')) : null,
+      h('div', {class:'ckgrid'}, h('label', {class:'ckf'}, h('span', null, icon('moon'), t('ckSleep')), sleepUI), h('label', {class:'ckf'}, h('span', null, icon('sun'), t('ckWater')), waterUI)),
+      h('div', {class:'ckf'}, h('span', null, t('ckMood')), moods),
+      h('div', {class:'ckf'}, h('span', null, t('ckBP')), h('div', {class:'ckbp'}, sys, h('b', null, '/'), dia, h('small', null, 'mmHg'))),
+      h('label', {class:'kconf ckpreg'}, preg, h('span', null, t('ckPreg'))),
+      h('div', {class:'ckf'}, h('span', null, t('ckSym')), symBox), save, err);
+    const adv = advice(v);
+    fill(body, justSaved ? [adv, form] : [form, v.checkin ? adv : null], trend(v), h('p', {class:'hnote'}, icon('lock'), t('ckPrivate')), h('p', {class:'hnote'}, icon('info'), t('draftNote')));
+    if (justSaved) adv.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  cApi('GET', '/v1/checkin?country=' + cc()).then((v) => draw(v)).catch(() => fill(body, h('p', {class:'sub'}, t('busy'))));
+  return root;
+}
+
+const VIEWS = {day: DayView, checkin: CheckinView, partners: PartnersView, cases: CasesView, passport: PassportView, phone: PhoneSim, cat: CategoryView, sense: SenseView, khata: KhataView, proof: ProofView, health: Health, mind: Mind, groups: CircleHub, goals: Goals, mybiz: MyBiz, learn: Learn, opportunities: Opportunities, rights: Rights, safety: Safety, profile: Profile, portal: Portal, command: Command, newgroup: NewGroup, group: GroupBoard, programme: Programme, chat: Home, partner: Partner, ask: Ask, money: Money, world: World, business: Business, more: More, voice: VoiceCheck, talk: Talk, file: FileView, champion: Champion, home: HomeSwitch, console: Console, journey: HerHome, path: Path, lens: Lens, share: Share, rehearse: Rehearse, counter: Counter, witness: Witness};
 function route(){
   stopSpeech(); if (rec){ try{ rec.abort(); }catch(e){} rec = null; } stopLive();
   if (meetRec){ try{ meetRec.stop(); }catch(e){} meetRec = null; }
@@ -3501,7 +3938,7 @@ const READINESS_T = {
     usedPack:'Country pack', draftPack:'Draft guidance', demoPack:'Demo pack', reviewedPack:'Reviewed', noPackMatch:'The selected country pack could not support an answer.',
     usedSources:'The model cited these passages. Open a source to check the original.', usedSaved:'An alternative response was used. Any supporting passages are shown below.',
     helperSent:'The helper channel received an alert.', helperUnconfirmed:'Delivery to a helper is unconfirmed. Use the local Help options.',
-    differentCase:'Switch back to the original case country to continue this answer.', draftTitle:'Entry', draftAmount:'Amount', draftCurrency:'Currency', draftDate:'Date',
+    differentCase:'Switch back to the original case country to continue this answer.', draftTitle:'Entry', draftWho:'Who saw it? (optional)', draftWhoPh:'A name, e.g. Joba', draftAmount:'Amount', draftCurrency:'Currency', draftDate:'Date',
     draftReview:'Check the details before saving. You can edit them or untick an entry.', noDraft:'No entry was suggested. Try describing one event.',
     draftFailed:'Couldn’t prepare a draft. Your text is still here. Try again when connected.', saveUnconfirmed:'Save could not be confirmed. Reopen My khata and check the record before trying again.',
     sourceAI:'Live AI', sourceSense:'HerEvo Sense', sourceRules:'HerEvo rules', sourceFallback:'Fallback response', sourceSaved:'Saved fictional reading', sourceOff:'Reading unavailable',
@@ -3514,7 +3951,7 @@ const READINESS_T = {
     usedPack:'দেশের তথ্য', draftPack:'খসড়া তথ্য', demoPack:'নমুনা প্যাক', reviewedPack:'পর্যালোচিত', noPackMatch:'এই দেশের তথ্যে প্রশ্নটির উত্তর পাওয়া যায়নি।',
     usedSources:'AI এই উৎসগুলো উল্লেখ করেছে। মূল তথ্য দেখতে উৎস খুলুন।', usedSaved:'বিকল্প উত্তর ব্যবহার করা হয়েছে। সংশ্লিষ্ট উৎস নিচে দেখানো হয়েছে।',
     helperSent:'সহায়তা চ্যানেলে বার্তা পৌঁছেছে।', helperUnconfirmed:'সহায়তাকর্মীর কাছে বার্তা পৌঁছেছে কি না নিশ্চিত নয়। স্থানীয় সাহায্যের বিকল্প দেখুন।',
-    differentCase:'এই উত্তর নিয়ে কথা বলতে আগের দেশের তথ্য বেছে নিন।', draftTitle:'এন্ট্রি', draftAmount:'পরিমাণ', draftCurrency:'মুদ্রা', draftDate:'তারিখ',
+    differentCase:'এই উত্তর নিয়ে কথা বলতে আগের দেশের তথ্য বেছে নিন।', draftTitle:'এন্ট্রি', draftWho:'কে দেখেছেন? (ইচ্ছা হলে)', draftWhoPh:'একটি নাম, যেমন জবা', draftAmount:'পরিমাণ', draftCurrency:'মুদ্রা', draftDate:'তারিখ',
     draftReview:'রাখার আগে তথ্য দেখুন। বদলাতে বা টিক সরাতে পারেন।', noDraft:'কোনো এন্ট্রি তৈরি হয়নি। একটি ঘটনার কথা বলুন।',
     draftFailed:'খসড়া তৈরি হয়নি। আপনার লেখা এখানেই আছে। সংযোগ এলে আবার চেষ্টা করুন।', saveUnconfirmed:'রাখা হয়েছে কি না নিশ্চিত নয়। আবার চেষ্টা করার আগে খাতা খুলে দেখুন।',
     sourceAI:'লাইভ AI', sourceSense:'HerEvo Sense', sourceRules:'HerEvo-র নিয়ম', sourceFallback:'বিকল্প উত্তর', sourceSaved:'কাল্পনিক নমুনার সংরক্ষিত পাঠ', sourceOff:'পাঠ পাওয়া যায়নি',
@@ -3527,7 +3964,7 @@ const READINESS_T = {
     usedPack:'Kifurushi cha nchi', draftPack:'Mwongozo wa rasimu', demoPack:'Kifurushi cha majaribio', reviewedPack:'Kimekaguliwa', noPackMatch:'Kifurushi cha nchi hii hakina jibu linalofaa.',
     usedSources:'Modeli imetaja vifungu hivi. Fungua chanzo kuona taarifa asili.', usedSaved:'Jibu mbadala limetumika. Vyanzo vinavyohusika vinaonekana hapa chini.',
     helperSent:'Arifa imefika kwenye njia ya wasaidizi.', helperUnconfirmed:'Haijathibitishwa kuwa arifa imefika kwa msaidizi. Tumia njia za msaada wa karibu.',
-    differentCase:'Chagua tena nchi ya awali ya kesi ili kuendelea na jibu hili.', draftTitle:'Ingizo', draftAmount:'Kiasi', draftCurrency:'Sarafu', draftDate:'Tarehe',
+    differentCase:'Chagua tena nchi ya awali ya kesi ili kuendelea na jibu hili.', draftTitle:'Ingizo', draftWho:'Nani aliona? (si lazima)', draftWhoPh:'Jina, kwa mfano Amina', draftAmount:'Kiasi', draftCurrency:'Sarafu', draftDate:'Tarehe',
     draftReview:'Kagua maelezo kabla ya kuhifadhi. Unaweza kuyahariri au kuondoa tiki.', noDraft:'Hakuna ingizo lililopendekezwa. Jaribu kueleza tukio moja.',
     draftFailed:'Rasimu haikuandaliwa. Maandishi yako bado yapo. Jaribu tena ukiwa na muunganisho.', saveUnconfirmed:'Uhifadhi haujathibitishwa. Fungua khata yako uangalie kabla ya kujaribu tena.',
     sourceAI:'AI ya moja kwa moja', sourceSense:'HerEvo Sense', sourceRules:'Kanuni za HerEvo', sourceFallback:'Jibu mbadala', sourceSaved:'Usomaji wa mfano wa kubuni uliohifadhiwa', sourceOff:'Usomaji haupatikani',
@@ -3540,7 +3977,7 @@ const READINESS_T = {
     usedPack:'Paquete del país', draftPack:'Orientación en borrador', demoPack:'Paquete de demostración', reviewedPack:'Revisado', noPackMatch:'El paquete de este país no contiene información suficiente para responder.',
     usedSources:'El modelo citó estos pasajes. Abra una fuente para consultar el original.', usedSaved:'Se usó una respuesta alternativa. Abajo aparecen las fuentes disponibles.',
     helperSent:'El canal de asistencia recibió el aviso.', helperUnconfirmed:'La entrega del aviso no está confirmada. Use las opciones de ayuda local.',
-    differentCase:'Vuelva al país original del caso para continuar con esta respuesta.', draftTitle:'Registro', draftAmount:'Importe', draftCurrency:'Moneda', draftDate:'Fecha',
+    differentCase:'Vuelva al país original del caso para continuar con esta respuesta.', draftTitle:'Registro', draftWho:'¿Quién lo vio? (opcional)', draftWhoPh:'Un nombre, por ejemplo Lupe', draftAmount:'Importe', draftCurrency:'Moneda', draftDate:'Fecha',
     draftReview:'Revise los datos antes de guardar. Puede editarlos o desmarcar un registro.', noDraft:'No se propuso un registro. Intenta describir un solo hecho.',
     draftFailed:'No se pudo preparar un borrador. Su texto sigue aquí. Vuelva a intentar cuando tenga conexión.', saveUnconfirmed:'No se confirmó el guardado. Abra su khata y compruebe el registro antes de reintentar.',
     sourceAI:'IA en vivo', sourceSense:'HerEvo Sense', sourceRules:'Reglas de HerEvo', sourceFallback:'Respuesta alternativa', sourceSaved:'Lectura guardada de un ejemplo ficticio', sourceOff:'Lectura no disponible',
@@ -6360,7 +6797,7 @@ Object.assign(ICONS, {
   drop:'<path d="M12 3.5c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   baby:'<circle cx="12" cy="6.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 21v-3a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2.2" fill="currentColor"/>',
 });
-const HEALTH_TILES = [['mind', '#mind', 'heart', '#C2267A'], ['mat', '#health/maternity', 'baby', '#E07A00'], ['per', '#health/periods', 'drop', '#D6336C']];
+const HEALTH_TILES = [['ck', '#checkin', 'chart', '#0E7C86'], ['mind', '#mind', 'heart', '#C2267A'], ['mat', '#health/maternity', 'baby', '#E07A00'], ['per', '#health/periods', 'drop', '#D6336C']];
 const healthCC = () => ['BD', 'KE', 'MX'].includes(S.country) ? S.country : 'BD';
 const healthTiles = () => h('div', {class:'hltiles'}, HEALTH_TILES.map(([k, href, ic, c]) => h('a', {class:'hlt', href, style:`--c:${c}`},
   h('i', null, icon(ic)), h('b', null, t('t_' + k)), h('p', null, t('t_' + k + 'D')), h('span', {class:'go2'}, t('openL2')))));
@@ -6473,7 +6910,7 @@ function Mind(){
 const KT2 = {
   en: {
     kH:'My khata', kSub:'The record of what happens to you, sealed so nobody can change it. You decide who sees it.',
-    kSealOk:'{n} entries · seal intact', kSealBad:'Seal broken at entry {n}: someone changed it', kEmpty:'Your khata is empty.',
+    kSealOk:'{n} entries · seal intact', kSealOne:'1 entry · seal intact', kSealBad:'Seal broken at entry {n}: someone changed it', kEmpty:'Your khata is empty.',
     kEmptyD:'Say what happened: a saving, a payment, a promise, a threat, a paper. HerEvo writes it down and seals it.',
     kSample:'Show a sample khata', kSay:'What happened? Say it', kSayD:'or type it, or take a photo of a paper',
     kCheck:'Is this right?', kCheckD:'Nothing is written until you say yes. Untick what is wrong.', kSeal:'Yes, seal it',
@@ -6499,7 +6936,7 @@ const KT2 = {
   },
   bn: {
     kH:'আমার খাতা', kSub:'আপনার সঙ্গে যা ঘটে তার হিসাব, সিল করা, যাতে কেউ বদলাতে না পারে। কে দেখবে, আপনি ঠিক করবেন।',
-    kSealOk:'{n}টি লেখা · সিল ঠিক আছে', kSealBad:'{n} নম্বর লেখায় সিল ভাঙা: কেউ বদলেছে', kEmpty:'আপনার খাতা এখনো খালি।',
+    kSealOk:'{n}টি লেখা · সিল ঠিক আছে', kSealOne:'১টি লেখা · সিল ঠিক আছে', kSealBad:'{n} নম্বর লেখায় সিল ভাঙা: কেউ বদলেছে', kEmpty:'আপনার খাতা এখনো খালি।',
     kEmptyD:'যা ঘটেছে বলুন: সঞ্চয়, টাকা দেওয়া, কারও কথা দেওয়া, হুমকি, কোনো কাগজ। HerEvo লিখে রাখবে আর সিল করে দেবে।',
     kSample:'নমুনা খাতা দেখুন', kSay:'কী হলো? বলুন', kSayD:'অথবা লিখুন, বা কাগজের ছবি তুলুন',
     kCheck:'ঠিক আছে তো?', kCheckD:'আপনি হ্যাঁ না বলা পর্যন্ত কিছু লেখা হবে না। ভুল হলে টিক তুলে দিন।', kSeal:'হ্যাঁ, সিল করুন',
@@ -6525,7 +6962,7 @@ const KT2 = {
   },
   sw: {
     kH:'Khata yangu', kSub:'Kumbukumbu ya yanayokupata, imefungwa ili mtu asiibadilishe. Wewe unaamua nani aone.',
-    kSealOk:'Maingizo {n} · muhuri ni salama', kSealBad:'Muhuri umevunjika kwenye ingizo {n}: mtu amebadilisha', kEmpty:'Khata yako bado haina kitu.',
+    kSealOk:'Maingizo {n} · muhuri ni salama', kSealOne:'Ingizo 1 · muhuri ni salama', kSealBad:'Muhuri umevunjika kwenye ingizo {n}: mtu amebadilisha', kEmpty:'Khata yako bado haina kitu.',
     kEmptyD:'Sema kilichotokea: akiba, malipo, ahadi, tishio, karatasi. HerEvo itaandika na kufunga.',
     kSample:'Onyesha khata ya mfano', kSay:'Nini kimetokea? Sema', kSayD:'au andika, au piga picha ya karatasi',
     kCheck:'Je, ni sahihi?', kCheckD:'Hakuna kinachoandikwa hadi useme ndiyo. Ondoa alama kwenye kisicho sahihi.', kSeal:'Ndiyo, funga',
@@ -6551,7 +6988,7 @@ const KT2 = {
   },
   es: {
     kH:'Mi khata', kSub:'El registro de lo que le pasa, sellado para que nadie lo cambie. Usted decide quién lo ve.',
-    kSealOk:'{n} registros · sello intacto', kSealBad:'Sello roto en el registro {n}: alguien lo cambió', kEmpty:'Su khata está vacía.',
+    kSealOk:'{n} registros · sello intacto', kSealOne:'1 registro · sello intacto', kSealBad:'Sello roto en el registro {n}: alguien lo cambió', kEmpty:'Su khata está vacía.',
     kEmptyD:'Diga lo que pasó: un ahorro, un pago, una promesa, una amenaza, un papel. HerEvo lo anota y lo sella.',
     kSample:'Ver una khata de ejemplo', kSay:'¿Qué pasó? Dilo', kSayD:'o escríbelo, o toma foto de un papel',
     kCheck:'¿Está bien?', kCheckD:'No se escribe nada hasta que diga que sí. Quite la marca de lo que esté mal.', kSeal:'Sí, sellar',
@@ -7035,11 +7472,12 @@ function KhataPanel(opts){
       x.title = h('input', {type:'text', maxlength:160, required:true, value:x.e.title});
       x.amount = h('input', {type:'number', min:0, max:100000000, step:'0.01', inputmode:'decimal', value:x.e.amount ?? ''});
       x.day = h('input', {type:'date', required:true, value:x.e.happened_on});
+      x.who = h('input', {type:'text', maxlength:60, autocomplete:'off', placeholder:t('draftWhoPh'), value:x.e.person || ''});
       x.currency = h('select', null, Object.values(KHATA_CURRENCY).map((c) => h('option', {value:c}, c)));
       x.currency.value = x.e.currency || KHATA_CURRENCY[country];
       return h('div', {class:'card'}, row(x, h('span', {class:'kent'}, kindChip(x.e.kind), h('b', null, t('kind_' + x.e.kind)))),
         h('div', {class:'kconf-fields'}, h('label', null, t('draftTitle'), x.title), h('label', null, t('draftAmount'), x.amount),
-          h('label', null, t('draftCurrency'), x.currency), h('label', null, t('draftDate'), x.day)));
+          h('label', null, t('draftCurrency'), x.currency), h('label', null, t('draftDate'), x.day), h('label', null, t('draftWho'), x.who)));
     };
     const save = h('button', {class:'btn block', type:'submit'}, icon('lock'), t('kSeal'));
     const error = h('p', {class:'savelabel', role:'status', hidden:true});
@@ -7053,7 +7491,7 @@ function KhataPanel(opts){
         if (!x.title.value.trim()){ x.title.focus(); return; }
       }
       const body = {lang:S.lang, country, entries:selected.map((x) => ({...x.e, source:inputSource, title:x.title.value.trim(),
-        amount:x.amount.value === '' ? null : x.amount.valueAsNumber, currency:x.currency.value, happened_on:x.day.value})),
+        amount:x.amount.value === '' ? null : x.amount.valueAsNumber, currency:x.currency.value, happened_on:x.day.value, person:x.who.value.trim() || null})),
         coming:cpicks.filter((x) => x.on).map((x) => x.c), request_id: rid};
       if (!body.entries.length && !body.coming.length){ close(); return; }
       save.disabled = true;
@@ -7099,7 +7537,7 @@ function KhataPanel(opts){
     const seal = d.seal || {};
     const head = h('div', {class:'khead2'},
       h('div', {class:'kh2t'}, h('span', {class:'kbook'}, icon('book')), h('div', null, h('h2', null, t('kH')), h('p', null, t('kSub')))),
-      live.length ? h('span', {class:'kseal2 ' + (seal.ok ? 'ok' : 'bad')}, icon(seal.ok ? 'lock' : 'alert'), (seal.ok ? t('kSealOk') : t('kSealBad')).replace('{n}', num(String(seal.ok ? seal.entries : seal.broken_at)))) : null,
+      live.length ? h('span', {class:'kseal2 ' + (seal.ok ? 'ok' : 'bad')}, icon(seal.ok ? 'lock' : 'alert'), (seal.ok ? t(seal.entries === 1 ? 'kSealOne' : 'kSealOk') : t('kSealBad')).replace('{n}', num(String(seal.ok ? seal.entries : seal.broken_at)))) : null,
       live.length ? h('div', {class:'kstats'}, h('div', null, amounts('saving'), h('small', null, t('kSaved'))),
         h('div', null, amounts('repayment'), h('small', null, t('kRepaid'))),
         h('div', null, h('b', null, num(String(d.totals.witnessed || 0))), h('small', null, t('kWit')))) : null);
@@ -7244,7 +7682,7 @@ const CAT_T = {
 };
 for (const k of Object.keys(CAT_T)) Object.assign(T[k], CAT_T[k]);
 const CATS = [
-  {id:'health', icon:'heart', c:'#C2267A', items:[['t_mind', 'nothing', '#mind', 'heart', '#C2267A'], ['t_mat', 'nothing', '#health/maternity', 'baby', '#E07A00'],
+  {id:'health', icon:'heart', c:'#C2267A', items:[['t_ck', 'nothing', '#checkin', 'chart', '#0E7C86'], ['t_mind', 'nothing', '#mind', 'heart', '#C2267A'], ['t_mat', 'nothing', '#health/maternity', 'baby', '#E07A00'],
     ['t_per', 'nothing', '#health/periods', 'drop', '#D6336C'], ['i_healthAsk', 'i_healthAskD', '#health', 'phone', '#0E7C86']]},
   {id:'land', icon:'scale', c:'#7A3FB8', items:[['i_cf', 'i_cfD', '#cases', 'lock', '#0E7C86'], ['i_rights', 'i_rightsD', '#rights', 'scale', '#7A3FB8'], ['i_lens', 'i_lensD', '#lens', 'camera', '#2F6BFF'],
     ['i_talk', 'i_talkD', '#rehearse', 'chat', '#C2267A'], ['i_legal', 'i_legalD', 'ask', 'chat', '#5B5784']]},
@@ -7268,7 +7706,7 @@ function CategoryHome(){
       h('a', {href:'#khata'}, icon('book'), t('kH'))),
     h('span', {class:'record-art', 'aria-hidden':'true'}, icon('mic')));
   return h('div', {class:'chome'}, h('div', {class:'home-intro'}, record, sosNow()), h('h2', {class:'cq'}, t('cq')),
-    h('div', {class:'cgrid'}, CATS.map(tile),
+    h('div', {class:'cgrid'}, h('a', {class:'ctile', href:'#day', style:'--c:#7A3FB8'}, h('i', null, icon('clock')), h('b', null, t('c_day')), h('small', null, t('c_dayD'))), CATS.map(tile),
       h('a', {class:'ctile', href:'#chat', style:'--c:#5B5784', onclick: (e) => { e.preventDefault(); startNewChat(); }}, h('i', null, icon('mic')), h('b', null, t('c_ask')), h('small', null, t('c_askD')))));
 }
 function CategoryView(id){

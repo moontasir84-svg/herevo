@@ -2,7 +2,7 @@
    opens fast on a weak signal and still answers (from the reviewed pack, with emergency numbers for safety)
    without one. Personal data is never cached. That used to be a list of addresses to skip, and new ones (groups, passport,
    case files) were forgotten: now everything under /v1/ goes to the network unless it is on the short public list. */
-const CACHE = 'herevo-offline-v52';
+const CACHE = 'herevo-offline-v53';
 const SCENARIOS = [['bn', 'BD'], ['en', 'BD'], ['en', 'KE'], ['sw', 'KE'], ['en', 'MX'], ['es', 'MX']].map(([l, c]) => `/v1/scenarios?lang=${l}&country=${c}`);
 const PRECACHE = ['/', '/v', '/health', '/v1/packs/BD', '/v1/packs/KE', '/v1/packs/MX', '/lib/qrcode-1.4.4.js', '/samples/samples.json', '/samples/heba.jpg', '/samples/notice.jpg', '/samples/kabin.jpg', ...SCENARIOS];
 const PUBLIC_API = ['/v1/packs', '/v1/scenarios', '/v1/contacts', '/v1/pricing'];  // the same for everyone, nothing about her
